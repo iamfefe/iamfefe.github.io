@@ -290,8 +290,8 @@ body.viewing .logo:hover{opacity:.7}
 <section class="featured">
   <div class="wrap">
     <div>
-      <div class="sec-title">Featured</div>
-      <div class="sec-sub">最近常用、<br>推薦先從這裡開始。</div>
+      <div class="sec-title">Most Used</div>
+      <div class="sec-sub">大家最常點的教材，<br>不知道從哪開始就看這裡。</div>
       <a class="btn" href="#all">VIEW ALL →</a>
     </div>
     <div class="f-grid" id="featured"></div>
@@ -329,14 +329,14 @@ body.viewing .logo:hover{opacity:.7}
 <footer>
   <div class="grid">
     <div class="cell"><h4>REMINDER</h4><div class="big">會用很簡單。<br>練到熟才厲害。</div></div>
-    <div class="cell y"><h4>FEFE 教學網站 / HACK FEFE 教材</h4><div style="font-size:14px">檢定・數概・數應・多媒體・網頁・打字・升學・工具・其他<br>都是做給學生用的互動教材。</div></div>
+    <div class="cell y"><h4>FEFE 教學網站 / HACK FEFE 教材</h4><div style="font-size:14px">檢定・數概・數應・多媒體・網頁・打字・升學・專題・其他<br>都是做給學生用的互動教材。</div></div>
     <div class="cell links"><h4>JUMP TO</h4><a href="#cats">分類 Categories</a><a href="#all">全部教材 All</a><a href="#about">關於 About</a></div>
   </div>
   <div class="bottom"><span>COLLECTING · PRACTICING · BUILDING</span><span id="siteViews"></span><span>© <span id="yr"></span> FEFE</span></div>
 </footer>
 
 <!-- 改了 projects.js 之後，把 v= 後面的日期改掉，瀏覽器就會抓新的教材清單 -->
-<script src="projects.js?v=20261127-3"></script>
+<script src="projects.js?v=20261130-1"></script>
 <script src="annotate.js"></script>
 <script data-goatcounter="https://iamfefe.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script>
@@ -354,7 +354,8 @@ body.viewing .logo:hover{opacity:.7}
     keyboard:`<svg viewBox="0 0 64 64">${SH}<rect x="4" y="18" width="56" height="34" rx="8" fill="${C.cr}"/><g fill="${C.or}"><rect x="10" y="24" width="8" height="7" rx="2"/><rect x="21" y="24" width="8" height="7" rx="2"/><rect x="32" y="24" width="8" height="7" rx="2"/></g><rect x="43" y="24" width="11" height="7" rx="2" fill="${C.te}"/><rect x="10" y="35" width="8" height="7" rx="2" fill="${C.te}"/><rect x="21" y="35" width="33" height="7" rx="2" fill="${C.mi}"/>${HL('M8 46h3M53 46h2')}</svg>`,
     cap:`<svg viewBox="0 0 64 64">${SH}<path d="M17 30v13c0 7 30 7 30 0V30z" fill="${C.te}"/><path d="M4 25 32 13l28 12-28 12z" fill="${C.br}"/><path d="M50 29v12" stroke="${C.ye}" stroke-width="2.6" stroke-linecap="round"/><circle cx="50" cy="44" r="4" fill="${C.ye}"/>${HL('M22 40v3M41 40v3')}</svg>`,
     wrench:`<svg viewBox="0 0 64 64">${SH}<path d="M44 5a14 14 0 0 0-13 19L8 47a6 6 0 0 0 9 9l23-23A14 14 0 0 0 59 20l-9 9-8-3-3-8 9-9a14 14 0 0 0-4-4z" fill="${C.ye}"/><path d="M31 24 8 47a6 6 0 0 0 9 9l23-23" fill="${C.or}" opacity=".9"/><circle cx="13" cy="51" r="2.5" fill="${C.br}"/>${HL('M44 11v3M22 39l2 2')}</svg>`,
-    dice:`<svg viewBox="0 0 64 64">${SH}<g transform="rotate(-8 32 32)"><rect x="11" y="9" width="42" height="42" rx="10" fill="${C.cr}"/><g fill="${C.br}"><circle cx="21" cy="19" r="4"/><circle cx="43" cy="19" r="4"/><circle cx="32" cy="30" r="4"/><circle cx="21" cy="41" r="4"/><circle cx="43" cy="41" r="4"/></g></g>${HL('M15 26v3M49 34v3')}</svg>`
+    dice:`<svg viewBox="0 0 64 64">${SH}<g transform="rotate(-8 32 32)"><rect x="11" y="9" width="42" height="42" rx="10" fill="${C.cr}"/><g fill="${C.br}"><circle cx="21" cy="19" r="4"/><circle cx="43" cy="19" r="4"/><circle cx="32" cy="30" r="4"/><circle cx="21" cy="41" r="4"/><circle cx="43" cy="41" r="4"/></g></g>${HL('M15 26v3M49 34v3')}</svg>`,
+    bulb:`<svg viewBox="0 0 64 64">${SH}<circle cx="32" cy="25" r="17" fill="${C.ye}"/><path d="M24 36h16v8a3 3 0 0 1-3 3H27a3 3 0 0 1-3-3z" fill="${C.ye}"/><rect x="25" y="46" width="14" height="5" rx="2" fill="${C.br}"/><rect x="28" y="52" width="8" height="4" rx="2" fill="${C.br}"/><path d="M26 31q6-7 12 0" stroke="${C.or}" stroke-width="2.6" stroke-linecap="round" fill="none"/>${HL("M22 17v3M42 29v3")}</svg>`
   };
   // Mascot: kid in an orange cat-hood onesie (sleeping cat face on the hood), mint shorts, striped socks.
   const MASCOT=`<svg viewBox="0 0 120 230" width="100%">
@@ -455,6 +456,7 @@ body.viewing .logo:hover{opacity:.7}
       paintViews();
     }
     saveSeen();
+    renderFeatured();
   }
   // count a click on any material card (split view or new tab)
   document.addEventListener('click',e=>{
@@ -477,9 +479,21 @@ body.viewing .logo:hover{opacity:.7}
       <div class="foot"><span>${c.name} · ${esc(p.date||'')}</span><span class="fr"><span class="views" data-key="${key}" title="點擊次數"></span><span class="arrow">→</span></span></div></div></a>`;
   }
 
-  // featured
-  const feat=items.filter(p=>p.featured).sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,3);
-  document.getElementById('featured').innerHTML=feat.map(card).join('');
+  // "Most used": top 3 by click count; until there's enough data, fill with featured:true, then newest items
+  let featKeys='';
+  function renderFeatured(){
+    const n=p=>counts[keyOf(p)]||0;
+    let pick=items.filter(p=>n(p)>0).sort((a,b)=>n(b)-n(a)).slice(0,3);
+    const fill=list=>{ for(const p of list){ if(pick.length>=3) break; if(!pick.includes(p)) pick.push(p); } };
+    fill(items.filter(p=>p.featured));
+    fill([...items].sort((a,b)=>(b.date||'').localeCompare(a.date||'')));
+    const k=pick.map(keyOf).join('|');
+    if(k===featKeys) return;
+    featKeys=k;
+    document.getElementById('featured').innerHTML=pick.map(card).join('');
+    paintViews();
+  }
+  renderFeatured();
 
   // tiles
   const tilesEl=document.getElementById('cats');

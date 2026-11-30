@@ -2,10 +2,12 @@
 //  Fefe 教學網站｜教材清單
 //  新增教材：在 PROJECTS 裡加一筆即可，首頁會自動顯示。
 //  - cat     ：分類代碼（見 CATEGORIES 的 id）
-//  - url     ：本機相對路徑，或外部完整網址（https://...）
-//  - featured：true 會出現在首頁「精選」區
+//  - url     ：本機相對路徑，或外部完整網址（https://...）；YouTube 連結會自動用播放器開
+//  - featured：true = 還沒有點擊數據時，先放在首頁「最常用」區
+//              （有數據後，首頁會自動改成點擊數最多的前 3 名）
 //  - frame   ：false = 這個網站不允許嵌入（例如 Canva），點了直接開新分頁
-//  - date    ：顯示用日期（YYYY-MM-DD），精選與列表依此排序
+//  - date    ：顯示用日期（YYYY-MM-DD）
+//  - id      ：（選填）點擊數的代號；改標題時填舊標題，點擊數就不會歸零
 // ============================================================
 
 window.CATEGORIES = [
@@ -16,8 +18,8 @@ window.CATEGORIES = [
   { id: "web",   char: "網", en: "WEB",       name: "網頁",   desc: "網頁設計課的範例與練習。",         color: "#3fb36b", icon: "code" },
   { id: "type",  char: "打", en: "TYPING",    name: "打字",   desc: "中英文輸入練習與測驗系統。",       color: "#8b6cf0", icon: "keyboard" },
   { id: "path",  char: "升", en: "FUTURE",    name: "升學",   desc: "設計群升學地圖、統測選採與指引。", color: "#e8453c", icon: "cap" },
-  { id: "tool",  char: "工", en: "TOOLS",     name: "工具",   desc: "上課好用的小工具與資源。",         color: "#20b2aa", icon: "wrench" },
-  { id: "misc",  char: "他", en: "OTHERS",    name: "其他",   desc: "專題、遊戲，還有各種實驗。",       color: "#d9d2c5", icon: "dice" }
+  { id: "proj",  char: "專", en: "PROJECT",   name: "專題",   desc: "專題實作、研究方法與觀察練習。",   color: "#20b2aa", icon: "bulb" },
+  { id: "misc",  char: "他", en: "OTHERS",    name: "其他",   desc: "小工具、手記，還有各種實驗。",     color: "#d9d2c5", icon: "dice" }
 ];
 
 window.PROJECTS = [
@@ -32,7 +34,6 @@ window.PROJECTS = [
   { cat: "dt", title: "數概第三章重點記憶卡", desc: "翻卡片背重點，邊玩邊記。", url: "https://iamfefe.github.io/bcc-chp3-mgame/", date: "2026-11-27", tag: "記憶卡" },
   { cat: "dt", title: "數概第四章教學網頁", desc: "軟體與網路：重點、影片、線上作業系統、CPU 排程與磁碟重組實驗。", url: "bcc-ch4/index.html?v=20261127-3", date: "2026-11-27", tag: "互動教材" },
   { cat: "dt", title: "寶箱大冒險：數概第四章", desc: "62 題考題闖關，答對開寶箱，個人挑戰或全班分組對抗。", url: "bcc-ch4/game.html?v=20261127-3", date: "2026-11-27", tag: "小遊戲" },
-
   { cat: "dt", title: "GoGoBCC 數概複習", desc: "選項亂序、錯題解析與記憶口訣，一路練到全部答對。", url: "https://iamfefe.github.io/GoGoBCC/", date: "2026-10-29", tag: "刷題" },
   { cat: "dt", title: "數概第一章總複習", desc: "影片：第一章重點一次複習。", url: "https://www.youtube.com/watch?v=mnJHcTpqvGc", date: "2026-11-27", tag: "影片" },
   { cat: "dt", title: "數概第二章總複習", desc: "影片：第二章重點一次複習。", url: "https://www.youtube.com/watch?v=IkaaMXUL1mY", date: "2026-11-27", tag: "影片" },
@@ -44,7 +45,6 @@ window.PROJECTS = [
   { cat: "da", title: "數應二段必背重點", desc: "Canva 重點整理，二段必背一次看完。", url: "https://canva.link/rd5zacqggkyk49r", frame: false, date: "2026-11-27", tag: "重點" },
   { cat: "da", title: "數應二段速背記憶卡", desc: "翻卡片速背二段重點。", url: "https://iamfefe.github.io/bcc-app47-mgame/", date: "2026-11-27", tag: "記憶卡" },
   { cat: "da", title: "Word 快速鍵配對大挑戰", desc: "把常用快速鍵配對起來，越快越好。", url: "hotkey.html", date: "2026-03-01", tag: "小遊戲" },
-  { cat: "da", title: "AI 生活解題設計師", desc: "四人一組，用 Canva 跟著四個階段完成提案簡報。", url: "mdproject.html", date: "2026-03-01", tag: "專題實作" },
 
   // ---- 多媒體 ----
   { cat: "mm", title: "光影練習室", desc: "攝影互動教室：主體、構圖、光線與背景。", url: "photo/index.html", date: "2026-03-01", featured: true, tag: "互動教材" },
@@ -53,21 +53,22 @@ window.PROJECTS = [
   { cat: "web", title: "Modern UI Team Card", desc: "網頁課範例：做一張有音樂、影片的團隊名片。", url: "sample.html", date: "2026-03-01", tag: "範例" },
   { cat: "web", title: "可愛留言板", desc: "網頁範例：輸入名字和留言的小留言板。", url: "https://iamfefe.github.io/board/", date: "2026-09-29", tag: "範例" },
   { cat: "web", title: "專業測驗系統", desc: "串接 Google 試算表的隨機測驗與成績表。", url: "https://iamfefe.github.io/construct/", date: "2026-04-15", tag: "範例" },
+  { cat: "web", title: "角色設計講者提醒", desc: "角色設計課堂重點：叫 AI 只改一處、用形狀決定角色個性。", url: "role.html", date: "2026-03-01", tag: "講義" },
 
   // ---- 打字 ----
-  { cat: "type", title: "打字練習 Fefe 版", desc: "學校主機上的線上打字練習，直接開始練。", url: "typing/#practice", date: "2026-11-27", tag: "線上練習" },
+  { cat: "type", title: "打字練習 Fefe 版", desc: "線上中英文打字練習，直接開始練。", url: "typing/#practice", date: "2026-11-27", tag: "線上練習" },
 
   // ---- 升學 ----
   { cat: "path", title: "設計群升學地圖", desc: "多媒體設計科高一必看的升學路線圖。", url: "site/index.html", date: "2026-03-01", tag: "指引" },
   { cat: "path", title: "設計群統測選採科目", desc: "各校系統測選採科目一覽。", url: "site/設計群統測選採科目_1151022.html", date: "2026-03-01", tag: "資料" },
-  { cat: "web", title: "角色設計講者提醒", desc: "角色設計課堂重點：叫 AI 只改一處、用形狀決定角色個性。", url: "role.html", date: "2026-03-01", tag: "講義" },
 
-  // ---- 工具 ----
-  { cat: "tool", title: "快記行事曆", desc: "打一句「12/5 15:00 看牙醫」就記好行程，資料存在自己的瀏覽器。", url: "https://iamfefe.github.io/ccalendar/", date: "2026-11-25", tag: "小工具" },
+  // ---- 專題 ----
+  { cat: "proj", title: "AI 生活解題設計師", desc: "四人一組，用 Canva 跟著四個階段完成提案簡報。", url: "mdproject.html", date: "2026-03-01", tag: "專題實作" },
+  { cat: "proj", title: "問卷研究所", desc: "高中專題闖關自學：12 個問卷研究任務。", url: "query.html", date: "2026-03-01", tag: "研究方法" },
+  { cat: "proj", title: "AEIOU 空間偵探", desc: "圖書館大搜查！用 AEIOU 觀察空間。", url: "game1.html", date: "2026-03-01", tag: "觀察練習" },
+  { cat: "proj", title: "AEIOU 圖書館分類挑戰", desc: "AEIOU Library Challenge 分類闖關。", url: "game2.html", date: "2026-03-01", tag: "觀察練習" },
 
   // ---- 其他 ----
-  { cat: "misc", title: "問卷研究所", desc: "高中專題闖關自學：12 個問卷研究任務。", url: "query.html", date: "2026-03-01", tag: "專題" },
-  { cat: "misc", title: "AEIOU 空間偵探", desc: "圖書館大搜查！用 AEIOU 觀察空間。", url: "game1.html", date: "2026-03-01", tag: "小遊戲" },
-  { cat: "misc", title: "AEIOU 圖書館分類挑戰", desc: "AEIOU Library Challenge 分類闖關。", url: "game2.html", date: "2026-03-01", tag: "小遊戲" },
+  { cat: "misc", title: "快記行事曆", desc: "打一句「12/5 15:00 看牙醫」就記好行程，資料存在自己的瀏覽器。", url: "https://iamfefe.github.io/ccalendar/", date: "2026-11-25", tag: "小工具" },
   { cat: "misc", title: "德州日光 · 2026 旅行手記", desc: "從奧斯汀到休士頓，德州旅行與進修生活的互動影像手記。", url: "https://iamfefe.github.io/texas-days-2026/", date: "2026-10-24", tag: "手記" }
 ];
