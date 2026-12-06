@@ -34,6 +34,7 @@ window.PROJECTS = [
   { cat: "dt", title: "數概第三章進階複習系統", desc: "第三章進階題目，一題一題練到熟。", url: "https://iamfefe.github.io/bcc-ch3-review/", date: "2026-11-27", tag: "複習系統" },
   { cat: "dt", title: "數概第三章必背重點", desc: "Canva 重點整理，考前快速看一遍。", url: "https://canva.link/gropzbjvyvybc24", frame: false, date: "2026-11-27", tag: "重點" },
   { cat: "dt", title: "數概第三章重點記憶卡", desc: "翻卡片背重點，邊玩邊記。", url: "https://iamfefe.github.io/bcc-chp3-mgame/", date: "2026-11-27", tag: "記憶卡" },
+  { cat: "dt", title: "寶箱大冒險：數概第五章", desc: "60 題考題闖關（基本考題＋9 題歷年統測），答對開寶箱，個人挑戰或全班分組對抗。", url: "bcc-ch5/game.html?v=20261206-1", date: "2026-12-06", tag: "小遊戲" },
   { cat: "dt", title: "數概第五章教學網頁", desc: "系統平台的運作與未來發展：程序狀態、排程、工作管理員、平行處理、AI 等互動實驗，學號登入 7 關闖關拿結業證書。", url: "https://iamfefe.kulimi.tw/ch5/", frame: false, date: "2026-12-06", tag: "闖關學習" },
   { cat: "dt", title: "數概第四章教學網頁", desc: "學生用學號登入闖關：讀完一節、答對 3 題考題、寫下自己的筆記，7 關完成拿結業證書。", url: "https://iamfefe.kulimi.tw/ch4/", frame: false, date: "2026-12-06", tag: "闖關學習" },
   { cat: "dt", title: "寶箱大冒險：數概第四章", desc: "62 題考題闖關，答對開寶箱，個人挑戰或全班分組對抗。", url: "bcc-ch4/game.html?v=20261127-3", date: "2026-11-27", tag: "小遊戲" },
