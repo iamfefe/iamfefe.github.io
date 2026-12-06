@@ -347,7 +347,7 @@ body.viewing .logo:hover{opacity:.7}
 </footer>
 
 <!-- 改了 projects.js 之後，把 v= 後面的日期改掉，瀏覽器就會抓新的教材清單 -->
-<script src="projects.js?v=20261206-3"></script>
+<script src="projects.js?v=20261206-4"></script>
 <script src="annotate.js"></script>
 <!-- 瀏覽統計：自架在 k-server（iamfefe.kulimi.tw） -->
 <script async src="https://iamfefe.kulimi.tw/t.js"></script>
@@ -471,7 +471,7 @@ body.viewing .logo:hover{opacity:.7}
   const unlocked=()=>!!lockToken();
   const shown=p=>!isLocked(p)||unlocked();
   // the dashboard on our own server gets the login handed over, so it doesn't ask again
-  const withTok=u=>(u.startsWith(STATS)&&!u.startsWith(STATS+'/ch4')&&lockToken())?u.split('#')[0]+'#t='+lockToken():u;
+  const withTok=u=>(u.startsWith(STATS)&&!/^\/ch\d+\//.test(u.slice(STATS.length))&&lockToken())?u.split('#')[0]+'#t='+lockToken():u;
   let lockEl=null;
   function askPassword(){
     if(!lockEl){
