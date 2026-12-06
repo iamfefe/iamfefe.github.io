@@ -34,7 +34,7 @@ window.PROJECTS = [
   { cat: "dt", title: "數概第三章進階複習系統", desc: "第三章進階題目，一題一題練到熟。", url: "https://iamfefe.github.io/bcc-ch3-review/", date: "2026-11-27", tag: "複習系統" },
   { cat: "dt", title: "數概第三章必背重點", desc: "Canva 重點整理，考前快速看一遍。", url: "https://canva.link/gropzbjvyvybc24", frame: false, date: "2026-11-27", tag: "重點" },
   { cat: "dt", title: "數概第三章重點記憶卡", desc: "翻卡片背重點，邊玩邊記。", url: "https://iamfefe.github.io/bcc-chp3-mgame/", date: "2026-11-27", tag: "記憶卡" },
-  { cat: "dt", title: "數概第四章教學網頁", desc: "軟體與網路：重點、影片、線上作業系統、CPU 排程與磁碟重組實驗。", url: "bcc-ch4/index.html?v=20261127-3", date: "2026-11-27", tag: "互動教材" },
+  { cat: "dt", title: "數概第四章教學網頁", desc: "學生用學號登入闖關：讀完一節、答對 3 題考題、寫下自己的筆記，7 關完成拿結業證書。", url: "https://iamfefe.kulimi.tw/ch4/", frame: false, date: "2026-12-06", tag: "闖關學習" },
   { cat: "dt", title: "寶箱大冒險：數概第四章", desc: "62 題考題闖關，答對開寶箱，個人挑戰或全班分組對抗。", url: "bcc-ch4/game.html?v=20261127-3", date: "2026-11-27", tag: "小遊戲" },
   { cat: "dt", title: "GoGoBCC 數概複習", desc: "選項亂序、錯題解析與記憶口訣，一路練到全部答對。", url: "https://iamfefe.github.io/GoGoBCC/", date: "2026-10-29", tag: "刷題" },
   { cat: "dt", title: "數概第一章總複習", desc: "影片：第一章重點一次複習。", url: "https://www.youtube.com/watch?v=mnJHcTpqvGc", date: "2026-11-27", tag: "影片" },
@@ -72,6 +72,7 @@ window.PROJECTS = [
 
   // ---- 其他（要輸入密碼才看得到）----
   { cat: "misc", title: "網站瀏覽統計", desc: "後端儀表板：每日瀏覽、教材點擊、訪客從哪裡來、什麼時候在看。", url: "https://iamfefe.kulimi.tw/", date: "2026-12-06", tag: "儀表板" },
+  { cat: "misc", title: "數概第四章闖關進度", desc: "老師儀表板：即時看每位學生闖到第幾關、答題狀況和筆記，可退回重寫、重設密碼。", url: "https://iamfefe.kulimi.tw/learn-admin/", date: "2026-12-06", tag: "儀表板" },
   { cat: "misc", title: "快記行事曆", desc: "打一句「12/5 15:00 看牙醫」就記好行程，資料存在自己的瀏覽器。", url: "https://iamfefe.github.io/ccalendar/", date: "2026-11-25", tag: "小工具" },
   { cat: "misc", title: "德州日光 · 2026 旅行手記", desc: "從奧斯汀到休士頓，德州旅行與進修生活的互動影像手記。", url: "https://iamfefe.kulimi.tw/texas/", frame: false, date: "2026-10-24", tag: "手記" }
 ];
