@@ -73,5 +73,5 @@ window.PROJECTS = [
   // ---- 其他（要輸入密碼才看得到）----
   { cat: "misc", title: "網站瀏覽統計", desc: "後端儀表板：每日瀏覽、教材點擊、訪客從哪裡來、什麼時候在看。", url: "https://iamfefe.kulimi.tw/", date: "2026-12-06", tag: "儀表板" },
   { cat: "misc", title: "快記行事曆", desc: "打一句「12/5 15:00 看牙醫」就記好行程，資料存在自己的瀏覽器。", url: "https://iamfefe.github.io/ccalendar/", date: "2026-11-25", tag: "小工具" },
-  { cat: "misc", title: "德州日光 · 2026 旅行手記", desc: "從奧斯汀到休士頓，德州旅行與進修生活的互動影像手記。", url: "https://iamfefe.github.io/texas-days-2026/", date: "2026-10-24", tag: "手記" }
+  { cat: "misc", title: "德州日光 · 2026 旅行手記", desc: "從奧斯汀到休士頓，德州旅行與進修生活的互動影像手記。", url: "https://iamfefe.kulimi.tw/texas/", frame: false, date: "2026-10-24", tag: "手記" }
 ];

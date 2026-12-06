@@ -347,7 +347,7 @@ body.viewing .logo:hover{opacity:.7}
 </footer>
 
 <!-- 改了 projects.js 之後，把 v= 後面的日期改掉，瀏覽器就會抓新的教材清單 -->
-<script src="projects.js?v=20261206-1"></script>
+<script src="projects.js?v=20261206-2"></script>
 <script src="annotate.js"></script>
 <!-- 瀏覽統計：自架在 k-server（iamfefe.kulimi.tw） -->
 <script async src="https://iamfefe.kulimi.tw/t.js"></script>
@@ -509,7 +509,7 @@ body.viewing .logo:hover{opacity:.7}
     const emb=canEmbed(p);
     const tgt=emb?'':' target="_blank" rel="noopener"';
     const key=esc(keyOf(p));
-    return `<a class="card" href="${emb?'#view='+encodeURIComponent(p.url):esc(p.url)}"${tgt} data-key="${key}">
+    return `<a class="card" href="${emb?'#view='+encodeURIComponent(p.url):esc(withTok(p.url))}"${tgt} data-key="${key}">
       <div class="thumb" style="background:${c.color}">
         <span class="badge">${esc(p.tag||c.name)}</span><span class="big">${c.char}</span>${ytId(p.url)?PLAY:ICONS[c.icon]}
       </div>
