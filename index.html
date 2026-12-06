@@ -240,6 +240,17 @@ body.viewing .logo:hover{opacity:.7}
 .viewer iframe{width:100%;height:100%;border:0;display:block;background:#fff}
 .frame-loading{position:absolute;inset:0;display:grid;place-items:center;font-weight:700;color:var(--muted);background:var(--bg);pointer-events:none;transition:opacity .3s}
 .frame-loading.done{opacity:0}
+/* ---------- password lock (categories with lock:true) ---------- */
+.lock-bg{position:fixed;inset:0;z-index:100;background:rgba(30,24,20,.45);display:grid;place-items:center;padding:16px}
+.lock-bg[hidden]{display:none}
+.lock-box{background:var(--paper,#fff);color:var(--ink,#222);border:2px solid var(--ink,#222);border-radius:16px;padding:24px;width:min(360px,100%);box-shadow:6px 6px 0 var(--ink,#222)}
+.lock-box h3{margin:0 0 4px;font-size:20px}
+.lock-box p{margin:0 0 14px;font-size:14px;color:var(--muted,#777)}
+.lock-box input{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:2px solid var(--ink,#222);border-radius:10px;background:#fff;color:#222}
+.lock-box .err{min-height:1.4em;font-size:13px;color:#d03b3b;margin:6px 0 10px}
+.lock-box .row{display:flex;gap:8px;justify-content:flex-end}
+.lock-box button{font:inherit;font-weight:700;padding:8px 16px;border-radius:999px;border:2px solid var(--ink,#222);background:transparent;color:inherit;cursor:pointer}
+.lock-box button[type=submit]{background:var(--ink,#222);color:var(--paper,#fff)}
 @media (max-width:860px){.top .wrap{gap:12px}.top nav .pill{padding:6px 12px}}
 
 /* ---------- top bar: always one line ---------- */
@@ -336,7 +347,7 @@ body.viewing .logo:hover{opacity:.7}
 </footer>
 
 <!-- 改了 projects.js 之後，把 v= 後面的日期改掉，瀏覽器就會抓新的教材清單 -->
-<script src="projects.js?v=20261130-1"></script>
+<script src="projects.js?v=20261206-1"></script>
 <script src="annotate.js"></script>
 <!-- 瀏覽統計：自架在 k-server（iamfefe.kulimi.tw） -->
 <script async src="https://iamfefe.kulimi.tw/t.js"></script>
@@ -448,6 +459,51 @@ body.viewing .logo:hover{opacity:.7}
     if(counts[k]!=null){ counts[k]++; paintViews(); }
   },true);
 
+  // ---- locked categories (lock:true in projects.js, e.g. 其他) ----
+  // The password is checked by the server, so it is not in this page's source.
+  // Once unlocked, this browser tab stays unlocked (sessionStorage) for up to 12 hours.
+  const LOCK_KEY='fefe-unlock';
+  const isLocked=p=>!!(byId[p.cat]&&byId[p.cat].lock);
+  function lockToken(){
+    try{ const s=JSON.parse(sessionStorage.getItem(LOCK_KEY)||'null'); if(s&&s.expires*1000>Date.now()) return s.token; }catch(_){}
+    return null;
+  }
+  const unlocked=()=>!!lockToken();
+  const shown=p=>!isLocked(p)||unlocked();
+  // the dashboard on our own server gets the login handed over, so it doesn't ask again
+  const withTok=u=>(u.startsWith(STATS)&&lockToken())?u.split('#')[0]+'#t='+lockToken():u;
+  let lockEl=null;
+  function askPassword(){
+    if(!lockEl){
+      lockEl=document.createElement('div');
+      lockEl.className='lock-bg'; lockEl.hidden=true;
+      lockEl.innerHTML=`<form class="lock-box" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+        <h3 id="lockTitle">🔒 需要密碼</h3><p>這個分類要輸入密碼才看得到。</p>
+        <input type="password" autocomplete="current-password" placeholder="密碼" aria-label="密碼" required>
+        <div class="err" aria-live="polite"></div>
+        <div class="row"><button type="button" data-x>取消</button><button type="submit">進入</button></div></form>`;
+      document.body.appendChild(lockEl);
+    }
+    const form=lockEl.querySelector('form'), inp=lockEl.querySelector('input'), err=lockEl.querySelector('.err');
+    err.textContent=''; inp.value=''; lockEl.hidden=false; setTimeout(()=>inp.focus(),0);
+    return new Promise(resolve=>{
+      const done=ok=>{ lockEl.hidden=true; form.onsubmit=null; lockEl.onclick=null; document.removeEventListener('keydown',esc_); resolve(ok); };
+      const esc_=e=>{ if(e.key==='Escape') done(false); };
+      document.addEventListener('keydown',esc_);
+      lockEl.onclick=e=>{ if(e.target===lockEl||e.target.hasAttribute('data-x')) done(false); };
+      form.onsubmit=async e=>{
+        e.preventDefault(); err.textContent='檢查中…';
+        try{
+          const r=await fetch(STATS+'/api/unlock',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({password:inp.value})});
+          const j=await r.json().catch(()=>({}));
+          if(!r.ok){ err.textContent=j.error||'無法驗證，請稍後再試'; inp.select(); return; }
+          try{ sessionStorage.setItem(LOCK_KEY,JSON.stringify({token:j.token,expires:j.expires})); }catch(_){}
+          done(true);
+        }catch(_){ err.textContent='連不上伺服器，請稍後再試'; }
+      };
+    });
+  }
+
   function card(p){
     const c=byId[p.cat]||cats[cats.length-1];
     const emb=canEmbed(p);
@@ -465,10 +521,11 @@ body.viewing .logo:hover{opacity:.7}
   let featKeys='';
   function renderFeatured(){
     const n=p=>counts[keyOf(p)]||0;
-    let pick=items.filter(p=>n(p)>0).sort((a,b)=>n(b)-n(a)).slice(0,3);
+    const vis=items.filter(shown);
+    let pick=vis.filter(p=>n(p)>0).sort((a,b)=>n(b)-n(a)).slice(0,3);
     const fill=list=>{ for(const p of list){ if(pick.length>=3) break; if(!pick.includes(p)) pick.push(p); } };
-    fill(items.filter(p=>p.featured));
-    fill([...items].sort((a,b)=>(b.date||'').localeCompare(a.date||'')));
+    fill(vis.filter(p=>p.featured));
+    fill([...vis].sort((a,b)=>(b.date||'').localeCompare(a.date||'')));
     const k=pick.map(keyOf).join('|');
     if(k===featKeys) return;
     featKeys=k;
@@ -485,23 +542,31 @@ body.viewing .logo:hover{opacity:.7}
       <span class="char">${c.char}</span><span class="lab">${c.en}</span>
       <span class="nm">${c.name}</span><span class="ds">${c.desc}</span>
       <span class="ic">${ICONS[c.icon]}</span>
-      <span class="bt"><span>${n?n+' ITEMS':'COMING SOON'}</span><span class="arrow">→</span></span></button>`;
+      <span class="bt"><span>${c.lock?'🔒 需要密碼':n?n+' ITEMS':'COMING SOON'}</span><span class="arrow">→</span></span></button>`;
   }).join('');
 
   // list + filters
   let cur='all', q='';
   const fEl=document.getElementById('filters'), lEl=document.getElementById('list'), tEl=document.getElementById('listTitle');
-  fEl.innerHTML=`<button class="pill on" data-cat="all">全部</button>`+cats.map(c=>`<button class="pill" data-cat="${c.id}"><i style="background:${c.color}"></i>${c.name}</button>`).join('');
+  fEl.innerHTML=`<button class="pill on" data-cat="all">全部</button>`+cats.map(c=>`<button class="pill" data-cat="${c.id}"><i style="background:${c.color}"></i>${c.name}${c.lock?' 🔒':''}</button>`).join('');
   function render(){
     const kw=q.trim().toLowerCase();
-    const rows=items.filter(p=>(cur==='all'||p.cat===cur)&&(!kw||[p.title,p.desc,p.tag,byId[p.cat]?.name].join(' ').toLowerCase().includes(kw)));
+    const rows=items.filter(p=>shown(p)&&(cur==='all'||p.cat===cur)&&(!kw||[p.title,p.desc,p.tag,byId[p.cat]?.name].join(' ').toLowerCase().includes(kw)));
     tEl.textContent=cur==='all'?'全部教材':byId[cur].name;
     lEl.innerHTML=rows.length?rows.map(card).join(''):`<div class="empty">${kw?'找不到符合「'+esc(q)+'」的教材。':'這個分類還在準備中，敬請期待 ✻'}</div>`;
     fEl.querySelectorAll('.pill').forEach(b=>b.classList.toggle('on',b.dataset.cat===cur));
     tilesEl.querySelectorAll('.tile').forEach(b=>b.classList.toggle('on',b.dataset.cat===cur));
   }
-  fEl.addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;cur=b.dataset.cat;render()});
-  tilesEl.addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;cur=b.dataset.cat;render();document.getElementById('all').scrollIntoView()});
+  // choosing a locked category asks for the password first
+  async function choose(cat){
+    if(byId[cat]&&byId[cat].lock&&!unlocked()){
+      if(!await askPassword()) return false;
+      renderFeatured();
+    }
+    cur=cat; render(); return true;
+  }
+  fEl.addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;choose(b.dataset.cat)});
+  tilesEl.addEventListener('click',async e=>{const b=e.target.closest('[data-cat]');if(!b)return;if(await choose(b.dataset.cat))document.getElementById('all').scrollIntoView()});
   document.getElementById('q').addEventListener('input',e=>{q=e.target.value;render()});
   render();
   new MutationObserver(paintViews).observe(lEl,{childList:true});
@@ -521,10 +586,14 @@ body.viewing .logo:hover{opacity:.7}
     if(m){
       const url=decodeURIComponent(m[1]);
       const p=items.find(x=>x.url===url)||{title:url,url};
+      if(isLocked(p)&&!unlocked()){   // e.g. a shared #view= link to a locked item
+        askPassword().then(ok=>{ if(ok){ renderFeatured(); render(); route(); } else { try{ history.replaceState(null,'',location.href.split('#')[0]); }catch(_){} route(true); } });
+        return;
+      }
       if(!document.body.classList.contains('viewing')) homeScroll=scrollY;
       document.body.classList.add('viewing'); viewer.hidden=false;
-      crumb.textContent=p.title; openNew.href=p.url; document.title=p.title+'｜Fefe 教學網站';
-      if(curUrl!==url){ curUrl=url; loading.classList.remove('done'); frame.src=embedSrc(p.url); window.fefeAnnotate&&window.fefeAnnotate.clear(); }
+      crumb.textContent=p.title; openNew.href=withTok(p.url); document.title=p.title+'｜Fefe 教學網站';
+      if(curUrl!==url){ curUrl=url; loading.classList.remove('done'); frame.src=withTok(embedSrc(p.url)); window.fefeAnnotate&&window.fefeAnnotate.clear(); }
     }else if(document.body.classList.contains('viewing')){
       document.body.classList.remove('viewing'); viewer.hidden=true;
       frame.src='about:blank'; curUrl=null; document.title='Fefe 教學網站 / Hack fefe 教材';

@@ -8,6 +8,8 @@
 //  - frame   ：false = 這個網站不允許嵌入（例如 Canva），點了直接開新分頁
 //  - date    ：顯示用日期（YYYY-MM-DD）
 //  - id      ：（選填）點擊數的代號；改標題時填舊標題，點擊數就不會歸零
+//  分類加上 lock: true（目前是「其他」），裡面的教材要輸入密碼才看得到。
+//  密碼由伺服器檢查（iamfefe.kulimi.tw），不寫在這裡；要改密碼請跟 Claude 說。
 // ============================================================
 
 window.CATEGORIES = [
@@ -19,7 +21,7 @@ window.CATEGORIES = [
   { id: "type",  char: "打", en: "TYPING",    name: "打字",   desc: "中英文輸入練習與測驗系統。",       color: "#8b6cf0", icon: "keyboard" },
   { id: "path",  char: "升", en: "FUTURE",    name: "升學",   desc: "設計群升學地圖、統測選採與指引。", color: "#e8453c", icon: "cap" },
   { id: "proj",  char: "專", en: "PROJECT",   name: "專題",   desc: "專題實作、研究方法與觀察練習。",   color: "#20b2aa", icon: "bulb" },
-  { id: "misc",  char: "他", en: "OTHERS",    name: "其他",   desc: "小工具、手記，還有各種實驗。",     color: "#d9d2c5", icon: "dice" }
+  { id: "misc",  char: "他", en: "OTHERS",    name: "其他",   desc: "小工具、手記，還有各種實驗。",     color: "#d9d2c5", icon: "dice", lock: true }
 ];
 
 window.PROJECTS = [
@@ -68,7 +70,8 @@ window.PROJECTS = [
   { cat: "proj", title: "AEIOU 空間偵探", desc: "圖書館大搜查！用 AEIOU 觀察空間。", url: "game1.html", date: "2026-03-01", tag: "觀察練習" },
   { cat: "proj", title: "AEIOU 圖書館分類挑戰", desc: "AEIOU Library Challenge 分類闖關。", url: "game2.html", date: "2026-03-01", tag: "觀察練習" },
 
-  // ---- 其他 ----
+  // ---- 其他（要輸入密碼才看得到）----
+  { cat: "misc", title: "網站瀏覽統計", desc: "後端儀表板：每日瀏覽、教材點擊、訪客從哪裡來、什麼時候在看。", url: "https://iamfefe.kulimi.tw/", date: "2026-12-06", tag: "儀表板" },
   { cat: "misc", title: "快記行事曆", desc: "打一句「12/5 15:00 看牙醫」就記好行程，資料存在自己的瀏覽器。", url: "https://iamfefe.github.io/ccalendar/", date: "2026-11-25", tag: "小工具" },
   { cat: "misc", title: "德州日光 · 2026 旅行手記", desc: "從奧斯汀到休士頓，德州旅行與進修生活的互動影像手記。", url: "https://iamfefe.github.io/texas-days-2026/", date: "2026-10-24", tag: "手記" }
 ];
