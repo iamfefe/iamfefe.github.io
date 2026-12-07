@@ -45,6 +45,7 @@ window.PROJECTS = [
   { cat: "dt", title: "時脈頻率", desc: "影片：時脈與頻率的觀念說明。", url: "https://youtu.be/hz6nymgWgBU", date: "2026-11-27", tag: "影片" },
 
   // ---- 數應 ----
+  { cat: "da", title: "第八章校園尋寶", desc: "PowerPoint 互動闖關簡報：下載學生練習版，跟著製作指南一步步做出轉場、動畫、超連結與影音。", url: "ch8-treasure/index.html", date: "2026-12-07", tag: "簡報實作" },
   { cat: "da", title: "數應二段複習系統", desc: "二段範圍的線上複習系統。", url: "https://iamfefe.github.io/bcc-app47-review/", date: "2026-11-27", tag: "複習系統" },
   { cat: "da", title: "數應二段必背重點", desc: "Canva 重點整理，二段必背一次看完。", url: "https://canva.link/rd5zacqggkyk49r", frame: false, date: "2026-11-27", tag: "重點" },
   { cat: "da", title: "數應二段速背記憶卡", desc: "翻卡片速背二段重點。", url: "https://iamfefe.github.io/bcc-app47-mgame/", date: "2026-11-27", tag: "記憶卡" },
