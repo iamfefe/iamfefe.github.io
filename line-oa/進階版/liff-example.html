@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>校園任務籤</title><style>body{font:18px/1.7 system-ui,sans-serif;background:#eaf3e8;color:#193d2c;margin:0;padding:30px}main{max-width:520px;margin:auto;background:white;border-radius:22px;padding:30px}img{width:80px;height:80px;border-radius:50%;object-fit:cover}button{font:inherit;background:#087d48;color:white;border:0;padding:12px 24px;border-radius:10px;cursor:pointer}button:disabled{opacity:.5}output{display:block;margin:24px 0;font-size:24px}small{color:#52695c}#status{overflow-wrap:anywhere}</style></head><body><main><span id="fallback" aria-label="預設頭像">🌱</span><img id="avatar" alt="你的 LINE 大頭照" hidden><h1>校園任務籤</h1><h2 id="name">歡迎！</h2><p id="status" role="status">準備載入 LINE…</p><button id="draw" disabled>抽一個任務</button><output id="result" aria-live="polite"></output><small>本教學範例只在此頁顯示姓名與頭像，不上傳或儲存個人資料。抽籤可重複，非正式抽獎系統。</small></main>
+<script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<script>
+// 只替換成你的 LIFF ID。不要放 Channel secret 或 access token。
+const LIFF_ID = 'YOUR_LIFF_ID';
+const tasks = ['去圖書館找一本你沒讀過的書', '到操場認識一項校園運動', '去展覽區欣賞一件同學的作品'];
+const nameElement = document.getElementById('name');
+const avatar = document.getElementById('avatar');
+const statusElement = document.getElementById('status');
+const drawButton = document.getElementById('draw');
+const result = document.getElementById('result');
+let displayName = '';
+avatar.onerror = () => { avatar.hidden = true; document.getElementById('fallback').hidden = false; };
+async function start() {
+  if (LIFF_ID === 'YOUR_LIFF_ID') {
+    statusElement.textContent = '請先設定 LIFF ID，重新部署後從 LIFF URL 開啟。';
+    return;
+  }
+  try {
+    if (typeof liff === 'undefined') throw new Error('LIFF SDK 未載入，請檢查網路。');
+    await liff.init({ liffId: LIFF_ID });
+    if (!liff.isLoggedIn()) { statusElement.textContent = '即將前往 LINE 登入…'; liff.login(); return; }
+    const profile = await liff.getProfile();
+    displayName = profile.displayName;
+    nameElement.textContent = displayName + '，你好！';
+    if (profile.pictureUrl) { avatar.hidden = false; document.getElementById('fallback').hidden = true; avatar.src = profile.pictureUrl; }
+    statusElement.textContent = '登入完成，開始今天的校園探索。';
+    drawButton.disabled = false;
+  } catch (err) {
+    statusElement.textContent = '無法完成登入：' + (err.message || String(err)) + '。請檢查 LIFF ID、Endpoint URL、profile scope 與測試權限。';
+  }
+}
+drawButton.addEventListener('click', () => {
+  if (!tasks.length) { result.textContent = '請先加入任務選項。'; return; }
+  const index = Math.floor(Math.random() * tasks.length);
+  result.textContent = displayName + '，你的任務是：' + tasks[index];
+});
+start();
+</script></body></html>
