@@ -34,6 +34,14 @@ a{color:inherit}
 .mat a:hover{background:#ffe3b0}
 .mat .ic{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--or);font-size:15px;flex:none}
 .mat b{display:block;font-size:15px;line-height:1.3;word-break:break-all}.mat small{color:var(--gr);font-size:12.5px;line-height:1.3;display:block}
+.up{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0 0}
+.up a{display:flex;align-items:center;gap:16px;text-decoration:none;background:var(--dk);color:#fff;border-radius:18px;padding:18px 22px;transition:transform .2s,box-shadow .2s}
+.up a:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,0,.18)}
+.up .ic{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--or);color:var(--dk);flex:none}
+.up .ic svg{width:26px;height:26px}
+.up b{display:block;font-size:21px;line-height:1.3}.up small{color:#ccc;font-size:14px}
+.up .go{margin-left:auto;color:var(--or);font-size:22px}
+@media (max-width:760px){.up{grid-template-columns:1fr}}
 .dl small{font-weight:400;font-size:13px;opacity:.8}
 .hero .right{background:var(--lg);display:grid;place-items:center;position:relative;overflow:hidden}
 .ring{position:absolute;width:420px;height:420px;border-radius:50%;border:2px dashed #d6d6d6}
@@ -92,7 +100,7 @@ footer b{color:var(--or)}
   .grid{grid-template-columns:1fr}#s5 ol{columns:1}
 }
 @media print{
-  .hero,.nav,footer,.dl,.mat{display:none}.grid{display:block}.card{break-inside:avoid;margin-bottom:12px}
+  .hero,.nav,footer,.dl,.mat,.up{display:none}.grid{display:block}.card{break-inside:avoid;margin-bottom:12px}
   @page{size:A4;margin:12mm}
 }
 </style>
@@ -133,6 +141,13 @@ footer b{color:var(--or)}
     <p class="note">下載素材包解壓縮後，放在練習版簡報旁邊的「素材」資料夾。也可以單獨下載需要的檔案。</p>
   </div>
   <div class="mat"><a href="素材/audio_clue.wav" download="audio_clue.wav"><span class="ic">🔊</span><span><b>audio_clue.wav</b><small>第 7 張：4 次短嗶聲</small></span></a><a href="素材/clue.mp4" download="clue.mp4"><span class="ic">🎬</span><span><b>clue.mp4</b><small>第 9 張：6 秒倒數線索影片</small></span></a><a href="素材/click.wav" download="click.wav"><span class="ic">🔔</span><span><b>click.wav</b><small>第 12 張：轉場音效</small></span></a><a href="素材/background.wav" download="background.wav"><span class="ic">🎵</span><span><b>background.wav</b><small>第 20 張：展示背景音樂</small></span></a><a href="素材/clue.wmv" download="clue.wmv"><span class="ic">🎞️</span><span><b>clue.wmv</b><small>影片備用格式</small></span></a><a href="素材/clue.vtt" download="clue.vtt"><span class="ic">💬</span><span><b>clue.vtt</b><small>字幕練習檔</small></span></a><a href="素材/貓咪偵探.png" download="貓咪偵探.png"><span class="ic">🐱</span><span><b>貓咪偵探.png</b><small>角色圖片「小探」</small></span></a><a href="素材/偵探手帳底圖.png" download="偵探手帳底圖.png"><span class="ic">📒</span><span><b>偵探手帳底圖.png</b><small>偵探手帳底圖</small></span></a></div>
+
+  <div class="title">
+    <h2>上傳<em>作業</em></h2>
+    <div class="dots"><i></i><i></i><i></i></div>
+    <p class="note">檔名請用「座號_姓名_校園尋寶.pptx」，例如 05_王小明_校園尋寶.pptx。</p>
+  </div>
+  <div class="up"><a href="https://drive.google.com/drive/folders/1YBxdp-9R9P_tgrbpiywb-6IIbfdkad5G" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M6 9l6-6 6 6M4 20h16"/></svg></span><span><b>資二一 上傳區</b><small>開啟雲端資料夾，把作品拖進去</small></span><span class="go">→</span></a><a href="https://drive.google.com/drive/folders/19cZTXkK3wiCPXsB6HhD8d77MDdnGK1ov" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M6 9l6-6 6 6M4 20h16"/></svg></span><span><b>國二二 上傳區</b><small>開啟雲端資料夾，把作品拖進去</small></span><span class="go">→</span></a></div>
 
   <div class="title">
     <h2>製作<em>指南</em></h2>
