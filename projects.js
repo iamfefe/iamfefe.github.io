@@ -64,6 +64,7 @@ window.PROJECTS = [
   { cat: "type", title: "打字練習 Fefe 版", desc: "線上中英文打字練習，直接開始練。", url: "typing/#practice", date: "2026-11-27", tag: "線上練習" },
 
   // ---- 升學 ----
+  { cat: "path", title: "115-1第二次課程諮詢", desc: "高一選課說明會簡報：12/14–12/16 線上選課、彈性學習 13 門課介紹、學習歷程上傳時間與設計群升學管道。", url: "site/115-1-course-consult-2.pdf", date: "2026-12-08", tag: "課程諮詢" },
   { cat: "path", title: "設計群升學地圖", desc: "多媒體設計科高一必看的升學路線圖。", url: "site/index.html", date: "2026-03-01", tag: "指引" },
   { cat: "path", title: "設計群統測選採科目", desc: "各校系統測選採科目一覽。", url: "site/設計群統測選採科目_1151022.html", date: "2026-03-01", tag: "資料" },
 
