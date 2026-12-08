@@ -69,6 +69,7 @@ window.PROJECTS = [
   { cat: "path", title: "設計群統測選採科目", desc: "各校系統測選採科目一覽。", url: "site/設計群統測選採科目_1151022.html", date: "2026-03-01", tag: "資料" },
 
   // ---- 專題 ----
+  { cat: "proj", title: "小小貼片，大大創意！迷你物聯網 × 互動專題", desc: "Canva 簡報：不用花大錢也能做出實用的作品，學會找問題、選工具、算成本、做出第一版。", url: "https://www.canva.com/design/DAHZjdOaCOo/vKSgWEX2QhMzAcQrHM7O4A/view?utm_content=DAHZjdOaCOo&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h741f68301c", frame: false, date: "2026-12-08", tag: "專題實作" },
   { cat: "proj", title: "AI 生活解題設計師", desc: "四人一組，用 Canva 跟著四個階段完成提案簡報。", url: "mdproject.html", date: "2026-03-01", tag: "專題實作" },
   { cat: "proj", title: "問卷研究所", desc: "高中專題闖關自學：12 個問卷研究任務。", url: "query.html", date: "2026-03-01", tag: "研究方法" },
   { cat: "proj", title: "AEIOU 空間偵探", desc: "圖書館大搜查！用 AEIOU 觀察空間。", url: "game1.html", date: "2026-03-01", tag: "觀察練習" },
