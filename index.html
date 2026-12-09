@@ -468,12 +468,17 @@ body.viewing .logo:hover{opacity:.7}
     try{ const s=JSON.parse(sessionStorage.getItem(LOCK_KEY)||'null'); if(s&&s.expires*1000>Date.now()) return s.token; }catch(_){}
     return null;
   }
-  const unlocked=()=>!!lockToken();
-  const shown=p=>!isLocked(p)||unlocked();
+  // 專題 has its own password (server answers {cat:"proj"} with no token); the 其他 token opens 專題 too
+  function projOk(){
+    try{ const s=JSON.parse(sessionStorage.getItem(LOCK_KEY+'-proj')||'null'); if(s&&s.expires*1000>Date.now()) return true; }catch(_){}
+    return false;
+  }
+  const unlocked=cat=>!!lockToken()||(cat==='proj'&&projOk());
+  const shown=p=>!isLocked(p)||unlocked(p.cat);
   // the dashboard on our own server gets the login handed over, so it doesn't ask again
   const withTok=u=>(u.startsWith(STATS)&&!/^\/ch\d+\//.test(u.slice(STATS.length))&&lockToken())?u.split('#')[0]+'#t='+lockToken():u;
   let lockEl=null;
-  function askPassword(){
+  function askPassword(cat){
     if(!lockEl){
       lockEl=document.createElement('div');
       lockEl.className='lock-bg'; lockEl.hidden=true;
@@ -494,10 +499,10 @@ body.viewing .logo:hover{opacity:.7}
       form.onsubmit=async e=>{
         e.preventDefault(); err.textContent='檢查中…';
         try{
-          const r=await fetch(STATS+'/api/unlock',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({password:inp.value})});
+          const r=await fetch(STATS+'/api/unlock',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({password:inp.value,cat:cat})});
           const j=await r.json().catch(()=>({}));
           if(!r.ok){ err.textContent=j.error||'無法驗證，請稍後再試'; inp.select(); return; }
-          try{ sessionStorage.setItem(LOCK_KEY,JSON.stringify({token:j.token,expires:j.expires})); }catch(_){}
+          try{ if(j.token) sessionStorage.setItem(LOCK_KEY,JSON.stringify({token:j.token,expires:j.expires})); else sessionStorage.setItem(LOCK_KEY+'-proj',JSON.stringify({expires:j.expires})); }catch(_){}
           done(true);
         }catch(_){ err.textContent='連不上伺服器，請稍後再試'; }
       };
@@ -559,8 +564,8 @@ body.viewing .logo:hover{opacity:.7}
   }
   // choosing a locked category asks for the password first
   async function choose(cat){
-    if(byId[cat]&&byId[cat].lock&&!unlocked()){
-      if(!await askPassword()) return false;
+    if(byId[cat]&&byId[cat].lock&&!unlocked(cat)){
+      if(!await askPassword(cat)) return false;
       renderFeatured();
     }
     cur=cat; render(); return true;
@@ -586,8 +591,8 @@ body.viewing .logo:hover{opacity:.7}
     if(m){
       const url=decodeURIComponent(m[1]);
       const p=items.find(x=>x.url===url)||{title:url,url};
-      if(isLocked(p)&&!unlocked()){   // e.g. a shared #view= link to a locked item
-        askPassword().then(ok=>{ if(ok){ renderFeatured(); render(); route(); } else { try{ history.replaceState(null,'',location.href.split('#')[0]); }catch(_){} route(true); } });
+      if(isLocked(p)&&!unlocked(p.cat)){   // e.g. a shared #view= link to a locked item
+        askPassword(p.cat).then(ok=>{ if(ok){ renderFeatured(); render(); route(); } else { try{ history.replaceState(null,'',location.href.split('#')[0]); }catch(_){} route(true); } });
         return;
       }
       if(!document.body.classList.contains('viewing')) homeScroll=scrollY;

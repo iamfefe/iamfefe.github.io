@@ -8,7 +8,8 @@
 //  - frame   ：false = 這個網站不允許嵌入（例如 Canva），點了直接開新分頁
 //  - date    ：顯示用日期（YYYY-MM-DD）
 //  - id      ：（選填）點擊數的代號；改標題時填舊標題，點擊數就不會歸零
-//  分類加上 lock: true（目前是「其他」），裡面的教材要輸入密碼才看得到。
+//  分類加上 lock: true（目前是「其他」和「專題」），裡面的教材要輸入密碼才看得到。
+//  「專題」有自己的密碼（只開專題）；「其他」的密碼兩區都能開。
 //  密碼由伺服器檢查（iamfefe.kulimi.tw），不寫在這裡；要改密碼請跟 Claude 說。
 // ============================================================
 
@@ -20,7 +21,7 @@ window.CATEGORIES = [
   { id: "web",   char: "網", en: "WEB",       name: "網頁",   desc: "網頁設計課的範例與練習。",         color: "#3fb36b", icon: "code" },
   { id: "type",  char: "打", en: "TYPING",    name: "打字",   desc: "中英文輸入練習與測驗系統。",       color: "#8b6cf0", icon: "keyboard" },
   { id: "path",  char: "升", en: "FUTURE",    name: "升學",   desc: "設計群升學地圖、統測選採與指引。", color: "#e8453c", icon: "cap" },
-  { id: "proj",  char: "專", en: "PROJECT",   name: "專題",   desc: "專題實作、研究方法與觀察練習。",   color: "#20b2aa", icon: "bulb" },
+  { id: "proj",  char: "專", en: "PROJECT",   name: "專題",   desc: "專題實作、研究方法與觀察練習。",   color: "#20b2aa", icon: "bulb", lock: true },
   { id: "misc",  char: "他", en: "OTHERS",    name: "其他",   desc: "小工具、手記，還有各種實驗。",     color: "#d9d2c5", icon: "dice", lock: true }
 ];
 
@@ -69,6 +70,8 @@ window.PROJECTS = [
   { cat: "path", title: "設計群統測選採科目", desc: "各校系統測選採科目一覽。", url: "site/設計群統測選採科目_1151022.html", date: "2026-03-01", tag: "資料" },
 
   // ---- 專題 ----
+  { cat: "proj", title: "115各組回報區", desc: "各組在這張試算表回報進度。", url: "https://docs.google.com/spreadsheets/d/1VwgsmS5ApHELaufgcJLOqMEJh5n9ibnX4tL5_C2ej0U/edit?usp=sharing", frame: false, date: "2026-12-09", tag: "回報" },
+  { cat: "proj", title: "115各組上傳區", desc: "各組作品與檔案上傳到這個雲端資料夾。", url: "https://drive.google.com/drive/folders/1g3fgN_ef2nMlWAeY2BXgZh2VM2sxC4QJ?usp=sharing", frame: false, date: "2026-12-09", tag: "上傳" },
   { cat: "proj", title: "LINE 官方帳號一步一步做", desc: "跟著步驟做出自己的 LINE 官方帳號：歡迎訊息、關鍵字自動回答、圖文選單；進階版教 LIFF 寫程式。", url: "line-oa/index.html", date: "2026-12-08", tag: "專題實作" },
   { cat: "proj", title: "小小貼片，大大創意！迷你物聯網 × 互動專題", desc: "Canva 簡報：不用花大錢也能做出實用的作品，學會找問題、選工具、算成本、做出第一版。", url: "https://www.canva.com/design/DAHZjdOaCOo/vKSgWEX2QhMzAcQrHM7O4A/view?utm_content=DAHZjdOaCOo&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h741f68301c", frame: false, date: "2026-12-08", tag: "專題實作" },
   { cat: "proj", title: "AI 生活解題設計師", desc: "四人一組，用 Canva 跟著四個階段完成提案簡報。", url: "mdproject.html", date: "2026-03-01", tag: "專題實作" },
