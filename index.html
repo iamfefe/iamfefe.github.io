@@ -471,12 +471,13 @@ body.viewing .logo:hover{opacity:.7}
     try{ const s=JSON.parse(sessionStorage.getItem(LOCK_KEY)||'null'); if(s&&s.expires*1000>Date.now()) return s.token; }catch(_){}
     return null;
   }
-  // 專題 has its own password (server answers {cat:"proj"} with no token); the 其他 token opens 專題 too
-  function projOk(){
-    try{ const s=JSON.parse(sessionStorage.getItem(LOCK_KEY+'-proj')||'null'); if(s&&s.expires*1000>Date.now()) return true; }catch(_){}
+  // 專題 has its own password and 數應 a student login (server answers {cat:"proj"|"da"} with no token);
+  // the 其他 token opens every locked category
+  function catOk(cat){
+    try{ const s=JSON.parse(sessionStorage.getItem(LOCK_KEY+'-'+cat)||'null'); if(s&&s.expires*1000>Date.now()) return true; }catch(_){}
     return false;
   }
-  const unlocked=cat=>!!lockToken()||(cat==='proj'&&projOk());
+  const unlocked=cat=>!!lockToken()||((cat==='proj'||cat==='da')&&catOk(cat));
   // a "go" password (e.g. the AI 生活解題設計師 class) opens just one material, not the whole category
   function goOk(url){
     try{ const s=JSON.parse(sessionStorage.getItem(LOCK_KEY+'-go')||'null'); if(s&&s.url===url&&s.expires*1000>Date.now()) return true; }catch(_){}
@@ -490,15 +491,21 @@ body.viewing .logo:hover{opacity:.7}
     if(!lockEl){
       lockEl=document.createElement('div');
       lockEl.className='lock-bg'; lockEl.hidden=true;
-      lockEl.innerHTML=`<form class="lock-box" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
-        <h3 id="lockTitle">🔒 需要密碼</h3><p>這個分類要輸入密碼才看得到。</p>
-        <input type="password" autocomplete="current-password" placeholder="密碼" aria-label="密碼" required>
-        <div class="err" aria-live="polite"></div>
-        <div class="row"><button type="button" data-x>取消</button><button type="submit">進入</button></div></form>`;
       document.body.appendChild(lockEl);
     }
-    const form=lockEl.querySelector('form'), inp=lockEl.querySelector('input'), err=lockEl.querySelector('.err');
-    err.textContent=''; inp.value=''; lockEl.hidden=false; setTimeout(()=>inp.focus(),0);
+    const stu=cat==='da';   // 數應: 資二一、國二二 log in with 學號 (same accounts as the 闖關 pages)
+    lockEl.innerHTML=`<form class="lock-box" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+        <h3 id="lockTitle">🔒 ${stu?'學號登入':'需要密碼'}</h3><p>${stu?'數應課程限資二一、國二二。第一次登入的密碼就是學號。':'這個分類要輸入密碼才看得到。'}</p>
+        ${stu?'<input name="id" inputmode="numeric" autocomplete="username" placeholder="學號（老師免填）" aria-label="學號" style="margin-bottom:8px">':''}
+        <input name="pw" type="password" autocomplete="current-password" placeholder="密碼" aria-label="密碼" required>
+        <div class="newpw" hidden><p style="margin:12px 0 6px;color:inherit;font-weight:700">第一次登入，請設定新密碼（至少 6 個字，不能和學號一樣）</p>
+        <input name="np" type="password" autocomplete="new-password" placeholder="新密碼" aria-label="新密碼" style="margin-bottom:8px">
+        <input name="np2" type="password" autocomplete="new-password" placeholder="再輸入一次新密碼" aria-label="再輸入一次新密碼"></div>
+        <div class="err" aria-live="polite"></div>
+        <div class="row"><button type="button" data-x>取消</button><button type="submit">進入</button></div></form>`;
+    const form=lockEl.querySelector('form'), inp=form.elements.pw, idEl=form.elements.id, err=lockEl.querySelector('.err'),
+          npBox=lockEl.querySelector('.newpw'), np=form.elements.np, np2=form.elements.np2;
+    lockEl.hidden=false; setTimeout(()=>(idEl||inp).focus(),0);
     return new Promise(resolve=>{
       const done=ok=>{ lockEl.hidden=true; form.onsubmit=null; lockEl.onclick=null; document.removeEventListener('keydown',esc_); resolve(ok); };
       const esc_=e=>{ if(e.key==='Escape') done(false); };
@@ -507,11 +514,18 @@ body.viewing .logo:hover{opacity:.7}
       form.onsubmit=async e=>{
         e.preventDefault(); err.textContent='檢查中…';
         try{
-          const r=await fetch(STATS+'/api/unlock',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({password:inp.value,cat:cat})});
+          const body={password:inp.value,cat:cat};
+          if(idEl) body.id=idEl.value.trim();
+          if(!npBox.hidden){
+            if(np.value!==np2.value){ err.textContent='兩次輸入的新密碼不一樣'; np2.select(); return; }
+            body.new_password=np.value;
+          }
+          const r=await fetch(STATS+'/api/unlock',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(body)});
           const j=await r.json().catch(()=>({}));
-          if(!r.ok){ err.textContent=j.error||'無法驗證，請稍後再試'; inp.select(); return; }
+          if(j.need_change&&npBox.hidden){ npBox.hidden=false; np.required=np2.required=true; err.textContent=(j.name?j.name+'，':'')+'請先設定新密碼再按「進入」'; np.focus(); return; }
+          if(!r.ok){ err.textContent=j.error||'無法驗證，請稍後再試'; (j.need_change?np:inp).select(); return; }
           if(j.go){ try{ sessionStorage.setItem(LOCK_KEY+'-go',JSON.stringify({url:j.go,expires:j.expires})); }catch(_){} done(j.go); return; }
-          try{ if(j.token) sessionStorage.setItem(LOCK_KEY,JSON.stringify({token:j.token,expires:j.expires})); else sessionStorage.setItem(LOCK_KEY+'-proj',JSON.stringify({expires:j.expires})); }catch(_){}
+          try{ if(j.token) sessionStorage.setItem(LOCK_KEY,JSON.stringify({token:j.token,expires:j.expires})); else sessionStorage.setItem(LOCK_KEY+'-'+(j.cat||cat),JSON.stringify({expires:j.expires})); }catch(_){}
           done(true);
         }catch(_){ err.textContent='連不上伺服器，請稍後再試'; }
       };

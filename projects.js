@@ -8,15 +8,15 @@
 //  - frame   ：false = 這個網站不允許嵌入（例如 Canva），點了直接開新分頁
 //  - date    ：顯示用日期（YYYY-MM-DD）
 //  - id      ：（選填）點擊數的代號；改標題時填舊標題，點擊數就不會歸零
-//  分類加上 lock: true（目前是「其他」和「專題」），裡面的教材要輸入密碼才看得到。
-//  「專題」有自己的密碼（只開專題）；「其他」的密碼兩區都能開。
+//  分類加上 lock: true（目前是「其他」、「專題」和「數應」），裡面的教材要輸入密碼才看得到。
+//  「專題」有自己的密碼（只開專題）；「數應」用資二一、國二二的學號登入；「其他」的密碼每一區都能開。
 //  密碼由伺服器檢查（iamfefe.kulimi.tw），不寫在這裡；要改密碼請跟 Claude 說。
 // ============================================================
 
 window.CATEGORIES = [
   { id: "cert",  char: "檢", en: "CERTIFY",   name: "檢定類", desc: "丙級術科、學科刷題，證照一次拿。", color: "#f36fa8", icon: "badge" },
   { id: "dt",    char: "概", en: "DIGITAL",   name: "數概",   desc: "數位科技概論的複習站與練習。",     color: "#ffc533", icon: "chip" },
-  { id: "da",    char: "應", en: "APPLY",     name: "數應",   desc: "Office、簡報、AI 工具的實作應用。", color: "#ff7a3d", icon: "window" },
+  { id: "da",    char: "應", en: "APPLY",     name: "數應",   desc: "Office、簡報、AI 工具的實作應用。", color: "#ff7a3d", icon: "window", lock: true },
   { id: "mm",    char: "媒", en: "MEDIA",     name: "多媒體", desc: "攝影、影像與視覺創作的互動教室。", color: "#2f8cf0", icon: "camera" },
   { id: "web",   char: "網", en: "WEB",       name: "網頁",   desc: "網頁設計課的範例與練習。",         color: "#3fb36b", icon: "code" },
   { id: "type",  char: "打", en: "TYPING",    name: "打字",   desc: "中英文輸入練習與測驗系統。",       color: "#8b6cf0", icon: "keyboard" },
