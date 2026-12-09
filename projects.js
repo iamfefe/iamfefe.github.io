@@ -28,7 +28,7 @@ window.CATEGORIES = [
 
 window.PROJECTS = [
   // ---- 檢定類 ----
-  { cat: "cert", title: "電腦軟體應用丙級", desc: "互動式網站教材，術科題組一步步帶著做。", url: "classC/classC/index.html", date: "2026-03-01", featured: true, tag: "互動教材" },
+  { cat: "cert", title: "電腦軟體應用丙級", desc: "互動式網站教材，術科題組一步步帶著做。", url: "classC/classC/index.html?v=20261209", date: "2026-03-01", featured: true, tag: "互動教材" },
   { cat: "cert", title: "GoGo421 搞怪版", desc: "丙級學科刷題機，一直刷到全部答對。", url: "gogo421/index.html", date: "2026-03-01", tag: "刷題" },
 
   // ---- 數概 ----
