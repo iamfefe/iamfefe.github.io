@@ -474,6 +474,11 @@ body.viewing .logo:hover{opacity:.7}
     return false;
   }
   const unlocked=cat=>!!lockToken()||(cat==='proj'&&projOk());
+  // a "go" password (e.g. the AI 生活解題設計師 class) opens just one material, not the whole category
+  function goOk(url){
+    try{ const s=JSON.parse(sessionStorage.getItem(LOCK_KEY+'-go')||'null'); if(s&&s.url===url&&s.expires*1000>Date.now()) return true; }catch(_){}
+    return false;
+  }
   const shown=p=>!isLocked(p)||unlocked(p.cat);
   // the dashboard on our own server gets the login handed over, so it doesn't ask again
   const withTok=u=>(u.startsWith(STATS)&&!/^\/ch\d+\//.test(u.slice(STATS.length))&&lockToken())?u.split('#')[0]+'#t='+lockToken():u;
@@ -502,6 +507,7 @@ body.viewing .logo:hover{opacity:.7}
           const r=await fetch(STATS+'/api/unlock',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({password:inp.value,cat:cat})});
           const j=await r.json().catch(()=>({}));
           if(!r.ok){ err.textContent=j.error||'無法驗證，請稍後再試'; inp.select(); return; }
+          if(j.go){ try{ sessionStorage.setItem(LOCK_KEY+'-go',JSON.stringify({url:j.go,expires:j.expires})); }catch(_){} done(j.go); return; }
           try{ if(j.token) sessionStorage.setItem(LOCK_KEY,JSON.stringify({token:j.token,expires:j.expires})); else sessionStorage.setItem(LOCK_KEY+'-proj',JSON.stringify({expires:j.expires})); }catch(_){}
           done(true);
         }catch(_){ err.textContent='連不上伺服器，請稍後再試'; }
@@ -565,7 +571,9 @@ body.viewing .logo:hover{opacity:.7}
   // choosing a locked category asks for the password first
   async function choose(cat){
     if(byId[cat]&&byId[cat].lock&&!unlocked(cat)){
-      if(!await askPassword(cat)) return false;
+      const ok=await askPassword(cat);
+      if(!ok) return false;
+      if(typeof ok==='string'){ location.hash='#view='+encodeURIComponent(ok); return false; }
       renderFeatured();
     }
     cur=cat; render(); return true;
@@ -591,8 +599,8 @@ body.viewing .logo:hover{opacity:.7}
     if(m){
       const url=decodeURIComponent(m[1]);
       const p=items.find(x=>x.url===url)||{title:url,url};
-      if(isLocked(p)&&!unlocked(p.cat)){   // e.g. a shared #view= link to a locked item
-        askPassword(p.cat).then(ok=>{ if(ok){ renderFeatured(); render(); route(); } else { try{ history.replaceState(null,'',location.href.split('#')[0]); }catch(_){} route(true); } });
+      if(isLocked(p)&&!unlocked(p.cat)&&!goOk(p.url)){   // e.g. a shared #view= link to a locked item
+        askPassword(p.cat).then(ok=>{ if(typeof ok==='string'&&ok!==url){ location.hash='#view='+encodeURIComponent(ok); return; } if(ok){ renderFeatured(); render(); route(); } else { try{ history.replaceState(null,'',location.href.split('#')[0]); }catch(_){} route(true); } });
         return;
       }
       if(!document.body.classList.contains('viewing')) homeScroll=scrollY;
