@@ -579,7 +579,8 @@ body.viewing .logo:hover{opacity:.7}
   fEl.innerHTML=`<button class="pill on" data-cat="all">全部</button>`+cats.map(c=>`<button class="pill" data-cat="${c.id}"><i style="background:${c.color}"></i>${c.name}${c.lock?' 🔒':''}</button>`).join('');
   function render(){
     const kw=q.trim().toLowerCase();
-    const rows=items.filter(p=>shown(p)&&(cur==='all'||p.cat===cur)&&(!kw||[p.title,p.desc,p.tag,byId[p.cat]?.name].join(' ').toLowerCase().includes(kw)));
+    const rows=items.filter(p=>shown(p)&&(cur==='all'||p.cat===cur)&&(!kw||[p.title,p.desc,p.tag,byId[p.cat]?.name].join(' ').toLowerCase().includes(kw)))
+      .sort((a,b)=>(b.date||'').localeCompare(a.date||''));   // newest first; same date keeps the order in projects.js
     tEl.textContent=cur==='all'?'全部教材':byId[cur].name;
     lEl.innerHTML=rows.length?rows.map(card).join(''):`<div class="empty">${kw?'找不到符合「'+esc(q)+'」的教材。':'這個分類還在準備中，敬請期待 ✻'}</div>`;
     fEl.querySelectorAll('.pill').forEach(b=>b.classList.toggle('on',b.dataset.cat===cur));
