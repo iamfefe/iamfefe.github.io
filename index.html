@@ -537,9 +537,9 @@ body.viewing .logo:hover{opacity:.7}
     const emb=canEmbed(p);
     const tgt=emb?'':' target="_blank" rel="noopener"';
     const key=esc(keyOf(p));
-    return `<a class="card" href="${emb?'#view='+encodeURIComponent(p.url):esc(withTok(p.url))}"${tgt} data-key="${key}">
+    return `<a class="card" href="${emb?'#view='+encodeURIComponent(p.url):esc(withTok(p.url))}"${tgt} data-key="${key}"${p.login?' data-login="'+esc(p.login)+'"':''}>
       <div class="thumb" style="background:${c.color}">
-        <span class="badge">${esc(p.tag||c.name)}</span><span class="big">${c.char}</span>${ytId(p.url)?PLAY:ICONS[c.icon]}
+        <span class="badge">${p.login?'🔒 ':''}${esc(p.tag||c.name)}</span><span class="big">${c.char}</span>${ytId(p.url)?PLAY:ICONS[c.icon]}
       </div>
       <div class="body"><h3>${esc(p.title)}${emb?'':'<span class="ext">新分頁 ↗</span>'}</h3><p>${esc(p.desc||'')}</p>
       <div class="foot"><span>${c.name} · ${esc(p.date||'')}</span><span class="fr"><span class="views" data-key="${key}" title="點擊次數"></span><span class="arrow">→</span></span></div></div></a>`;
@@ -595,6 +595,15 @@ body.viewing .logo:hover{opacity:.7}
     }
     cur=cat; render(); return true;
   }
+  // a single material with login:"da" (數應作業上傳區) asks for the 學號 login before it opens
+  document.addEventListener('click',async e=>{
+    const a=e.target.closest('a.card[data-login]'); if(!a||unlocked(a.dataset.login)) return;
+    e.preventDefault();
+    const href=a.href, ok=await askPassword(a.dataset.login);
+    if(!ok) return;
+    const w=window.open(href,'_blank');   // (a 'noopener' feature would make this return null)
+    if(w){ try{ w.opener=null; }catch(_){} } else location.href=href;   // popup blocked: open here instead
+  });
   fEl.addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;choose(b.dataset.cat)});
   tilesEl.addEventListener('click',async e=>{const b=e.target.closest('[data-cat]');if(!b)return;if(await choose(b.dataset.cat))document.getElementById('all').scrollIntoView()});
   document.getElementById('q').addEventListener('input',e=>{q=e.target.value;render()});
