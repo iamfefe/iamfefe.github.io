@@ -114,6 +114,8 @@ details.mlist ol { margin: 6px 0 0; padding-left: 1.4em; max-height: 220px; over
 .front h2 { margin: 0; flex: 1; display: grid; place-items: center; text-align: center; font-size: clamp(1.25rem, 3.4vw, 1.7rem); font-weight: 900; line-height: 1.45; }
 .front .prompt { margin: 0; text-align: center; color: var(--muted); }
 .flip-hint, .back-hint { text-align: center; color: var(--muted); font-size: .86rem; margin: 0; }
+.card.abbr .front h2 { font-family: var(--f-num); font-size: clamp(2.4rem, 8vw, 3.6rem); letter-spacing: .02em; }
+.card.abbr .back .a { display: grid; place-items: center; text-align: center; font-size: clamp(1.3rem, 3.6vw, 1.7rem); line-height: 1.6; }
 .back .qs { margin: 0; color: var(--muted); font-size: .92rem; font-weight: 700; }
 .back .a { flex: 1; font-size: clamp(1.02rem, 2.5vw, 1.16rem); line-height: 1.75; overflow-x: auto; }
 .a ul { margin: 0; padding-left: 1.2em; }
@@ -208,7 +210,7 @@ body.reduce *, body.reduce *::before, body.reduce *::after { animation: none !im
     <p class="intro">課本畫記重點＋歷年統測必背。<br>翻開一張卡，背對了就收進寶箱；還沒記住的，等一下再練一次。</p>
     <div class="panel" id="p-topic">
       <label class="lab" for="topic">選擇你的任務</label>
-      <select id="topic"><option value="all">全部重點（48 張）</option></select>
+      <select id="topic"><option value="all">全部重點</option></select>
       <div class="row" style="margin-top:10px"><button id="restart" class="btn">重新挑戰</button></div>
     </div>
     <div class="panel" id="p-mist">
@@ -290,66 +292,146 @@ body.reduce *, body.reduce *::before, body.reduce *::after { animation: none !im
     { id: 'os', name: '作業系統', c: 'var(--a4)' },
     { id: 'ut', name: '公用程式', c: 'var(--a3)' },
     { id: 'nw', name: '網路', c: 'var(--a2)' },
-    { id: 'cl', name: '雲端服務', c: '#1f5fd1' }
+    { id: 'cl', name: '雲端服務', c: '#1f5fd1' },
+    { id: 'ab', name: '英文縮寫', c: '#c2368a' }
   ];
+  // 一張卡只背一個重點。g：'tb' = 課本畫記，其他 = 考題出處。ab = 英文縮寫卡：正面出英文，背面考中文。
   var CARDS = [
     // ---- 軟體分類 ----
-    { t: 'sw', g: ['tb'], q: '軟體依「用途」分成哪兩大類？', a: '<ul><li><b>系統軟體</b>：控制、維護電腦運作</li><li><b>應用軟體</b>：處理或解決特定問題</li></ul>' },
-    { t: 'sw', g: ['tb'], q: '系統軟體分成哪 3 類？', a: '<ul><li><b>作業系統</b>：Windows、Linux</li><li><b>公用程式</b>：磁碟重組工具、檔案備份</li><li><b>語言翻譯程式</b>：直譯器、編譯器</li></ul><div class="tip">口訣：「作・公・翻」</div>' },
-    { t: 'sw', g: ['tb', '基本考題'], q: '作業系統（OS）的任務是什麼？', a: '<ul><li><b>分配與管理</b>電腦軟、硬體的<b>資源</b></li><li>當<b>使用者與電腦硬體之間的溝通橋樑</b></li><li>也提供使用者介面、服務與保護</li></ul>' },
-    { t: 'sw', g: ['tb'], q: '語言翻譯程式在做什麼？', a: '<ul><li>電腦只看得懂<b>機器語言</b></li><li>把人寫的程式<b>翻譯成機器語言</b>，電腦才能執行</li><li>例：<b>直譯器、編譯器</b>；Linux 內建的 <b>GCC</b> 把 C 語言翻成機器語言</li></ul>' },
-    { t: 'sw', g: ['tb'], q: '應用軟體（市售）分成哪兩類？', a: '<ul><li><b>套裝軟體</b>：為<b>大多數使用者</b>的需求設計</li><li><b>專案開發軟體</b>：為<b>特定機構或使用者</b>的個別需求設計</li></ul>' },
-    { t: 'sw', g: ['tb', '基本考題'], q: '套裝軟體有哪些例子？', a: '<ul><li>影片剪輯：<b>威力導演</b></li><li>影像處理：<b>Photoshop</b></li><li>圖形設計：<b>CorelDRAW</b></li><li>辦公室軟體：<b>Microsoft Office、OpenOffice</b></li></ul>' },
-    { t: 'sw', g: ['tb', '基本考題'], q: '專案開發軟體有哪些例子？', a: '<ul><li>校務行政系統、銀行存提款系統</li><li>餐廳點菜系統、<b>台灣高鐵網路訂位系統</b></li><li>考題情境：大臺北公車、藏壽司管理系統、公司進出貨系統</li></ul><div class="tip">看到「專為某某公司／機構開發」→ 專案開發軟體</div>' },
-    { t: 'sw', g: ['tb'], q: 'App 是什麼？去哪裡下載？', a: '<ul><li>App＝<b>應用軟體</b>（Application Software）的簡稱，指裝在手機、平板的軟體</li><li>Android → <b>Play 商店</b></li><li>Apple（iOS）→ <b>App Store</b></li></ul>' },
-    { t: 'sw', g: ['基本考題'], q: '這些是系統軟體還是應用軟體？<br>Chrome／iOS／磁碟清理／會計系統', a: '<ul><li>Chrome 瀏覽器 → <b>應用軟體</b>（不是作業系統）</li><li>iOS → <b>系統軟體</b>（作業系統）</li><li>磁碟清理、重組 → <b>系統軟體</b>（公用程式，不是專案開發軟體）</li><li>會計、校務、銀行系統 → <b>應用軟體</b></li></ul>' },
-    { t: 'sw', g: ['110 統測'], q: '租書店輸入會員編號，就列出姓名、電話、租閱紀錄。這要用哪種應用軟體？', a: '<ul><li><b>資料庫軟體</b></li><li>依編號查出對應的資料與紀錄，就是資料庫的工作</li></ul>' },
-    { t: 'sw', g: ['113 統測'], q: '軟體開發程式：Eclipse、Xcode、Visual Studio 各是什麼？', a: '<ul><li><b>Eclipse</b>：主要開發 <b>Java</b></li><li><b>Xcode</b>：在 <b>macOS</b> 上用，開發 iPhone App，常搭配 <b>Swift</b></li><li><b>Visual Studio</b>：微軟的開發工具，在 Windows 上用</li><li>開發工具本身就能編輯程式，不必用記事本</li></ul>' },
+    { t: 'sw', g: ['tb'], q: '軟體依「用途」分成哪兩大類？', a: '<b>系統軟體</b>、<b>應用軟體</b>' },
+    { t: 'sw', g: ['tb'], q: '系統軟體分成哪 3 類？', a: '<b>作業系統</b>、<b>公用程式</b>、<b>語言翻譯程式</b>' },
+    { t: 'sw', g: ['tb', '基本考題'], q: '作業系統的任務是什麼？', a: '<b>分配與管理</b>電腦軟、硬體的<b>資源</b>' },
+    { t: 'sw', g: ['tb', '基本考題'], q: '誰是「使用者與電腦硬體之間的溝通橋樑」？', a: '<b>作業系統</b>' },
+    { t: 'sw', g: ['tb'], q: '語言翻譯程式在做什麼？', a: '把人寫的程式<b>轉換成機器語言</b>，電腦才能執行' },
+    { t: 'sw', g: ['tb'], q: '語言翻譯程式有哪兩種？', a: '<b>直譯器</b>、<b>編譯器</b>' },
+    { t: 'sw', g: ['tb'], q: '電腦只看得懂哪一種語言？', a: '<b>機器語言</b>' },
+    { t: 'sw', g: ['tb'], q: 'Linux 內建的 GCC 是什麼？', a: '把 <b>C 語言</b>翻譯成機器語言的<b>語言翻譯程式</b>' },
+    { t: 'sw', g: ['tb'], q: '市售的應用軟體分成哪兩類？', a: '<b>套裝軟體</b>、<b>專案開發軟體</b>' },
+    { t: 'sw', g: ['tb'], q: '套裝軟體是為誰設計的？', a: '為<b>大多數使用者</b>的需求設計' },
+    { t: 'sw', g: ['tb'], q: '專案開發軟體是為誰設計的？', a: '為<b>特定機構或使用者</b>的個別需求設計' },
+    { t: 'sw', g: ['tb', '基本考題'], q: 'Photoshop、威力導演、Microsoft Office 屬於哪一類軟體？', a: '<b>套裝軟體</b>' },
+    { t: 'sw', g: ['tb', '基本考題'], q: '台灣高鐵網路訂位系統屬於哪一類軟體？', a: '<b>專案開發軟體</b>' },
+    { t: 'sw', g: ['tb'], q: '校務行政系統、銀行存提款系統屬於哪一類軟體？', a: '<b>專案開發軟體</b>（也是<b>應用軟體</b>，不是系統軟體）' },
+    { t: 'sw', g: ['基本考題'], q: '公司要記錄自己的進出貨資料，最能完全符合需求的是？', a: '請程式設計公司做一套<b>專案開發軟體</b>' },
+    { t: 'sw', g: ['tb'], q: 'Android 手機去哪裡下載 App？', a: '<b>Play 商店</b>' },
+    { t: 'sw', g: ['tb'], q: 'iPhone、iPad 去哪裡下載 App？', a: '<b>App Store</b>' },
+    { t: 'sw', g: ['基本考題'], q: 'Chrome 瀏覽器是作業系統嗎？', a: '<b>不是</b>，Chrome 是<b>應用軟體</b>' },
+    { t: 'sw', g: ['基本考題'], q: 'iOS 屬於系統軟體還是應用軟體？', a: '<b>系統軟體</b>（作業系統）' },
+    { t: 'sw', g: ['110 統測'], q: '輸入會員編號就列出會員資料和租閱紀錄，要用哪種應用軟體？', a: '<b>資料庫軟體</b>' },
+    { t: 'sw', g: ['113 統測'], q: 'Eclipse 主要用來開發哪種程式？', a: '<b>Java</b> 應用程式' },
+    { t: 'sw', g: ['113 統測'], q: 'Xcode 在哪個作業系統上使用？常搭配什麼語言？', a: '<b>macOS</b> 上使用，常搭配 <b>Swift</b>（開發 iPhone App）' },
 
     // ---- 作業系統 ----
-    { t: 'os', g: ['tb'], q: 'Windows 的重點？', a: '<ul><li><b>微軟</b>開發</li><li>Windows 10 可<b>跨平台</b>：電腦、手機、平板</li></ul>' },
-    { t: 'os', g: ['tb', '基本考題'], q: 'UNIX 的重點？', a: '<ul><li>美國<b>貝爾（Bell）實驗室</b>發展</li><li>用 <b>C 語言</b>開發，<b>可攜性佳</b></li><li>常用在<b>大型電腦</b></li><li>早期開放原始碼，後來因商業考量<b>不再公開</b></li></ul><div class="tip">陷阱：「UNIX 用 Python 開發」是錯的</div>' },
-    { t: 'os', g: ['tb', '基本考題'], q: 'Linux 的重點？', a: '<ul><li>芬蘭人 <b>Linus Torvalds</b> 以 <b>UNIX 為基礎</b>發展</li><li>由 <b>Linux 基金會</b>維護</li><li><b>開放原始碼</b> → 衍生版本多：<b>Red Hat、Fedora、Ubuntu</b></li><li>可免費下載，也可向廠商購買；可依需求修改核心</li></ul>' },
-    { t: 'os', g: ['tb'], q: 'macOS 的重點？', a: '<ul><li><b>蘋果</b>公司開發</li><li>最早使用<b>圖形使用者介面（GUI）</b></li><li><b>只能在蘋果電腦</b>上使用</li><li>色彩校正完善，美術編輯、排版人士喜愛</li></ul>' },
-    { t: 'os', g: ['tb', '基本考題'], q: 'Android 的重點？', a: '<ul><li><b>Google</b> 以 <b>Linux 核心</b>開發，<b>開放原始碼</b></li><li>用於手機、平板；內建 <b>Play 商店</b>，也能裝其他來源的軟體</li><li>要用 Google 服務（如 Play 商店）須取得 Google <b>授權</b></li><li>Samsung 等非蘋果手機多用 Android</li></ul>' },
-    { t: 'os', g: ['tb', '基本考題'], q: 'iOS 的重點？什麼是「封閉系統」？', a: '<ul><li><b>蘋果</b>開發，只用於蘋果的手機、平板</li><li><b>只能從 App Store</b> 下載軟體，不能裝其他來源</li><li>這類系統叫<b>封閉系統（Close System）</b></li><li>iOS <b>不是</b>開放原始碼</li></ul>' },
-    { t: 'os', g: ['tb', '基本考題'], q: 'Android、iOS、Linux、macOS、Windows 中，哪些是開放原始碼？', a: '<ul><li>只有 <b>2 種：Linux、Android</b></li></ul><table><tr><th>OS</th><th>開發者</th><th>開放原始碼</th><th>設備</th></tr><tr><td>Windows</td><td>微軟</td><td></td><td>電腦、行動</td></tr><tr><td>UNIX</td><td>貝爾實驗室</td><td></td><td>電腦</td></tr><tr><td>Linux</td><td>Linux 基金會</td><td>✓</td><td>電腦、行動</td></tr><tr><td>macOS</td><td>蘋果</td><td></td><td>電腦</td></tr><tr><td>Android</td><td>Google</td><td>✓</td><td>行動</td></tr><tr><td>iOS</td><td>蘋果</td><td></td><td>行動</td></tr></table>' },
-    { t: 'os', g: ['tb', '基本考題'], q: '「開放原始碼」是什麼意思？', a: '<ul><li>開放軟體程式碼的授權，供他人<b>複製、修改、使用</b></li><li>修改過的程式碼<b>也必須再公開</b></li><li>讓軟體功能不斷進步</li></ul><div class="tip">陷阱：「修改後可以不公開」是錯的</div>' },
-    { t: 'os', g: ['115 統測'], q: '公司把 Linux 改寫成自己的新產品，這個產品的授權是？', a: '<ul><li>屬於<b>自由軟體，可以銷售</b></li><li>但修改後的程式碼仍要開放原始碼</li></ul>' },
-    { t: 'os', g: ['tb', '基本考題'], q: '作業系統依「使用人數」和「工作數量」分成哪 3 類？', a: '<ul><li><b>單人單工</b>：MS-DOS</li><li><b>單人多工</b>：Windows、macOS、Android、iOS</li><li><b>多人多工</b>：UNIX、Linux、Windows Server</li></ul><div class="tip">沒有「多人單工」！Android、iOS 是單人多工</div>' },
-    { t: 'os', g: ['tb', '基本考題'], q: '網站伺服器、銀行主機要同時服務很多人，該用哪類作業系統？', a: '<ul><li><b>多人多工</b>作業系統</li><li>例：UNIX、Linux、<b>Windows Server</b></li><li>伺服器 → 多人多工；個人電腦、手機 → 單人多工</li></ul>' },
-    { t: 'os', g: ['112 統測'], q: '程序（process）的「就緒」和「等待」狀態差在哪？', a: '<ul><li><b>就緒（ready）</b>：都準備好了，<b>只等分配 CPU</b></li><li><b>等待（waiting）</b>：在等某個事件（例如輸入輸出）完成</li></ul>' },
+    { t: 'os', g: ['tb'], q: 'Windows 是哪家公司發展的？', a: '<b>微軟</b>' },
+    { t: 'os', g: ['tb'], q: '哪個作業系統可以跨平台，兼容電腦、手機、平板？', a: '<b>Windows 10</b>' },
+    { t: 'os', g: ['tb', '基本考題'], q: 'UNIX 是由誰發展的？', a: '美國<b>貝爾（Bell）實驗室</b>' },
+    { t: 'os', g: ['tb', '基本考題'], q: 'UNIX 是用什麼語言開發的？', a: '<b>C 語言</b>', tip: '陷阱：「UNIX 用 Python 開發」是錯的' },
+    { t: 'os', g: ['tb'], q: 'UNIX 的系統特色是什麼？', a: '<b>可攜性佳</b>，能在不同廠牌的電腦上使用' },
+    { t: 'os', g: ['tb', '基本考題'], q: 'UNIX 常用在哪種電腦上？', a: '<b>大型電腦</b>' },
+    { t: 'os', g: ['tb'], q: 'UNIX 現在還公開原始碼嗎？', a: '<b>不公開</b>：早期開放，後來因商業考量不再公開' },
+    { t: 'os', g: ['tb'], q: 'Linux 是誰以什麼為基礎發展的？', a: '芬蘭人 <b>Linus Torvalds</b>，以 <b>UNIX</b> 為基礎' },
+    { t: 'os', g: ['tb'], q: 'Linux 目前由誰發展與維護？', a: '<b>Linux 基金會</b>' },
+    { t: 'os', g: ['tb', '基本考題'], q: 'Linux 為什麼有很多不同的版本？', a: '因為它<b>開放原始碼</b>' },
+    { t: 'os', g: ['tb', '基本考題'], q: 'Linux 有哪些衍生版本？', a: '<b>Red Hat、Fedora、Ubuntu</b>' },
+    { t: 'os', g: ['tb'], q: '哪個作業系統最早使用圖形使用者介面（GUI）？', a: '<b>macOS</b>' },
+    { t: 'os', g: ['tb', '基本考題'], q: 'macOS 能裝在一般個人電腦上嗎？', a: '<b>不能</b>，只能在<b>蘋果電腦</b>上使用' },
+    { t: 'os', g: ['tb'], q: '美術編輯、排版人士特別喜愛哪個作業系統？為什麼？', a: '<b>macOS</b>，色彩校正完善（掃描、螢幕、列印顏色一致）' },
+    { t: 'os', g: ['tb', '基本考題'], q: 'Android 是誰開發的？以什麼為基礎？', a: '<b>Google</b>，基於 <b>Linux 核心</b>' },
+    { t: 'os', g: ['tb'], q: 'Android 可以安裝 Play 商店以外來源的軟體嗎？', a: '<b>可以</b>' },
+    { t: 'os', g: ['tb'], q: 'Android 開放原始碼，廠商要用 Google 服務（如 Play 商店）需要什麼？', a: '取得 Google 公司的<b>授權</b>' },
+    { t: 'os', g: ['基本考題'], q: 'Samsung 新款手機最可能用哪個作業系統？', a: '<b>Android</b>' },
+    { t: 'os', g: ['tb', '基本考題'], q: 'iOS 能用在非蘋果的裝置上嗎？', a: '<b>不能</b>，只用在蘋果的手機、平板' },
+    { t: 'os', g: ['tb', '基本考題'], q: 'iOS 只能從哪裡下載軟體？', a: '內建的 <b>App Store</b>' },
+    { t: 'os', g: ['tb', '基本考題'], q: '只能從內建商店下載、不能裝其他來源軟體的系統叫什麼？', a: '<b>封閉系統</b>（Close System），例如 iOS' },
+    { t: 'os', g: ['tb', '基本考題'], q: 'Android、iOS、Linux、macOS、Windows 中，哪些是開放原始碼？', a: '只有 <b>2 種</b>：<b>Linux</b>、<b>Android</b>' },
+    { t: 'os', g: ['tb'], q: '開放原始碼是什麼意思？', a: '開放軟體程式碼的授權，供他人<b>複製、修改、使用</b>' },
+    { t: 'os', g: ['tb', '基本考題'], q: '開放原始碼的程式修改後，可以不公開嗎？', a: '<b>不可以</b>，修改過的程式碼也要再公開' },
+    { t: 'os', g: ['115 統測'], q: '公司把 Linux 改成自己的新產品，這個產品可以賣嗎？', a: '<b>可以</b>，它屬於<b>自由軟體</b>，可以銷售（原始碼仍要開放）' },
+    { t: 'os', g: ['tb'], q: '單人單工是什麼意思？', a: '<b>一個人</b>操作，同一時間只能做<b>一項工作</b>' },
+    { t: 'os', g: ['tb', '基本考題'], q: 'MS-DOS 屬於哪一類作業系統？', a: '<b>單人單工</b>' },
+    { t: 'os', g: ['tb'], q: '單人多工是什麼意思？', a: '<b>一個人</b>操作，同一時間能做<b>多項工作</b>' },
+    { t: 'os', g: ['tb', '基本考題'], q: '單人多工的作業系統有哪些？', a: '<b>Windows、macOS、Android、iOS</b>' },
+    { t: 'os', g: ['tb'], q: '多人多工是什麼意思？', a: '<b>多位使用者</b>同時操作，能執行<b>多項工作</b>' },
+    { t: 'os', g: ['tb', '基本考題'], q: '多人多工的作業系統有哪些？', a: '<b>UNIX、Linux、Windows Server</b>' },
+    { t: 'os', g: ['tb', '基本考題'], q: '網站伺服器要同時服務很多人，適合哪一類作業系統？', a: '<b>多人多工</b>' },
+    { t: 'os', g: ['基本考題'], q: '有「多人單工」的作業系統嗎？', a: '<b>沒有</b>', tip: '陷阱：「Android 為多人單工」是錯的，Android 是單人多工' },
+    { t: 'os', g: ['112 統測'], q: '程序（process）只差分配到 CPU 就能執行，是什麼狀態？', a: '<b>就緒（ready）</b>' },
+    { t: 'os', g: ['112 統測'], q: '程序在等輸入輸出等事件完成，是什麼狀態？', a: '<b>等待（waiting）</b>' },
 
     // ---- 公用程式 ----
-    { t: 'ut', g: ['tb'], q: '公用程式又叫什麼？用途是？', a: '<ul><li>又稱<b>工具程式</b>（utility program）</li><li>用來<b>維護及支援</b>電腦運作</li><li>作業系統會內建；不夠用可另外買，例如<b>防毒軟體</b></li></ul>' },
-    { t: 'ut', g: ['tb', '基本考題'], q: '磁碟清理在做什麼？', a: '<ul><li>清除<b>不需長期保存</b>的檔案</li><li>例：資源回收筒的檔案、Windows 暫存檔</li></ul>' },
-    { t: 'ut', g: ['tb'], q: '磁碟檢查錯誤在做什麼？', a: '<ul><li>檢查磁碟的<b>磁區是否損毀</b></li><li>並自動<b>修復</b>損毀部分</li></ul>' },
-    { t: 'ut', g: ['tb'], q: '修復磁碟機在做什麼？', a: '<ul><li>把電腦的<b>系統檔備份</b>到修復磁碟機</li><li>電腦重大故障時用它復原，回到<b>建立修復磁碟機的時間點</b></li></ul>' },
-    { t: 'ut', g: ['tb', '112 統測'], q: '重組並最佳化磁碟機在做什麼？', a: '<ul><li>把<b>分散</b>在各磁區的資料存到<b>連續磁區</b></li><li><b>加快</b>磁碟存取速度</li></ul><div class="tip">112 統測：電腦用久了存大檔案變慢 → 重組並最佳化磁碟機</div>' },
-    { t: 'ut', g: ['tb'], q: '磁碟格式化在做什麼？', a: '<ul><li>磁碟<b>使用前</b>要先格式化</li><li><b>清除</b>磁碟中的資料並<b>分割</b>磁碟</li></ul>' },
-    { t: 'ut', g: ['tb'], q: '磁碟備份和系統還原有什麼不同？', a: '<ul><li><b>磁碟備份</b>：把資料備份到另一個儲存媒體，或區域網路中的其他電腦</li><li><b>系統還原</b>：把電腦還原到<b>先前運作正常</b>的狀態</li></ul>' },
-    { t: 'ut', g: ['tb', '基本考題'], q: '驅動程式是什麼？', a: '<ul><li>讓作業系統能<b>辨識、管理與操控硬體設備</b>的程式</li><li>備份驅動程式的軟體（如 Double Driver）屬於<b>公用程式</b></li></ul>' },
+    { t: 'ut', g: ['tb'], q: '公用程式又稱什麼？', a: '<b>工具程式</b>' },
+    { t: 'ut', g: ['tb'], q: '公用程式的用途是什麼？', a: '<b>維護及支援</b>電腦運作，強化電腦的運作效能' },
+    { t: 'ut', g: ['tb'], q: '防毒軟體屬於哪一類軟體？', a: '<b>公用程式</b>（作業系統內建的不夠用時，可另外購買）' },
+    { t: 'ut', g: ['tb', '基本考題'], q: '「磁碟清理」在做什麼？', a: '清除<b>不需長期保存</b>的檔案，例如資源回收筒、Windows 暫存檔' },
+    { t: 'ut', g: ['tb'], q: '「磁碟檢查錯誤」在做什麼？', a: '檢查<b>磁區是否損毀</b>，並自動修復' },
+    { t: 'ut', g: ['tb'], q: '「修復磁碟機」在做什麼？', a: '把<b>系統檔備份</b>起來，電腦重大故障時可還原到<b>建立修復磁碟機的時間點</b>' },
+    { t: 'ut', g: ['tb'], q: '「重組並最佳化磁碟機」在做什麼？', a: '把<b>分散</b>的資料存到<b>連續磁區</b>，加快存取速度' },
+    { t: 'ut', g: ['112 統測'], q: '電腦用久了，存大檔案越來越慢，該用哪個工具？', a: '<b>重組並最佳化磁碟機</b>' },
+    { t: 'ut', g: ['tb'], q: '「磁碟格式化」在做什麼？', a: '使用磁碟前先做：<b>清除資料並分割</b>磁碟' },
+    { t: 'ut', g: ['tb'], q: '「磁碟備份」在做什麼？', a: '把資料備份到<b>另一個儲存媒體</b>，或區域網路中的其他電腦' },
+    { t: 'ut', g: ['tb'], q: '「系統還原」在做什麼？', a: '把電腦還原到<b>先前運作正常</b>的狀態' },
+    { t: 'ut', g: ['tb', '基本考題'], q: '讓作業系統能辨識、管理、操控硬體的程式是？', a: '<b>驅動程式</b>' },
+    { t: 'ut', g: ['基本考題'], q: '備份驅動程式的軟體（如 Double Driver）屬於哪一類？', a: '<b>公用程式</b>' },
 
     // ---- 網路 ----
-    { t: 'nw', g: ['tb'], q: '電腦網路依什麼分成兩大類？', a: '<ul><li>依<b>傳輸距離的遠近、涵蓋範圍的大小</b></li><li>分成<b>區域網路（LAN）</b>與<b>廣域網路（WAN）</b></li></ul>' },
-    { t: 'nw', g: ['tb', '基本考題'], q: '區域網路 LAN 的全名和例子？', a: '<ul><li><b>Local Area Network</b></li><li>在<b>限定範圍</b>內連接電腦與設備，互傳訊息、共用設備</li><li>例：<b>公司行號、學校電腦教室、同一棟大樓</b>的辦公室</li></ul>' },
-    { t: 'nw', g: ['tb', '基本考題'], q: '廣域網路 WAN 的全名和例子？', a: '<ul><li><b>Wide Area Network</b></li><li>在<b>廣闊的地理區域</b>內連接電腦與設備</li><li>例：連結<b>各地戶政機關</b>的網路、<b>跨國企業</b>連結各地分公司</li></ul>' },
-    { t: 'nw', g: ['tb', '基本考題'], q: '網際網路（Internet）是什麼？網路範圍怎麼排？', a: '<ul><li>連接範圍<b>橫跨全世界的超大型廣域網路</b></li><li>由全球各地的網路連結而成</li><li>範圍大 → 小：<b>網際網路 ＞ 廣域網路 ＞ 區域網路</b></li></ul>' },
-    { t: 'nw', g: ['tb'], q: '伺服器（server）是什麼？', a: '<ul><li>網路上<b>負責提供各項服務的電腦</b></li><li>又稱<b>網路主機</b></li></ul>' },
+    { t: 'nw', g: ['tb'], q: '電腦網路依什麼分成兩大類？', a: '<b>傳輸距離的遠近</b>、<b>涵蓋範圍的大小</b>' },
+    { t: 'nw', g: ['tb'], q: '電腦網路分成哪兩大類？', a: '<b>區域網路</b>、<b>廣域網路</b>' },
+    { t: 'nw', g: ['tb'], q: '區域網路的範圍有多大？', a: '在<b>限定的範圍</b>之內' },
+    { t: 'nw', g: ['tb', '基本考題'], q: '公司、學校電腦教室、同一棟大樓的網路屬於？', a: '<b>區域網路</b>' },
+    { t: 'nw', g: ['tb'], q: '廣域網路的範圍有多大？', a: '<b>廣闊的地理區域</b>' },
+    { t: 'nw', g: ['tb'], q: '連結各地戶政機關、跨國企業各地分公司的網路屬於？', a: '<b>廣域網路</b>' },
+    { t: 'nw', g: ['tb'], q: '網際網路是什麼？', a: '連接範圍<b>橫跨全世界</b>的<b>超大型廣域網路</b>' },
+    { t: 'nw', g: ['基本考題'], q: '網際網路、區域網路、廣域網路，範圍由大到小？', a: '<b>網際網路 ＞ 廣域網路 ＞ 區域網路</b>' },
+    { t: 'nw', g: ['tb'], q: '網路上負責提供各項服務的電腦叫什麼？', a: '<b>伺服器</b>（server），又稱<b>網路主機</b>' },
 
     // ---- 雲端服務 ----
-    { t: 'cl', g: ['tb', '基本考題'], q: '「雲端」指的是什麼？', a: '<ul><li>網路中提供<b>運算、儲存、資源分享、資料交換</b>等資源的軟硬體及網路設備</li><li>使用者<b>必須透過網路</b>取用，不能離線使用</li><li>工程師畫圖時常用雲朵代表網路，所以叫「雲端」</li></ul>' },
-    { t: 'cl', g: ['tb'], q: '從使用者角度，系統平台分成哪 2 部分？', a: '<ul><li><b>使用者端</b>：使用者和他用的資訊設備</li><li><b>雲端（Cloud）</b>：網路中提供資源的軟硬體與網路設備</li></ul>' },
-    { t: 'cl', g: ['tb'], q: '雲端資源的 3 層組成架構？', a: '<ul><li><b>基礎建設</b> → IaaS（Infrastructure as a Service）</li><li><b>開發平台</b> → PaaS（Platform as a Service）</li><li><b>應用軟體</b> → SaaS（Software as a Service）</li></ul><div class="tip">口訣：I 是地基（硬體）、P 是工地（開發）、S 是成品（直接用）</div>' },
-    { t: 'cl', g: ['tb', '基本考題'], q: 'IaaS 基礎建設即服務：包含什麼？有哪些廠商？', a: '<ul><li>提供雲端服務的<b>基本設備</b>：<b>儲存設備、伺服器、網路建設、資安設備</b></li><li>廠商：<b>Google、中華電信、AT&amp;T</b>、Amazon</li><li>例：租用雲端空間、興建<b>海底光纖纜線</b>、遊戲伺服器</li><li>靠<b>虛擬化</b>技術統合設備，給使用者專屬虛擬環境</li></ul>' },
-    { t: 'cl', g: ['tb', '基本考題'], q: 'PaaS 平台即服務：提供什麼？有哪些廠商？', a: '<ul><li>提供<b>軟體開發的環境</b></li><li>工具：<b>作業系統、軟體開發程式、資料庫系統</b>（不含驅動程式）</li><li>廠商：<b>Oracle Cloud、Microsoft Azure、Amazon Web Services</b></li><li>可彈性租用；沒錢買開發工具和環境 → <b>租 PaaS</b></li></ul>' },
-    { t: 'cl', g: ['tb', '111 統測'], q: 'SaaS 軟體即服務：有哪些例子？怎麼使用？', a: '<ul><li>例：<b>Gmail、LINE、YouTube、Google 地圖</b>、Facebook、Canva</li><li>用<b>瀏覽器</b>或<b>App</b> 連上雲端使用</li><li>運算和資料大多在雲端，所以<b>設備規格不高也能用</b></li></ul><div class="tip">111 統測：Google Map 屬於 SaaS</div>' },
-    { t: 'cl', g: ['tb', '基本考題'], q: 'Google 提供了哪些層的雲端服務？', a: '<ul><li>全球機房 → <b>IaaS</b></li><li>Google Cloud Platform 開發平台 → <b>PaaS</b></li><li>Google 地圖、Gmail → <b>SaaS</b></li><li>大型網路公司常<b>同時提供三種</b></li></ul>' },
-    { t: 'cl', g: ['114 統測'], q: '想自己安裝軟體、設定環境，但不想管理硬體，該租哪一種？', a: '<ul><li><b>IaaS</b>：租虛擬伺服器、儲存、網路，自己裝軟體</li><li>只想專心寫程式、不管系統 → PaaS</li><li>直接用現成軟體 → SaaS</li></ul>' },
-    { t: 'cl', g: ['112 統測'], q: '哪些是雲端儲存服務？哪個不是？', a: '<ul><li>雲端硬碟：<b>OneDrive、Google 雲端硬碟、iCloud、Dropbox</b></li><li><b>Azure 不是</b>雲端儲存，它是微軟的雲端平台（PaaS）</li></ul>' },
-    { t: 'cl', g: ['基本考題'], q: '照片備份到 Google 雲端硬碟，實際存在哪裡？', a: '<ul><li>存在 <b>Google 公司分散在各地的伺服器</b>中</li><li>不是存在自己的手機裡</li></ul>' },
-    { t: 'cl', g: ['基本考題'], q: '線上遊戲選「亞洲／歐洲／美洲」伺服器：哪些說法正確？', a: '<ul><li>遊戲 → <b>SaaS</b>；伺服器 → <b>IaaS</b></li><li>每個伺服器存不同的玩家資料</li><li>離自己<b>越近</b>的伺服器，傳輸<b>越快</b>（越遠越快是錯的）</li></ul>' },
-    { t: 'cl', g: ['115 統測'], q: '雲端服務的生活應用：Google Meet、Google 日曆、Dropbox？', a: '<ul><li><b>Google Meet</b> 線上視訊會議 → 不用往返交通</li><li>一個 Google 帳號就能建立<b>多個 Google 日曆</b></li><li>Dropbox 是雲端硬碟，不是行事曆</li></ul>' }
+    { t: 'cl', g: ['tb', '基本考題'], q: '「雲端」指的是什麼？', a: '網路中提供<b>運算、儲存</b>、資源分享、資料交換等資源的<b>軟硬體及網路設備</b>' },
+    { t: 'cl', g: ['基本考題'], q: '雲端服務可以在離線狀態使用嗎？', a: '<b>不行</b>，必須<b>透過網路</b>取用' },
+    { t: 'cl', g: ['tb'], q: '為什麼叫「雲端」？', a: '工程師畫示意圖時，常用<b>雲朵代表網路</b>' },
+    { t: 'cl', g: ['tb'], q: '「使用者端」指的是什麼？', a: '<b>使用者</b>和他使用的<b>資訊設備</b>' },
+    { t: 'cl', g: ['tb'], q: '雲端資源分成哪 3 種組成架構？', a: '<b>基礎建設</b>、<b>開發平台</b>、<b>應用軟體</b>' },
+    { t: 'cl', g: ['tb', '基本考題'], q: '雲端的「基礎建設」包含哪些設備？', a: '<b>儲存設備、伺服器、網路建設、資安設備</b>' },
+    { t: 'cl', g: ['tb', '基本考題'], q: '提供基礎建設的是哪一種服務？', a: '<b>IaaS</b>（基礎建設即服務）' },
+    { t: 'cl', g: ['tb'], q: 'IaaS 提供商有哪些？', a: '<b>Google、中華電信、AT&amp;T</b>、Amazon' },
+    { t: 'cl', g: ['基本考題'], q: '興建海底光纖纜線，屬於哪一種雲端架構？', a: '<b>IaaS</b>（基礎建設）' },
+    { t: 'cl', g: ['tb', '基本考題'], q: '需要大量儲存空間，不想自己買設備，可以怎麼做？', a: '向 <b>IaaS</b> 提供商（如 Google）<b>租用雲端空間</b>' },
+    { t: 'cl', g: ['tb'], q: 'IaaS 用什麼技術統合設備，給使用者專屬的虛擬環境？', a: '<b>虛擬化</b>（Virtualization）' },
+    { t: 'cl', g: ['tb'], q: '雲端的「開發平台」是什麼？', a: '一個<b>軟體開發的環境</b>' },
+    { t: 'cl', g: ['tb', '基本考題'], q: '開發平台會提供哪些工具給開發者？', a: '<b>作業系統、軟體開發程式、資料庫系統</b>', tip: '陷阱：驅動程式「不是」開發平台提供的工具' },
+    { t: 'cl', g: ['tb', '基本考題'], q: '提供開發平台的是哪一種服務？', a: '<b>PaaS</b>（平台即服務）' },
+    { t: 'cl', g: ['tb', '基本考題'], q: 'PaaS 提供商有哪些？', a: '<b>Oracle Cloud、Microsoft Azure、Amazon Web Services</b>' },
+    { t: 'cl', g: ['基本考題'], q: '想開發 App，但沒錢買開發工具和架設環境，怎麼辦？', a: '<b>租用 PaaS</b>（例如 Oracle 的 PaaS 方案）' },
+    { t: 'cl', g: ['tb', '基本考題'], q: '在雲端提供應用軟體的是哪一種服務？', a: '<b>SaaS</b>（軟體即服務）' },
+    { t: 'cl', g: ['tb', '基本考題'], q: 'SaaS 有哪些例子？', a: '<b>Gmail、LINE、YouTube、Google 地圖</b>' },
+    { t: 'cl', g: ['111 統測'], q: 'Google 地圖屬於哪一種雲端服務？', a: '<b>SaaS</b>' },
+    { t: 'cl', g: ['tb'], q: '要用什麼連上雲端使用 SaaS？', a: '<b>瀏覽器</b>，或安裝在電腦、行動裝置中的 <b>App</b>' },
+    { t: 'cl', g: ['tb', '基本考題'], q: '使用 SaaS，自己的設備規格要很高嗎？', a: '<b>不用</b>，大部分運算和資料都在雲端' },
+    { t: 'cl', g: ['tb', '基本考題'], q: 'Google 提供哪幾種雲端服務？', a: '機房 → <b>IaaS</b>；Google Cloud Platform → <b>PaaS</b>；Gmail、地圖 → <b>SaaS</b>' },
+    { t: 'cl', g: ['114 統測'], q: '想自己安裝軟體、設定環境，但不想管理硬體，該租哪種服務？', a: '<b>IaaS</b>' },
+    { t: 'cl', g: ['112 統測'], q: 'Microsoft Azure 是雲端儲存服務嗎？', a: '<b>不是</b>，Azure 是雲端開發平台（<b>PaaS</b>）' },
+    { t: 'cl', g: ['112 統測'], q: '常見的雲端儲存（雲端硬碟）有哪些？', a: '<b>OneDrive、Google 雲端硬碟、iCloud、Dropbox</b>' },
+    { t: 'cl', g: ['基本考題'], q: '照片備份到 Google 雲端硬碟，實際存在哪裡？', a: '<b>Google 公司分散在各地的伺服器</b>' },
+    { t: 'cl', g: ['基本考題'], q: '線上遊戲選伺服器，離自己越遠越快，還是越近越快？', a: '<b>越近越快</b>' },
+    { t: 'cl', g: ['基本考題'], q: '線上對戰遊戲屬於 SaaS；遊戲的伺服器屬於？', a: '<b>IaaS</b>' },
+    { t: 'cl', g: ['115 統測'], q: '用 Google Meet 線上視訊開會，有什麼好處？', a: '<b>不用往返交通</b>，省下交通時間' },
+    { t: 'cl', g: ['115 統測'], q: '要建立兩個 Google 日曆，一定要申請新帳號嗎？', a: '<b>不用</b>，一個 Google 帳號就能建立多個日曆' },
+
+    // ---- 英文縮寫：正面出英文，背面考中文 ----
+    { t: 'ab', g: ['tb'], q: 'OS', a: '<b>Operating System</b><br>作業系統' },
+    { t: 'ab', g: ['tb'], q: 'GUI', a: '<b>Graphic User Interface</b><br>圖形使用者介面' },
+    { t: 'ab', g: ['tb', '基本考題'], q: 'LAN', a: '<b>Local Area Network</b><br>區域網路' },
+    { t: 'ab', g: ['tb', '基本考題'], q: 'WAN', a: '<b>Wide Area Network</b><br>廣域網路' },
+    { t: 'ab', g: ['tb'], q: 'Internet', a: '網際網路' },
+    { t: 'ab', g: ['tb'], q: 'App', a: '<b>Application Software</b><br>應用軟體（手機應用軟體）' },
+    { t: 'ab', g: ['tb'], q: 'IaaS', a: '<b>Infrastructure as a Service</b><br>基礎建設即服務' },
+    { t: 'ab', g: ['tb'], q: 'PaaS', a: '<b>Platform as a Service</b><br>平台即服務' },
+    { t: 'ab', g: ['tb'], q: 'SaaS', a: '<b>Software as a Service</b><br>軟體即服務' },
+    { t: 'ab', g: ['tb'], q: 'open source', a: '開放原始碼' },
+    { t: 'ab', g: ['tb'], q: 'Close System', a: '封閉系統' },
+    { t: 'ab', g: ['tb'], q: 'server', a: '伺服器（網路主機）' },
+    { t: 'ab', g: ['tb'], q: 'Virtualization', a: '虛擬化' },
+    { t: 'ab', g: ['tb'], q: 'utility program', a: '公用程式（工具程式）' },
+    { t: 'ab', g: ['tb'], q: 'machine language', a: '機器語言' }
   ];
 
   CARDS.forEach(function (c, i) { c.id = 'k' + (i + 1); c.n = i + 1; });
@@ -388,7 +470,8 @@ body.reduce *, body.reduce *::before, body.reduce *::after { animation: none !im
     o.textContent = t.name + '（' + CARDS.filter(function (c) { return c.t === t.id; }).length + ' 張）';
     $('topic').appendChild(o);
   });
-  var MK = 'ch4-cards-mistakes';
+  $('topic').options[0].textContent = '全部重點（' + CARDS.length + ' 張）';
+  var MK = 'ch4-cards-v2-mistakes';
   var mistakes = (storage.get(MK) || []).filter(function (id) { return byId[id]; });
   var mo = document.createElement('option'); mo.value = 'mistakes'; $('topic').options[0].after(mo);
   function refreshMistakes() {
@@ -415,7 +498,7 @@ body.reduce *, body.reduce *::before, body.reduce *::after { animation: none !im
   }
   settings();
 
-  function key() { return 'ch4-cards-v1-' + $('topic').value; }
+  function key() { return 'ch4-cards-v2-' + $('topic').value; }
   function save() { storage.set(key(), session); }
   function topicIds() {
     var v = $('topic').value;
@@ -429,6 +512,7 @@ body.reduce *, body.reduce *::before, body.reduce *::after { animation: none !im
     $('message').textContent = session.queue.length ? '先說出答案，再翻卡確認。' : '這個任務的卡片都掌握了，寶箱到手！';
   }
 
+  function ansHTML(c) { return c.a + (c.tip ? '<div class="tip">' + c.tip + '</div>' : ''); }
   function tagsHTML(c) {
     var h = '<span class="topic">' + TOP[c.t].name + '</span> ';
     c.g.forEach(function (g) { h += g === 'tb' ? '<span class="tag tb">課本畫記</span> ' : '<span class="tag' + (g === '基本考題' ? ' ex' : '') + '">' + g + '</span> '; });
@@ -437,7 +521,7 @@ body.reduce *, body.reduce *::before, body.reduce *::after { animation: none !im
   function coins() {
     var all = {};
     Object.keys(localStorage).forEach(function (k) {
-      if (k.indexOf('ch4-cards-v1-') !== 0) return;
+      if (k.indexOf('ch4-cards-v2-') !== 0) return;
       var s = storage.get(k); if (s && Array.isArray(s.mastered)) s.mastered.forEach(function (id) { all[id] = 1; });
     });
     return Object.keys(all).length * 10;
@@ -461,7 +545,7 @@ body.reduce *, body.reduce *::before, body.reduce *::after { animation: none !im
     if (!c) {
       $('category').textContent = 'MISSION COMPLETE'; $('position').textContent = '100%';
       $('f-tags').innerHTML = ''; $('f-no').textContent = '';
-      $('title').textContent = '寶箱全部打開了！'; $('prompt').textContent = '你已經完成這個任務的所有卡片。按「重新挑戰」可以再練一次。';
+      $('card').classList.remove('abbr'); $('title').textContent = '寶箱全部打開了！'; $('prompt').textContent = '你已經完成這個任務的所有卡片。按「重新挑戰」可以再練一次。';
       $('card').setAttribute('aria-label', '任務已完成');
       return;
     }
@@ -471,9 +555,10 @@ body.reduce *, body.reduce *::before, body.reduce *::after { animation: none !im
     $('position').textContent = session.wrong.indexOf(c.id) >= 0 ? 'RETRY · 再挑戰' : 'RECALL · 記憶挑戰';
     $('f-tags').innerHTML = tagsHTML(c); $('b-tags').innerHTML = tagsHTML(c);
     $('f-no').textContent = '#' + c.n;
-    $('title').innerHTML = c.q; $('prompt').textContent = '先不看答案，說出這題的重點。';
+    $('title').innerHTML = c.q; $('prompt').textContent = c.t === 'ab' ? (/<br>/.test(c.a) ? '先不看答案，說出英文全名和中文。' : '先不看答案，說出中文名稱。') : '先不看答案，說出這題的重點。';
     $('qs').innerHTML = c.q.replace(/<br>/g, ' ');
-    $('answer').innerHTML = c.a;
+    $('answer').innerHTML = ansHTML(c);
+    $('card').classList.toggle('abbr', c.t === 'ab');
     $('card').setAttribute('aria-label', $('qs').textContent + '，點擊翻開答案');
   }
   function flip() {
@@ -541,7 +626,7 @@ body.reduce *, body.reduce *::before, body.reduce *::after { animation: none !im
       var c = byId[id], d = document.createElement('article');
       d.className = 'li' + (mastered[id] ? ' known' : '');
       d.style.setProperty('--tc', TOP[c.t].c);
-      d.innerHTML = '<div class="card-top">' + tagsHTML(c) + (mastered[id] ? '<span class="mk">✓ 已掌握</span>' : '') + '</div><h3>' + c.n + '. ' + c.q + '</h3><div class="a">' + c.a + '</div>';
+      d.innerHTML = '<div class="card-top">' + tagsHTML(c) + (mastered[id] ? '<span class="mk">✓ 已掌握</span>' : '') + '</div><h3>' + c.n + '. ' + c.q + '</h3><div class="a">' + ansHTML(c) + '</div>';
       box.appendChild(d);
     });
   }
