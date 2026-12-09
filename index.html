@@ -48,7 +48,10 @@ a{color:inherit;text-decoration:none}
 .hero .note span{font-size:26px;font-family:var(--en);line-height:1}
 .doodles{position:absolute;right:24px;top:-10px;width:44%;max-width:470px;height:100%;pointer-events:none}
 .doodle{position:absolute;animation:float 6s ease-in-out infinite}
-.mascot{position:absolute;left:50%;top:50%;width:140px;margin:-160px 0 0 -70px;z-index:1;cursor:pointer}
+.mascot{position:absolute;left:50%;top:50%;width:140px;margin:-160px 0 0 -70px;z-index:1;cursor:pointer;pointer-events:auto;display:block;color:inherit;text-decoration:none}
+.mascot .m-say{position:absolute;left:96px;top:-6px;white-space:nowrap;background:var(--paper,#fff);color:var(--ink,#222);border:2px solid var(--ink,#222);border-radius:14px;padding:3px 10px;font-weight:700;font-size:13px;box-shadow:3px 3px 0 var(--ink,#222);animation:float 6s ease-in-out infinite}
+.mascot .m-say::after{content:"";position:absolute;left:10px;bottom:-8px;border:6px solid transparent;border-top-color:var(--ink,#222);border-bottom:0}
+.mascot:hover .m-say,.mascot:focus-visible .m-say{background:var(--yellow,#ffc533)}
 .mascot .m-body{transform-origin:60px 200px;animation:sway 3.2s ease-in-out infinite}
 .mascot .m-eyes{transform-origin:60px 89px;animation:blink 4.5s infinite}
 .mascot .m-arm{transform-origin:88px 108px;transform-box:view-box}
@@ -402,7 +405,7 @@ body.viewing .logo:hover{opacity:.7}
   const sparkle=`<svg viewBox="0 0 40 40" width="34" height="34"><path d="M20 4v32M4 20h32M9 9l22 22M31 9 9 31" stroke="${C.ye}" stroke-width="4" stroke-linecap="round"/></svg>`;
   const heart=`<svg viewBox="0 0 40 36" width="32" height="29"><path d="M20 34S2 22 2 11a9 9 0 0 1 18-2 9 9 0 0 1 18 2c0 11-18 23-18 23z" fill="${C.pk}"/><path d="M9 10v3" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8"/></svg>`;
   const dEl=document.getElementById('doodles');
-  dEl.innerHTML=`<div class="mascot" title="嗨！">${MASCOT}</div>`
+  dEl.innerHTML=`<a class="mascot" href="https://iamfefe.kulimi.tw/reflect/" target="_blank" rel="noopener" title="點我填學習反思問卷" aria-label="學習反思問卷（課前期待、3-2-1、建議箱）"><span class="m-say">點我填問卷 ✎</span>${MASCOT}</a>`
     +DOODLES.map(([k,l,t,s,r])=>`<div class="doodle" style="left:${l}%;top:${t}%;width:${s}px;--r:${r}deg">${ICONS[k].replace('<svg','<svg width="100%"')}</div>`).join('')
     +`<div class="doodle" style="left:28%;top:14%">${sparkle}</div><div class="doodle" style="left:88%;top:16%">${heart}</div>`;
   const mascot=dEl.querySelector('.mascot');
