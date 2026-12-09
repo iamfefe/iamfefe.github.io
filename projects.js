@@ -47,7 +47,7 @@ window.PROJECTS = [
   { cat: "dt", title: "時脈頻率", desc: "影片：時脈與頻率的觀念說明。", url: "https://youtu.be/hz6nymgWgBU", date: "2026-11-27", tag: "影片" },
 
   // ---- 數應 ----
-  { cat: "da", title: "數應作業上傳區（資二一・國二二）", desc: "資二一、國二二的作業從這裡上傳。", url: "https://canva.link/nehmxqs4xiuk5o2", frame: false, date: "2026-12-09", tag: "上傳" },
+  { cat: "da", title: "數應作業上傳區（資二一・國二二）", desc: "資二一、國二二的作業交到這個雲端資料夾，進去後點自己班級的資料夾再上傳。", url: "https://drive.google.com/drive/folders/1QQ7yeKVGdbhuNHWDWxdv_MANwkpFg9Jh", frame: false, date: "2026-12-09", tag: "上傳" },
   { cat: "da", title: "學習反思與建議箱", desc: "資二一、國二二用學號登入（第一次密碼就是學號）：上課前寫心情和期待、下課前寫 3-2-1，還可以給建議、幫複習系統出題。", url: "https://iamfefe.kulimi.tw/reflect/", frame: false, date: "2026-12-09", tag: "反思回饋" },
   { cat: "da", title: "第八章校園尋寶", desc: "PowerPoint 互動闖關簡報：下載學生練習版，跟著製作指南一步步做出轉場、動畫、超連結與影音。", url: "ch8-treasure/index.html", date: "2026-12-07", tag: "簡報實作" },
   { cat: "da", title: "數應二段複習系統", desc: "二段範圍的線上複習系統。", url: "https://iamfefe.github.io/bcc-app47-review/", date: "2026-11-27", tag: "複習系統" },
@@ -77,7 +77,7 @@ window.PROJECTS = [
   { cat: "proj", title: "115各組上傳區", desc: "各組作品與檔案上傳到這個雲端資料夾。", url: "https://drive.google.com/drive/folders/1g3fgN_ef2nMlWAeY2BXgZh2VM2sxC4QJ?usp=sharing", frame: false, date: "2026-12-09", tag: "上傳" },
   { cat: "proj", title: "學習反思與建議箱", desc: "用學號登入：上課前寫期待、下課前寫 3-2-1，還可以給網站建議、幫複習系統出題。", url: "https://iamfefe.kulimi.tw/reflect/", frame: false, date: "2026-12-09", tag: "反思回饋" },
   { cat: "proj", title: "LINE 官方帳號一步一步做", desc: "跟著步驟做出自己的 LINE 官方帳號：歡迎訊息、關鍵字自動回答、圖文選單；進階版教 LIFF 寫程式。", url: "line-oa/index.html", date: "2026-12-08", tag: "專題實作" },
-  { cat: "proj", title: "小小貼片，大大創意！迷你物聯網 × 互動專題", desc: "Canva 簡報：不用花大錢也能做出實用的作品，學會找問題、選工具、算成本、做出第一版。", url: "https://www.canva.com/design/DAHZjdOaCOo/vKSgWEX2QhMzAcQrHM7O4A/view?utm_content=DAHZjdOaCOo&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h741f68301c", frame: false, date: "2026-12-08", tag: "專題實作" },
+  { cat: "proj", title: "小小貼片，大大創意！迷你物聯網 × 互動專題", desc: "Canva 簡報：不用花大錢也能做出實用的作品，學會找問題、選工具、算成本、做出第一版。", url: "https://canva.link/nehmxqs4xiuk5o2", frame: false, date: "2026-12-08", tag: "專題實作" },
   { cat: "proj", title: "AI 生活解題設計師", desc: "四人一組，用 Canva 跟著四個階段完成提案簡報。", url: "mdproject.html", date: "2026-03-01", tag: "專題實作" },
   { cat: "proj", title: "問卷研究所", desc: "高中專題闖關自學：12 個問卷研究任務。", url: "query.html", date: "2026-03-01", tag: "研究方法" },
   { cat: "proj", title: "AEIOU 空間偵探", desc: "圖書館大搜查！用 AEIOU 觀察空間。", url: "game1.html", date: "2026-03-01", tag: "觀察練習" },
