@@ -36,6 +36,7 @@ window.PROJECTS = [
   { cat: "dt", title: "數概第三章必背重點", desc: "Canva 重點整理，考前快速看一遍。", url: "https://canva.link/gropzbjvyvybc24", frame: false, date: "2026-11-27", tag: "重點" },
   { cat: "dt", title: "數概第三章重點記憶卡", desc: "翻卡片背重點，邊玩邊記。", url: "https://iamfefe.github.io/bcc-chp3-mgame/", date: "2026-11-27", tag: "記憶卡" },
   { cat: "dt", title: "寶箱大冒險：數概第五章", desc: "60 題闖關（基本考題與歷年統測改寫），答對開寶箱，個人挑戰或全班分組對抗。", url: "bcc-ch5/game.html?v=20261206-2", date: "2026-12-06", tag: "小遊戲" },
+  { cat: "dt", title: "學習反思與建議箱", desc: "用闖關的學號登入：上課前寫期待、下課前寫 3-2-1，還可以給網站建議、幫複習系統出題。", url: "https://iamfefe.kulimi.tw/reflect/", frame: false, date: "2026-12-09", tag: "反思回饋" },
   { cat: "dt", title: "數概第五章教學網頁", desc: "系統平台的運作與未來發展：程序狀態、排程、工作管理員、平行處理、AI 等互動實驗，學號登入 7 關闖關拿結業證書。", url: "https://iamfefe.kulimi.tw/ch5/", frame: false, date: "2026-12-06", tag: "闖關學習" },
   { cat: "dt", title: "數概第四章教學網頁", desc: "學生用學號登入闖關：讀完一節、答對 3 題考題、寫下自己的筆記，7 關完成拿結業證書。", url: "https://iamfefe.kulimi.tw/ch4/", frame: false, date: "2026-12-06", tag: "闖關學習" },
   { cat: "dt", title: "寶箱大冒險：數概第四章", desc: "70 題闖關（基本考題與歷年統測改寫），答對開寶箱，個人挑戰或全班分組對抗。", url: "bcc-ch4/game.html?v=20261206-2", date: "2026-12-06", tag: "小遊戲" },
@@ -72,6 +73,7 @@ window.PROJECTS = [
   // ---- 專題 ----
   { cat: "proj", title: "115各組回報區", desc: "各組在這張試算表回報進度。", url: "https://docs.google.com/spreadsheets/d/1VwgsmS5ApHELaufgcJLOqMEJh5n9ibnX4tL5_C2ej0U/edit?usp=sharing", frame: false, date: "2026-12-09", tag: "回報" },
   { cat: "proj", title: "115各組上傳區", desc: "各組作品與檔案上傳到這個雲端資料夾。", url: "https://drive.google.com/drive/folders/1g3fgN_ef2nMlWAeY2BXgZh2VM2sxC4QJ?usp=sharing", frame: false, date: "2026-12-09", tag: "上傳" },
+  { cat: "proj", title: "學習反思與建議箱", desc: "用學號登入：上課前寫期待、下課前寫 3-2-1，還可以給網站建議、幫複習系統出題。", url: "https://iamfefe.kulimi.tw/reflect/", frame: false, date: "2026-12-09", tag: "反思回饋" },
   { cat: "proj", title: "LINE 官方帳號一步一步做", desc: "跟著步驟做出自己的 LINE 官方帳號：歡迎訊息、關鍵字自動回答、圖文選單；進階版教 LIFF 寫程式。", url: "line-oa/index.html", date: "2026-12-08", tag: "專題實作" },
   { cat: "proj", title: "小小貼片，大大創意！迷你物聯網 × 互動專題", desc: "Canva 簡報：不用花大錢也能做出實用的作品，學會找問題、選工具、算成本、做出第一版。", url: "https://www.canva.com/design/DAHZjdOaCOo/vKSgWEX2QhMzAcQrHM7O4A/view?utm_content=DAHZjdOaCOo&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h741f68301c", frame: false, date: "2026-12-08", tag: "專題實作" },
   { cat: "proj", title: "AI 生活解題設計師", desc: "四人一組，用 Canva 跟著四個階段完成提案簡報。", url: "mdproject.html", date: "2026-03-01", tag: "專題實作" },
@@ -83,6 +85,7 @@ window.PROJECTS = [
   { cat: "misc", title: "第八章校園尋寶：老師答案版", desc: "數應第八章 PowerPoint 闖關簡報的完整答案檔（含隱藏的任務頁與三組自訂放映），需密碼才能下載。", url: "https://iamfefe.kulimi.tw/ch8-teacher/", frame: false, date: "2026-12-07", tag: "教師解答" },
   { cat: "misc", title: "網站瀏覽統計", desc: "後端儀表板：每日瀏覽、教材點擊、訪客從哪裡來、什麼時候在看。", url: "https://iamfefe.kulimi.tw/", date: "2026-12-06", tag: "儀表板" },
   { cat: "misc", title: "數概闖關進度", desc: "老師儀表板（第 4、5 章可切換）：即時看每位學生闖到第幾關、答題狀況和筆記，可退回重寫、重設密碼。", url: "https://iamfefe.kulimi.tw/learn-admin/", date: "2026-12-06", tag: "儀表板" },
+  { cat: "misc", title: "學習反思儀表板", desc: "學生最期待的課程排行（可依期待程度、類型、達成率排序）、今天誰沒填、3-2-1、學生問題、建議箱與學生出的題目，可下載 Excel。", url: "https://iamfefe.kulimi.tw/reflect-admin/", date: "2026-12-09", tag: "儀表板" },
   { cat: "misc", title: "快記行事曆", desc: "打一句「12/5 15:00 看牙醫」就記好行程，資料存在自己的瀏覽器。", url: "https://iamfefe.github.io/ccalendar/", date: "2026-11-25", tag: "小工具" },
   { cat: "misc", title: "德州日光 · 2026 旅行手記", desc: "從奧斯汀到休士頓，德州旅行與進修生活的互動影像手記。", url: "https://iamfefe.kulimi.tw/texas/", frame: false, date: "2026-10-24", tag: "手記" }
 ];
