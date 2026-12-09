@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#120f2a">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <title>寶箱速記卡 第4章</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -10,11 +11,11 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+TC:wght@500;700;900&display=swap">
 <link rel="stylesheet" href="chars.css?v=1">
 <style>
-/* 和寶箱大冒險同一套：深靛藍夜空、底部流動海浪、金色寶藏、四色主題。 */
+/* 外觀和寶箱大冒險同一套（夜空、海浪、金色寶藏）；翻卡流程和第三章重點記憶卡相同。 */
 :root {
   --bg: #120f2a; --panel: #221f46; --panel-2: #2e2a5c; --line: #3d3873;
   --ink: #f5f2ff; --muted: #aaa4d8; --gold: #ffc93c; --good: #3ddc97; --bad: #ff5d6c; --sea: #23b8cc;
-  --a1: #ff6b5e; --a2: #1fa9bd; --a3: #f0a01e; --a4: #8b6dff; --a5: #3ddc97;
+  --a1: #ff6b5e; --a2: #1fa9bd; --a3: #f0a01e; --a4: #8b6dff;
   --f-num: "Fredoka", "Noto Sans TC", system-ui, sans-serif;
   --f-body: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
   color-scheme: dark;
@@ -25,9 +26,12 @@ html, body { min-height: 100%; }
 body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.6; overflow-x: hidden;
   background-image: radial-gradient(ellipse at 50% 120%, #1d4a6b 0, transparent 55%), radial-gradient(circle at 12% 0%, #2c2466 0, transparent 45%);
   background-attachment: fixed; }
-button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+button, select { font: inherit; color: inherit; }
+button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+button:disabled { cursor: not-allowed; opacity: .45; }
+button:focus-visible, select:focus-visible, .card:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 b, strong { color: var(--gold); font-weight: 900; }
+kbd { border: 1px solid var(--line); border-bottom-width: 3px; border-radius: 5px; padding: 0 5px; font-family: var(--f-num); background: var(--panel-2); color: var(--ink); font-size: .85em; }
 
 .sky { position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: .55;
   background-image: radial-gradient(1.5px 1.5px at 10% 12%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 22% 30%, #fff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 38% 8%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 55% 22%, #fff 50%, transparent 51%), radial-gradient(2px 2px at 70% 10%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 84% 28%, #fff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 93% 6%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 63% 40%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 5% 45%, #fff 50%, transparent 51%); }
@@ -36,55 +40,82 @@ b, strong { color: var(--gold); font-weight: 900; }
 .sea .w1 { height: 96px; animation: sea-left 16s linear infinite; }
 .sea .w2 { height: 66px; animation: sea-left 10s linear infinite; }
 @keyframes sea-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+#sparks { position: fixed; inset: 0; pointer-events: none; z-index: 50; }
 
-.app { position: relative; z-index: 1; max-width: 980px; margin: 0 auto; padding: 20px max(16px, env(safe-area-inset-left, 0px)) 130px; }
+/* 頂部 */
+.top-bar { position: relative; z-index: 2; display: flex; align-items: center; gap: 10px; max-width: 1180px; margin: 0 auto; padding: 14px max(16px, env(safe-area-inset-left, 0px)) 0; }
+.brand { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; font-weight: 900; }
+.brand .cap { width: 46px; }
+.brand .cap svg { width: 100%; height: auto; overflow: visible; }
+.brand small { display: block; font-family: var(--f-num); color: var(--muted); font-size: .7rem; letter-spacing: .12em; font-weight: 600; }
+.toggles { margin-left: auto; display: flex; gap: 8px; }
+.toggles button { border: 2px solid var(--line); background: var(--panel-2); border-radius: 999px; padding: 4px 13px; font-weight: 700; font-size: .88rem; }
+.toggles button[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); }
 
-/* 標題 */
-.hero { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
-.hero .cap { width: 92px; flex: none; }
-.hero .cap svg { width: 100%; height: auto; overflow: visible; animation: cap-idle 3s ease-in-out infinite; }
-.hero.happy .cap svg { animation: cap-jump .6s cubic-bezier(.3, 1.6, .5, 1); }
-@keyframes cap-idle { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
-@keyframes cap-jump { 40% { transform: translateY(-12px) scale(1.06); } }
-.hero h1 { margin: 0; font-size: clamp(1.5rem, 4.4vw, 2.3rem); font-weight: 900; line-height: 1.2; }
-.hero h1 .k { color: var(--gold); font-family: var(--f-num); }
-.hero p { margin: 4px 0 0; color: var(--muted); }
+.app { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 18px max(16px, env(safe-area-inset-left, 0px)) 130px; display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 24px; align-items: start; }
 
-.panel { background: var(--panel); border: 2px solid var(--line); border-radius: 18px; padding: 14px; }
-.bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.bar + .bar { margin-top: 10px; }
-.bar .lab { color: var(--muted); font-size: .86rem; font-weight: 700; margin-right: 2px; }
-.chip { border: 2px solid var(--line); background: var(--panel-2); border-radius: 999px; padding: 4px 13px; font-weight: 700; font-size: .92rem; transition: transform .12s, border-color .12s; }
-.chip:hover { transform: translateY(-2px); border-color: #6a63b0; }
-.chip[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); background: #3a2f4c; }
-.chip .n { font-family: var(--f-num); opacity: .75; margin-left: 4px; font-size: .84rem; }
-.spacer { flex: 1; }
+/* 左欄 */
+aside { display: grid; gap: 14px; }
+.eyebrow { font-family: var(--f-num); color: var(--sea); font-weight: 700; letter-spacing: .14em; font-size: .78rem; }
+aside h1 { margin: 2px 0 0; font-size: clamp(1.7rem, 4vw, 2.3rem); line-height: 1.2; font-weight: 900; }
+aside h1 span { color: var(--gold); }
+.intro { margin: 0; color: var(--muted); }
+.panel { background: var(--panel); border: 2px solid var(--line); border-radius: 16px; padding: 14px; }
+label.lab { display: block; font-weight: 700; color: var(--muted); font-size: .86rem; margin-bottom: 6px; }
+select { width: 100%; background: var(--panel-2); border: 2px solid var(--line); border-radius: 12px; padding: 9px 10px; font-weight: 700; }
+select option { background: var(--panel); }
+.btn { border: 2px solid var(--line); background: var(--panel-2); border-radius: 12px; padding: 8px 14px; font-weight: 900; transition: transform .12s; }
+.btn:not(:disabled):hover { transform: translateY(-2px); }
+.btn.gold { background: var(--gold); border-color: var(--gold); color: #2a1a00; box-shadow: 0 4px 0 #a87708; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; }
+.row .btn { flex: 1; }
+.panel h3 { margin: 0 0 8px; font-size: 1rem; }
+.panel h3 b { font-family: var(--f-num); font-size: 1.2rem; }
+details.mlist { margin-top: 8px; font-size: .9rem; color: var(--muted); }
+details.mlist summary { cursor: pointer; font-weight: 700; }
+details.mlist ol { margin: 6px 0 0; padding-left: 1.4em; max-height: 220px; overflow: auto; }
+.route p { margin: 4px 0; }
+.route p b { font-family: var(--f-num); margin-right: 6px; }
+.note { font-size: .82rem; color: var(--muted); }
+.note span { display: block; }
 
-/* 進度 */
-.stats { display: flex; gap: 10px; align-items: center; margin: 14px 2px 10px; flex-wrap: wrap; }
-.coin { display: inline-flex; align-items: center; gap: 6px; font-family: var(--f-num); font-weight: 700; color: var(--gold); font-size: 1.05rem; }
-.coin i { width: 20px; height: 20px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff3b0, #ffc93c 45%, #c98a12); box-shadow: 0 0 0 2px #8a5a06 inset; display: inline-block; }
-.prog { flex: 1; min-width: 160px; height: 12px; border-radius: 999px; background: var(--panel-2); border: 2px solid var(--line); overflow: hidden; }
-.prog > span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--good), var(--gold)); transition: width .4s; }
-.pos { font-family: var(--f-num); color: var(--muted); font-weight: 600; }
+/* 右欄 */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.stats > div { background: var(--panel); border: 2px solid var(--line); border-radius: 14px; padding: 8px 12px; }
+.stats span { display: block; font-size: .8rem; color: var(--muted); font-weight: 700; }
+.stats strong { font-family: var(--f-num); font-size: 1.7rem; line-height: 1.2; color: var(--ink); }
+.stats small { font-size: .9rem; color: var(--muted); }
+.stats .coin strong { color: var(--gold); display: flex; align-items: center; gap: 6px; }
+.stats .coin i { width: 20px; height: 20px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff3b0, #ffc93c 45%, #c98a12); box-shadow: 0 0 0 2px #8a5a06 inset; display: inline-block; }
+.progress { height: 12px; border-radius: 999px; background: var(--panel-2); border: 2px solid var(--line); overflow: hidden; margin: 12px 0; }
+.progress > div { height: 100%; width: 0; background: linear-gradient(90deg, var(--good), var(--gold)); transition: width .4s; }
+.stage-head { display: flex; justify-content: space-between; color: var(--muted); font-weight: 700; font-size: .88rem; margin-bottom: 8px; }
+.stage-head #position { font-family: var(--f-num); letter-spacing: .06em; }
 
-/* 翻卡 */
-.stage { perspective: 1400px; }
-.card { position: relative; width: 100%; min-height: 340px; border: 0; padding: 0; background: none; text-align: left; transform-style: preserve-3d; transition: transform .55s cubic-bezier(.3, 1.3, .5, 1); display: grid; }
-.card.flip { transform: rotateY(180deg); }
-.face { grid-area: 1 / 1; min-width: 0; border-radius: 22px; padding: 22px 24px 20px; backface-visibility: hidden; -webkit-backface-visibility: hidden; display: flex; flex-direction: column; gap: 10px; border: 3px solid var(--tc, var(--a2)); }
-.front { background: linear-gradient(160deg, var(--panel-2), var(--panel)); box-shadow: 0 10px 0 #0b0920, 0 0 0 6px rgba(0,0,0,.15); }
-.back { background: linear-gradient(160deg, #2b2450, #1a1738); transform: rotateY(180deg); box-shadow: 0 10px 0 #0b0920; }
-.face .top { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-.topic { background: var(--tc); color: #fff; border-radius: 999px; padding: 1px 11px; font-size: .82rem; font-weight: 900; }
-.tag { border: 2px solid var(--gold); color: var(--gold); border-radius: 999px; padding: 0 9px; font-size: .78rem; font-weight: 700; }
+.card { perspective: 1500px; cursor: pointer; touch-action: pan-y; user-select: none; }
+.card-inner { display: grid; transform-style: preserve-3d; transition: transform .55s cubic-bezier(.3, 1.3, .5, 1); }
+.card.flipped .card-inner { transform: rotateX(-180deg); }
+.face { grid-area: 1 / 1; min-width: 0; min-height: 330px; border-radius: 22px; padding: 20px 24px; backface-visibility: hidden; -webkit-backface-visibility: hidden; display: flex; flex-direction: column; gap: 10px; border: 3px solid var(--tc, var(--a2)); }
+.front { background: linear-gradient(160deg, var(--panel-2), var(--panel)); box-shadow: 0 10px 0 #0b0920; }
+.back { background: linear-gradient(160deg, #2b2450, #1a1738); transform: rotateX(180deg); box-shadow: 0 10px 0 #0b0920; }
+.card.fly-left { animation: fly-left .32s ease-in forwards; }
+.card.fly-right { animation: fly-right .32s ease-in forwards; }
+@keyframes fly-left { to { transform: translateX(-120%) rotate(-12deg); opacity: 0; } }
+@keyframes fly-right { to { transform: translateX(120%) rotate(12deg); opacity: 0; } }
+.card-top { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.ctag { font-family: var(--f-num); font-weight: 700; letter-spacing: .1em; font-size: .74rem; color: var(--muted); margin-right: 4px; }
+.topic { background: var(--tc); color: #fff; border-radius: 999px; padding: 1px 11px; font-size: .8rem; font-weight: 900; }
+.tag { border: 2px solid var(--gold); color: var(--gold); border-radius: 999px; padding: 0 9px; font-size: .76rem; font-weight: 700; }
 .tag.tb { border-color: #ff9cd0; color: #ffb8dc; }
 .tag.ex { border-color: var(--sea); color: #8fe6f2; }
-.face .no { margin-left: auto; font-family: var(--f-num); color: var(--muted); font-size: .9rem; }
-.front .q { flex: 1; display: grid; place-items: center; text-align: center; font-size: clamp(1.25rem, 3.6vw, 1.75rem); font-weight: 900; line-height: 1.45; padding: 6px 4px; }
-.front .hint { text-align: center; color: var(--muted); font-size: .86rem; }
-.back .qs { color: var(--muted); font-size: .92rem; font-weight: 700; }
-.back .a { flex: 1; font-size: clamp(1.02rem, 2.6vw, 1.18rem); line-height: 1.75; overflow-x: auto; }
+.card-top .no { margin-left: auto; font-family: var(--f-num); color: var(--muted); font-size: .9rem; }
+.front .chest { width: 70px; margin: 8px auto 0; }
+.front .chest svg { width: 100%; height: auto; }
+.front h2 { margin: 0; flex: 1; display: grid; place-items: center; text-align: center; font-size: clamp(1.25rem, 3.4vw, 1.7rem); font-weight: 900; line-height: 1.45; }
+.front .prompt { margin: 0; text-align: center; color: var(--muted); }
+.flip-hint, .back-hint { text-align: center; color: var(--muted); font-size: .86rem; margin: 0; }
+.back .qs { margin: 0; color: var(--muted); font-size: .92rem; font-weight: 700; }
+.back .a { flex: 1; font-size: clamp(1.02rem, 2.5vw, 1.16rem); line-height: 1.75; overflow-x: auto; }
 .a ul { margin: 0; padding-left: 1.2em; }
 .a li + li { margin-top: 3px; }
 .a .tip { margin-top: 10px; background: rgba(255, 201, 60, .12); border-left: 4px solid var(--gold); border-radius: 6px; padding: 6px 10px; font-size: .95em; }
@@ -92,113 +123,163 @@ b, strong { color: var(--gold); font-weight: 900; }
 .a th, .a td { border: 1px solid var(--line); padding: 3px 6px; text-align: center; }
 .a th { background: #1f5fd1; color: #fff; }
 
-.ctrl { display: flex; gap: 10px; justify-content: center; align-items: center; margin-top: 22px; flex-wrap: wrap; }
-.btn { border: 2px solid var(--line); background: var(--panel-2); border-radius: 14px; padding: 9px 18px; font-weight: 900; transition: transform .12s; }
-.btn:hover { transform: translateY(-2px); }
-.btn:active { transform: translateY(1px); }
-.btn.gold { background: var(--gold); border-color: var(--gold); color: #2a1a00; box-shadow: 0 5px 0 #a87708; }
-.btn.good { background: var(--good); border-color: var(--good); color: #062b1b; box-shadow: 0 5px 0 #1c8c5c; }
-.btn.bad { background: var(--bad); border-color: var(--bad); color: #fff; box-shadow: 0 5px 0 #a83240; }
-.judge { display: flex; gap: 10px; justify-content: center; margin-top: 12px; min-height: 52px; }
-.keys { text-align: center; color: var(--muted); font-size: .8rem; margin-top: 10px; }
-kbd { border: 1px solid var(--line); border-bottom-width: 3px; border-radius: 5px; padding: 0 5px; font-family: var(--f-num); background: var(--panel-2); }
-
-.done-box { text-align: center; padding: 30px 16px; }
-.done-box .chest { width: 150px; margin: 0 auto 8px; }
-.done-box .chest svg { width: 100%; height: auto; }
-.done-box .chest .lid { transform-box: fill-box; transform-origin: 0% 100%; animation: lid-open .8s .2s cubic-bezier(.3, 1.6, .5, 1) both; }
-.done-box .chest .glow { animation: glow 1.6s ease-in-out infinite; opacity: .5; }
-@keyframes lid-open { to { transform: rotate(-24deg) translateY(-6px); } }
-@keyframes glow { 50% { opacity: .9; } }
-.done-box h2 { margin: 0 0 6px; font-size: 1.6rem; }
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 22px; }
+.actions button { display: flex; align-items: center; gap: 12px; border-radius: 16px; padding: 10px 16px; font-weight: 900; font-size: 1.05rem; text-align: left; border: 2px solid; transition: transform .12s; }
+.actions button:not(:disabled):hover { transform: translateY(-2px); }
+.actions button > span { font-size: 1.5rem; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; flex: none; }
+.actions small { display: block; font-weight: 700; font-size: .78rem; opacity: .85; }
+#yes { background: var(--good); border-color: var(--good); color: #062b1b; box-shadow: 0 5px 0 #1c8c5c; }
+#yes > span { background: #062b1b; color: var(--good); }
+#no { background: var(--bad); border-color: var(--bad); color: #fff; box-shadow: 0 5px 0 #a83240; }
+#no > span { background: #fff; color: var(--bad); }
+.feedback { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 16px; min-height: 48px; font-weight: 700; }
+.feedback .cap { width: 44px; }
+.feedback .cap svg { width: 100%; height: auto; overflow: visible; }
+.feedback .cap.beat svg { animation: cap-jump .5s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes cap-jump { 40% { transform: translateY(-10px) scale(1.08); } }
+.save { text-align: center; color: var(--muted); font-size: .8rem; margin: 6px 0 0; }
+.keys { text-align: center; color: var(--muted); font-size: .8rem; margin-top: 4px; }
 
 /* 總覽清單 */
-.list { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; margin-top: 14px; }
+.modes { display: flex; gap: 8px; }
+.modes button { flex: 1; border: 2px solid var(--line); background: var(--panel-2); border-radius: 12px; padding: 7px; font-weight: 900; }
+.modes button[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); background: #3a2f4c; }
+.list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
 .li { background: var(--panel); border: 2px solid var(--line); border-top: 6px solid var(--tc); border-radius: 14px; padding: 12px 14px; }
-.li .top { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 6px; }
-.li h3 { margin: 0 0 6px; font-size: 1.04rem; line-height: 1.45; }
-.li .a { font-size: .95rem; color: #e4e0fb; }
+.li .card-top { margin-bottom: 6px; }
+.li h3 { margin: 0 0 6px; font-size: 1.02rem; line-height: 1.45; }
+.li .a { font-size: .94rem; color: #e4e0fb; }
 .li.known { opacity: .62; }
 .li .mk { margin-left: auto; font-size: .8rem; color: var(--good); font-weight: 900; }
 
-@media (max-width: 560px) {
-  .hero .cap { width: 68px; }
-  .card { min-height: 380px; }
-  .face { padding: 18px 16px 16px; }
+/* 對話框 */
+dialog { background: var(--panel); color: var(--ink); border: 3px solid var(--gold); border-radius: 20px; padding: 24px; max-width: min(440px, 92vw); text-align: center; }
+dialog::backdrop { background: rgba(8, 6, 24, .72); }
+dialog h2 { margin: 4px 0 8px; }
+dialog .btn { margin: 6px 4px 0; }
+dialog .chest { width: 140px; margin: 0 auto; }
+dialog .chest svg { width: 100%; height: auto; }
+dialog .chest .lid { transform-box: fill-box; transform-origin: 0% 100%; animation: lid-open .8s .2s cubic-bezier(.3, 1.6, .5, 1) both; }
+@keyframes lid-open { to { transform: rotate(-24deg) translateY(-6px); } }
+.certificate { margin: 12px auto; border: 2px dashed var(--gold); border-radius: 12px; padding: 8px; font-weight: 900; color: var(--gold); font-size: 1.2rem; }
+.certificate small { display: block; font-family: var(--f-num); color: var(--muted); font-size: .72rem; letter-spacing: .12em; }
+
+body.reduce *, body.reduce *::before, body.reduce *::after { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) { .sea .w { animation: none; } }
+@media (max-width: 900px) {
+  /* 手機：任務選單後面直接接卡片，錯題和模式放到卡片下面 */
+  .app { grid-template-columns: 1fr; gap: 14px; }
+  aside { display: contents; }
+  aside .route, aside .note, aside .intro { display: none; }
+  #p-head { order: 1; } #p-topic { order: 2; } #play { order: 3; } #p-mist { order: 4; } #p-mode { order: 5; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .sea .w, .hero .cap svg, .card { animation: none !important; transition: none !important; }
+@media (max-width: 560px) {
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .face { padding: 16px; min-height: 360px; }
+  .actions button { padding: 8px 10px; font-size: .98rem; gap: 8px; }
+  .brand small { display: none; }
 }
 @media print {
-  .sky, .sea, .panel, .stats, #deck, .hero .cap { display: none !important; }
+  .sky, .sea, .top-bar, aside, #deck, #sparks { display: none !important; }
+  .app { display: block; padding: 0; }
   body { background: #fff; color: #000; }
+  #listview .stats, #listview .progress { display: none; }
   .li { break-inside: avoid; background: #fff; border-color: #999; color: #000; }
   .li .a, b { color: #000; }
 }
 </style>
 </head>
 <body>
+<canvas id="sparks" aria-hidden="true"></canvas>
 <div class="sky" aria-hidden="true"></div>
 <div class="sea" aria-hidden="true"><svg class="w w1" viewBox="0 0 1200 96" preserveAspectRatio="none"><path d="M0 34 Q75 10 150 34 T300 34 T450 34 T600 34 T750 34 T900 34 T1050 34 T1200 34 V96 H0Z" fill="#1b7f9a"/></svg><svg class="w w2" viewBox="0 0 1200 66" preserveAspectRatio="none"><path d="M0 22 Q50 6 100 22 T200 22 T300 22 T400 22 T500 22 T600 22 T700 22 T800 22 T900 22 T1000 22 T1100 22 T1200 22 V66 H0Z" fill="#125a78"/><path d="M0 26 Q50 10 100 26 T200 26 T300 26 T400 26 T500 26 T600 26 T700 26 T800 26 T900 26 T1000 26 T1100 26 T1200 26" stroke="#7fd3e3" stroke-width="2" fill="none" opacity=".35"/></svg></div>
 
+<header class="top-bar">
+  <a class="brand" href="./cards.html"><span class="cap" id="cap" aria-hidden="true"></span><span>寶箱速記卡<small>CH4 · TREASURE RECALL</small></span></a>
+  <div class="toggles"><button id="sound" aria-pressed="true">音效 開</button><button id="motion" aria-pressed="false">減少動畫</button></div>
+</header>
+
 <main class="app">
-  <header class="hero" id="hero">
-    <div class="cap" id="cap" aria-hidden="true"></div>
-    <div>
-      <h1>寶箱速記卡 <span class="k">CH4</span><br>軟體與網路</h1>
-      <p>課本畫記重點＋歷年統測必背，翻一張、背一張，記住就拿金幣！</p>
+  <aside>
+    <div id="p-head">
+      <span class="eyebrow">CHAPTER 04 · TREASURE MISSION</span>
+      <h1>系統平台的軟體與網路，<br>背成<span>寶藏。</span></h1>
     </div>
-  </header>
+    <p class="intro">課本畫記重點＋歷年統測必背。<br>翻開一張卡，背對了就收進寶箱；還沒記住的，等一下再練一次。</p>
+    <div class="panel" id="p-topic">
+      <label class="lab" for="topic">選擇你的任務</label>
+      <select id="topic"><option value="all">全部重點（48 張）</option></select>
+      <div class="row" style="margin-top:10px"><button id="restart" class="btn">重新挑戰</button></div>
+    </div>
+    <div class="panel" id="p-mist">
+      <h3>錯題紀錄 <b id="mistakeCount">0</b> 張</h3>
+      <div class="row"><button id="mistakeBtn" class="btn gold">挑戰錯題</button><button id="clearMistakes" class="btn">清除紀錄</button></div>
+      <details class="mlist" id="mistakeList" hidden><summary>查看錯過的題目</summary><ol></ol></details>
+    </div>
+    <div class="panel" id="p-mode">
+      <div class="modes" role="group" aria-label="模式"><button id="m-deck" aria-pressed="true">翻卡練習</button><button id="m-list" aria-pressed="false">總覽清單</button></div>
+    </div>
+    <div class="panel route">
+      <h3>記憶路線</h3>
+      <p><b>01</b> 看題目，先開口背誦</p>
+      <p><b>02</b> 翻卡，核對完整答案</p>
+      <p><b>03</b> 左邊答對，右邊再練</p>
+    </div>
+    <div class="note">自主複習模式<span>依課本畫記重點與歷年統測製作。進度儲存在此瀏覽器，非正式測驗成績。</span></div>
+  </aside>
 
-  <div class="panel">
-    <div class="bar" id="topics" role="group" aria-label="主題"></div>
-    <div class="bar">
-      <span class="lab">模式</span>
-      <button class="chip" id="m-deck" aria-pressed="true">翻卡練習</button>
-      <button class="chip" id="m-list" aria-pressed="false">總覽清單</button>
-      <span class="spacer"></span>
-      <button class="chip" id="only-new" aria-pressed="false">只練還不熟的</button>
-      <button class="chip" id="shuffle">🔀 洗牌</button>
-      <button class="chip" id="reset">清除紀錄</button>
+  <section id="play">
+    <div class="stats">
+      <div><span>已掌握</span><strong><i id="score" style="font-style:normal">0</i><small id="total"> / 48</small></strong></div>
+      <div><span>連續答對</span><strong id="streak">0</strong></div>
+      <div><span>待複習</span><strong id="retry">0</strong></div>
+      <div class="coin"><span>寶箱金幣</span><strong><i></i><em id="coins" style="font-style:normal">0</em></strong></div>
     </div>
-  </div>
+    <div class="progress"><div id="bar"></div></div>
 
-  <div class="stats">
-    <span class="coin" title="記住的卡片"><i></i><span id="coins">0</span></span>
-    <div class="prog" aria-hidden="true"><span id="prog"></span></div>
-    <span class="pos" id="known-txt"></span>
-  </div>
+    <div id="deck">
+      <div class="stage-head"><span id="category">載入任務</span><span id="position">READY</span></div>
+      <div id="card" class="card" role="button" tabindex="0" aria-label="翻開答案">
+        <div class="card-inner">
+          <div class="face front" id="front">
+            <div class="card-top"><span class="ctag">RECALL</span><span id="f-tags"></span><span class="no" id="f-no"></span></div>
+            <div class="chest" id="f-chest" aria-hidden="true"></div>
+            <h2 id="title"></h2>
+            <p class="prompt" id="prompt">先不看答案，說出這題的重點。</p>
+            <p class="flip-hint">點擊或按向下鍵翻卡 <kbd>↓</kbd></p>
+          </div>
+          <div class="face back" id="back">
+            <div class="card-top"><span class="ctag">CHECK</span><span id="b-tags"></span><span class="no">核對答案</span></div>
+            <p class="qs" id="qs"></p>
+            <div class="a" id="answer"></div>
+            <p class="back-hint">背對了嗎？誠實選擇，記憶才會更牢。</p>
+          </div>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="yes" disabled><span>✓</span><div>我答對了<small>往左滑 · 左方向鍵</small></div></button>
+        <button id="no" disabled><span>↻</span><div>再練一次<small>往右滑 · 右方向鍵</small></div></button>
+      </div>
+      <div class="feedback" aria-live="polite"><span class="cap" id="fb-cap" aria-hidden="true"></span><span id="message">準備好了嗎？先背，再翻！</span></div>
+      <p class="keys">快速鍵：<kbd>↓</kbd> 或 <kbd>Enter</kbd> 翻卡　<kbd>←</kbd> 我答對了　<kbd>→</kbd> 再練一次</p>
+      <p class="save">自動儲存進度 · 每張答錯的卡，會在稍後重新出現</p>
+    </div>
 
-  <section id="deck">
-    <div class="stage">
-      <button class="card" id="card" aria-live="polite">
-        <div class="face front" id="front"></div>
-        <div class="face back" id="back"></div>
-      </button>
-    </div>
-    <div class="judge" id="judge" hidden>
-      <button class="btn bad" id="no">😵 還不熟</button>
-      <button class="btn good" id="yes">✓ 記住了</button>
-    </div>
-    <div class="ctrl">
-      <button class="btn" id="prev">◀ 上一張</button>
-      <span class="pos" id="pos"></span>
-      <button class="btn gold" id="flip">翻面</button>
-      <button class="btn" id="next">下一張 ▶</button>
-    </div>
-    <div class="keys">鍵盤：<kbd>空白</kbd> 翻面　<kbd>←</kbd><kbd>→</kbd> 換卡　<kbd>1</kbd> 還不熟　<kbd>2</kbd> 記住了</div>
-    <div class="panel done-box" id="done" hidden>
-      <div class="chest" id="chest" aria-hidden="true"></div>
-      <h2>這一疊全部記住了！</h2>
-      <p id="done-txt"></p>
-      <div class="ctrl"><button class="btn gold" id="again">再練一次</button><a class="btn" href="game.html" style="text-decoration:none">去玩寶箱大冒險 ▶</a></div>
-    </div>
-  </section>
-
-  <section id="listview" hidden>
-    <div class="list" id="list"></div>
+    <div id="listview" hidden><div class="list" id="list"></div></div>
   </section>
 </main>
+
+<dialog id="finish">
+  <div class="chest" id="d-chest" aria-hidden="true"></div>
+  <p class="eyebrow">MISSION COMPLETE</p>
+  <h2>寶箱全部打開了！</h2>
+  <p id="result"></p>
+  <div class="certificate">軟體與網路記憶達人<small>TREASURE RECALL / CHAPTER 04</small></div>
+  <button id="again" class="btn gold">再挑戰一次</button><button id="closeFinish" class="btn">查看完成進度</button>
+  <p style="margin:12px 0 0"><a href="game.html" style="color:var(--sea)">去玩寶箱大冒險 ▶</a></p>
+</dialog>
+<dialog id="confirm"><h2>重新開始這個任務？</h2><p>這個任務的已掌握與錯題進度將會重設。</p><button id="confirmReset" class="btn gold">重新開始</button><button id="cancelReset" class="btn">保留進度</button></dialog>
+<dialog id="confirmClear"><h2>清除錯題紀錄？</h2><p>所有錯過的題目紀錄都會刪除，無法復原。各任務的作答進度不受影響。</p><button id="confirmClearBtn" class="btn gold">清除紀錄</button><button id="cancelClear" class="btn">先保留</button></dialog>
 
 <script src="chars.js?v=1"></script>
 <script>
@@ -211,7 +292,6 @@ kbd { border: 1px solid var(--line); border-bottom-width: 3px; border-radius: 5p
     { id: 'nw', name: '網路', c: 'var(--a2)' },
     { id: 'cl', name: '雲端服務', c: '#1f5fd1' }
   ];
-  // tag: 'tb' = 課本畫記；其他字串 = 考題出處（統測年度或「基本考題」）
   var CARDS = [
     // ---- 軟體分類 ----
     { t: 'sw', g: ['tb'], q: '軟體依「用途」分成哪兩大類？', a: '<ul><li><b>系統軟體</b>：控制、維護電腦運作</li><li><b>應用軟體</b>：處理或解決特定問題</li></ul>' },
@@ -272,137 +352,245 @@ kbd { border: 1px solid var(--line); border-bottom-width: 3px; border-radius: 5p
     { t: 'cl', g: ['115 統測'], q: '雲端服務的生活應用：Google Meet、Google 日曆、Dropbox？', a: '<ul><li><b>Google Meet</b> 線上視訊會議 → 不用往返交通</li><li>一個 Google 帳號就能建立<b>多個 Google 日曆</b></li><li>Dropbox 是雲端硬碟，不是行事曆</li></ul>' }
   ];
 
-  var KEY = 'ch4-cards-known';
-  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(known)); } catch (e) {} }
-  var known = load();
-  CARDS.forEach(function (c, i) { c.id = c.t + i; c.n = i + 1; });
+  CARDS.forEach(function (c, i) { c.id = 'k' + (i + 1); c.n = i + 1; });
+  var byId = {}; CARDS.forEach(function (c) { byId[c.id] = c; });
   var TOP = {}; TOPICS.forEach(function (t) { TOP[t.id] = t; });
-
   var $ = function (id) { return document.getElementById(id); };
-  var state = { topic: 'all', onlyNew: false, order: CARDS.slice(), idx: 0, flipped: false, mode: 'deck' };
+
+  // 和第三章記憶卡相同：答對收起來，答錯插回 3 張之後再出現
+  function Session(ids, saved) {
+    this.ids = ids.slice(); this.queue = ids.slice(); this.mastered = []; this.wrong = []; this.streak = 0; this.best = 0; this.attempts = 0;
+    if (saved && Array.isArray(saved.queue) && Array.isArray(saved.mastered) && Array.isArray(saved.wrong)) {
+      var all = saved.queue.concat(saved.mastered);
+      var ok = all.length === ids.length && new Set(all).size === ids.length && all.every(function (x) { return ids.indexOf(x) >= 0; }) && saved.wrong.every(function (x) { return saved.queue.indexOf(x) >= 0; });
+      if (ok) { this.queue = saved.queue; this.mastered = saved.mastered; this.wrong = saved.wrong; this.streak = saved.streak || 0; this.best = saved.best || 0; this.attempts = saved.attempts || 0; }
+    }
+  }
+  Session.prototype.answer = function (correct) {
+    if (!this.queue.length) return;
+    var id = this.queue.shift(); this.attempts++;
+    if (correct) { this.mastered.push(id); this.wrong = this.wrong.filter(function (x) { return x !== id; }); this.streak++; this.best = Math.max(this.best, this.streak); }
+    else { this.streak = 0; if (this.wrong.indexOf(id) < 0) this.wrong.push(id); this.queue.splice(Math.min(3, this.queue.length), 0, id); }
+    return id;
+  };
+  Session.prototype.toJSON = function () { return { queue: this.queue, mastered: this.mastered, wrong: this.wrong, streak: this.streak, best: this.best, attempts: this.attempts }; };
+
+  var storage = {
+    get: function (k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { $('message').textContent = '瀏覽器無法儲存；本次仍可繼續練習。'; } }
+  };
+  var session, flipped = false, busy = false, mode = 'deck', audio, startX = 0;
+  var sound = true, reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 任務選單
+  TOPICS.forEach(function (t) {
+    var o = document.createElement('option'); o.value = t.id;
+    o.textContent = t.name + '（' + CARDS.filter(function (c) { return c.t === t.id; }).length + ' 張）';
+    $('topic').appendChild(o);
+  });
+  var MK = 'ch4-cards-mistakes';
+  var mistakes = (storage.get(MK) || []).filter(function (id) { return byId[id]; });
+  var mo = document.createElement('option'); mo.value = 'mistakes'; $('topic').options[0].after(mo);
+  function refreshMistakes() {
+    var n = mistakes.length;
+    mo.textContent = '★ 錯題再挑戰（' + n + ' 張）'; mo.disabled = !n;
+    $('mistakeCount').textContent = n;
+    $('mistakeBtn').disabled = $('clearMistakes').disabled = !n;
+    $('mistakeList').hidden = !n;
+    var ol = $('mistakeList').querySelector('ol'); ol.innerHTML = '';
+    mistakes.forEach(function (id) { var li = document.createElement('li'); li.innerHTML = byId[id].q.replace(/<br>/g, ' '); ol.appendChild(li); });
+  }
+  function addMistake(id) { if (id && mistakes.indexOf(id) < 0) { mistakes.push(id); storage.set(MK, mistakes); refreshMistakes(); } }
+  refreshMistakes();
+
+  var prefs = storage.get('ch4-cards-prefs') || {};
+  if (typeof prefs.sound === 'boolean') sound = prefs.sound;
+  if (typeof prefs.reduced === 'boolean') reduced = prefs.reduced;
+  if ([].some.call($('topic').options, function (o) { return o.value === prefs.topic && !o.disabled; })) $('topic').value = prefs.topic;
+  function settings() {
+    document.body.classList.toggle('reduce', reduced);
+    $('sound').textContent = '音效 ' + (sound ? '開' : '關'); $('sound').setAttribute('aria-pressed', String(sound));
+    $('motion').setAttribute('aria-pressed', String(reduced));
+    storage.set('ch4-cards-prefs', { sound: sound, reduced: reduced, topic: $('topic').value });
+  }
+  settings();
+
+  function key() { return 'ch4-cards-v1-' + $('topic').value; }
+  function save() { storage.set(key(), session); }
+  function topicIds() {
+    var v = $('topic').value;
+    if (v === 'mistakes') return mistakes.slice();
+    return CARDS.filter(function (c) { return v === 'all' || c.t === v; }).map(function (c) { return c.id; });
+  }
+  function load(reset) {
+    if ($('topic').value === 'mistakes' && !mistakes.length) $('topic').value = 'all';
+    session = new Session(topicIds(), reset ? null : storage.get(key()));
+    busy = false; settings(); save(); render();
+    $('message').textContent = session.queue.length ? '先說出答案，再翻卡確認。' : '這個任務的卡片都掌握了，寶箱到手！';
+  }
 
   function tagsHTML(c) {
-    var h = '<span class="topic">' + TOP[c.t].name + '</span>';
-    c.g.forEach(function (g) { h += g === 'tb' ? '<span class="tag tb">課本畫記</span>' : '<span class="tag' + (g === '基本考題' ? ' ex' : '') + '">' + g + '</span>'; });
+    var h = '<span class="topic">' + TOP[c.t].name + '</span> ';
+    c.g.forEach(function (g) { h += g === 'tb' ? '<span class="tag tb">課本畫記</span> ' : '<span class="tag' + (g === '基本考題' ? ' ex' : '') + '">' + g + '</span> '; });
     return h;
   }
-  function deck() {
-    return state.order.filter(function (c) { return (state.topic === 'all' || c.t === state.topic) && (!state.onlyNew || !known[c.id]); });
-  }
-
-  function renderTopics() {
-    var box = $('topics'); box.innerHTML = '<span class="lab">主題</span>';
-    [{ id: 'all', name: '全部' }].concat(TOPICS).forEach(function (t) {
-      var n = t.id === 'all' ? CARDS.length : CARDS.filter(function (c) { return c.t === t.id; }).length;
-      var b = document.createElement('button');
-      b.className = 'chip'; b.setAttribute('aria-pressed', String(state.topic === t.id));
-      b.innerHTML = t.name + '<span class="n">' + n + '</span>';
-      b.onclick = function () { state.topic = t.id; state.idx = 0; renderTopics(); render(); };
-      box.appendChild(b);
+  function coins() {
+    var all = {};
+    Object.keys(localStorage).forEach(function (k) {
+      if (k.indexOf('ch4-cards-v1-') !== 0) return;
+      var s = storage.get(k); if (s && Array.isArray(s.mastered)) s.mastered.forEach(function (id) { all[id] = 1; });
     });
+    return Object.keys(all).length * 10;
   }
-
   function renderStats() {
-    var all = CARDS.filter(function (c) { return state.topic === 'all' || c.t === state.topic; });
-    var k = all.filter(function (c) { return known[c.id]; }).length;
-    $('coins').textContent = Object.keys(known).length * 10;
-    $('prog').style.width = (all.length ? k / all.length * 100 : 0) + '%';
-    $('known-txt').textContent = '記住 ' + k + ' / ' + all.length + ' 張';
+    $('score').textContent = session.mastered.length;
+    $('total').textContent = ' / ' + session.ids.length;
+    $('streak').textContent = session.streak;
+    $('retry').textContent = session.wrong.length;
+    $('coins').textContent = coins();
+    $('bar').style.width = (session.ids.length ? session.mastered.length / session.ids.length * 100 : 0) + '%';
   }
-
   function render() {
+    flipped = false;
+    $('card').classList.remove('flipped', 'fly-left', 'fly-right');
+    $('yes').disabled = $('no').disabled = true;
     renderStats();
-    if (state.mode === 'list') { renderList(); return; }
-    var d = deck();
-    var card = $('card');
-    if (!d.length) {
-      card.hidden = true; $('judge').hidden = true; document.querySelector('#deck .ctrl').hidden = true; document.querySelector('#deck .keys').hidden = true;
-      $('done').hidden = false;
-      $('done-txt').textContent = state.onlyNew ? '「還不熟」的卡都背起來了，金幣到手！' : '這個主題沒有卡片。';
+    if (mode === 'list') renderList();
+    var c = byId[session.queue[0]];
+    $('front').inert = false; $('back').inert = true;
+    if (!c) {
+      $('category').textContent = 'MISSION COMPLETE'; $('position').textContent = '100%';
+      $('f-tags').innerHTML = ''; $('f-no').textContent = '';
+      $('title').textContent = '寶箱全部打開了！'; $('prompt').textContent = '你已經完成這個任務的所有卡片。按「重新挑戰」可以再練一次。';
+      $('card').setAttribute('aria-label', '任務已完成');
       return;
     }
-    card.hidden = false; $('done').hidden = true; document.querySelector('#deck .ctrl').hidden = false; document.querySelector('#deck .keys').hidden = false;
-    if (state.idx >= d.length) state.idx = 0;
-    if (state.idx < 0) state.idx = d.length - 1;
-    var c = d[state.idx];
-    card.style.setProperty('--tc', TOP[c.t].c);
-    $('front').style.setProperty('--tc', TOP[c.t].c); $('back').style.setProperty('--tc', TOP[c.t].c);
-    var mark = known[c.id] ? '<span class="tag" style="border-color:var(--good);color:var(--good)">✓ 記住了</span>' : '';
-    $('front').innerHTML = '<div class="top">' + tagsHTML(c) + mark + '<span class="no">#' + c.n + '</span></div><div class="q">' + c.q + '</div><div class="hint">點卡片或按空白鍵翻面</div>';
-    $('back').innerHTML = '<div class="top">' + tagsHTML(c) + '<span class="no">#' + c.n + '</span></div><div class="qs">' + c.q.replace(/<br>/g, ' ') + '</div><div class="a">' + c.a + '</div>';
-    setFlip(false);
-    $('pos').textContent = (state.idx + 1) + ' / ' + d.length;
+    var tc = TOP[c.t].c;
+    $('front').style.setProperty('--tc', tc); $('back').style.setProperty('--tc', tc);
+    $('category').textContent = TOP[c.t].name + ' · 第 ' + (session.mastered.length + 1) + ' 張';
+    $('position').textContent = session.wrong.indexOf(c.id) >= 0 ? 'RETRY · 再挑戰' : 'RECALL · 記憶挑戰';
+    $('f-tags').innerHTML = tagsHTML(c); $('b-tags').innerHTML = tagsHTML(c);
+    $('f-no').textContent = '#' + c.n;
+    $('title').innerHTML = c.q; $('prompt').textContent = '先不看答案，說出這題的重點。';
+    $('qs').innerHTML = c.q.replace(/<br>/g, ' ');
+    $('answer').innerHTML = c.a;
+    $('card').setAttribute('aria-label', $('qs').textContent + '，點擊翻開答案');
   }
-  function setFlip(f) {
-    state.flipped = f;
-    $('card').classList.toggle('flip', f);
-    $('card').setAttribute('aria-label', f ? '卡片背面（答案）' : '卡片正面（題目）');
-    $('judge').hidden = !f;
-    $('flip').textContent = f ? '翻回正面' : '翻面';
+  function flip() {
+    if (busy || mode !== 'deck' || !session.queue.length) return;
+    flipped = !flipped;
+    $('card').classList.toggle('flipped', flipped);
+    $('yes').disabled = $('no').disabled = !flipped;
+    $('front').inert = flipped; $('back').inert = !flipped;
+    $('card').setAttribute('aria-label', flipped ? '答案已揭曉，選擇答對或再練一次' : '點擊翻開答案');
   }
-  function go(step) { state.idx += step; render(); }
-  function judge(ok) {
-    var d = deck(), c = d[state.idx]; if (!c) return;
+  function drum(count) {
+    if (!sound) return;
+    try {
+      audio = audio || new (window.AudioContext || window.webkitAudioContext)(); audio.resume();
+      for (var i = 0; i < (count || 1); i++) {
+        var t = audio.currentTime + i * .13, o = audio.createOscillator(), g = audio.createGain();
+        o.type = 'triangle';
+        o.frequency.setValueAtTime(i % 2 ? 1320 : 990, t); o.frequency.exponentialRampToValueAtTime(i % 2 ? 1760 : 1320, t + .08);
+        g.gain.setValueAtTime(.18, t); g.gain.exponentialRampToValueAtTime(.001, t + .22);
+        o.connect(g); g.connect(audio.destination); o.start(t); o.stop(t + .23);
+      }
+    } catch (e) {}
+  }
+  function hop() { var d = $('fb-cap'); d.classList.remove('beat'); void d.offsetWidth; d.classList.add('beat'); }
+  function answer(ok) {
+    if (!flipped || busy || !session.queue.length) return;
+    busy = true; $('yes').disabled = $('no').disabled = true;
+    var aid = session.answer(ok); save();
+    if (!ok) addMistake(aid);
     if (ok) {
-      if (!known[c.id]) { known[c.id] = 1; cheer(); }
-    } else delete known[c.id];
-    save();
-    if (state.onlyNew && ok) render(); // 這張從「還不熟」的疊裡拿掉，同一個位置就是下一張
-    else go(1);
+      drum(session.streak % 10 === 0 ? 8 : session.streak % 5 === 0 ? 5 : session.streak % 3 === 0 ? 3 : 1); hop();
+      $('message').textContent = session.streak >= 3 ? '連續 ' + session.streak + ' 張！金幣叮叮噹噹進寶箱。' : '記住了！又收進一枚金幣。';
+      if (session.streak % 10 === 0) fireworks(60);
+    } else {
+      var gap = session.queue.indexOf(aid);
+      $('message').textContent = gap > 0 ? '沒關係，再隔 ' + gap + ' 張就會重新出現。' : '沒關係，馬上再挑戰一次。';
+    }
+    $('card').classList.add(ok ? 'fly-left' : 'fly-right');
+    setTimeout(function () { busy = false; render(); if (!session.queue.length) finish(); }, reduced ? 0 : 310);
   }
-  function cheer() {
-    var h = $('hero'); h.classList.remove('happy'); void h.offsetWidth; h.classList.add('happy');
+  function finish() {
+    $('result').textContent = '掌握 ' + session.ids.length + ' 張卡片 · 最高連勝 ' + session.best + ' 張 · 共練習 ' + session.attempts + ' 次';
+    $('finish').showModal(); drum(10); fireworks(220);
+  }
+  var raf;
+  function fireworks(n) {
+    if (reduced) return;
+    cancelAnimationFrame(raf);
+    var cv = $('sparks'), ctx = cv.getContext('2d'); cv.width = innerWidth; cv.height = innerHeight;
+    var colors = ['#ffc93c', '#3ddc97', '#ff6b5e', '#7fd3e3', '#fff3b0'];
+    var parts = [];
+    for (var i = 0; i < n; i++) { var a = Math.random() * Math.PI * 2, s = Math.random() * 8 + 2; parts.push({ x: innerWidth * (.2 + Math.random() * .6), y: innerHeight * .35, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 3, life: 70 + Math.random() * 50, color: colors[Math.floor(Math.random() * colors.length)] }); }
+    (function frame() {
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      parts = parts.filter(function (p) { return p.life-- > 0; });
+      parts.forEach(function (p) { p.x += p.vx; p.y += p.vy; p.vy += .09; ctx.globalAlpha = Math.min(1, p.life / 35); ctx.fillStyle = p.color; ctx.fillRect(p.x, p.y, 4, 4); });
+      if (parts.length) raf = requestAnimationFrame(frame); else ctx.clearRect(0, 0, cv.width, cv.height);
+    })();
   }
 
   function renderList() {
     var box = $('list'); box.innerHTML = '';
-    CARDS.filter(function (c) { return state.topic === 'all' || c.t === state.topic; }).forEach(function (c) {
-      var d = document.createElement('article');
-      d.className = 'li' + (known[c.id] ? ' known' : '');
+    var mastered = {}; session.mastered.forEach(function (id) { mastered[id] = 1; });
+    session.ids.forEach(function (id) {
+      var c = byId[id], d = document.createElement('article');
+      d.className = 'li' + (mastered[id] ? ' known' : '');
       d.style.setProperty('--tc', TOP[c.t].c);
-      d.innerHTML = '<div class="top">' + tagsHTML(c) + (known[c.id] ? '<span class="mk">✓ 記住了</span>' : '') + '</div><h3>' + c.n + '. ' + c.q + '</h3><div class="a">' + c.a + '</div>';
+      d.innerHTML = '<div class="card-top">' + tagsHTML(c) + (mastered[id] ? '<span class="mk">✓ 已掌握</span>' : '') + '</div><h3>' + c.n + '. ' + c.q + '</h3><div class="a">' + c.a + '</div>';
       box.appendChild(d);
     });
   }
-
   function setMode(m) {
-    state.mode = m;
+    mode = m;
     $('m-deck').setAttribute('aria-pressed', String(m === 'deck'));
     $('m-list').setAttribute('aria-pressed', String(m === 'list'));
     $('deck').hidden = m !== 'deck'; $('listview').hidden = m !== 'list';
-    $('only-new').hidden = $('shuffle').hidden = m !== 'deck';
     render();
   }
 
-  $('card').onclick = function () { setFlip(!state.flipped); };
-  $('flip').onclick = function () { setFlip(!state.flipped); };
-  $('prev').onclick = function () { go(-1); };
-  $('next').onclick = function () { go(1); };
-  $('yes').onclick = function () { judge(true); };
-  $('no').onclick = function () { judge(false); };
+  $('card').onclick = function () { flip(); };
+  $('yes').onclick = function () { answer(true); };
+  $('no').onclick = function () { answer(false); };
+  $('sound').onclick = function () { sound = !sound; settings(); if (sound) drum(1); };
+  $('motion').onclick = function () { reduced = !reduced; settings(); if (reduced) { cancelAnimationFrame(raf); $('sparks').getContext('2d').clearRect(0, 0, $('sparks').width, $('sparks').height); } };
+  $('topic').onchange = function () { if (!busy) load(); };
+  $('restart').onclick = function () { if (!busy) $('confirm').showModal(); };
+  $('cancelReset').onclick = function () { $('confirm').close(); };
+  $('confirmReset').onclick = function () { $('confirm').close(); load(true); };
+  $('again').onclick = function () { $('finish').close(); load(true); };
+  $('closeFinish').onclick = function () { $('finish').close(); };
+  $('mistakeBtn').onclick = function () { if (busy || !mistakes.length) return; $('topic').value = 'mistakes'; setMode('deck'); load(true); $('message').textContent = '錯題再挑戰開始！這次一定記得住。'; };
+  $('clearMistakes').onclick = function () { $('confirmClear').showModal(); };
+  $('cancelClear').onclick = function () { $('confirmClear').close(); };
+  $('confirmClearBtn').onclick = function () {
+    $('confirmClear').close(); mistakes = []; storage.set(MK, mistakes); refreshMistakes();
+    if ($('topic').value === 'mistakes') { $('topic').value = 'all'; load(); } else settings();
+  };
   $('m-deck').onclick = function () { setMode('deck'); };
   $('m-list').onclick = function () { setMode('list'); };
-  $('only-new').onclick = function () { state.onlyNew = !state.onlyNew; this.setAttribute('aria-pressed', String(state.onlyNew)); state.idx = 0; render(); };
-  $('shuffle').onclick = function () {
-    var a = state.order.slice();
-    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
-    state.order = a; state.idx = 0; render();
-  };
-  $('reset').onclick = function () { if (confirm('清除「記住了」的紀錄，全部重新開始？')) { known = {}; save(); state.idx = 0; render(); } };
-  $('again').onclick = function () { state.onlyNew = false; $('only-new').setAttribute('aria-pressed', 'false'); state.idx = 0; render(); };
+
   document.addEventListener('keydown', function (e) {
-    if (state.mode !== 'deck' || e.altKey || e.ctrlKey || e.metaKey) return;
-    if (e.key === ' ' || e.key === 'Enter') { if (document.activeElement && document.activeElement.tagName === 'BUTTON' && document.activeElement.id !== 'card') return; e.preventDefault(); setFlip(!state.flipped); }
-    else if (e.key === 'ArrowRight') go(1);
-    else if (e.key === 'ArrowLeft') go(-1);
-    else if (e.key === '1' && state.flipped) judge(false);
-    else if (e.key === '2' && state.flipped) judge(true);
+    if (document.querySelector('dialog[open]') || (e.target.closest && e.target.closest('select,summary'))) return;
+    if (mode !== 'deck') return;
+    if (e.code === 'ArrowDown') { e.preventDefault(); flip(); }
+    if (e.code === 'Enter') { if (e.target.closest && e.target.closest('button')) return; e.preventDefault(); flip(); }
+    if (e.code === 'ArrowLeft') { e.preventDefault(); answer(true); }
+    if (e.code === 'ArrowRight') { e.preventDefault(); answer(false); }
   });
+  $('card').addEventListener('keydown', function (e) { if (e.code === 'Space') { e.preventDefault(); flip(); } });
+  $('card').addEventListener('pointerdown', function (e) { startX = e.clientX; });
+  $('card').addEventListener('pointerup', function (e) { var dx = e.clientX - startX; if (Math.abs(dx) > 70 && flipped) answer(dx < 0); });
+  // 滑動時不要同時觸發翻卡
+  $('card').addEventListener('click', function (e) { if (Math.abs(e.clientX - startX) > 70) e.stopImmediatePropagation(); }, true);
 
   var C = window.ISLAND_CHARS;
-  if (C) { $('cap').innerHTML = C.CAPTAIN; $('chest').innerHTML = C.CHEST; }
-  renderTopics(); setMode('deck');
+  if (C) { $('cap').innerHTML = C.CAPTAIN; $('fb-cap').innerHTML = C.CAPTAIN; $('f-chest').innerHTML = C.CHEST; $('d-chest').innerHTML = C.CHEST; }
+  load();
 })();
 </script>
 </body>
