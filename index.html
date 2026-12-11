@@ -485,7 +485,7 @@ body.viewing .logo:hover{opacity:.7}
   }
   const shown=p=>!isLocked(p)||unlocked(p.cat);
   // the dashboard on our own server gets the login handed over, so it doesn't ask again
-  const withTok=u=>(u.startsWith(STATS)&&!/^\/typing\//.test(u.slice(STATS.length))&&lockToken())?u.split('#')[0]+'#t='+lockToken():u;
+  const withTok=u=>(u.startsWith(STATS)&&lockToken())?u.split('#')[0]+'#t='+lockToken():u;
   let lockEl=null;
   function askPassword(cat){
     if(!lockEl){
