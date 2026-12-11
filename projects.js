@@ -32,6 +32,7 @@ window.PROJECTS = [
   { cat: "cert", title: "GoGo421 搞怪版", desc: "丙級學科刷題機，一直刷到全部答對。", url: "gogo421/index.html", date: "2026-03-01", tag: "刷題" },
 
   // ---- 數概 ----
+  { cat: "dt", title: "旗立速登", desc: "旗立線上測驗與練習，帳號已經幫你填好老師的帳號，按確定就能進入。", url: "fisp.html", frame: false, date: "2026-12-11", tag: "線上測驗" },
   { cat: "dt", title: "數概第三章複習站", desc: "第三章重點整理與每日複習挑戰。", url: "bcc_ch3_adv.html", date: "2026-03-01", tag: "複習" },
   { cat: "dt", title: "數概第三章進階複習系統", desc: "第三章進階題目，一題一題練到熟。", url: "https://iamfefe.github.io/bcc-ch3-review/", date: "2026-11-27", tag: "複習系統" },
   { cat: "dt", title: "數概第三章必背重點", desc: "Canva 重點整理，考前快速看一遍。", url: "https://canva.link/gropzbjvyvybc24", frame: false, date: "2026-11-27", tag: "重點" },
@@ -50,6 +51,7 @@ window.PROJECTS = [
   { cat: "dt", title: "時脈頻率", desc: "影片：時脈與頻率的觀念說明。", url: "https://youtu.be/hz6nymgWgBU", date: "2026-11-27", tag: "影片" },
 
   // ---- 數應 ----
+  { cat: "da", title: "旗立速登", desc: "旗立線上測驗與練習，帳號已經幫你填好老師的帳號，按確定就能進入。", url: "fisp.html", frame: false, date: "2026-12-11", tag: "線上測驗" },
   { cat: "da", title: "數應作業上傳區（資二一・國二二）", desc: "資二一、國二二的作業交到這個雲端資料夾，進去後點自己班級的資料夾再上傳。", url: "https://drive.google.com/drive/folders/1QQ7yeKVGdbhuNHWDWxdv_MANwkpFg9Jh", frame: false, login: "da", date: "2026-12-09", tag: "上傳" },
   { cat: "da", title: "學習反思與建議箱", desc: "資二一、國二二用學號登入（第一次密碼就是學號）：上課前寫心情和期待、下課前寫 3-2-1，還可以給建議、幫複習系統出題。", url: "https://iamfefe.kulimi.tw/reflect/", frame: false, date: "2026-12-09", tag: "反思回饋" },
   { cat: "da", title: "第八章校園尋寶", desc: "PowerPoint 互動闖關簡報：下載學生練習版，跟著製作指南一步步做出轉場、動畫、超連結與影音。", url: "ch8-treasure/index.html", date: "2026-12-07", tag: "簡報實作" },
