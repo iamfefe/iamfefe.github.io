@@ -68,7 +68,7 @@ window.PROJECTS = [
   { cat: "web", title: "角色設計講者提醒", desc: "角色設計課堂重點：叫 AI 只改一處、用形狀決定角色個性。", url: "role.html", date: "2026-03-01", tag: "講義" },
 
   // ---- 打字 ----
-  { cat: "type", title: "打字練習 Fefe 版", desc: "線上中英文打字練習，直接開始練。", url: "typing/#practice", date: "2026-11-27", tag: "線上練習" },
+  { cat: "type", title: "打字練習 Fefe 版", desc: "線上中英文打字練習，直接開始練；練完可以自己決定要不要把成績送給老師。教室考試要用學號登入。", url: "https://iamfefe.kulimi.tw/typing/#practice", frame: false, date: "2026-11-27", tag: "線上練習" },
 
   // ---- 升學 ----
   { cat: "path", title: "115-1第二次課程諮詢", desc: "高一選課說明會簡報：12/14–12/16 線上選課、彈性學習 13 門課介紹、學習歷程上傳時間與設計群升學管道。", url: "site/115-1-course-consult-2.pdf", date: "2026-12-08", tag: "課程諮詢" },
@@ -87,6 +87,7 @@ window.PROJECTS = [
   { cat: "proj", title: "AEIOU 圖書館分類挑戰", desc: "AEIOU Library Challenge 分類闖關。", url: "game2.html", date: "2026-03-01", tag: "觀察練習" },
 
   // ---- 其他（要輸入密碼才看得到）----
+  { cat: "misc", title: "打字成績儀表板", desc: "看學生回家練習送來的打字成績（每人次數、中英文最佳、每一次的輸入內容），還有教室考試成績與考試試卷設定，可匯出 Excel。", url: "https://iamfefe.kulimi.tw/typing-admin/", date: "2026-12-11", tag: "儀表板" },
   { cat: "misc", title: "第八章校園尋寶：老師答案版", desc: "數應第八章 PowerPoint 闖關簡報的完整答案檔（含隱藏的任務頁與三組自訂放映），需密碼才能下載。", url: "https://iamfefe.kulimi.tw/ch8-teacher/", frame: false, date: "2026-12-07", tag: "教師解答" },
   { cat: "misc", title: "網站瀏覽統計", desc: "後端儀表板：每日瀏覽、教材點擊、訪客從哪裡來、什麼時候在看。", url: "https://iamfefe.kulimi.tw/", date: "2026-12-06", tag: "儀表板" },
   { cat: "misc", title: "數概闖關進度", desc: "老師儀表板（第 4、5 章可切換）：即時看每位學生闖到第幾關、答題狀況和筆記，可退回重寫、重設密碼。", url: "https://iamfefe.kulimi.tw/learn-admin/", date: "2026-12-06", tag: "儀表板" },
