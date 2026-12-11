@@ -68,7 +68,7 @@ window.PROJECTS = [
   { cat: "web", title: "角色設計講者提醒", desc: "角色設計課堂重點：叫 AI 只改一處、用形狀決定角色個性。", url: "role.html", date: "2026-03-01", tag: "講義" },
 
   // ---- 打字 ----
-  { cat: "type", title: "打字練習 Fefe 版", desc: "線上中英文打字練習，直接開始練；練完可以自己決定要不要把成績送給老師。教室考試要用學號登入。", url: "https://iamfefe.kulimi.tw/typing/#practice", frame: false, date: "2026-11-27", tag: "線上練習" },
+  { cat: "type", title: "打字練習 Fefe 版", desc: "中英文打字練習與教室考試，用學號登入（只開放上課的班級）；練完可以自己決定要不要把成績送給老師。", url: "https://iamfefe.kulimi.tw/typing/#practice", frame: false, date: "2026-11-27", tag: "線上練習" },
 
   // ---- 升學 ----
   { cat: "path", title: "115-1第二次課程諮詢", desc: "高一選課說明會簡報：12/14–12/16 線上選課、彈性學習 13 門課介紹、學習歷程上傳時間與設計群升學管道。", url: "site/115-1-course-consult-2.pdf", date: "2026-12-08", tag: "課程諮詢" },
