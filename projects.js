@@ -40,7 +40,7 @@ window.PROJECTS = [
   { cat: "dt", title: "學習反思與建議箱", desc: "用闖關的學號登入：上課前寫期待、下課前寫 3-2-1，還可以給網站建議、幫複習系統出題。", url: "https://iamfefe.kulimi.tw/reflect/", frame: false, date: "2026-12-09", tag: "反思回饋" },
   { cat: "dt", title: "數概第五章教學網頁", desc: "系統平台的運作與未來發展：程序狀態、排程、工作管理員、平行處理、AI 等互動實驗，學號登入 7 關闖關拿結業證書。", url: "https://iamfefe.kulimi.tw/ch5/", frame: false, date: "2026-12-06", tag: "闖關學習" },
   { cat: "dt", title: "數概第四章教學網頁", desc: "學生用學號登入闖關：讀完一節、答對 3 題考題、寫下自己的筆記，7 關完成拿結業證書。", url: "https://iamfefe.kulimi.tw/ch4/", frame: false, date: "2026-12-06", tag: "闖關學習" },
-  { cat: "dt", title: "寶箱速記卡：數概第五章", desc: "課本重點＋基本考題＋歷年統測必背，129 張翻卡，一張一個重點：運作流程、工作排程、資源與檔案管理、保護與網路、平行處理、雲端與微型化、人工智慧，還有看英文說中文的縮寫卡。", url: "bcc-ch5/cards.html?v=20261211", frame: false, date: "2026-12-11", tag: "記憶卡" },
+  { cat: "dt", title: "寶箱速記卡：數概第五章", desc: "課本重點＋基本考題＋歷年統測必背，129 張翻卡，一張一個重點：運作流程、工作排程、資源與檔案管理、保護與網路、平行處理、雲端與微型化、人工智慧，還有看英文說中文的縮寫卡。", url: "bcc-ch5/cards.html?v=20261211", date: "2026-12-11", tag: "記憶卡" },
   { cat: "dt", title: "寶箱速記卡：數概第四章", desc: "課本畫記重點＋歷年統測必背，124 張翻卡，一張一個重點：軟體分類、作業系統、公用程式、網路、雲端服務，還有看英文說中文的縮寫卡。", url: "bcc-ch4/cards.html?v=20261209-3", date: "2026-12-09", tag: "記憶卡" },
   { cat: "dt", title: "寶箱大冒險：數概第四章", desc: "69 題闖關（基本考題與歷年統測改寫），答對開寶箱，個人挑戰或全班分組對抗。", url: "bcc-ch4/game.html?v=20261206-2", date: "2026-12-06", tag: "小遊戲" },
   { cat: "dt", title: "GoGoBCC 數概複習", desc: "選項亂序、錯題解析與記憶口訣，一路練到全部答對。", url: "https://iamfefe.github.io/GoGoBCC/", date: "2026-10-29", tag: "刷題" },
