@@ -485,7 +485,7 @@ canvas.confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-
     <div class="logo">
       <div class="tag">數位科技概論 · 第 5 章 複習</div>
       <h1>寶箱<span>大冒險</span></h1>
-      <p class="muted">海盜船長出了 60 道考題（9 題改寫自歷年統測）。答對就能開寶箱，裡面可能是金幣，也可能是陷阱！</p>
+      <p class="muted">海盜船長出了 62 道考題（9 題改寫自歷年統測）。答對就能開寶箱，裡面可能是金幣，也可能是陷阱！</p>
     </div>
     <div class="ship-wrap">
       <svg class="ship" viewBox="0 0 300 232" aria-label="海盜船插圖" role="img">
@@ -549,7 +549,7 @@ canvas.confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-
     <div class="field">
       <span class="lbl">題目範圍</span>
       <div class="chips" role="radiogroup" aria-label="題目範圍">
-        <label class="chip"><input type="radio" name="solo-set" id="solo-set-all" value="all" checked><span>全部 60 題</span></label>
+        <label class="chip"><input type="radio" name="solo-set" id="solo-set-all" value="all" checked><span>全部 62 題</span></label>
         <label class="chip"><input type="radio" name="solo-set" id="solo-set-run" value="run"><span>系統運作與平行處理</span></label>
         <label class="chip"><input type="radio" name="solo-set" id="solo-set-future" value="future"><span>雲端、微型化與 AI</span></label>
         <label class="chip"><input type="radio" name="solo-set" id="solo-set-tc" value="tc"><span>歷年統測</span></label>
@@ -587,7 +587,7 @@ canvas.confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-
     <div class="field">
       <span class="lbl">題目範圍</span>
       <div class="chips" role="radiogroup" aria-label="題目範圍">
-        <label class="chip"><input type="radio" name="class-set" id="class-set-all" value="all" checked><span>全部 60 題</span></label>
+        <label class="chip"><input type="radio" name="class-set" id="class-set-all" value="all" checked><span>全部 62 題</span></label>
         <label class="chip"><input type="radio" name="class-set" id="class-set-run" value="run"><span>系統運作與平行處理</span></label>
         <label class="chip"><input type="radio" name="class-set" id="class-set-future" value="future"><span>雲端、微型化與 AI</span></label>
         <label class="chip"><input type="radio" name="class-set" id="class-set-tc" value="tc"><span>歷年統測</span></label>
@@ -737,7 +737,9 @@ canvas.confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-
 [57, "【改寫自 113 統測】三個程序同時抵達就緒佇列，需要的 CPU 時間分別是 5 毫秒、2 毫秒、8 毫秒。使用最短工作優先（SJF）排程，平均等待時間是多少毫秒？", ["2", "3", "4", "5"], 1, 90],
 [58, "【改寫自 114 統測】某遊戲工作室只想專心寫程式，不想管理作業系統、資料庫與伺服器設定，於是租用雲端上已經建好的開發環境。這是哪一種雲端服務模式？", ["SaaS（軟體即服務）", "PaaS（平台即服務）", "IaaS（基礎設施即服務）", "自行購買伺服器"], 1, 40],
 [59, "【改寫自 115 統測】分組做報告時，希望組員用不同的裝置同時編輯同一份簡報，並隨時看到最新版本。最適合的做法是？", ["用雲端簡報（例如 Google 簡報）分享編輯權限給組員", "每人各做一份，再用隨身碟合併", "把簡報截圖傳到 LINE 群組", "用藍牙把檔案傳給每位組員"], 0, 40],
-[60, "【改寫自 115 統測】關於雲端服務的敘述，下列何者錯誤？", ["一個 Google 帳號只能建立一個 Google 日曆", "用 Google Meet 線上開會可以省下往返的交通時間", "Dropbox 可以用來存放與分享檔案", "雲端服務通常要連上網路才能使用"], 0, 40]
+[60, "【改寫自 115 統測】關於雲端服務的敘述，下列何者錯誤？", ["一個 Google 帳號只能建立一個 Google 日曆", "用 Google Meet 線上開會可以省下往返的交通時間", "Dropbox 可以用來存放與分享檔案", "雲端服務通常要連上網路才能使用"], 0, 40],
+[61, "小組用 Teachable Machine 教電腦分辨「石頭、剪刀、布」三種手勢。想讓辨識更準，下列哪一種做法最有幫助？", ["每種手勢多拍一些不同角度、不同光線的照片當訓練樣本", "每種手勢只拍一張最清楚的照片", "刪掉大部分照片，讓訓練快一點", "三種手勢都用同一張照片訓練"], 0, 40],
+[62, "關於 Teachable Machine 的「訓練週期（Epochs）」，下列敘述何者正確？", ["週期數越小，模型一定越準", "週期數就是訓練照片的張數", "週期數越大，模型反覆學習訓練資料的次數越多，通常越能學會辨識", "週期數和訓練的效果完全沒有關係"], 2, 40]
   ];
   var EXP = {
     1: "一支手機（小型）< 學校選課系統（中型）< 全球使用的 YouTube（大型）。",
@@ -799,12 +801,14 @@ canvas.confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-
     57: "SJF 依 2 → 5 → 8 執行，等待時間是 0、2、2＋5＝7，平均＝(0＋2＋7)÷3＝3 毫秒。（若用 FCFS 是 (0＋5＋7)÷3＝4 毫秒。）",
     58: "租用現成的開發平台、只管寫程式＝PaaS。要自己裝軟體、設定環境的是 IaaS；直接用現成軟體是 SaaS。",
     59: "雲端化：檔案放在雲端，任何裝置連上網路都看得到最新版本，設定權限後還能一起編輯。",
-    60: "同一個 Google 帳號就能建立好幾個日曆，不必再申請新帳號。"
+    60: "同一個 Google 帳號就能建立好幾個日曆，不必再申請新帳號。",
+    61: "訓練樣本越多、越多樣，電腦越能抓到每種手勢的特徵，辨識效果通常越好。",
+    62: "1 個週期＝把全部訓練資料完整學過一遍；週期數越大，學習的次數越多，通常越能學會辨識。"
   };
   var SETS = {
     all: function () { return true; },
     run: function (n) { return [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 53, 54, 55, 57].indexOf(n) >= 0; },
-    future: function (n) { return [38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 56, 58, 59, 60].indexOf(n) >= 0; },
+    future: function (n) { return [38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 56, 58, 59, 60, 61, 62].indexOf(n) >= 0; },
     tc: function (n) { return [52, 53, 54, 55, 56, 57, 58, 59, 60].indexOf(n) >= 0; }
   };
   var LETTERS = ['A', 'B', 'C', 'D'];
