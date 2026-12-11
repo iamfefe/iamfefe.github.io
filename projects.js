@@ -89,6 +89,7 @@ window.PROJECTS = [
   { cat: "proj", title: "AEIOU 圖書館分類挑戰", desc: "AEIOU Library Challenge 分類闖關。", url: "game2.html", date: "2026-03-01", tag: "觀察練習" },
 
   // ---- 其他（要輸入密碼才看得到）----
+  { cat: "misc", title: "課本電子書", desc: "數概、數應課本電子書，直接在網站上翻書上課；螢光筆、畫筆、文字畫記會自動存回 PDF，下次打開還在。", url: "https://iamfefe.kulimi.tw/books/", frame: false, date: "2026-12-11", tag: "電子書" },
   { cat: "misc", title: "打字成績儀表板", desc: "看學生回家練習送來的打字成績（每人次數、中英文最佳、每一次的輸入內容），還有教室考試成績與考試試卷設定，可匯出 Excel。", url: "https://iamfefe.kulimi.tw/typing-admin/", date: "2026-12-11", tag: "儀表板" },
   { cat: "misc", title: "第八章校園尋寶：老師答案版", desc: "數應第八章 PowerPoint 闖關簡報的完整答案檔（含隱藏的任務頁與三組自訂放映），需密碼才能下載。", url: "https://iamfefe.kulimi.tw/ch8-teacher/", frame: false, date: "2026-12-07", tag: "教師解答" },
   { cat: "misc", title: "網站瀏覽統計", desc: "後端儀表板：每日瀏覽、教材點擊、訪客從哪裡來、什麼時候在看。", url: "https://iamfefe.kulimi.tw/", date: "2026-12-06", tag: "儀表板" },
