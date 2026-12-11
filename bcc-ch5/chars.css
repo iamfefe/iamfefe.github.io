@@ -1,0 +1,108 @@
+/* 自動產生（build_ch4.py）：寶箱大冒險 game.html 的角色動畫。 */
+.pchar { clip-path: circle(50% at 50% 50%); }
+/* 角色被選中時的小動作（緩動、動作幅度小、都在角色身上） */
+.pchar .kb, .pchar .eL, .pchar .eR, .pchar .hat0, .pchar .mhk, .pchar .bomb, .pchar .spark, .pchar .boom, .pchar .fx-star,
+.pchar .gum, .pchar .splat, .pchar .patch, .pchar .helm, .pchar .sweat, .pchar .gun, .pchar .flower, .pchar .swd2, .pchar .hat6,
+.pchar .crab, .pchar .clawR, .pchar .pu, .pchar .mouthO, .pchar .note, .pchar .fan, .pchar .smileye, .pchar .parrot { transform-box: fill-box; transform-origin: center; }
+.pchar .fx-star, .pchar .boom, .pchar .gum, .pchar .splat, .pchar .sweat, .pchar .flower, .pchar .crab, .pchar .mouthO, .pchar .note, .pchar .fan, .pchar .smileye { opacity: 0; }
+.pchar .clawR { transform-origin: 0% 100%; }
+.pchar .hat0 { transform-origin: 15% 100%; }
+.pchar .mhk { transform-origin: 50% 100%; }
+.pchar .bomb { transform: translateY(42px); }
+.pchar .patch { transform-origin: 50% 0; }
+.pchar .swd2 { transform-origin: 92% 96%; }
+.pchar .fan { transform-origin: 50% 100%; }
+.pchar .parrot { transform-origin: 50% 100%; }
+
+/* 0 海盜船長：脫帽打招呼 */
+.act .k0 .hat0 { animation: k-tip 3s cubic-bezier(.45, 0, .25, 1) infinite; }
+.act .k0 .kb { animation: k-nod 3s cubic-bezier(.45, 0, .25, 1) infinite; }
+.act .k0 .fx-star { animation: k-star0 3s ease-out infinite; }
+@keyframes k-tip { 0%, 12%, 72%, 100% { transform: none; } 34%, 50% { transform: translate(-2px, -9px) rotate(-16deg); } }
+@keyframes k-nod { 0%, 12%, 72%, 100% { transform: none; } 34%, 50% { transform: rotate(2.5deg) translateY(1px); } }
+@keyframes k-star0 { 0%, 30% { opacity: 0; transform: scale(.3) rotate(0); } 40% { opacity: 1; transform: scale(1.2) rotate(45deg); } 58%, 100% { opacity: 0; transform: scale(.5) rotate(90deg); } }
+
+/* 1 紅巾女海盜：吹泡泡糖，破掉黏在鼻頭 */
+.act .k1 .gum { animation: k-gum 3.2s cubic-bezier(.4, 0, .3, 1) infinite; }
+.act .k1 .splat { animation: k-splat 3.2s ease-out infinite; }
+.act .k1 .eL, .act .k1 .eR { animation: k-blink2 3.2s ease-in-out infinite; }
+@keyframes k-gum { 0%, 6% { opacity: 0; transform: scale(.15); } 10% { opacity: 1; transform: scale(.2); } 44% { opacity: 1; transform: scale(1.55); } 47% { opacity: 0; transform: scale(1.9); } 100% { opacity: 0; transform: scale(.15); } }
+@keyframes k-splat { 0%, 46% { opacity: 0; transform: scale(.4); } 50% { opacity: 1; transform: scale(1.1); } 54%, 82% { opacity: 1; transform: scale(1); } 92%, 100% { opacity: 0; transform: scale(1); } }
+@keyframes k-blink2 { 0%, 56%, 62%, 66%, 72%, 100% { transform: scaleY(1); } 59%, 69% { transform: scaleY(.1); } }
+
+/* 2 獨眼大副：偷掀眼罩，其實眼睛好好的 */
+.act .k2 .patch { animation: k-patch 3.4s cubic-bezier(.45, 0, .25, 1) infinite; }
+.act .k2 .eL { animation: k-peek 3.4s ease-in-out infinite; }
+@keyframes k-patch { 0%, 14%, 70%, 100% { transform: none; } 24%, 60% { transform: translateY(-6.5px) scaleY(.55) rotate(-8deg); } }
+@keyframes k-peek { 0%, 30%, 35%, 40%, 46%, 100% { transform: scaleY(1); } 32.5%, 43% { transform: scaleY(.1); } }
+
+/* 3 莫霍克砲手：點燃砲彈「砰！」 */
+.act .k3 .mhk { animation: k-flame 1.6s ease-in-out infinite alternate; }
+.act .k3 .bomb { animation: k-bomb 3.4s cubic-bezier(.45, 0, .25, 1) infinite; }
+.act .k3 .spark { animation: k-spark .5s ease-in-out infinite alternate; }
+.act .k3 .boom { animation: k-boom 3.4s ease-out infinite; }
+@keyframes k-flame { from { transform: rotate(-6deg) skewX(5deg); } to { transform: rotate(6deg) skewX(-5deg); } }
+@keyframes k-bomb { 0% { transform: translateY(42px); } 22%, 56% { transform: translateY(0); } 62% { transform: translateY(0) scale(1.14); } 68% { transform: translateY(0) scale(.96); } 76% { transform: translateY(0) scale(1); } 94%, 100% { transform: translateY(42px); } }
+@keyframes k-spark { from { opacity: .55; transform: scale(.75) rotate(0); } to { opacity: 1; transform: scale(1.25) rotate(30deg); } }
+@keyframes k-boom { 0%, 58% { opacity: 0; transform: scale(.3) rotate(-10deg); } 64% { opacity: 1; transform: scale(1.25) rotate(4deg); } 72% { opacity: 1; transform: scale(1) rotate(0); } 84%, 100% { opacity: 0; transform: scale(1.05) translateY(-3px); } }
+
+/* 4 鐵盔劍客：鋼盔滑下來蓋住眼睛，甩頭推回去，冒冷汗 */
+.act .k4 .helm { animation: k-helm 3.4s cubic-bezier(.5, 0, .3, 1) infinite; }
+.act .k4 .kb { animation: k-shake 3.4s ease-in-out infinite; }
+.act .k4 .sweat { animation: k-sweat 3.4s ease-in infinite; }
+@keyframes k-helm { 0%, 12%, 76%, 100% { transform: none; } 22% { transform: translateY(8.5px); } 26%, 46% { transform: translateY(7.5px); } 53% { transform: translateY(6.5px) rotate(-5deg); } 60% { transform: translateY(4.5px) rotate(4deg); } 67% { transform: translateY(1.5px) rotate(-2deg); } }
+@keyframes k-shake { 0%, 48%, 72%, 100% { transform: none; } 53% { transform: rotate(-3deg); } 60% { transform: rotate(3deg); } 67% { transform: rotate(-1.5deg); } }
+@keyframes k-sweat { 0%, 24% { opacity: 0; transform: translateY(-2px); } 30% { opacity: 1; transform: none; } 62% { opacity: 1; transform: translateY(6px); } 72%, 100% { opacity: 0; transform: translateY(8px); } }
+
+/* 5 羽毛帽神槍手：瞄準開槍，槍口彈出一朵小花 */
+.act .k5 .gun { animation: k-aim 3.4s cubic-bezier(.45, 0, .25, 1) infinite; }
+.act .k5 .eL { animation: k-squint 3.4s ease-in-out infinite; }
+.act .k5 .flower { animation: k-flower 3.4s ease-out infinite; }
+@keyframes k-aim { 0%, 10%, 82%, 100% { transform: none; } 22%, 38% { transform: rotate(-7deg); } 42% { transform: rotate(-9deg); } 48%, 70% { transform: rotate(-7deg); } }
+@keyframes k-squint { 0%, 14%, 76%, 100% { transform: scaleY(1); } 22%, 68% { transform: scaleY(.15); } }
+@keyframes k-flower { 0%, 40% { opacity: 0; transform: scale(0) rotate(-40deg); } 46% { opacity: 1; transform: scale(1.3) rotate(10deg); } 52%, 72% { opacity: 1; transform: scale(1) rotate(0); } 80%, 100% { opacity: 0; transform: scale(.2) rotate(0); } }
+
+/* 6 骷髏帽刀客：耍刀挑起帽子，轉一圈歪歪落回頭上 */
+.act .k6 .swd2 { animation: k-flick 3.4s cubic-bezier(.45, 0, .25, 1) infinite; }
+.act .k6 .hat6 { animation: k-hatspin 3.4s cubic-bezier(.4, 0, .3, 1) infinite; }
+@keyframes k-flick { 0%, 10%, 40%, 100% { transform: none; } 20% { transform: rotate(30deg); } 27% { transform: rotate(-5deg); } 33% { transform: none; } }
+@keyframes k-hatspin { 0%, 18% { transform: translate(0, 0) rotate(0deg); } 30% { transform: translate(0, -15px) rotate(180deg); } 40% { transform: translate(0, -17px) rotate(330deg); } 48% { transform: translate(1.5px, 1px) rotate(374deg); } 53%, 76% { transform: translate(1.5px, .5px) rotate(370deg); } 90%, 100% { transform: translate(0, 0) rotate(360deg); } }
+
+/* 7 白鬍子老水手：鬍子裡探出小螃蟹揮鉗子，他鬥雞眼往下看 */
+.act .k7 .crab { animation: k-crab 3.6s cubic-bezier(.45, 0, .25, 1) infinite; }
+.act .k7 .clawR { animation: k-claw 3.6s ease-in-out infinite; }
+.act .k7 .eL .pu { animation: k-crossL 3.6s ease-in-out infinite; }
+.act .k7 .eR .pu { animation: k-crossR 3.6s ease-in-out infinite; }
+@keyframes k-crab { 0%, 14%, 82%, 100% { opacity: 0; transform: translateY(5px) scale(.6); } 28%, 70% { opacity: 1; transform: none; } }
+@keyframes k-claw { 0%, 32%, 64%, 100% { transform: rotate(0); } 38% { transform: rotate(-28deg); } 44% { transform: rotate(4deg); } 50% { transform: rotate(-28deg); } 56% { transform: rotate(4deg); } }
+@keyframes k-crossL { 0%, 20%, 74%, 100% { transform: none; } 30%, 66% { transform: translate(1.1px, 1px); } }
+@keyframes k-crossR { 0%, 20%, 74%, 100% { transform: none; } 30%, 66% { transform: translate(-1.1px, 1px); } }
+
+/* 8 粉紅千金：扇子遮嘴偷笑，眼睛瞇成彎月 */
+.act .k8 .fan { animation: k-fan 3.2s cubic-bezier(.45, 0, .25, 1) infinite; }
+.act .k8 .smileye { animation: k-smile 3.2s ease infinite; }
+.act .k8 .eL, .act .k8 .eR { animation: k-eyeoff 3.2s ease infinite; }
+.act .k8 .kb { animation: k-giggle 3.2s ease-in-out infinite; }
+@keyframes k-fan { 0%, 8%, 86%, 100% { opacity: 0; transform: translateY(10px) rotate(-10deg); } 20%, 74% { opacity: 1; transform: none; } }
+@keyframes k-smile { 0%, 24%, 72%, 100% { opacity: 0; } 28%, 68% { opacity: 1; } }
+@keyframes k-eyeoff { 0%, 24%, 72%, 100% { opacity: 1; } 28%, 68% { opacity: 0; } }
+@keyframes k-giggle { 0%, 28%, 68%, 100% { transform: none; } 36%, 56% { transform: translateY(-1.2px); } 46% { transform: none; } }
+
+/* 9 鸚鵡少年：吹口哨飄出音符，鸚鵡跟著搖擺，再吹回一段 */
+.act .k9 .kb { animation: k-sway 1.8s ease-in-out infinite alternate; }
+.act .k9 .parrot { animation: k-bob .9s ease-in-out infinite alternate; }
+.act .k9 .mouthS { animation: k-mS 3.6s ease infinite; }
+.act .k9 .mouthO { animation: k-mO 3.6s ease infinite; }
+.act .k9 .nb1 { animation: k-n1 3.6s ease-out infinite; }
+.act .k9 .nb2 { animation: k-n2 3.6s ease-out infinite; }
+.act .k9 .np1 { animation: k-n3 3.6s ease-out infinite; }
+.act .k9 .np2 { animation: k-n4 3.6s ease-out infinite; }
+@keyframes k-sway { from { transform: rotate(-1.5deg); } to { transform: rotate(1.5deg); } }
+@keyframes k-bob { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+@keyframes k-mS { 0%, 8%, 50%, 100% { opacity: 1; } 12%, 46% { opacity: 0; } }
+@keyframes k-mO { 0%, 8%, 50%, 100% { opacity: 0; } 12%, 46% { opacity: 1; } }
+@keyframes k-n1 { 0%, 12% { opacity: 0; transform: translate(0, 0) scale(.6); } 18% { opacity: 1; transform: translate(-1px, -2px) scale(1); } 44%, 100% { opacity: 0; transform: translate(-10px, -16px) scale(1.1) rotate(-15deg); } }
+@keyframes k-n2 { 0%, 24% { opacity: 0; transform: translate(0, 0) scale(.6); } 30% { opacity: 1; transform: translate(-1px, -2px) scale(1); } 56%, 100% { opacity: 0; transform: translate(-6px, -18px) scale(1.1) rotate(-10deg); } }
+@keyframes k-n3 { 0%, 52% { opacity: 0; transform: translate(0, 0) scale(.6); } 58% { opacity: 1; transform: translate(1px, -2px) scale(1); } 84%, 100% { opacity: 0; transform: translate(4px, -16px) scale(1.1) rotate(15deg); } }
+@keyframes k-n4 { 0%, 64% { opacity: 0; transform: translate(0, 0) scale(.6); } 70% { opacity: 1; transform: translate(0, -2px) scale(1); } 96%, 100% { opacity: 0; transform: translate(-2px, -18px) scale(1.1) rotate(8deg); } }
+
