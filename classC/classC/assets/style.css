@@ -69,6 +69,9 @@ nav button.on{background:var(--green);color:#fff;font-weight:700}
 
 .ckwrap label{display:flex;gap:.6em;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:10px;padding:.55em .8em;margin:.4em 0;cursor:pointer}
 .ckwrap label.ck{background:#eef7ee;border-color:var(--green)}
+/* Step 4「考驗你的觀察力」這區：粉紅底 */
+#ck-step4o2 label{background:#fde8ef;border-color:#f4b6c9}
+#ck-step4o2 label.ck{background:#eef7ee;border-color:var(--green)}
 .ckwrap input{margin-top:.45em;accent-color:var(--green)}
 .ckhead{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--green);margin-top:1em}
 .ckstat{color:var(--green);font-weight:700}
