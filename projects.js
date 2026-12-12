@@ -57,6 +57,7 @@ window.PROJECTS = [
   { cat: "da", title: "旗立速登", desc: "旗立線上測驗與練習，帳號已經幫你填好老師的帳號，按確定就能進入。", url: "fisp.html", frame: false, date: "2026-12-11", tag: "線上測驗" },
   { cat: "da", title: "數應作業上傳區（資二一・國二二）", desc: "資二一、國二二的作業交到這個雲端資料夾，進去後點自己班級的資料夾再上傳。", url: "https://drive.google.com/drive/folders/1QQ7yeKVGdbhuNHWDWxdv_MANwkpFg9Jh", frame: false, login: "da", date: "2026-12-09", tag: "上傳" },
   { cat: "da", title: "學習反思與建議箱", desc: "資二一、國二二用學號登入（第一次密碼就是學號）：上課前寫心情和期待、下課前寫 3-2-1，還可以給建議、幫複習系統出題。", url: "https://iamfefe.kulimi.tw/reflect/", frame: false, date: "2026-12-09", tag: "反思回饋" },
+  { cat: "da", title: "第九章園遊會飲料攤", desc: "Excel 試算表實作：下載一張壞掉的銷售記錄表，不用打資料，跟著 12 個任務把它修好、美化成報表。", url: "ch9-fair/index.html", date: "2026-12-13", tag: "試算表實作" },
   { cat: "da", title: "第八章校園尋寶", desc: "PowerPoint 互動闖關簡報：下載學生練習版，跟著製作指南一步步做出轉場、動畫、超連結與影音。", url: "ch8-treasure/index.html", date: "2026-12-07", tag: "簡報實作" },
   { cat: "da", title: "數應二段複習系統", desc: "二段範圍的線上複習系統。", url: "https://iamfefe.github.io/bcc-app47-review/", date: "2026-11-27", tag: "複習系統" },
   { cat: "da", title: "數應二段必背重點", desc: "Canva 重點整理，二段必背一次看完。", url: "https://canva.link/rd5zacqggkyk49r", frame: false, date: "2026-11-27", tag: "重點" },
