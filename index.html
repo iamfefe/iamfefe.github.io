@@ -580,7 +580,7 @@ body.viewing .logo:hover{opacity:.7}
   function render(){
     const kw=q.trim().toLowerCase();
     const rows=items.filter(p=>shown(p)&&(cur==='all'||p.cat===cur)&&(!kw||[p.title,p.desc,p.tag,byId[p.cat]?.name].join(' ').toLowerCase().includes(kw)))
-      .sort((a,b)=>(b.date||'').localeCompare(a.date||''));   // newest first; same date keeps the order in projects.js
+      .sort((a,b)=>(cur!=='all'&&(!!b.pin-!!a.pin))||(b.date||'').localeCompare(a.date||''));   // pin:true stays first inside its category; then newest first; same date keeps the order in projects.js
     tEl.textContent=cur==='all'?'全部教材':byId[cur].name;
     lEl.innerHTML=rows.length?rows.map(card).join(''):`<div class="empty">${kw?'找不到符合「'+esc(q)+'」的教材。':'這個分類還在準備中，敬請期待 ✻'}</div>`;
     fEl.querySelectorAll('.pill').forEach(b=>b.classList.toggle('on',b.dataset.cat===cur));
