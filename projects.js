@@ -57,6 +57,7 @@ window.PROJECTS = [
   { cat: "da", title: "旗立速登", desc: "旗立線上測驗與練習，帳號已經幫你填好老師的帳號，按確定就能進入。", url: "fisp.html", frame: false, pin: true, date: "2026-12-11", tag: "線上測驗" },
   { cat: "da", title: "數應作業上傳區（資二一・國二二）", desc: "資二一、國二二的作業交到這個雲端資料夾，進去後點自己班級的資料夾再上傳。", url: "https://drive.google.com/drive/folders/1QQ7yeKVGdbhuNHWDWxdv_MANwkpFg9Jh", frame: false, login: "da", date: "2026-12-09", tag: "上傳" },
   { cat: "da", title: "學習反思與建議箱", desc: "資二一、國二二用學號登入（第一次密碼就是學號）：上課前寫心情和期待、下課前寫 3-2-1，還可以給建議、幫複習系統出題。", url: "https://iamfefe.kulimi.tw/reflect/", frame: false, date: "2026-12-09", tag: "反思回饋" },
+  { cat: "da", title: "數應花園：第八章複習", desc: "資二一、國二二用學號登入（第一次密碼就是學號）：答對 PowerPoint 特效與放映的題目幫花澆水、開種子包，錯的題目會長成雜草，花園每天累積，還有模擬考和班上排行。", url: "https://iamfefe.kulimi.tw/garden/", frame: false, date: "2026-12-13", tag: "複習遊戲" },
   { cat: "da", title: "第九章園遊會飲料攤", desc: "Excel 試算表實作：下載一張壞掉的銷售記錄表，不用打資料，跟著 12 個任務把它修好、美化成報表。", url: "ch9-fair/index.html", date: "2026-12-13", tag: "試算表實作" },
   { cat: "da", title: "第八章校園尋寶", desc: "PowerPoint 互動闖關簡報：下載學生練習版，跟著製作指南一步步做出轉場、動畫、超連結與影音。", url: "ch8-treasure/index.html", date: "2026-12-07", tag: "簡報實作" },
   { cat: "da", title: "數應二段複習系統", desc: "二段範圍的線上複習系統。", url: "https://iamfefe.github.io/bcc-app47-review/", date: "2026-11-27", tag: "複習系統" },
@@ -95,6 +96,8 @@ window.PROJECTS = [
   // ---- 其他（要輸入密碼才看得到）----
   { cat: "misc", title: "課本電子書", desc: "數概、數應課本電子書，直接在網站上翻書上課；螢光筆、畫筆、文字畫記會自動存回 PDF，下次打開還在。", url: "https://iamfefe.kulimi.tw/books/", frame: false, date: "2026-12-11", tag: "電子書" },
   { cat: "misc", title: "打字成績儀表板", desc: "看學生回家練習送來的打字成績（每人次數、中英文最佳、每一次的輸入內容），還有教室考試成績與考試試卷設定，可匯出 Excel。", url: "https://iamfefe.kulimi.tw/typing-admin/", date: "2026-12-11", tag: "儀表板" },
+  { cat: "misc", title: "數應花園：分組對抗", desc: "第八章複習的上課投影版：2～6 組搶答，答對的組開種子包種花，有蜜蜂採花、交換花圃、蟲蟲來搗蛋，花圃總分最高的組獲勝。", url: "https://iamfefe.kulimi.tw/garden/battle.html", frame: false, date: "2026-12-13", tag: "課堂遊戲" },
+  { cat: "misc", title: "數應花園儀表板", desc: "看資二一、國二二每位學生的花園：今天和累積答對幾題、正確率、花幣、雜草、模擬考最佳成績，還有全班最常答錯的題目。", url: "https://iamfefe.kulimi.tw/garden-admin/", date: "2026-12-13", tag: "儀表板" },
   { cat: "misc", title: "第九章園遊會飲料攤：老師答案版", desc: "數應第九章 Excel 練習的完整答案檔（12 個任務都已完成，另附學生拿到的原樣），需密碼才能下載。", url: "https://iamfefe.kulimi.tw/ch9-teacher/", frame: false, date: "2026-12-13", tag: "教師解答" },
   { cat: "misc", title: "第八章校園尋寶：老師答案版", desc: "數應第八章 PowerPoint 闖關簡報的完整答案檔（含隱藏的任務頁與三組自訂放映），需密碼才能下載。", url: "https://iamfefe.kulimi.tw/ch8-teacher/", frame: false, date: "2026-12-07", tag: "教師解答" },
   { cat: "misc", title: "網站瀏覽統計", desc: "後端儀表板：每日瀏覽、教材點擊、訪客從哪裡來、什麼時候在看。", url: "https://iamfefe.kulimi.tw/", date: "2026-12-06", tag: "儀表板" },
