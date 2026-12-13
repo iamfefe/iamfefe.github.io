@@ -193,6 +193,7 @@ footer .links a:hover{text-decoration:underline}
 .card:hover .arrow,.tile:hover .arrow{transform:translateX(6px)}
 .card h3{background:linear-gradient(var(--yellow),var(--yellow)) 0 88%/0 35% no-repeat;transition:background-size .35s ease;display:inline}
 .card:hover h3{background-size:100% 35%}
+.card h3 .chn{color:#e03131}
 .tile:hover{transform:translateY(-8px);z-index:2;box-shadow:0 8px 0 var(--ink)}
 .tile:hover .ic svg{animation:wiggle .6s ease}
 .tile .char{transition:transform .4s var(--spring)}
@@ -426,6 +427,8 @@ body.viewing .logo:hover{opacity:.7}
   const embedSrc=u=>{const id=ytId(u);return id?'https://www.youtube.com/embed/'+id+'?rel=0':u;};
   const PLAY=`<svg viewBox="0 0 64 64">${SH}<rect x="8" y="12" width="48" height="38" rx="10" fill="${C.br}"/><path d="M27 22v18l15-9z" fill="${C.cr}"/>${HL('M13 18v3M51 42v3')}</svg>`;
   const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+  // 卡片標題裡「數概／數應第Ｘ章」的Ｘ標紅色
+  const titleHtml=t=>esc(t).replace(/((?:數概|數應)第)([一二三四五六七八九十0-9]+)(章)/g,'$1<span class="chn">$2</span>$3');
   document.getElementById('countMeta').textContent=items.length+' Items';
   document.getElementById('yr').textContent=new Date().getFullYear();
 
@@ -544,7 +547,7 @@ body.viewing .logo:hover{opacity:.7}
       <div class="thumb" style="background:${c.color}">
         <span class="badge">${p.login?'🔒 ':''}${esc(p.tag||c.name)}</span><span class="big">${c.char}</span>${ytId(p.url)?PLAY:ICONS[c.icon]}
       </div>
-      <div class="body"><h3>${esc(p.title)}${emb?'':'<span class="ext">新分頁 ↗</span>'}</h3><p>${esc(p.desc||'')}</p>
+      <div class="body"><h3>${titleHtml(p.title)}${emb?'':'<span class="ext">新分頁 ↗</span>'}</h3><p>${esc(p.desc||'')}</p>
       <div class="foot"><span>${c.name} · ${esc(p.date||'')}</span><span class="fr"><span class="views" data-key="${key}" title="點擊次數"></span><span class="arrow">→</span></span></div></div></a>`;
   }
 
