@@ -486,7 +486,7 @@ body.viewing .logo:hover{opacity:.7}
     try{ const s=JSON.parse(sessionStorage.getItem(LOCK_KEY+'-'+cat)||'null'); if(s&&s.expires*1000>Date.now()) return true; }catch(_){}
     return false;
   }
-  const unlocked=cat=>!!lockToken()||((cat==='proj'||cat==='da')&&catOk(cat));
+  const unlocked=cat=>!!lockToken()||((cat==='proj'||cat==='da'||cat==='mm')&&catOk(cat));
   // a "go" password (e.g. the AI 生活解題設計師 class) opens just one material, not the whole category
   function goOk(url){
     try{ const s=JSON.parse(sessionStorage.getItem(LOCK_KEY+'-go')||'null'); if(s&&s.url===url&&s.expires*1000>Date.now()) return true; }catch(_){}
@@ -502,9 +502,10 @@ body.viewing .logo:hover{opacity:.7}
       lockEl.className='lock-bg'; lockEl.hidden=true;
       document.body.appendChild(lockEl);
     }
-    const stu=cat==='da';   // 數應: 資二一、國二二 log in with 學號 (same accounts as the 闖關 pages)
+    const stu=cat==='da'||cat==='mm';   // 數應: 資二一、國二二；多媒體: 只有資二一 — log in with 學號 (same accounts as the 闖關 pages)
+    const stuMsg=cat==='mm'?'多媒體課程限資二一。':'數應課程限資二一、國二二。';
     lockEl.innerHTML=`<form class="lock-box" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
-        <h3 id="lockTitle">🔒 ${stu?'學號登入':'需要密碼'}</h3><p>${stu?'數應課程限資二一、國二二。第一次登入的密碼就是學號。':'這個分類要輸入密碼才看得到。'}</p>
+        <h3 id="lockTitle">🔒 ${stu?'學號登入':'需要密碼'}</h3><p>${stu?stuMsg+'第一次登入的密碼就是學號。':'這個分類要輸入密碼才看得到。'}</p>
         ${stu?'<input name="id" inputmode="numeric" autocomplete="username" placeholder="學號（老師免填）" aria-label="學號" style="margin-bottom:8px">':''}
         <input name="pw" type="password" autocomplete="current-password" placeholder="密碼" aria-label="密碼" required>
         <div class="newpw" hidden><p style="margin:12px 0 6px;color:inherit;font-weight:700">第一次登入，請設定新密碼（至少 6 個字，不能和學號一樣）</p>
@@ -579,7 +580,7 @@ body.viewing .logo:hover{opacity:.7}
       <span class="char">${c.char}</span><span class="lab">${c.en}</span>
       <span class="nm">${c.name}</span><span class="ds">${c.desc}</span>
       <span class="ic">${ICONS[c.icon]}</span>
-      <span class="bt"><span>${c.lock?'🔒 需要密碼':n?n+' ITEMS':'COMING SOON'}</span><span class="arrow">→</span></span></button>`;
+      <span class="bt"><span>${c.lock?(c.id==='mm'?'🔒 資二一登入':'🔒 需要密碼'):n?n+' ITEMS':'COMING SOON'}</span><span class="arrow">→</span></span></button>`;
   }).join('');
 
   // list + filters
