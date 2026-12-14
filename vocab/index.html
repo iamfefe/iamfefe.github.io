@@ -100,7 +100,11 @@ select{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--lin
   nav button .n{display:none}
   .opts{grid-template-columns:1fr}
   .flash .big{font-size:44px}
+  .list li{flex-wrap:wrap;row-gap:4px}
+  .list .w{flex:1;min-width:0}
+  .list .z{flex:0 0 100%;order:5;padding-left:52px}
 }
+#dailyHint:empty{display:none}
 </style>
 </head>
 <body>
@@ -151,11 +155,10 @@ select{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--lin
   <section class="panel" id="p-daily">
     <div class="box" id="dailyHome">
       <div class="row">
-        <h2 class="grow" id="dailyTitle">今日 10 字</h2>
         <button class="btn" data-start="daily" data-mode="flip">翻卡複習</button>
         <button class="btn ghost" data-start="daily" data-mode="quiz">選擇題</button>
       </div>
-      <p class="hint" id="dailyHint"></p>
+      <p class="hint" id="dailyHint" style="margin-bottom:0"></p>
       <ul class="list" id="dailyList" style="margin-top:8px"></ul>
       <div class="row" style="margin-top:12px">
         <span class="hint grow" style="margin:0">從常用度第
@@ -480,8 +483,7 @@ function renderDaily(){
   if (!POOL.length) return;
   const d = todaySet();
   const n = d.words.filter(w => d.done[w]).length;
-  $("#dailyTitle").textContent = `今日 ${d.words.length} 字（${today().slice(5).replace("-", "/")}）`;
-  $("#dailyHint").textContent = n >= d.words.length ? "今天的字都複習過了，明天會自動換 10 個新字。想多學可以按「再來 10 個」。" : `已答對 ${n}/${d.words.length}。翻卡按「記得」或選擇題答對就打勾；答錯會進錯題本。明天自動換新的 10 個。`;
+  $("#dailyHint").textContent = n >= d.words.length ? "今天的字都複習過了，明天會自動換 10 個新字。想多學可以按「再來 10 個」。" : "";
   $("#dailyList").innerHTML = d.words.map(w => item(dailyCard(w), `<span class="meta">${d.done[w] ? `<span class="tag g">✓ 記得</span>` : ""}</span>`)).join("");
   $("#startRank").value = String(S.daily.start);
   $("#poolN").textContent = POOL.length;
