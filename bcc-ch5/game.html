@@ -463,6 +463,27 @@ canvas.confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .pod { transform: none; opacity: 1; } .pod > * { opacity: 1; }
 }
+
+/* ===== 各組金庫 + 道具商店 ===== */
+.vstrip { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 8px 0; }
+.vchip { display: inline-flex; align-items: center; gap: 6px; background: var(--panel); border-radius: 999px; padding: 4px 12px 4px 4px; font-weight: 700; }
+.vchip .ava { width: 1.8em; height: 1.8em; }
+.vchip .vit { font-size: 1.15em; }
+.vstat { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.vstat .vchip { padding: 4px 12px; }
+.vstat .btn { font-size: 1rem; padding: 8px 16px; }
+.vmodal { position: fixed; inset: 0; background: rgba(5, 3, 20, .75); display: grid; place-items: center; z-index: 60; padding: 16px; }
+.vbox { width: min(820px, 100%); max-height: 92vh; overflow: auto; }
+.vbox input[type=password] { font: inherit; font-size: 1.2rem; padding: 10px 14px; border-radius: 10px; border: 2px solid var(--line); background: var(--panel-2); color: var(--ink); }
+.verr { color: var(--bad); min-height: 1.2em; }
+.shop-h { font-size: 1.4rem; }
+.shop-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px dashed var(--line); }
+.shop-row .nm { display: inline-flex; align-items: center; gap: 6px; font-weight: 900; min-width: 8em; }
+.shop-row .gold-n { min-width: 5.5em; font-weight: 900; }
+.btn.sbuy { font-size: 1.05rem; padding: 8px 14px; }
+.btn.sbuy.own { background: var(--good); color: #06301c; }
+.shop-tips { line-height: 1.9; }
+.vres .board { margin-top: 6px; }
 </style>
 </head>
 <body>
@@ -602,6 +623,11 @@ canvas.confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-
         <label class="chip"><input type="radio" name="class-count" id="class-count-all" value="999"><span>全部</span></label>
       </div>
     </div>
+    <div class="field" id="vault-field">
+      <span class="lbl">💰 存進哪一班的金庫（比賽結束，各組金幣會累積起來）</span>
+      <div class="chips" id="vault-cls" role="radiogroup" aria-label="金庫班級"></div>
+      <div class="vstat" id="vault-stat"></div>
+    </div>
     <div class="row end"><button type="button" class="btn gold cta" id="class-start">開始比賽 ▶</button></div>
   </div>
 </section>
@@ -625,9 +651,11 @@ canvas.confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-
   <div class="answers" id="answers"></div>
   <div class="feedback" id="feedback" hidden aria-live="polite"></div>
 
+  <div class="vstrip" id="vstrip" hidden></div>
   <div class="row" id="class-ctrl" hidden>
     <span class="bigtime" id="big-time">30</span>
     <button type="button" class="btn" id="t-toggle">▶ 開始倒數</button>
+    <button type="button" class="btn" id="shop-btn" hidden>🛒 道具商店</button>
     <button type="button" class="btn gold" id="reveal">公布答案</button>
   </div>
   <div class="card teampick" id="teampick" hidden>
@@ -1319,7 +1347,8 @@ canvas.confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-
   $('class-start').addEventListener('click', function () {
     var teams = [];
     for (var i = 0; i < teamCount; i++) teams.push({ name: (teamNames[i] || '').trim() || ('第 ' + (i + 1) + ' 組'), char: teamChars[i], gold: 0, last: 0 });
-    G = { mode: 'class', qs: pickQuestions(radio('class-set'), +radio('class-count')), idx: 0, teams: teams, picked: [], queue: [] };
+    G = { mode: 'class', qs: pickQuestions(radio('class-set'), +radio('class-count')), idx: 0, teams: teams, picked: [], queue: [], items: {},
+      vcls: vSel(), batch: 'g' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7) };
     document.body.classList.add('big'); SFX.start();
     renderQuestion();
   });
@@ -1359,6 +1388,8 @@ canvas.confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-
     $('solo-next-row').hidden = true;
     $('teampick').hidden = true;
     $('class-ctrl').hidden = G.mode !== 'class';
+    if (G.mode === 'class') G.items = {};
+    renderItems();
     timer.total = timer.left = q.time;
     drawTimer();
     if (G.mode === 'solo') startTimer(function () { SFX.timeup(); soloAnswer(-1); });
@@ -1456,10 +1487,14 @@ canvas.confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-
     $('open-chests').disabled = true; $('open-chests').textContent = '開寶箱'; $('open-chests').classList.remove('cta');
     $('teampick').hidden = false;
   });
-  $('no-one').addEventListener('click', function () { G.teams.forEach(function (t) { t.last = t.gold; }); showBoard(); });
+  $('no-one').addEventListener('click', function () {
+    G.teams.forEach(function (t) { t.last = t.gold; });
+    G.picked = []; var rs = rescued();   // 有救援卡的組還是可以開寶箱
+    if (rs.length) { G.queue = shuffle(rs); runQueue(); } else showBoard();
+  });
   $('open-chests').addEventListener('click', function () {
     G.teams.forEach(function (t) { t.last = t.gold; });
-    G.queue = shuffle(G.picked);
+    G.queue = shuffle(G.picked.concat(rescued()));
     runQueue();
   });
   function runQueue() {
@@ -1499,10 +1534,12 @@ canvas.confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-
     if (o.kind === 'gain') { me.gold += o.v; return who + '得到 ' + o.v + ' 金幣！'; }
     if (o.kind === 'pct') { d = Math.max(10, Math.round(me.gold * o.v)); me.gold += d; return who + '的金幣增加 25%，多了 ' + d + ' 金幣！'; }
     if (o.kind === 'mul') { if (me.gold === 0) { me.gold = 20; return '金幣加倍…可是原本 0 元，安慰獎 20 金幣！'; } me.gold *= 2; return '金幣加倍！從 ' + before + ' 變成 ' + me.gold + '！'; }
+    if (o.kind === 'lose' && hasItem(ti, 'shield')) return '🛡️ 護盾擋住了海怪，一枚金幣都沒少！';
     if (o.kind === 'lose') { d = Math.round(me.gold * .25); me.gold -= d; return d ? '糟糕，海怪偷走了 ' + d + ' 金幣！' : '陷阱寶箱！還好本來就沒有金幣。'; }
     if (o.kind === 'none') return '空空的寶箱，只有一隻螃蟹。';
     if (o.kind === 'streak') { d = Math.max(10, G.streak * 10); me.gold += d; return '連對 ' + G.streak + ' 題加碼，得到 ' + d + ' 金幣！'; }
     var L = leaderExcept(ti), lt = G.teams[L];
+    if ((o.kind === 'steal' || o.kind === 'swap') && hasItem(L, 'shield')) { me.gold += 10; return '🛡️ ' + lt.name + ' 有護盾，搶不到！改送 10 金幣。'; }
     if (o.kind === 'steal') {
       d = Math.round(lt.gold * .2);
       if (!d) { me.gold += 10; return lt.name + ' 沒有金幣可搶，改送 10 金幣。'; }
@@ -1558,6 +1595,7 @@ canvas.confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-
         SFX.open(); burst(b, 'spark');
         var before = me.gold;
         var msg = applyOutcome(o, ti);
+        if (ti >= 0 && hasItem(ti, 'double') && me.gold > before) { var dd = me.gold - before; me.gold += dd; msg += ' ✖️2 雙倍卡，再加 ' + dd + ' 金幣！'; }
         var r = b.querySelector('.res'); r.textContent = o.label; r.appendChild(el('small', '', o.sub));
         await wait(380);
         if (['gain', 'pct', 'mul', 'streak'].indexOf(o.kind) >= 0) { SFX.coins(); burst(b, 'coin'); }
@@ -1658,6 +1696,7 @@ canvas.confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-
       await wait(1200);
       bd.hidden = false; act.hidden = false;
       setTimeout(function () { musicLevel(.7); }, 2500);
+      vaultSave(body);
       btn('回首頁', 'gold', goHome);
       return;
     }
@@ -1723,6 +1762,164 @@ canvas.confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-
     if (wrongCopy.length) btn('只練答錯的 ' + wrongCopy.length + ' 題', 'good cta', function () { SFX.start(); startSolo(name, pickQuestions('all', 999, wrongCopy), ch); });
     btn('再玩一次', 'gold', function () { renderChars(); show('s-solo-setup'); });
     btn('回首頁', 'ghost', goHome);
+  }
+
+  /* ===== 各組金庫（存在老師的伺服器）＋ 道具商店 ===== */
+  var VAPI = 'https://iamfefe.kulimi.tw', VKEY = 'fefe-unlock', VCLS = ['資一3', '商一3', '資二1', '國二2'];
+  var ITEMS = [
+    { id: 'shield', icon: '🛡️', name: '護盾', price: 20, tip: '這一題不會被海怪偷、不會被別組搶走或交換金幣' },
+    { id: 'rescue', icon: '🆘', name: '救援', price: 30, tip: '這一題就算答錯，也能開一個寶箱' },
+    { id: 'double', icon: '✖️2', name: '雙倍', price: 40, tip: '這一題開寶箱拿到的金幣加倍' }
+  ];
+  function hasItem(i, id) { return !!(G && G.items && G.items[i] && G.items[i][id]); }
+  function rescued() { return G.teams.map(function (t, i) { return i; }).filter(function (i) { return hasItem(i, 'rescue') && G.picked.indexOf(i) < 0; }); }
+  function vTok() { try { var s = JSON.parse(sessionStorage.getItem(VKEY) || 'null'); if (s && s.token && s.expires * 1000 > Date.now()) return s.token; } catch (e) {} return null; }
+  function vApi(path, body) {
+    var t = vTok(); if (!t) return Promise.reject(new Error('login'));
+    return fetch(VAPI + '/api/teach/' + path, { method: body ? 'POST' : 'GET', cache: 'no-store',
+      headers: Object.assign({ Authorization: 'Bearer ' + t }, body ? { 'Content-Type': 'application/json' } : {}), body: body ? JSON.stringify(body) : undefined })
+      .then(function (r) {
+        if (r.status === 401) { try { sessionStorage.removeItem(VKEY); } catch (e) {} throw new Error('login'); }
+        return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || '存檔失敗'); return j; });
+      }, function () { throw new Error('連不上伺服器'); });
+  }
+  function vLogin() {
+    return new Promise(function (res) {
+      var m = el('div', 'vmodal');
+      m.innerHTML = '<form class="card vbox"><b class="shop-h">老師登入</b><span class="muted">輸入教師密碼，比賽結果才能存進各組金庫。</span><input type="password" autocomplete="current-password" aria-label="教師密碼" required><span class="verr"></span><div class="row end"><button type="button" class="btn ghost">取消</button><button class="btn gold">登入</button></div></form>';
+      document.body.appendChild(m);
+      var f = m.querySelector('form'), inp = f.querySelector('input'), err = f.querySelector('.verr');
+      inp.focus();
+      f.querySelector('.ghost').onclick = function () { m.remove(); res(false); };
+      f.onsubmit = function (e) {
+        e.preventDefault(); err.textContent = '檢查中…';
+        fetch(VAPI + '/api/unlock', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ password: inp.value }) })
+          .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) {
+            if (!r.ok || !j.token) throw new Error(j.error || '密碼不正確');
+            try { sessionStorage.setItem(VKEY, JSON.stringify({ token: j.token, expires: j.expires })); } catch (x) {}
+            m.remove(); res(true);
+          }); })
+          .catch(function (x) { err.textContent = /fetch/i.test(x.message) ? '連不上伺服器' : x.message; inp.select(); });
+      };
+    });
+  }
+  function vSel() { var r = document.querySelector('input[name="vault-cls"]:checked'); return r && r.value ? r.value : ''; }
+  function renderVaultSetup() {
+    var box = $('vault-cls'); if (!box) return;
+    var cur = store('bcc-vault-cls') || '';
+    box.innerHTML = '';
+    [''].concat(VCLS).forEach(function (k) {
+      var l = el('label', 'chip'), i = el('input'); i.type = 'radio'; i.name = 'vault-cls'; i.value = k; i.checked = k === cur;
+      l.appendChild(i); l.appendChild(el('span', '', k || '不記錄')); box.appendChild(l);
+    });
+    if (VCLS.indexOf(cur) < 0) box.querySelector('input').checked = true;
+    vaultStat();
+  }
+  function vaultStat() {
+    var s = $('vault-stat'), k = vSel(); s.innerHTML = '';
+    if (!k) { s.appendChild(el('span', 'muted', '這場比賽的金幣不會累積。')); return; }
+    if (teamCount !== 5) { teamCount = 5; renderTeamInputs(); }
+    if (!vTok()) {
+      s.appendChild(el('span', 'muted', '要先登入老師，比賽結束才能存進金庫。'));
+      var b = el('button', 'btn gold', '老師登入'); b.type = 'button';
+      b.onclick = function () { vLogin().then(function (ok) { if (ok) vaultStat(); }); };
+      s.appendChild(b); return;
+    }
+    s.appendChild(el('span', 'muted', '讀取金庫中…'));
+    vApi('vault').then(function (d) {
+      if (vSel() !== k) return;
+      var tot = d.totals[k] || {};
+      s.innerHTML = ''; s.appendChild(el('span', 'muted', k + ' 目前金庫：'));
+      Object.keys(tot).forEach(function (g) { s.appendChild(el('span', 'vchip', '第 ' + g + ' 組 💰' + tot[g])); });
+    }).catch(function (x) { if (x.message === 'login') vaultStat(); else { s.innerHTML = ''; s.appendChild(el('span', 'muted', '讀不到金庫：' + x.message)); } });
+  }
+  document.addEventListener('change', function (e) { if (e.target.name === 'vault-cls') { store('bcc-vault-cls', e.target.value); vaultStat(); } });
+  $('go-class').addEventListener('click', renderVaultSetup);
+
+  function renderItems() {
+    var s = $('vstrip'); if (!s) return;
+    if (!G || G.mode !== 'class') { s.hidden = true; $('shop-btn').hidden = true; return; }
+    s.hidden = false; $('shop-btn').hidden = false; s.innerHTML = '';
+    G.teams.forEach(function (t, i) {
+      var c = el('span', 'vchip'); c.insertAdjacentHTML('beforeend', avaHTML(t.char));
+      c.appendChild(el('span', '', t.name)); c.appendChild(el('b', 'gold-n', String(t.gold)));
+      ITEMS.forEach(function (it) { if (hasItem(i, it.id)) { var x = el('span', 'vit', it.icon); x.title = it.name; c.appendChild(x); } });
+      s.appendChild(c);
+    });
+  }
+  function openShop() {
+    if (!G || G.mode !== 'class' || G.revealed) return;
+    var m = el('div', 'vmodal'), box = el('div', 'card vbox');
+    box.appendChild(el('b', 'shop-h', '🛒 道具商店（買了只在這一題有效）'));
+    var grid = el('div');
+    function draw() {
+      grid.innerHTML = '';
+      G.teams.forEach(function (t, i) {
+        var row = el('div', 'shop-row');
+        var nm = el('span', 'nm'); nm.insertAdjacentHTML('beforeend', avaHTML(t.char)); nm.appendChild(el('span', '', t.name)); row.appendChild(nm);
+        row.appendChild(el('span', 'num gold-n', t.gold + ' 金幣'));
+        ITEMS.forEach(function (it) {
+          var has = hasItem(i, it.id);
+          var b = el('button', 'btn sbuy' + (has ? ' own' : ''), it.icon + ' ' + it.name + (has ? ' ✓' : '　' + it.price)); b.type = 'button';
+          b.title = has ? '再按一次退貨' : it.tip;
+          b.disabled = !has && t.gold < it.price;
+          b.onclick = function () {
+            G.items[i] = G.items[i] || {};
+            if (has) { G.items[i][it.id] = false; t.gold += it.price; SFX.click(); }
+            else { G.items[i][it.id] = true; t.gold -= it.price; SFX.coins(); }
+            draw(); renderItems(); renderHud();
+          };
+          row.appendChild(b);
+        });
+        grid.appendChild(row);
+      });
+    }
+    draw(); box.appendChild(grid);
+    var tips = el('div', 'muted shop-tips');
+    tips.innerHTML = ITEMS.map(function (it) { return it.icon + ' <b>' + it.name + '</b>（' + it.price + ' 金幣）：' + it.tip; }).join('<br>') + '<br>買錯了再按一次可以退貨。花掉的金幣不會存進金庫。';
+    box.appendChild(tips);
+    var row = el('div', 'row end'), ok = el('button', 'btn gold', '關閉商店'); ok.type = 'button'; ok.onclick = function () { m.remove(); };
+    row.appendChild(ok); box.appendChild(row);
+    m.appendChild(box); m.addEventListener('click', function (e) { if (e.target === m) m.remove(); });
+    document.body.appendChild(m);
+  }
+  $('shop-btn').addEventListener('click', openShop);
+
+  function vaultSave(body) {
+    if (!G || !G.vcls || G.vsaved) return;
+    var g = G, box = el('div', 'card vres'); body.appendChild(box);
+    function go() {
+      box.innerHTML = ''; box.appendChild(el('b', '', '💰 存進 ' + g.vcls + ' 的金庫…'));
+      vApi('vault', { cls: g.vcls, kind: 'game', batch: g.batch, note: document.title.split('｜')[0] + '（' + g.qs.length + ' 題）',
+        entries: g.teams.map(function (t, i) { return { grp: i + 1, delta: Math.max(0, t.gold) }; }) })
+        .then(function (d) { g.vsaved = true; drawVault(box, g, d); })
+        .catch(function (x) {
+          box.innerHTML = '';
+          box.appendChild(el('b', '', x.message === 'login' ? '還沒登入老師，這場的金幣還沒存進 ' + g.vcls + ' 金庫' : '沒有存成功：' + x.message));
+          var b = el('button', 'btn gold', x.message === 'login' ? '老師登入並存進金庫' : '再試一次'); b.type = 'button';
+          b.onclick = function () { (vTok() ? Promise.resolve(true) : vLogin()).then(function (ok) { if (ok) go(); }); };
+          var r = el('div', 'row'); r.appendChild(b); box.appendChild(r);
+        });
+    }
+    go();
+  }
+  function drawVault(box, g, d) {
+    var tot = d.totals[g.vcls] || {}, list = [];
+    Object.keys(tot).forEach(function (k) { list.push({ grp: +k, gold: tot[k] }); });
+    list.sort(function (a, b) { return b.gold - a.gold || a.grp - b.grp; });
+    box.innerHTML = '';
+    box.appendChild(el('b', '', '💰 ' + g.vcls + ' 各組金庫累積排行（這場的金幣已經存進去了）'));
+    var max = Math.max(1, list.length ? list[0].gold : 1), bd = el('div', 'board'), rk = rankList(list);
+    list.forEach(function (x, i) {
+      var t = g.teams[x.grp - 1];
+      var r = el('div', 'brow' + (rk[i] === 1 && x.gold > 0 ? ' first' : ''));
+      r.appendChild(el('span', 'rk', String(rk[i])));
+      var nm = el('span', 'nm'); if (t) nm.insertAdjacentHTML('beforeend', avaHTML(t.char)); nm.appendChild(el('span', '', '第 ' + x.grp + ' 組')); r.appendChild(nm);
+      var bar = el('div', 'bar'), f = el('i'); f.style.width = (x.gold / max * 100) + '%'; bar.appendChild(f); r.appendChild(bar);
+      var gv = el('span', 'gv', String(x.gold)); if (t && t.gold > 0) gv.appendChild(el('span', 'delta', '+' + t.gold)); r.appendChild(gv);
+      bd.appendChild(r);
+    });
+    box.appendChild(bd);
   }
 
   renderTeamInputs();
