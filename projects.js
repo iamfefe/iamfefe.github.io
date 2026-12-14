@@ -101,6 +101,7 @@ window.PROJECTS = [
 
   // ---- 其他（要輸入密碼才看得到）----
   { cat: "misc", title: "各組座位表", sub: "班級經營", desc: "資一3、商一3、資二1、國二2 依段考成績分組的座位表：講桌在下方、組長在最後面、第 1 組靠右；可單班列印，或四班一起印（每班一張 A4）。", url: "https://iamfefe.kulimi.tw/learn-admin/seating", date: "2026-12-14", tag: "座位表" },
+  { cat: "misc", title: "旗立速登（老師版）", sub: "數概＋數應", desc: "旗立教學快易雲（QE）的老師登入頁：管理線上考試、看學生成績、找教學資源。", url: "https://qe.fisp.com.tw/ep/login.php", frame: false, date: "2026-12-15", tag: "線上測驗" },
   { cat: "misc", title: "班級搶答（老師大螢幕）", sub: "數概＋數應", desc: "像 Kahoot 的分組搶答：選班級、章節、題數開房間，學生在自己電腦作答，大螢幕只顯示各組作答進度，時間到一起揭曉；全組答對率換金幣、全對開寶箱、有道具商店，結束存進寶箱金庫並列出個人成績。", url: "https://iamfefe.kulimi.tw/learn-admin/live", frame: false, date: "2026-12-14", tag: "課堂遊戲" },
   { cat: "misc", title: "寶箱金庫排行", sub: "數概＋數應", desc: "寶箱大冒險分組對抗的各組累積金幣（資一3、商一3、資二1、國二2），每場比賽的紀錄可以刪除復原，也能手動加減（兌換獎勵、表現加分）。", url: "https://iamfefe.kulimi.tw/learn-admin/vault", date: "2026-12-14", tag: "儀表板" },
   { cat: "misc", title: "寶箱大冒險舉牌 ABCD", sub: "數概＋數應", desc: "寶箱大冒險各組答題用的舉牌：第 1～5 組，每組 A、B、C、D 各一張，共 20 張 A4，大字、顏色和遊戲答案按鈕一樣。", url: "https://iamfefe.kulimi.tw/teach-files/", frame: false, date: "2026-12-14", tag: "上課用品" },
