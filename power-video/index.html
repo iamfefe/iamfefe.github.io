@@ -168,7 +168,7 @@ footer .wrap{padding-left:90px}
 @media (max-width:900px){
  .tab-brand{display:none}
  .hero-in{grid-template-columns:1fr;padding:30px 22px;gap:0}
- .hero-art{height:200px}.r1{width:190px;height:190px}.r2{width:140px;height:140px}.bolt{font-size:110px}.plug{font-size:44px;right:20%}
+ .hero-art{height:250px;margin-bottom:6px}.r1{width:190px;height:190px}.r2{width:140px;height:140px}.bolt{font-size:110px}.plug{font-size:44px;right:20%}
  nav.tabs .wrap,footer .wrap{padding-left:22px}
  .band{padding:40px 0}
  .band-in{grid-template-columns:minmax(0,1fr);padding:0 16px;gap:18px}
@@ -181,12 +181,27 @@ footer .wrap{padding-left:90px}
  .side h2{font-size:26px;margin:14px 0 2px}.side h2 br{display:none}
  .panel{padding:22px 18px}
 }
+/* ===== 黑白網點貼紙圖示 ===== */
+.stk{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(6px 9px 8px rgba(0,0,0,.3))}
+.big span{display:block;width:118px;height:118px;font-size:0;filter:none}
+.hero-art span[data-ic]{position:absolute;display:block}
+.h-film{width:460px;height:86px;left:-60px;top:46%;transform:rotate(-24deg);opacity:.9}
+.h-film .stk{filter:drop-shadow(4px 6px 6px rgba(0,0,0,.25))}
+.h-mega{width:120px;height:120px;left:2%;top:4%;transform:rotate(-12deg)}
+.h-clap{width:120px;height:120px;right:4%;top:2%;transform:rotate(10deg)}
+.h-bolt{width:190px;height:190px;left:50%;top:50%;margin:-100px 0 0 -95px}
+.h-cam{width:150px;height:150px;left:6%;bottom:0;transform:rotate(-8deg)}
+.h-plug{width:100px;height:100px;right:8%;bottom:4%;transform:rotate(12deg)}
+.shot .pic{background:transparent;height:auto;aspect-ratio:16/9;display:block}
+.panel .shot .pic{background:transparent}
+.shotsvg{width:100%;height:100%;display:block}
+@media (max-width:900px){.big span{width:62px;height:62px}.h-film{width:300px;height:56px}.h-mega,.h-clap{width:70px;height:70px}.h-bolt{width:110px;height:110px;margin:-58px 0 0 -55px}.h-cam{width:84px;height:84px}.h-plug{width:58px;height:58px}}
 @media print{nav.tabs,.btns,.idea,.form{display:none}}
 </style>
 </head>
 <body>
 <header class="hero"><div class="hero-in">
-  <div class="hero-art" aria-hidden="true"><span class="ring r1"></span><span class="ring r2"></span><span class="bolt">⚡</span><span class="plug">🔌</span></div>
+  <div class="hero-art" aria-hidden="true"><span class="ring r1"></span><span class="ring r2"></span><span class="h-film" data-ic="film"></span><span class="h-mega" data-ic="megaphone"></span><span class="h-clap" data-ic="clapper"></span><span class="h-bolt" data-ic="bolt"></span><span class="h-cam" data-ic="camera"></span><span class="h-plug" data-ic="plug"></span></div>
   <div class="hero-text">
   <p class="kicker">資二一 多媒體｜第 27 屆瓩設計獎 多媒體設計類 高中職組</p>
     <h1>節電影片三部曲：<em>電力合夥人</em></h1>
@@ -215,7 +230,7 @@ footer .wrap{padding-left:90px}
 
 <!-- ================= 比賽重點 ================= -->
 <section id="rule" class="band b0"><div class="band-in">
-  <aside class="side"><p class="eyebrow">RULES · 比賽重點</p><div class="big" aria-hidden="true"><span>🏆</span></div><h2>比賽重點</h2><p class="tagline">先看規則再發想：主題、規格、評分一次看懂。</p></aside>
+  <aside class="side"><p class="eyebrow">RULES · 比賽重點</p><div class="big" aria-hidden="true"><span data-ic="megaphone"></span></div><h2>比賽重點</h2><p class="tagline">先看規則再發想：主題、規格、評分一次看懂。</p></aside>
   <div class="panel">
   <p class="lead">主題「電力合夥人」：拍出日常裡被忽略的<b>「用電決策瞬間」</b>，聚焦<b>節電行為</b>或<b>用電安全</b>其中一個。不是宣導口號，要有故事、情緒、讓人想分享。</p>
   <div class="grid">
@@ -240,7 +255,7 @@ footer .wrap{padding-left:90px}
 
 <!-- ================= 第 1 節 腳本 ================= -->
 <section id="p1" class="band b1 s1"><div class="band-in">
-  <aside class="side"><p class="eyebrow">STEP 01 · SCRIPT</p><div class="big" aria-hidden="true"><span>✍️</span></div><h2>第 1 節<br>腳本撰寫</h2><p class="tagline">找到一個「用電決策瞬間」，寫成 60 秒的故事。</p></aside>
+  <aside class="side"><p class="eyebrow">STEP 01 · SCRIPT</p><div class="big" aria-hidden="true"><span data-ic="script"></span></div><h2>第 1 節<br>腳本撰寫</h2><p class="tagline">找到一個「用電決策瞬間」，寫成 60 秒的故事。</p></aside>
   <div class="panel">
   <p class="lead">目標：下課前每組有「一句話主題＋60 秒四段腳本＋6 格分鏡」，貼進自己的 Canva。</p>
   <div class="period">
@@ -313,7 +328,7 @@ footer .wrap{padding-left:90px}
 
 <!-- ================= 第 2 節 拍攝 ================= -->
 <section id="p2" class="band b2 s2"><div class="band-in">
-  <aside class="side"><p class="eyebrow">STEP 02 · SHOOTING</p><div class="big" aria-hidden="true"><span>🎥</span></div><h2>第 2 節<br>影片拍攝</h2><p class="tagline">照分鏡拍，每一鏡都多拍一次。</p></aside>
+  <aside class="side"><p class="eyebrow">STEP 02 · SHOOTING</p><div class="big" aria-hidden="true"><span data-ic="camera"></span></div><h2>第 2 節<br>影片拍攝</h2><p class="tagline">照分鏡拍，每一鏡都多拍一次。</p></aside>
   <div class="panel">
   <p class="lead">目標：照分鏡把每一鏡拍完，素材集中到同一台電腦或雲端資料夾。</p>
   <div class="period">
@@ -329,22 +344,22 @@ footer .wrap{padding-left:90px}
 
   <h3>景別：鏡頭離主角多遠</h3>
   <div class="shots">
-    <div class="shot"><div class="pic">🏫</div><b>遠景</b><small>交代地點，常當開場空景</small></div>
-    <div class="shot"><div class="pic">🧍</div><b>全景</b><small>看得到人的全身和動作</small></div>
-    <div class="shot"><div class="pic">🙋</div><b>中景</b><small>腰部以上，對話最常用</small></div>
-    <div class="shot"><div class="pic">😮</div><b>近景</b><small>胸口以上，看表情</small></div>
-    <div class="shot"><div class="pic">🔌</div><b>特寫</b><small>插頭、開關、電量 → 節電片的主角常是「物」</small></div>
+    <div class="shot"><div class="pic" data-shot="far"></div><b>遠景</b><small>交代地點，常當開場空景</small></div>
+    <div class="shot"><div class="pic" data-shot="full"></div><b>全景</b><small>看得到人的全身和動作</small></div>
+    <div class="shot"><div class="pic" data-shot="mid"></div><b>中景</b><small>腰部以上，對話最常用</small></div>
+    <div class="shot"><div class="pic" data-shot="close"></div><b>近景</b><small>胸口以上，看表情</small></div>
+    <div class="shot"><div class="pic" data-shot="xclose"></div><b>特寫</b><small>插頭、開關、電量 → 節電片的主角常是「物」</small></div>
   </div>
   <h3>運鏡與角度</h3>
   <p class="lead">先看影片學運鏡，再對照下面的卡片，把每一鏡要用的運鏡寫進分鏡表。</p>
   <div class="video"><iframe src="https://www.youtube.com/embed/LMXk8qJYOPI" title="攝影小白的運鏡技" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></div>
   <div class="shots">
-    <div class="shot"><div class="pic">🔍</div><b>推近／拉遠</b><small>zoom in 強調重點，zoom out 揭露全貌</small></div>
-    <div class="shot"><div class="pic">↔️</div><b>搖鏡・快速搖鏡</b><small>人不動、鏡頭轉；甩鏡可當轉場</small></div>
-    <div class="shot"><div class="pic">➡️</div><b>平移</b><small>跟著主角走，用穩定器或手肘夾緊</small></div>
-    <div class="shot"><div class="pic">⬆️</div><b>仰拍</b><small>下往上拍，讓東西看起來很大、有壓迫感</small></div>
-    <div class="shot"><div class="pic">⬇️</div><b>俯拍</b><small>上往下拍，顯得渺小、無力</small></div>
-    <div class="shot"><div class="pic">👥</div><b>過肩拍</b><small>從一人肩後拍另一人，對話必備</small></div>
+    <div class="shot"><div class="pic" data-shot="zoom"></div><b>推近／拉遠</b><small>zoom in 強調重點，zoom out 揭露全貌</small></div>
+    <div class="shot"><div class="pic" data-shot="pan"></div><b>搖鏡・快速搖鏡</b><small>人不動、鏡頭轉；甩鏡可當轉場</small></div>
+    <div class="shot"><div class="pic" data-shot="track"></div><b>平移</b><small>跟著主角走，用穩定器或手肘夾緊</small></div>
+    <div class="shot"><div class="pic" data-shot="low"></div><b>仰拍</b><small>下往上拍，讓東西看起來很大、有壓迫感</small></div>
+    <div class="shot"><div class="pic" data-shot="high"></div><b>俯拍</b><small>上往下拍，顯得渺小、無力</small></div>
+    <div class="shot"><div class="pic" data-shot="ots"></div><b>過肩拍</b><small>從一人肩後拍另一人，對話必備</small></div>
   </div>
   <p class="note">同一場戲用不同角度各拍一次（多機），剪輯時就能切換，看起來更專業。</p>
 
@@ -361,7 +376,7 @@ footer .wrap{padding-left:90px}
 
 <!-- ================= 第 3 節 剪輯 ================= -->
 <section id="p3" class="band b3 s3"><div class="band-in">
-  <aside class="side"><p class="eyebrow">STEP 03 · EDITING</p><div class="big" aria-hidden="true"><span>🎬</span></div><h2>第 3 節<br>威力導演 12</h2><p class="tagline">剪接、字幕、配樂、Logo，輸出 1080p。</p></aside>
+  <aside class="side"><p class="eyebrow">STEP 03 · EDITING</p><div class="big" aria-hidden="true"><span data-ic="reel"></span></div><h2>第 3 節<br>威力導演 12</h2><p class="tagline">剪接、字幕、配樂、Logo，輸出 1080p。</p></aside>
   <div class="panel">
   <p class="lead">目標：下課前輸出第一版 1080p MP4，存好專案檔。沒剪完的下次接著剪。</p>
   <div class="period">
@@ -389,7 +404,7 @@ footer .wrap{padding-left:90px}
 
 <!-- ================= 交件檢核 ================= -->
 <section id="submit" class="band b4"><div class="band-in">
-  <aside class="side"><p class="eyebrow">CHECK · 交件檢核</p><div class="big" aria-hidden="true"><span>✅</span></div><h2>交件檢核</h2><p class="tagline">投稿前逐項打勾，一項都不能漏。</p></aside>
+  <aside class="side"><p class="eyebrow">CHECK · 交件檢核</p><div class="big" aria-hidden="true"><span data-ic="clipboard"></span></div><h2>交件檢核</h2><p class="tagline">投稿前逐項打勾，一項都不能漏。</p></aside>
   <div class="panel">
   <p class="lead">報名網站在比賽官網，截止 2027/02/25（四）下午 1:00，建議提早一天交。</p>
   <ul class="check" id="submit-check"></ul>
@@ -399,7 +414,7 @@ footer .wrap{padding-left:90px}
 
 <!-- ================= 資源 ================= -->
 <section id="res" class="band b5 res"><div class="band-in">
-  <aside class="side"><p class="eyebrow">RESOURCES · 素材資源</p><div class="big" aria-hidden="true"><span>🎵</span></div><h2>素材資源</h2><p class="tagline">可商用的影片、音樂、音效，記得記下來源。</p></aside>
+  <aside class="side"><p class="eyebrow">RESOURCES · 素材資源</p><div class="big" aria-hidden="true"><span data-ic="headphones"></span></div><h2>素材資源</h2><p class="tagline">可商用的影片、音樂、音效，記得記下來源。</p></aside>
   <div class="panel">
   <p class="lead">比賽要求可商用授權。每用一個素材，就把網址記到 Canva 筆記裡。</p>
   <div class="grid">
@@ -531,5 +546,6 @@ document.addEventListener('click',function(e){
 });
 })();
 </script>
+<script src="icons.js?v=1"></script>
 </body>
 </html>
