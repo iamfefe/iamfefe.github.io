@@ -599,7 +599,7 @@ body.viewing .logo:hover{opacity:.7}
   function render(){
     const kw=q.trim().toLowerCase();
     const rows=items.filter(p=>shown(p)&&(cur==='all'||p.cat===cur)&&(!kw||[p.title,p.desc,p.tag,byId[p.cat]?.name].join(' ').toLowerCase().includes(kw)))
-      .sort((a,b)=>(cur!=='all'&&(!!b.pin-!!a.pin))||(TITLE_SORT.has(cur)?titleCmp(a,b):(b.date||'').localeCompare(a.date||'')));   // pin:true stays first inside its category; 數概、數應 by title small→large (使用者 2026-12-14); others newest first; same date keeps the order in projects.js
+      .sort((a,b)=>(cur!=='all'&&(!!b.pin-!!a.pin))||(cur!=='all'?titleCmp(a,b):(b.date||'').localeCompare(a.date||'')));   // pin:true stays first inside its category; 數概、數應 by title small→large (使用者 2026-12-14); others newest first; same date keeps the order in projects.js
     tEl.textContent=cur==='all'?'全部教材':byId[cur].name;
     // 分類裡：2026/11/27（含）以前建的放後半段，中間一條水平線（使用者 2026-12-14）
     const OLD='2026-11-27', isOld=p=>cur!=='all'&&!p.pin&&p.date&&p.date<=OLD;
@@ -609,7 +609,7 @@ body.viewing .logo:hover{opacity:.7}
     if(cur==='misc'){
       const SUBS=['數概＋數應','數概','數應','多媒體','打字','班級經營','個人'], gi=p=>{const i=SUBS.indexOf(p.sub);return i<0?SUBS.length:i};
       const groups=[...new Set(rows.map(gi))].sort((a,b)=>a-b);
-      html=groups.map(g=>'<div class="old-sep sub-sep" role="heading" aria-level="3">'+esc(SUBS[g]||'未分類')+'</div>'+rows.filter(p=>gi(p)===g).sort((x,y)=>!!y.subFirst-!!x.subFirst).map(card).join('')).join('');
+      html=groups.map(g=>'<div class="old-sep sub-sep" role="heading" aria-level="3">'+esc(SUBS[g]||'未分類')+'</div>'+rows.filter(p=>gi(p)===g).sort((x,y)=>(!!y.subFirst-!!x.subFirst)||titleCmp(x,y)).map(card).join('')).join('');
     }
     lEl.innerHTML=rows.length?html:`<div class="empty">${kw?'找不到符合「'+esc(q)+'」的教材。':'這個分類還在準備中，敬請期待 ✻'}</div>`;
     fEl.querySelectorAll('.pill').forEach(b=>b.classList.toggle('on',b.dataset.cat===cur));
