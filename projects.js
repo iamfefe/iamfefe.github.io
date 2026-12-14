@@ -24,7 +24,7 @@ window.CATEGORIES = [
   { id: "type",  char: "打", en: "TYPING",    name: "打字",   desc: "中英文輸入練習與測驗系統。",       color: "#8b6cf0", icon: "keyboard" },
   { id: "path",  char: "升", en: "FUTURE",    name: "升學",   desc: "設計群升學地圖、統測選採與指引。", color: "#e8453c", icon: "cap" },
   { id: "proj",  char: "專", en: "PROJECT",   name: "專題",   desc: "專題實作、研究方法與觀察練習。",   color: "#20b2aa", icon: "bulb", lock: true },
-  { id: "misc",  char: "他", en: "OTHERS",    name: "其他",   desc: "小工具、手記，還有各種實驗。",     color: "#d9d2c5", icon: "dice", lock: true }
+  { id: "misc",  char: "他", en: "OTHERS",    name: "其他",   desc: "小工具、手記，還有各種實驗。",     color: "#d9d2c5", icon: "dice", lock: true }   // misc 卡片要加 sub: 數概｜數應｜數概＋數應｜多媒體｜打字｜班級經營｜個人（首頁依此分組）
 ];
 
 window.PROJECTS = [
@@ -100,20 +100,20 @@ window.PROJECTS = [
   { cat: "proj", title: "AEIOU 圖書館分類挑戰", desc: "AEIOU Library Challenge 分類闖關。", url: "game2.html", date: "2026-03-01", tag: "觀察練習" },
 
   // ---- 其他（要輸入密碼才看得到）----
-  { cat: "misc", title: "各組座位表", desc: "資一3、商一3、資二1、國二2 依段考成績分組的座位表：講桌在下方、組長在最後面、第 1 組靠右；可單班列印，或四班一起印（每班一張 A4）。", url: "https://iamfefe.kulimi.tw/learn-admin/seating", date: "2026-12-14", tag: "座位表" },
-  { cat: "misc", title: "班級搶答（老師大螢幕）", desc: "像 Kahoot 的分組搶答：選班級、章節、題數開房間，學生在自己電腦作答，大螢幕只顯示各組作答進度，時間到一起揭曉；全組答對率換金幣、全對開寶箱、有道具商店，結束存進寶箱金庫並列出個人成績。", url: "https://iamfefe.kulimi.tw/learn-admin/live", frame: false, date: "2026-12-14", tag: "課堂遊戲" },
-  { cat: "misc", title: "寶箱金庫排行", desc: "寶箱大冒險分組對抗的各組累積金幣（資一3、商一3、資二1、國二2），每場比賽的紀錄可以刪除復原，也能手動加減（兌換獎勵、表現加分）。", url: "https://iamfefe.kulimi.tw/learn-admin/vault", date: "2026-12-14", tag: "儀表板" },
-  { cat: "misc", title: "寶箱大冒險舉牌 ABCD", desc: "寶箱大冒險各組答題用的舉牌：第 1～5 組，每組 A、B、C、D 各一張，共 20 張 A4，大字、顏色和遊戲答案按鈕一樣。", url: "https://iamfefe.kulimi.tw/teach-files/", frame: false, date: "2026-12-14", tag: "上課用品" },
-  { cat: "misc", title: "課本電子書", desc: "數概、數應課本電子書，直接在網站上翻書上課；螢光筆、畫筆、文字畫記會自動存回 PDF，下次打開還在。", url: "https://iamfefe.kulimi.tw/books/", frame: false, date: "2026-12-11", tag: "電子書" },
-  { cat: "misc", title: "打字成績儀表板", desc: "看學生回家練習送來的打字成績（每人次數、中英文最佳、每一次的輸入內容），還有教室考試成績與考試試卷設定，可匯出 Excel。", url: "https://iamfefe.kulimi.tw/typing-admin/", date: "2026-12-11", tag: "儀表板" },
-  { cat: "misc", title: "數應花園：分組對抗", desc: "第八、九章複習的上課投影版：先選章節，2～6 組搶答，答對的組開種子包種花，有蜜蜂採花、交換花圃、蟲蟲來搗蛋，花圃總分最高的組獲勝。", url: "https://iamfefe.kulimi.tw/garden/battle.html", frame: false, date: "2026-12-13", tag: "課堂遊戲" },
-  { cat: "misc", title: "數應花園儀表板", desc: "看資二一、國二二每位學生的花園：今天和累積答對幾題、正確率、花幣、雜草、模擬考最佳成績，還有全班最常答錯的題目。", url: "https://iamfefe.kulimi.tw/garden-admin/", date: "2026-12-13", tag: "儀表板" },
-  { cat: "misc", id: "第九章園遊會飲料攤：老師答案版", title: "數應第九章實作：園遊會飲料攤（老師答案版）", desc: "數應第九章 Excel 練習的完整答案檔（12 個任務都已完成，另附學生拿到的原樣），需密碼才能下載。", url: "https://iamfefe.kulimi.tw/ch9-teacher/", frame: false, date: "2026-12-13", tag: "教師解答" },
-  { cat: "misc", id: "第八章校園尋寶：老師答案版", title: "數應第八章實作：校園尋寶（老師答案版）", desc: "數應第八章 PowerPoint 闖關簡報的完整答案檔（含隱藏的任務頁與三組自訂放映），需密碼才能下載。", url: "https://iamfefe.kulimi.tw/ch8-teacher/", frame: false, date: "2026-12-07", tag: "教師解答" },
-  { cat: "misc", title: "網站瀏覽統計", desc: "後端儀表板：每日瀏覽、教材點擊、訪客從哪裡來、什麼時候在看。", url: "https://iamfefe.kulimi.tw/", date: "2026-12-06", tag: "儀表板" },
-  { cat: "misc", title: "數概闖關進度", desc: "老師儀表板（第 4、5 章可切換）：即時看每位學生闖到第幾關、答題狀況和筆記，可退回重寫、重設密碼。", url: "https://iamfefe.kulimi.tw/learn-admin/", date: "2026-12-06", tag: "儀表板" },
-  { cat: "misc", title: "分鏡表總覽（資二一）", desc: "每位資二一同學的節電影片分鏡表：作品名稱、鏡數、總秒數、最後儲存時間，點開看正式版並下載。", url: "https://iamfefe.kulimi.tw/storyboard-admin/", date: "2026-12-14", tag: "儀表板" },
-  { cat: "misc", title: "學習反思儀表板", desc: "學生最期待的課程排行（可依期待程度、類型、達成率排序）、今天誰沒填、3-2-1、學生問題、建議箱與學生出的題目，可下載 Excel。", url: "https://iamfefe.kulimi.tw/reflect-admin/", date: "2026-12-09", tag: "儀表板" },
-  { cat: "misc", title: "快記行事曆", desc: "打一句「12/5 15:00 看牙醫」就記好行程，資料存在自己的瀏覽器。", url: "https://iamfefe.github.io/ccalendar/", date: "2026-11-25", tag: "小工具" },
-  { cat: "misc", title: "德州日光 · 2026 旅行手記", desc: "從奧斯汀到休士頓，德州旅行與進修生活的互動影像手記。", url: "https://iamfefe.kulimi.tw/texas/", frame: false, date: "2026-10-24", tag: "手記" }
+  { cat: "misc", title: "各組座位表", sub: "班級經營", desc: "資一3、商一3、資二1、國二2 依段考成績分組的座位表：講桌在下方、組長在最後面、第 1 組靠右；可單班列印，或四班一起印（每班一張 A4）。", url: "https://iamfefe.kulimi.tw/learn-admin/seating", date: "2026-12-14", tag: "座位表" },
+  { cat: "misc", title: "班級搶答（老師大螢幕）", sub: "數概＋數應", desc: "像 Kahoot 的分組搶答：選班級、章節、題數開房間，學生在自己電腦作答，大螢幕只顯示各組作答進度，時間到一起揭曉；全組答對率換金幣、全對開寶箱、有道具商店，結束存進寶箱金庫並列出個人成績。", url: "https://iamfefe.kulimi.tw/learn-admin/live", frame: false, date: "2026-12-14", tag: "課堂遊戲" },
+  { cat: "misc", title: "寶箱金庫排行", sub: "數概＋數應", desc: "寶箱大冒險分組對抗的各組累積金幣（資一3、商一3、資二1、國二2），每場比賽的紀錄可以刪除復原，也能手動加減（兌換獎勵、表現加分）。", url: "https://iamfefe.kulimi.tw/learn-admin/vault", date: "2026-12-14", tag: "儀表板" },
+  { cat: "misc", title: "寶箱大冒險舉牌 ABCD", sub: "數概＋數應", desc: "寶箱大冒險各組答題用的舉牌：第 1～5 組，每組 A、B、C、D 各一張，共 20 張 A4，大字、顏色和遊戲答案按鈕一樣。", url: "https://iamfefe.kulimi.tw/teach-files/", frame: false, date: "2026-12-14", tag: "上課用品" },
+  { cat: "misc", title: "課本電子書", sub: "數概＋數應", desc: "數概、數應課本電子書，直接在網站上翻書上課；螢光筆、畫筆、文字畫記會自動存回 PDF，下次打開還在。", url: "https://iamfefe.kulimi.tw/books/", frame: false, date: "2026-12-11", tag: "電子書" },
+  { cat: "misc", title: "打字成績儀表板", sub: "打字", desc: "看學生回家練習送來的打字成績（每人次數、中英文最佳、每一次的輸入內容），還有教室考試成績與考試試卷設定，可匯出 Excel。", url: "https://iamfefe.kulimi.tw/typing-admin/", date: "2026-12-11", tag: "儀表板" },
+  { cat: "misc", title: "數應花園：分組對抗", sub: "數應", desc: "第八、九章複習的上課投影版：先選章節，2～6 組搶答，答對的組開種子包種花，有蜜蜂採花、交換花圃、蟲蟲來搗蛋，花圃總分最高的組獲勝。", url: "https://iamfefe.kulimi.tw/garden/battle.html", frame: false, date: "2026-12-13", tag: "課堂遊戲" },
+  { cat: "misc", title: "數應花園儀表板", sub: "數應", desc: "看資二一、國二二每位學生的花園：今天和累積答對幾題、正確率、花幣、雜草、模擬考最佳成績，還有全班最常答錯的題目。", url: "https://iamfefe.kulimi.tw/garden-admin/", date: "2026-12-13", tag: "儀表板" },
+  { cat: "misc", id: "第九章園遊會飲料攤：老師答案版", title: "數應第九章實作：園遊會飲料攤（老師答案版）", sub: "數應", desc: "數應第九章 Excel 練習的完整答案檔（12 個任務都已完成，另附學生拿到的原樣），需密碼才能下載。", url: "https://iamfefe.kulimi.tw/ch9-teacher/", frame: false, date: "2026-12-13", tag: "教師解答" },
+  { cat: "misc", id: "第八章校園尋寶：老師答案版", title: "數應第八章實作：校園尋寶（老師答案版）", sub: "數應", desc: "數應第八章 PowerPoint 闖關簡報的完整答案檔（含隱藏的任務頁與三組自訂放映），需密碼才能下載。", url: "https://iamfefe.kulimi.tw/ch8-teacher/", frame: false, date: "2026-12-07", tag: "教師解答" },
+  { cat: "misc", title: "網站瀏覽統計", sub: "班級經營", desc: "後端儀表板：每日瀏覽、教材點擊、訪客從哪裡來、什麼時候在看。", url: "https://iamfefe.kulimi.tw/", date: "2026-12-06", tag: "儀表板" },
+  { cat: "misc", title: "數概闖關進度", sub: "數概", desc: "老師儀表板（第 4、5 章可切換）：即時看每位學生闖到第幾關、答題狀況和筆記，可退回重寫、重設密碼。", url: "https://iamfefe.kulimi.tw/learn-admin/", date: "2026-12-06", tag: "儀表板" },
+  { cat: "misc", title: "分鏡表總覽（資二一）", sub: "多媒體", desc: "每位資二一同學的節電影片分鏡表：作品名稱、鏡數、總秒數、最後儲存時間，點開看正式版並下載。", url: "https://iamfefe.kulimi.tw/storyboard-admin/", date: "2026-12-14", tag: "儀表板" },
+  { cat: "misc", title: "學習反思儀表板", sub: "班級經營", desc: "學生最期待的課程排行（可依期待程度、類型、達成率排序）、今天誰沒填、3-2-1、學生問題、建議箱與學生出的題目，可下載 Excel。", url: "https://iamfefe.kulimi.tw/reflect-admin/", date: "2026-12-09", tag: "儀表板" },
+  { cat: "misc", title: "快記行事曆", sub: "個人", desc: "打一句「12/5 15:00 看牙醫」就記好行程，資料存在自己的瀏覽器。", url: "https://iamfefe.github.io/ccalendar/", date: "2026-11-25", tag: "小工具" },
+  { cat: "misc", title: "德州日光 · 2026 旅行手記", sub: "個人", desc: "從奧斯汀到休士頓，德州旅行與進修生活的互動影像手記。", url: "https://iamfefe.kulimi.tw/texas/", frame: false, date: "2026-10-24", tag: "手記" }
 ];
