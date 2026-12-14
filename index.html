@@ -590,7 +590,8 @@ body.viewing .logo:hover{opacity:.7}
   function zhNum(t){let n=0,cur=0;for(const ch of t){if(ch==='十'){n+=(cur||1)*10;cur=0}else cur=ZH[ch]}return n+cur}
   function titleKey(t){return t.replace(/[〇零一二兩三四五六七八九十]+/g,m=>String(zhNum(m)).padStart(3,'0')).replace(/\d+/g,m=>m.padStart(3,'0'))}
   const coll=new Intl.Collator('zh-Hant-TW',{numeric:true});
-  function titleCmp(a,b){return coll.compare(titleKey(a.title),titleKey(b.title))}
+  const hasCh=t=>/第[〇零一二兩三四五六七八九十\d]+章/.test(t);   // 沒有「第X章」的卡片排在最後（使用者 2026-12-14）
+  function titleCmp(a,b){return (hasCh(b.title)-hasCh(a.title))||coll.compare(titleKey(a.title),titleKey(b.title))}
   function render(){
     const kw=q.trim().toLowerCase();
     const rows=items.filter(p=>shown(p)&&(cur==='all'||p.cat===cur)&&(!kw||[p.title,p.desc,p.tag,byId[p.cat]?.name].join(' ').toLowerCase().includes(kw)))
