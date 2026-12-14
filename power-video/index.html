@@ -133,12 +133,12 @@ body{background:#eef1f5}
 nav.tabs{margin:0}
 nav.tabs .wrap{max-width:1480px;padding-left:90px}
 nav.tabs a{font-weight:700;letter-spacing:.04em}
-nav.tabs a.p1{background:#b03d7a}nav.tabs a.p2{background:#d6ad2f;color:#3a2c00}nav.tabs a.p3{background:#1f5fd1}
+nav.tabs a.p1{background:#b03d7a}nav.tabs a.p2{background:#a87f0c;color:#fff}nav.tabs a.p3{background:#1f5fd1}
 .band{--bg:#7f93aa;--bg2:#93a6bb;--ink:#fff;--acc:#0f1b3d;--acc-ink:#fff;position:relative;overflow:hidden;padding:70px 0;background:var(--bg)}
 .band:before{content:"";position:absolute;inset:0;background:var(--bg2);clip-path:polygon(0 0,58% 0,34% 100%,0 100%)}
 .band:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 49.9%,rgba(255,255,255,.45) 50%,transparent 50.1%)}
 .b1{--bg:#b03d7a;--bg2:#c4568f;--acc:#b03d7a}
-.b2{--bg:#d6ad2f;--bg2:#e3c04e;--ink:#3a2c00;--acc:#e3c04e;--acc-ink:#3a2c00}
+.b2{--bg:#a87f0c;--bg2:#bd931a;--ink:#fff;--acc:#a87f0c;--acc-ink:#fff}
 .b3{--bg:#1f5fd1;--bg2:#3a78e0;--acc:#1f5fd1}
 .b5{--bg:#0f1b3d;--bg2:#1b2a57;--acc:#1f5fd1}
 .band-in{position:relative;z-index:1;max-width:1480px;margin:0 auto;padding:0 28px 0 88px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:32px;align-items:start}
@@ -196,6 +196,29 @@ footer .wrap{padding-left:90px}
 .panel .shot .pic{background:transparent}
 .shotsvg{width:100%;height:100%;display:block}
 @media (max-width:900px){.big span{width:62px;height:62px}.h-film{width:300px;height:56px}.h-mega,.h-clap{width:70px;height:70px}.h-bolt{width:110px;height:110px;margin:-58px 0 0 -55px}.h-cam{width:84px;height:84px}.h-plug{width:58px;height:58px}}
+/* ===== 白框・透明底・白字 ===== */
+.band .panel{background:rgba(255,255,255,.07);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);border:2px solid rgba(255,255,255,.92);box-shadow:none;color:#fff}
+.band .panel .lead,.band .panel .note,.band .panel .progress,.band .panel small,.band .panel .shot small,.band .panel .res small{color:rgba(255,255,255,.82)}
+.band .panel h3,.band .panel b,.band .panel label{color:#fff}
+.band .panel h3:before{background:#fff}
+.band .panel a:not(.btn){color:#fff;text-decoration:underline;text-underline-offset:3px}
+.band .panel a.card{text-decoration:none}
+.band .panel .card,.band .panel .period div,.band .panel .check li label,.band .panel .steps>li,.band .panel .shot{background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.55);color:#fff}
+.band .panel .res .card:hover,.band .panel a.card:hover{background:rgba(255,255,255,.16)}
+.band .panel .check li label:has(input:checked){background:rgba(255,255,255,.24);color:#fff}
+.band .panel .check input{accent-color:#fff}
+.band .period span{background:#fff;color:var(--bg)}
+.band .panel .steps>li:before{background:#fff;color:var(--bg)}
+.band .panel .warn{background:rgba(255,255,255,.1);border-left-color:#fff}
+.band .panel .warn b{color:#ffe27a}
+.band .panel .bar{background:rgba(255,255,255,.25)}.band .panel .bar i{background:#fff}
+.band .panel th{background:rgba(255,255,255,.16);color:#fff}
+.band .panel th,.band .panel td{border-color:rgba(255,255,255,.45);background-color:transparent}
+.band .panel .form input,.band .panel .form textarea{color:#222}
+.band .panel .seg label{color:#fff}
+.band .panel kbd{color:#222}
+.band .panel .shot .pic{background:transparent}
+.band .panel .btn.ghost{background:transparent;color:#fff;border-color:#fff}
 @media print{nav.tabs,.btns,.idea,.form{display:none}}
 </style>
 </head>
