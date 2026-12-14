@@ -69,8 +69,9 @@ window.PROJECTS = [
   { cat: "da", title: "Word 快速鍵配對大挑戰", desc: "把常用快速鍵配對起來，越快越好。", url: "hotkey.html", date: "2026-03-01", tag: "小遊戲" },
 
   // ---- 多媒體 ----
+  { cat: "mm", title: "分鏡表編輯器", desc: "資二一用學號登入：每一鏡直接用滑鼠畫或上傳擺拍照片，填秒數、景別、運鏡、口白、字幕、配音、特效，自動存到伺服器，一鍵輸出正式版分鏡表。", url: "https://iamfefe.kulimi.tw/storyboard/", frame: false, date: "2026-12-14", tag: "分鏡表" },
   { cat: "mm", title: "多媒體作業上傳區", desc: "實作任務、作品檔案都交到這個雲端資料夾，檔名寫上學號姓名。", url: "https://drive.google.com/drive/folders/1mrgwcnPYfdYfZ6UWsC-dDYFlIeowmO3a", frame: false, date: "2026-12-14", pin: true, tag: "上傳" },
-  { cat: "mm", title: "節電影片三部曲：電力合夥人", desc: "資二一：第 27 屆瓩設計獎節電影片，3 節課完成腳本、拍攝、威力導演 12 剪輯。靈感抽抽樂、60 秒腳本表與分鏡表可下載貼進 Canva，附拍攝與交件檢核表。", url: "power-video/index.html?v=20261214-5", date: "2026-12-14", featured: true, tag: "互動教材" },
+  { cat: "mm", title: "節電影片三部曲：電力合夥人", desc: "資二一：第 27 屆瓩設計獎節電影片，3 節課完成腳本、拍攝、威力導演 12 剪輯。靈感抽抽樂、60 秒腳本表與分鏡表可下載貼進 Canva，附拍攝與交件檢核表。", url: "power-video/index.html?v=20261214-6", date: "2026-12-14", featured: true, tag: "互動教材" },
   { cat: "mm", title: "光影練習室", desc: "攝影互動教室：主體、構圖、光線與背景。", url: "photo/index.html", date: "2026-03-01", featured: true, tag: "互動教材" },
 
   // ---- 網頁 ----
@@ -111,6 +112,7 @@ window.PROJECTS = [
   { cat: "misc", id: "第八章校園尋寶：老師答案版", title: "數應第八章實作：校園尋寶（老師答案版）", desc: "數應第八章 PowerPoint 闖關簡報的完整答案檔（含隱藏的任務頁與三組自訂放映），需密碼才能下載。", url: "https://iamfefe.kulimi.tw/ch8-teacher/", frame: false, date: "2026-12-07", tag: "教師解答" },
   { cat: "misc", title: "網站瀏覽統計", desc: "後端儀表板：每日瀏覽、教材點擊、訪客從哪裡來、什麼時候在看。", url: "https://iamfefe.kulimi.tw/", date: "2026-12-06", tag: "儀表板" },
   { cat: "misc", title: "數概闖關進度", desc: "老師儀表板（第 4、5 章可切換）：即時看每位學生闖到第幾關、答題狀況和筆記，可退回重寫、重設密碼。", url: "https://iamfefe.kulimi.tw/learn-admin/", date: "2026-12-06", tag: "儀表板" },
+  { cat: "misc", title: "分鏡表總覽（資二一）", desc: "每位資二一同學的節電影片分鏡表：作品名稱、鏡數、總秒數、最後儲存時間，點開看正式版並下載。", url: "https://iamfefe.kulimi.tw/storyboard-admin/", date: "2026-12-14", tag: "儀表板" },
   { cat: "misc", title: "學習反思儀表板", desc: "學生最期待的課程排行（可依期待程度、類型、達成率排序）、今天誰沒填、3-2-1、學生問題、建議箱與學生出的題目，可下載 Excel。", url: "https://iamfefe.kulimi.tw/reflect-admin/", date: "2026-12-09", tag: "儀表板" },
   { cat: "misc", title: "快記行事曆", desc: "打一句「12/5 15:00 看牙醫」就記好行程，資料存在自己的瀏覽器。", url: "https://iamfefe.github.io/ccalendar/", date: "2026-11-25", tag: "小工具" },
   { cat: "misc", title: "德州日光 · 2026 旅行手記", desc: "從奧斯汀到休士頓，德州旅行與進修生活的互動影像手記。", url: "https://iamfefe.kulimi.tw/texas/", frame: false, date: "2026-10-24", tag: "手記" }
