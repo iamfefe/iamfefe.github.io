@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>單字本：查字・單字卡・每日 10 字・錯題本</title>
+<link rel="icon" href="../favicon.svg">
+<style>
+:root{
+  --bg:#f6f3ec; --card:#fff; --ink:#1d2433; --muted:#6b7385; --line:#e4ddd0;
+  --blue:#1f5fd1; --blue2:#e8effc; --good:#1f9d61; --good2:#e4f6ec; --bad:#d6453d; --bad2:#fdeceb;
+  --shadow:0 6px 24px rgba(40,30,10,.08);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.55;min-height:100vh}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:760px;margin:0 auto;padding:18px 16px 60px}
+header{display:flex;align-items:center;gap:12px;margin:6px 0 14px}
+header .logo{width:44px;height:44px;border-radius:12px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px}
+header h1{font-size:22px;margin:0}
+header p{margin:0;color:var(--muted);font-size:14px}
+nav{display:flex;gap:6px;background:var(--card);padding:6px;border-radius:14px;box-shadow:var(--shadow);margin-bottom:16px;position:sticky;top:8px;z-index:5}
+nav button{flex:1;border:0;background:transparent;padding:10px 4px;border-radius:10px;color:var(--ink);font-weight:600;font-size:15px;white-space:nowrap}
+nav button .n{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;border-radius:10px;background:var(--line);font-size:12px;line-height:20px}
+nav button.on{background:var(--blue);color:#fff}
+nav button.on .n{background:rgba(255,255,255,.25);color:#fff}
+.panel{display:none}.panel.on{display:block}
+.box{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:18px;margin-bottom:14px}
+.search{display:flex;gap:8px}
+.search input{flex:1;font-size:20px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;outline:none;min-width:0}
+.search input:focus{border-color:var(--blue)}
+.btn{border:0;border-radius:10px;padding:10px 16px;font-weight:700;background:var(--blue);color:#fff}
+.btn.ghost{background:var(--blue2);color:var(--blue)}
+.btn.good{background:var(--good);color:#fff}
+.btn.bad{background:var(--bad);color:#fff}
+.btn.sm{padding:6px 10px;font-size:13px;border-radius:8px}
+.btn:disabled{opacity:.45;cursor:default}
+.hint{color:var(--muted);font-size:13px;margin:8px 2px 0}
+.status{font-size:14px;margin-top:10px;min-height:22px;color:var(--muted)}
+.status.err{color:var(--bad)}
+.result .head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.result .q{font-size:30px;font-weight:800}
+.result .ph{color:var(--muted)}
+.result .ans{font-size:24px;font-weight:700;color:var(--blue);margin:6px 0}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;background:var(--blue2);color:var(--blue);font-weight:700;margin-right:4px}
+.tag.g{background:var(--good2);color:var(--good)}
+.tag.r{background:var(--bad2);color:var(--bad)}
+.sec{margin-top:12px;font-size:14px}
+.sec b{display:block;color:var(--muted);font-size:12px;letter-spacing:.05em;margin-bottom:2px}
+.sec ul{margin:0;padding-left:18px}
+.alt{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.alt button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:3px 10px;font-size:14px}
+.saved{margin-top:12px;font-size:14px;color:var(--good);font-weight:700}
+.speak{border:0;background:var(--blue2);color:var(--blue);border-radius:50%;width:34px;height:34px;font-size:16px;flex:none}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line)}
+.list li:last-child{border-bottom:0}
+.list .w{font-weight:700;min-width:110px}
+.list .z{flex:1;color:#444}
+.list .meta{font-size:12px;color:var(--muted);white-space:nowrap}
+.x{border:0;background:transparent;color:var(--muted);font-size:18px;padding:2px 6px}
+.x:hover{color:var(--bad)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row .grow{flex:1}
+h2{font-size:18px;margin:0 0 8px}
+.empty{color:var(--muted);text-align:center;padding:24px 8px}
+select{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:#fff}
+/* review */
+.review{display:none}
+.review.on{display:block}
+.prog{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:4px 0 14px}
+.prog i{display:block;height:100%;background:var(--blue);width:0;transition:width .3s}
+.flash{perspective:1200px;height:240px;margin-bottom:14px;cursor:pointer;user-select:none}
+.flash .in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.flash.flip .in{transform:rotateY(180deg)}
+.flash .f,.flash .b{position:absolute;inset:0;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;backface-visibility:hidden;padding:18px;text-align:center}
+.flash .f{background:var(--card);box-shadow:var(--shadow);border:2px solid var(--line)}
+.flash .b{background:var(--blue);color:#fff;transform:rotateY(180deg)}
+.flash .big{font-size:40px;font-weight:800;line-height:1.2;word-break:break-word}
+.flash .small{font-size:15px;opacity:.8;margin-top:8px}
+.flash .tip{position:absolute;bottom:10px;font-size:12px;color:var(--muted)}
+.flash .b .tip{color:rgba(255,255,255,.75)}
+.quiz .qword{font-size:38px;font-weight:800;text-align:center;margin:10px 0 4px;word-break:break-word}
+.quiz .qsub{text-align:center;color:var(--muted);margin-bottom:14px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts button{border:2px solid var(--line);background:#fff;border-radius:12px;padding:14px 10px;font-size:17px;font-weight:600;min-height:64px}
+.opts button:hover:not(:disabled){border-color:var(--blue)}
+.opts button.ok{background:var(--good);border-color:var(--good);color:#fff}
+.opts button.no{background:var(--bad);border-color:var(--bad);color:#fff}
+.opts button:disabled{cursor:default}
+.done{text-align:center;padding:20px 8px}
+.done .big{font-size:44px;font-weight:800;color:var(--blue)}
+.foot{color:var(--muted);font-size:12px;margin-top:28px;line-height:1.7}
+.foot a{color:var(--blue)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;transition:transform .25s;z-index:20;pointer-events:none}
+.toast.on{transform:translateX(-50%) translateY(0)}
+@media (max-width:520px){
+  nav button{font-size:13px}
+  nav button .n{display:none}
+  .opts{grid-template-columns:1fr}
+  .flash .big{font-size:32px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">字</div>
+    <div><h1>單字本</h1><p>查字自動存成單字卡・每日 10 字・錯題本</p></div>
+  </header>
+
+  <nav id="tabs">
+    <button data-tab="look" class="on">查詢</button>
+    <button data-tab="cards">單字卡<span class="n" id="nCards">0</span></button>
+    <button data-tab="daily">每日 10 字<span class="n" id="nDaily">0</span></button>
+    <button data-tab="wrong">錯題本<span class="n" id="nWrong">0</span></button>
+  </nav>
+
+  <!-- 查詢 -->
+  <section class="panel on" id="p-look">
+    <div class="box">
+      <div class="search">
+        <input id="q" type="search" placeholder="輸入中文或英文，例如：apple、蘋果" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <button class="btn" id="go">查詢</button>
+      </div>
+      <p class="hint">會自動判斷中文或英文，邊打邊查；按 Enter 一定會存成單字卡（英文單字查到字典就會自動存）。</p>
+      <div class="status" id="status"></div>
+    </div>
+    <div class="box result" id="result" hidden></div>
+    <div class="box">
+      <div class="row"><h2 class="grow">最近查過</h2><button class="btn ghost sm" data-goto="cards">全部單字卡 →</button></div>
+      <ul class="list" id="recent"></ul>
+    </div>
+  </section>
+
+  <!-- 單字卡 -->
+  <section class="panel" id="p-cards">
+    <div class="box" id="cardsHome">
+      <div class="row">
+        <h2 class="grow">我的單字卡</h2>
+        <button class="btn" data-start="cards" data-mode="flip">翻卡複習</button>
+        <button class="btn ghost" data-start="cards" data-mode="quiz">選擇題</button>
+      </div>
+      <p class="hint">查過的字都在這裡。翻卡按「不記得」或選擇題答錯，會自動加進錯題本。</p>
+      <ul class="list" id="cardList" style="margin-top:8px"></ul>
+    </div>
+    <div class="box review" id="rv-cards"></div>
+  </section>
+
+  <!-- 每日 10 字 -->
+  <section class="panel" id="p-daily">
+    <div class="box" id="dailyHome">
+      <div class="row">
+        <h2 class="grow" id="dailyTitle">今日 10 字</h2>
+        <button class="btn" data-start="daily" data-mode="flip">翻卡複習</button>
+        <button class="btn ghost" data-start="daily" data-mode="quiz">選擇題</button>
+      </div>
+      <p class="hint" id="dailyHint"></p>
+      <ul class="list" id="dailyList" style="margin-top:8px"></ul>
+      <div class="row" style="margin-top:12px">
+        <span class="hint grow" style="margin:0">從常用度第
+          <select id="startRank">
+            <option value="1">1</option><option value="300">300</option><option value="600">600</option>
+            <option value="1000">1000</option><option value="1500">1500</option><option value="2000">2000</option><option value="2500">2500</option>
+          </select> 個字開始（共 <span id="poolN"></span> 字，已學 <span id="learnedN">0</span>）</span>
+        <button class="btn ghost sm" id="moreDaily">再來 10 個</button>
+      </div>
+    </div>
+    <div class="box review" id="rv-daily"></div>
+  </section>
+
+  <!-- 錯題本 -->
+  <section class="panel" id="p-wrong">
+    <div class="box" id="wrongHome">
+      <div class="row">
+        <h2 class="grow">錯題本</h2>
+        <button class="btn" data-start="wrong" data-mode="quiz">選擇題練習</button>
+        <button class="btn ghost" data-start="wrong" data-mode="flip">翻卡</button>
+      </div>
+      <p class="hint">答錯的字會自動進來。連續答對 3 次會標成「練會了」，可以一鍵移出；也可以隨時按 ✕ 自己移出。</p>
+      <div class="row" style="margin:8px 0 4px"><span class="grow"></span><button class="btn good sm" id="clearMastered">移出所有「練會了」的字</button></div>
+      <ul class="list" id="wrongList"></ul>
+    </div>
+    <div class="box review" id="rv-wrong"></div>
+  </section>
+
+  <div class="foot">
+    資料只存在這台裝置的瀏覽器（換電腦或清除瀏覽資料會不見），可以
+    <a href="#" id="exportBtn">匯出備份</a>・<a href="#" id="importBtn">匯入備份</a><input type="file" id="importFile" accept="application/json" hidden>。<br>
+    每日單字：<a href="https://www.newgeneralservicelist.com/" target="_blank" rel="noopener">New General Service List 1.2</a>（Browne, Culligan &amp; Phillips）英語最常用 2800 字，CC BY-SA 4.0；詞性與中文由本站整理。<br>
+    線上查詢：<a href="https://mymemory.translated.net/" target="_blank" rel="noopener">MyMemory</a> 翻譯、<a href="https://dictionaryapi.dev/" target="_blank" rel="noopener">Free Dictionary API</a>（音標、英文解釋）；發音用瀏覽器內建語音。
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+"use strict";
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const toast = msg => { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), 1800); };
+
+/* ---------- 資料 ---------- */
+const KEY = "vocab.v1";
+const blank = () => ({ cards: [], wrong: {}, daily: { start: 1000, pointer: 0, days: {} }, learned: {} });
+let S;
+try { S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || "{}")); } catch { S = blank(); }
+const save = () => { localStorage.setItem(KEY, JSON.stringify(S)); counts(); };
+const k = en => en.trim().toLowerCase();
+
+let WORDS = [], POOL = [], BY_EN = new Map();
+const FUNC = new Set(["art.","pron.","conj.","prep.","aux.","det.","int.","num."]);
+
+/* ---------- 分頁 ---------- */
+function show(tab){
+  document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
+  document.querySelectorAll(".panel").forEach(p => p.classList.toggle("on", p.id === "p-" + tab));
+  stopReview();
+  render();
+  if (tab === "look") $("#q").focus();
+}
+$("#tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) show(b.dataset.tab); });
+document.addEventListener("click", e => { const g = e.target.closest("[data-goto]"); if (g) show(g.dataset.goto); });
+
+function counts(){
+  $("#nCards").textContent = S.cards.length;
+  $("#nWrong").textContent = Object.keys(S.wrong).length;
+  const d = S.daily.days[today()];
+  $("#nDaily").textContent = d ? d.words.filter(w => !d.done[w]).length : 10;
+}
+
+/* ---------- 發音 ---------- */
+function speak(text){
+  if (!("speechSynthesis" in window)) return toast("這個瀏覽器不支援語音");
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text); u.lang = "en-US"; u.rate = .9;
+  speechSynthesis.speak(u);
+}
+document.addEventListener("click", e => { const s = e.target.closest("[data-say]"); if (s) { e.stopPropagation(); speak(s.dataset.say); } });
+
+/* ---------- 單字卡存取 ---------- */
+function addCard(c){
+  const key = k(c.en);
+  if (!key || !c.zh) return false;
+  const i = S.cards.findIndex(x => k(x.en) === key);
+  const now = Date.now();
+  if (i >= 0) {
+    const old = S.cards.splice(i, 1)[0];
+    for (const f in c) if (c[f] === "" || c[f] == null) delete c[f];
+    c = Object.assign(old, c, { at: now, n: (old.n || 1) + 1 });
+  }
+  else c = Object.assign({ at: now, n: 1 }, c);
+  S.cards.unshift(c); save(); return true;
+}
+function addWrong(c){
+  const key = k(c.en);
+  const w = S.wrong[key] || { en: c.en, zh: c.zh, pos: c.pos || "", miss: 0, streak: 0, at: Date.now() };
+  w.zh = c.zh || w.zh; w.miss++; w.streak = 0; w.at = Date.now();
+  S.wrong[key] = w; save();
+}
+function rightWrong(c){
+  const w = S.wrong[k(c.en)]; if (!w) return;
+  w.streak = (w.streak || 0) + 1; save();
+}
+
+/* ---------- 查詢 ---------- */
+const isZh = s => /[㐀-鿿]/.test(s);
+let seq = 0, timer = 0, last = null;
+
+function localEn(q){ return BY_EN.get(k(q)); }
+function localZh(q){
+  const hits = [];
+  for (const [en, pos, zh] of WORDS) {
+    const parts = zh.replace(/（[^）]*）/g, "").split(/[；;、]/).map(s => s.trim().replace(/^[^㐀-鿿]*/, "").replace(/的$/, ""));
+    const full = zh.split(/[；;]/).map(s => s.trim());
+    let score = 0;
+    if (full.includes(q) || parts.includes(q)) score = 3;
+    else if (parts.some(p => p.replace(/的$/, "") === q.replace(/的$/, ""))) score = 3;
+    else if (zh.includes(q)) score = 1;
+    if (score) hits.push({ en, pos, zh, score });
+  }
+  return hits.sort((a, b) => b.score - a.score).slice(0, 6);
+}
+async function getJSON(url, ms = 8000){
+  const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), ms);
+  try { const r = await fetch(url, { signal: ctl.signal }); return { ok: r.ok, status: r.status, data: r.ok ? await r.json() : null }; }
+  finally { clearTimeout(t); }
+}
+async function mymemory(q, from, to){
+  const r = await getJSON(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(q)}&langpair=${from}|${to}`);
+  if (!r.ok || !r.data) throw new Error("http " + r.status);
+  const d = r.data;
+  if (d.quotaFinished || /LIMIT|QUOTA/i.test(d.responseDetails || "")) throw new Error("quota");
+  if (String(d.responseStatus) !== "200") throw new Error(d.responseDetails || "error");
+  const main = (d.responseData && d.responseData.translatedText || "").trim();
+  const alts = [];
+  for (const m of d.matches || []) {
+    const t = (m.translation || "").trim();
+    if (t && !alts.some(a => a.toLowerCase() === t.toLowerCase()) && t.toLowerCase() !== main.toLowerCase() && t.length < 40 && !/[:：|]/.test(t) && t.split(/\s+/).length <= Math.max(4, q.split(/\s+/).length + 2) && t.toLowerCase() !== q.toLowerCase()) alts.push(t);
+  }
+  return { main, alts: alts.slice(0, 5) };
+}
+async function dictEn(word){
+  if (!/^[a-zA-Z][a-zA-Z' -]*$/.test(word)) return null;
+  const r = await getJSON(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(word.toLowerCase())}`);
+  if (!r.ok || !Array.isArray(r.data)) return null;
+  const e = r.data[0];
+  const phs = [e.phonetic, ...(e.phonetics || []).map(p => p.text)].filter(t => t && !/^\/?-/.test(t));
+  const ph = phs.sort((x, y) => y.length - x.length)[0] || "";
+  const defs = [];
+  for (const m of e.meanings || []) for (const d of (m.definitions || []).slice(0, 2)) if (defs.length < 4) defs.push({ pos: m.partOfSpeech, def: d.definition, ex: d.example });
+  return { ph, defs };
+}
+const POSMAP = { noun: "n.", verb: "v.", adjective: "adj.", adverb: "adv.", pronoun: "pron.", preposition: "prep.", conjunction: "conj.", interjection: "int." };
+const cleanZh = s => s.replace(/[。.]$/, "").trim();
+const cleanEn = s => { s = s.trim().replace(/[.。]$/, ""); return /^[A-Z][a-z]+$/.test(s) ? s.toLowerCase() : s; };
+
+async function lookup(raw, commit){
+  const q = raw.trim();
+  if (!q) { $("#result").hidden = true; $("#status").textContent = ""; return; }
+  const my = ++seq;
+  const zh = isZh(q);
+  const st = $("#status"); st.className = "status"; st.textContent = zh ? "中文 → 英文，查詢中…" : "英文 → 中文，查詢中…";
+  const res = { q, zh, local: [], online: null, dict: null, err: "" };
+  if (zh) res.local = localZh(q);
+  else { const h = localEn(q); if (h) res.local = [{ en: h[0], pos: h[1], zh: h[2], score: 3 }]; }
+  renderResult(res, false); // 先顯示內建字表
+  const tasks = [
+    mymemory(q, zh ? "zh-TW" : "en", zh ? "en" : "zh-TW").then(v => res.online = v).catch(e => res.err = e.message),
+    zh ? Promise.resolve() : dictEn(q).then(v => res.dict = v).catch(() => {})
+  ];
+  await Promise.all(tasks);
+  if (my !== seq) return;
+  if (res.err) {
+    st.className = "status err";
+    st.textContent = res.err === "quota"
+      ? "線上翻譯今天的免費額度用完了，明天再試；下面先顯示內建 2800 字表的結果。"
+      : "線上查詢失敗（可能沒有網路或翻譯服務暫時連不上）" + (res.local.length ? "，下面先顯示內建 2800 字表的結果。" : "，請稍後再按一次查詢。");
+  } else st.textContent = "";
+  // 要不要自動存：按 Enter／查詢鈕一定存；邊打邊查時，英文要字典查得到（或在內建字表），中文直接存
+  const auto = commit || zh || !!res.dict || res.local.length > 0;
+  renderResult(res, auto);
+}
+
+function cardFromResult(res){
+  const best = res.local[0];
+  if (res.zh) {
+    const en = res.online && res.online.main ? cleanEn(res.online.main) : best && best.en;
+    if (!en || isZh(en)) return null;
+    const hit = localEn(en);
+    return { en, zh: res.q, pos: hit ? hit[1] : (best && k(best.en) === k(en) ? best.pos : ""), ph: "" };
+  }
+  const zh = best && best.score === 3 ? best.zh : (res.online && res.online.main ? cleanZh(res.online.main) : "");
+  if (!zh || !isZh(zh)) return null;
+  const pos = best ? best.pos : (res.dict && res.dict.defs[0] ? (POSMAP[res.dict.defs[0].pos] || "") : "");
+  return { en: res.q.toLowerCase() === res.q ? res.q : (best ? best.en : res.q), zh, pos, ph: res.dict ? res.dict.ph : "" };
+}
+
+function renderResult(res, autosave){
+  const box = $("#result"); box.hidden = false;
+  const card = cardFromResult(res);
+  let h = "";
+  if (res.zh) {
+    const ans = card ? card.en : (res.local[0] ? res.local[0].en : "");
+    h += `<div class="head"><span class="q">${esc(res.q)}</span><span class="tag">中 → 英</span></div>`;
+    if (ans) h += `<div class="row"><div class="ans">${esc(ans)}</div><button class="speak" data-say="${esc(ans)}" title="發音">🔊</button></div>`;
+    if (res.online && res.online.alts.length) h += `<div class="sec"><b>其他譯法（點一下改用這個）</b><div class="alt">${res.online.alts.filter(a => !isZh(a)).map(a => `<button data-pick-en="${esc(a)}">${esc(a)}</button>`).join("")}</div></div>`;
+    if (res.local.length) h += `<div class="sec"><b>內建字表裡的意思</b><ul>${res.local.map(x => `<li><a href="#" data-lookup="${esc(x.en)}"><b style="display:inline;color:var(--ink);font-size:14px">${esc(x.en)}</b></a> <span class="tag">${esc(x.pos)}</span>${esc(x.zh)}</li>`).join("")}</ul></div>`;
+  } else {
+    const ph = res.dict && res.dict.ph ? res.dict.ph : "";
+    h += `<div class="head"><span class="q">${esc(res.q)}</span>${ph ? `<span class="ph">${esc(ph)}</span>` : ""}<button class="speak" data-say="${esc(res.q)}" title="發音">🔊</button><span class="tag">英 → 中</span></div>`;
+    if (card) h += `<div class="ans">${card.pos ? `<span class="tag">${esc(card.pos)}</span>` : ""}${esc(card.zh)}</div>`;
+    const others = [];
+    if (res.online && res.online.main && card && cleanZh(res.online.main) !== card.zh) others.push(cleanZh(res.online.main));
+    if (res.online) for (const a of res.online.alts) if (isZh(a) && !others.includes(cleanZh(a)) && (!card || cleanZh(a) !== card.zh)) others.push(cleanZh(a));
+    if (others.length) h += `<div class="sec"><b>線上翻譯的其他意思（點一下改用這個）</b><div class="alt">${others.slice(0, 5).map(a => `<button data-pick-zh="${esc(a)}">${esc(a)}</button>`).join("")}</div></div>`;
+    if (res.dict && res.dict.defs.length) h += `<div class="sec"><b>英文解釋</b><ul>${res.dict.defs.map(d => `<li><i>${esc(d.pos)}</i> ${esc(d.def)}${d.ex ? `<br><span style="color:var(--muted)">例：${esc(d.ex)}</span>` : ""}</li>`).join("")}</ul></div>`;
+  }
+  if (!card && res.online === null && !res.err) h += `<div class="status">查詢中…</div>`;
+  else if (!card) h += `<div class="status">${res.err ? "" : "沒有查到結果，換個說法試試。"}</div>`;
+  if (card && autosave) {
+    const isNew = !S.cards.some(x => k(x.en) === k(card.en));
+    addCard(card); last = card;
+    h += `<div class="saved">✓ ${isNew ? "已加入單字卡" : "單字卡裡已經有，已更新"}</div>`;
+    renderRecent();
+  } else if (card && res.online !== null) {
+    h += `<div class="row" style="margin-top:12px"><button class="btn sm" id="saveNow">存成單字卡</button><span class="hint" style="margin:0">（拼字還沒打完？打完按 Enter 就會存）</span></div>`;
+  }
+  box.innerHTML = h;
+  box._card = card; box._res = res;
+}
+
+$("#result").addEventListener("click", e => {
+  const box = $("#result"), card = box._card;
+  if (e.target.id === "saveNow" && card) { addCard(card); last = card; toast("已加入單字卡"); renderResult(box._res, true); return; }
+  const pz = e.target.closest("[data-pick-zh]"), pe = e.target.closest("[data-pick-en]");
+  if ((pz || pe) && card) {
+    const c = Object.assign({}, card, pz ? { zh: pz.dataset.pickZh } : { en: pe.dataset.pickEn, pos: "" });
+    if (pe) { const old = S.cards.findIndex(x => k(x.en) === k(card.en) && x.zh === card.zh); if (old >= 0) S.cards.splice(old, 1); }
+    addCard(c); toast(`單字卡改成：${c.en} ＝ ${c.zh}`); renderRecent();
+    box._card = c;
+    box.querySelector(".ans") && (box.querySelector(".ans").innerHTML = pz ? `${c.pos ? `<span class="tag">${esc(c.pos)}</span>` : ""}${esc(c.zh)}` : esc(c.en));
+    return;
+  }
+  const lk = e.target.closest("[data-lookup]");
+  if (lk) { e.preventDefault(); $("#q").value = lk.dataset.lookup; lookup(lk.dataset.lookup, true); }
+});
+
+$("#q").addEventListener("input", e => {
+  clearTimeout(timer);
+  if (e.isComposing) return;
+  const v = $("#q").value;
+  timer = setTimeout(() => lookup(v, false), 700);
+});
+$("#q").addEventListener("compositionend", () => {
+  clearTimeout(timer);
+  const v = $("#q").value;
+  timer = setTimeout(() => lookup(v, false), 700);
+});
+$("#q").addEventListener("keydown", e => {
+  if (e.key === "Enter" && !e.isComposing) { clearTimeout(timer); lookup($("#q").value, true); }
+});
+$("#go").addEventListener("click", () => { clearTimeout(timer); lookup($("#q").value, true); });
+
+/* ---------- 列表 ---------- */
+const fmtDate = t => { const d = new Date(t); return `${d.getMonth()+1}/${d.getDate()}`; };
+function item(c, extra = "", delAttr = ""){
+  return `<li><button class="speak" data-say="${esc(c.en)}" title="發音">🔊</button><span class="w">${esc(c.en)}</span><span class="z">${c.pos ? `<span class="tag">${esc(c.pos)}</span>` : ""}${esc(c.zh)}</span>${extra}${delAttr ? `<button class="x" ${delAttr} title="移除">✕</button>` : ""}</li>`;
+}
+function renderRecent(){
+  $("#recent").innerHTML = S.cards.slice(0, 8).map(c => item(c, `<span class="meta">${fmtDate(c.at)}</span>`)).join("") || `<li class="empty">還沒有查過的字，上面輸入試試看。</li>`;
+}
+function renderCards(){
+  $("#cardList").innerHTML = S.cards.map(c => item(c, `<span class="meta">${S.wrong[k(c.en)] ? `<span class="tag r">錯題</span>` : ""}${fmtDate(c.at)}</span>`, `data-del-card="${esc(k(c.en))}"`)).join("") || `<li class="empty">查過的字會自動變成單字卡，先到「查詢」查幾個字吧。</li>`;
+  document.querySelectorAll('[data-start="cards"]').forEach(b => b.disabled = !S.cards.length);
+}
+function renderWrong(){
+  const ws = Object.values(S.wrong).sort((a, b) => (a.streak >= 3) - (b.streak >= 3) || b.at - a.at);
+  $("#wrongList").innerHTML = ws.map(w => item(w, `<span class="meta">${w.streak >= 3 ? `<span class="tag g">練會了</span>` : `錯 ${w.miss} 次・連對 ${w.streak || 0}/3`}</span>`, `data-del-wrong="${esc(k(w.en))}"`)).join("") || `<li class="empty">目前沒有錯題，太棒了！</li>`;
+  document.querySelectorAll('[data-start="wrong"]').forEach(b => b.disabled = !ws.length);
+  $("#clearMastered").disabled = !ws.some(w => w.streak >= 3);
+}
+document.addEventListener("click", e => {
+  const dc = e.target.closest("[data-del-card]"), dw = e.target.closest("[data-del-wrong]");
+  if (dc) { S.cards = S.cards.filter(c => k(c.en) !== dc.dataset.delCard); save(); render(); toast("已從單字卡移除"); }
+  if (dw) { delete S.wrong[dw.dataset.delWrong]; save(); render(); toast("已移出錯題本"); }
+});
+$("#clearMastered").addEventListener("click", () => {
+  let n = 0; for (const key in S.wrong) if (S.wrong[key].streak >= 3) { delete S.wrong[key]; n++; }
+  save(); render(); toast(`已移出 ${n} 個練會的字`);
+});
+
+/* ---------- 每日 10 字 ---------- */
+function nextBatch(){
+  const out = [];
+  let p = S.daily.pointer;
+  while (out.length < 10 && p < POOL.length) { const w = POOL[p++][0]; if (!S.learned[k(w)]) out.push(w); }
+  if (out.length < 10) { p = 0; while (out.length < 10 && p < POOL.length) { const w = POOL[p++][0]; if (!out.includes(w) && !S.learned[k(w)]) out.push(w); } }
+  S.daily.pointer = p;
+  return out;
+}
+function todaySet(){
+  const t = today();
+  if (!S.daily.days[t]) {
+    S.daily.days[t] = { words: nextBatch(), done: {} };
+    const keys = Object.keys(S.daily.days).sort(); while (keys.length > 60) delete S.daily.days[keys.shift()];
+    save();
+  }
+  return S.daily.days[t];
+}
+const dailyCard = w => { const h = BY_EN.get(k(w)); return { en: w, pos: h ? h[1] : "", zh: h ? h[2] : "" }; };
+function renderDaily(){
+  if (!POOL.length) return;
+  const d = todaySet();
+  const n = d.words.filter(w => d.done[w]).length;
+  $("#dailyTitle").textContent = `今日 ${d.words.length} 字（${today().slice(5).replace("-", "/")}）`;
+  $("#dailyHint").textContent = n >= d.words.length ? "今天的字都複習過了，明天會自動換 10 個新字。想多學可以按「再來 10 個」。" : `已答對 ${n}/${d.words.length}。翻卡按「記得」或選擇題答對就打勾；答錯會進錯題本。明天自動換新的 10 個。`;
+  $("#dailyList").innerHTML = d.words.map(w => item(dailyCard(w), `<span class="meta">${d.done[w] ? `<span class="tag g">✓ 記得</span>` : ""}</span>`)).join("");
+  $("#startRank").value = String(S.daily.start);
+  $("#poolN").textContent = POOL.length;
+  $("#learnedN").textContent = Object.keys(S.learned).length;
+}
+$("#startRank").addEventListener("change", e => {
+  S.daily.start = +e.target.value;
+  S.daily.pointer = POOL.findIndex(x => x[3] >= S.daily.start); if (S.daily.pointer < 0) S.daily.pointer = 0;
+  delete S.daily.days[today()];
+  save(); renderDaily(); toast(`今天的 10 字改從第 ${S.daily.start} 個常用字開始`);
+});
+$("#moreDaily").addEventListener("click", () => {
+  const d = todaySet(); d.words = d.words.concat(nextBatch()); save(); renderDaily(); toast("多加了 10 個字");
+});
+
+/* ---------- 複習（翻卡／選擇題）---------- */
+let R = null;
+function deckOf(src){
+  if (src === "cards") return shuffle(S.cards.map(c => ({ en: c.en, zh: c.zh, pos: c.pos })));
+  if (src === "wrong") return shuffle(Object.values(S.wrong).map(c => ({ en: c.en, zh: c.zh, pos: c.pos })));
+  const d = todaySet(); const left = d.words.filter(w => !d.done[w]);
+  return shuffle((left.length ? left : d.words).map(dailyCard));
+}
+function startReview(src, mode){
+  const deck = deckOf(src);
+  if (!deck.length) return toast("沒有可以複習的字");
+  R = { src, mode, deck, i: 0, right: 0, wrongs: [], dir: "en", answered: false };
+  document.querySelector(`#p-${src} .box:not(.review)`).style.display = "none";
+  $(`#rv-${src}`).classList.add("on");
+  drawReview();
+}
+function stopReview(){
+  if (!R) return;
+  const src = R.src; R = null;
+  document.querySelector(`#p-${src} .box:not(.review)`).style.display = "";
+  $(`#rv-${src}`).classList.remove("on");
+  render();
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-start]"); if (b) startReview(b.dataset.start, b.dataset.mode);
+  if (e.target.closest("[data-stop]")) stopReview();
+  if (e.target.closest("[data-again]")) { const { src, mode } = R; stopReview(); startReview(src, mode); }
+  if (e.target.closest("[data-redo]")) { const w = R.wrongs; R.deck = shuffle(w); R.i = 0; R.right = 0; R.wrongs = []; drawReview(); }
+});
+function distractors(c){
+  const pool = [];
+  const samePos = WORDS.filter(w => w[1] === c.pos && k(w[0]) !== k(c.en) && w[2] !== c.zh);
+  const src = samePos.length > 20 ? samePos : WORDS;
+  while (pool.length < 3) { const w = src[Math.floor(Math.random() * src.length)]; if (k(w[0]) !== k(c.en) && !pool.includes(w[2]) && w[2] !== c.zh) pool.push(w[2]); }
+  return pool;
+}
+function mark(ok){
+  const c = R.deck[R.i];
+  if (ok) {
+    R.right++;
+    if (R.src === "wrong") rightWrong(c);
+    if (R.src === "daily") { const d = todaySet(); d.done[c.en] = 1; S.learned[k(c.en)] = 1; save(); }
+  } else {
+    R.wrongs.push(c); addWrong(c);
+  }
+}
+function drawReview(){
+  const box = $(`#rv-${R.src}`);
+  const title = { cards: "我的單字卡", daily: "今日 10 字", wrong: "錯題本" }[R.src] + (R.mode === "quiz" ? "・選擇題" : "・翻卡");
+  if (R.i >= R.deck.length) {
+    box.innerHTML = `<div class="done"><div class="hint">${esc(title)}</div><div class="big">${R.right} / ${R.deck.length}</div>
+      <p>${R.wrongs.length ? `答錯的 ${R.wrongs.length} 個字已加進錯題本。` : "全部答對，太厲害了！"}</p>
+      <div class="row" style="justify-content:center">${R.wrongs.length ? `<button class="btn bad" data-redo>只練錯的 ${R.wrongs.length} 個</button>` : ""}<button class="btn ghost" data-again>再一輪</button><button class="btn" data-stop>回列表</button></div></div>`;
+    return;
+  }
+  const c = R.deck[R.i];
+  const head = `<div class="row"><b class="grow">${esc(title)}</b><span class="hint" style="margin:0">${R.i + 1} / ${R.deck.length}</span><button class="btn ghost sm" data-stop>結束</button></div><div class="prog"><i style="width:${R.i / R.deck.length * 100}%"></i></div>`;
+  if (R.mode === "flip") {
+    const front = R.dir === "en" ? c.en : c.zh, back = R.dir === "en" ? c.zh : c.en;
+    box.innerHTML = head + `
+      <div class="flash" id="flash"><div class="in">
+        <div class="f"><div class="big">${esc(front)}</div>${R.dir === "en" ? `<button class="speak" style="margin-top:10px" data-say="${esc(c.en)}">🔊</button>` : ""}<div class="tip">點卡片翻面（空白鍵）</div></div>
+        <div class="b"><div class="big">${esc(back)}</div>${c.pos ? `<div class="small">${esc(c.pos)}</div>` : ""}<div class="small">${esc(front)}</div><div class="tip">記得按 →，不記得按 ←</div></div>
+      </div></div>
+      <div class="row"><button class="btn bad grow" id="no" style="flex:1">✗ 不記得</button><button class="btn good" id="yes" style="flex:1">✓ 記得</button></div>
+      <p class="hint" style="text-align:center"><a href="#" id="dirBtn">${R.dir === "en" ? "改成看中文想英文" : "改成看英文想中文"}</a></p>`;
+    $("#flash").onclick = e => { if (!e.target.closest("[data-say]")) $("#flash").classList.toggle("flip"); };
+    $("#yes").onclick = () => { mark(true); R.i++; drawReview(); };
+    $("#no").onclick = () => { mark(false); R.i++; drawReview(); };
+    $("#dirBtn").onclick = e => { e.preventDefault(); R.dir = R.dir === "en" ? "zh" : "en"; drawReview(); };
+  } else {
+    const opts = shuffle([c.zh, ...distractors(c)]);
+    box.innerHTML = head + `<div class="quiz"><div class="qword">${esc(c.en)} <button class="speak" data-say="${esc(c.en)}">🔊</button></div>
+      <div class="qsub">${c.pos ? esc(c.pos) + "・" : ""}選出正確的中文意思（可按 1～4）</div>
+      <div class="opts">${opts.map((o, i) => `<button data-opt="${i}">${i + 1}. ${esc(o)}</button>`).join("")}</div>
+      <div id="after" style="margin-top:12px;min-height:44px"></div></div>`;
+    box.querySelectorAll("[data-opt]").forEach(b => b.onclick = () => {
+      if (R.answered) return; R.answered = true;
+      const ok = opts[+b.dataset.opt] === c.zh;
+      box.querySelectorAll("[data-opt]").forEach(x => { x.disabled = true; if (opts[+x.dataset.opt] === c.zh) x.classList.add("ok"); });
+      if (!ok) b.classList.add("no");
+      mark(ok);
+      $("#after").innerHTML = `<div class="row"><span class="grow" style="font-weight:700;color:${ok ? "var(--good)" : "var(--bad)"}">${ok ? "✓ 答對了！" : "✗ 答錯了，已加進錯題本"}</span><button class="btn" id="nextQ">下一題 →</button></div>`;
+      $("#nextQ").onclick = () => { R.answered = false; R.i++; drawReview(); };
+      $("#nextQ").focus();
+      if (ok) setTimeout(() => { if (R && R.answered && R.deck[R.i] === c) { R.answered = false; R.i++; drawReview(); } }, 900);
+    });
+  }
+}
+document.addEventListener("keydown", e => {
+  if (!R || R.i >= R.deck.length || e.target.tagName === "INPUT") return;
+  if (R.mode === "flip") {
+    if (e.key === " ") { e.preventDefault(); $("#flash").classList.toggle("flip"); }
+    if (e.key === "ArrowRight") $("#yes").click();
+    if (e.key === "ArrowLeft") $("#no").click();
+  } else if (/^[1-4]$/.test(e.key)) {
+    const b = document.querySelector(`#rv-${R.src} [data-opt="${+e.key - 1}"]`); b && b.click();
+  }
+});
+
+/* ---------- 備份 ---------- */
+$("#exportBtn").addEventListener("click", e => {
+  e.preventDefault();
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(S, null, 1)], { type: "application/json" }));
+  a.download = `單字本備份-${today()}.json`; a.click();
+});
+$("#importBtn").addEventListener("click", e => { e.preventDefault(); $("#importFile").click(); });
+$("#importFile").addEventListener("change", async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const d = JSON.parse(await f.text());
+    if (!Array.isArray(d.cards) || typeof d.wrong !== "object") throw 0;
+    if (!confirm(`要用備份取代目前的資料嗎？（備份有 ${d.cards.length} 張單字卡、${Object.keys(d.wrong).length} 個錯題）`)) return;
+    S = Object.assign(blank(), d); save(); render(); toast("已匯入備份");
+  } catch { alert("這個檔案不是單字本的備份檔。"); }
+  e.target.value = "";
+});
+
+function render(){ counts(); renderRecent(); renderCards(); renderWrong(); renderDaily(); }
+
+/* ---------- 啟動 ---------- */
+render();
+fetch("words.json?v=20261214").then(r => r.json()).then(d => {
+  WORDS = d.words;
+  WORDS.forEach((w, i) => { w[3] = i + 1; BY_EN.set(k(w[0]), w); });
+  POOL = WORDS.filter(w => !FUNC.has(w[1]));
+  if (!S.daily.pointer && S.daily.start > 1) S.daily.pointer = Math.max(0, POOL.findIndex(x => x[3] >= S.daily.start));
+  render();
+}).catch(() => { $("#dailyHint").textContent = "內建單字表載入失敗，請重新整理頁面。"; });
+$("#q").focus();
+})();
+</script>
+</body>
+</html>
