@@ -72,10 +72,11 @@ h3{font-size:21px;margin:26px 0 8px}
 .form input,.form textarea{width:100%;font:inherit;font-size:15.5px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;margin-top:4px;background:#fff}
 .form textarea{min-height:76px;resize:vertical}
 .seg{border-radius:14px;padding:12px 14px;color:#fff}
-.seg h4{margin:0 0 6px;font-size:17px}
+.seg h4{margin:0 0 6px;font-size:17px;line-height:1.4}
+.seg h4 small{white-space:nowrap}
 .seg label{font-weight:400;font-size:13.5px;color:#fff}
 .seg textarea{min-height:58px;border:0}
-.segs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.segs{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
 .preview{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:12px;background:#fff}
 .preview svg{display:block;width:100%;height:auto}
 /* example script */
@@ -116,7 +117,7 @@ body{background:#eef1f5}
 .hero{background:#b9c5d3;color:#0f1b3d;border-radius:0;margin:0;padding:0;position:relative;overflow:hidden}
 .hero:before{content:"";position:absolute;inset:0;background:#d3dbe5;clip-path:polygon(52% 0,100% 0,100% 100%,30% 100%)}
 .hero:after{content:"";position:absolute;inset:0;font-size:0;opacity:1;background:linear-gradient(112deg,transparent 49.85%,rgba(255,255,255,.8) 50%,transparent 50.15%)}
-.hero-in{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:56px 22px 46px 90px;display:grid;grid-template-columns:.9fr 1.1fr;gap:30px;align-items:center}
+.hero-in{position:relative;z-index:1;max-width:1480px;margin:0 auto;padding:56px 22px 46px 90px;display:grid;grid-template-columns:.9fr 1.1fr;gap:30px;align-items:center}
 .hero-art{position:relative;height:360px;display:grid;place-items:center}
 .ring{position:absolute;border-radius:50%;border:1.5px solid rgba(255,255,255,.85)}
 .r1{width:330px;height:330px}.r2{width:250px;height:250px;background:rgba(255,255,255,.35)}
@@ -130,7 +131,7 @@ body{background:#eef1f5}
 .stat b{color:#e0312b}.stat span{color:#4b5873}
 .count{color:#33415c}.count b{color:#e0312b}
 nav.tabs{margin:0}
-nav.tabs .wrap{max-width:1180px;padding-left:90px}
+nav.tabs .wrap{max-width:1480px;padding-left:90px}
 nav.tabs a{font-weight:700;letter-spacing:.04em}
 nav.tabs a.p1{background:#b03d7a}nav.tabs a.p2{background:#d6ad2f;color:#3a2c00}nav.tabs a.p3{background:#1f5fd1}
 .band{--bg:#7f93aa;--bg2:#93a6bb;--ink:#fff;--acc:#0f1b3d;--acc-ink:#fff;position:relative;overflow:hidden;padding:70px 0;background:var(--bg)}
@@ -140,7 +141,7 @@ nav.tabs a.p1{background:#b03d7a}nav.tabs a.p2{background:#d6ad2f;color:#3a2c00}
 .b2{--bg:#d6ad2f;--bg2:#e3c04e;--ink:#3a2c00;--acc:#e3c04e;--acc-ink:#3a2c00}
 .b3{--bg:#1f5fd1;--bg2:#3a78e0;--acc:#1f5fd1}
 .b5{--bg:#0f1b3d;--bg2:#1b2a57;--acc:#1f5fd1}
-.band-in{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 22px 0 90px;display:grid;grid-template-columns:290px minmax(0,1fr);gap:40px;align-items:start}
+.band-in{position:relative;z-index:1;max-width:1480px;margin:0 auto;padding:0 28px 0 88px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:32px;align-items:start}
 .side{position:sticky;top:76px;color:var(--ink)}
 .eyebrow{margin:0;font-size:13px;font-weight:700;letter-spacing:.2em;display:flex;align-items:center;gap:12px}
 .eyebrow:after{content:"";flex:none;width:56px;height:1px;background:currentColor;opacity:.7}
@@ -148,7 +149,12 @@ nav.tabs a.p1{background:#b03d7a}nav.tabs a.p2{background:#d6ad2f;color:#3a2c00}
 .big span{font-size:100px;line-height:1;filter:drop-shadow(0 10px 14px rgba(0,0,0,.2))}
 .side h2{display:block;font-size:38px;line-height:1.25;margin:0 0 10px;color:var(--ink)}
 .tagline{margin:0;font-size:16px;opacity:.92}
-.panel{background:#fff;border-radius:22px;padding:30px 34px 26px;box-shadow:0 22px 50px rgba(15,27,61,.18)}
+.panel{background:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border:1px solid rgba(255,255,255,.6);border-radius:22px;padding:30px 34px 26px;box-shadow:0 22px 50px rgba(15,27,61,.18)}
+.panel .card,.panel .period div,.panel .check li label,.panel .steps>li,.panel .shot{background:rgba(255,255,255,.62)}
+.panel .shot .pic{background:rgba(221,227,240,.7)}
+.panel .check li label:has(input:checked){background:rgba(227,246,234,.9)}
+.panel th{background:rgba(244,246,251,.8)}
+.panel table td{background:rgba(255,255,255,.5)}
 .panel>.lead:first-child{margin-top:0}
 .panel h3{display:flex;align-items:center;gap:10px}
 .panel h3:before{content:"";width:6px;height:22px;border-radius:3px;background:var(--acc);flex:none}
