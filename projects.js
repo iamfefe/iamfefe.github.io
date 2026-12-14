@@ -32,6 +32,7 @@ window.PROJECTS = [
   { cat: "cert", title: "GoGo421 搞怪版", desc: "丙級學科刷題機，一直刷到全部答對。", url: "gogo421/index.html", date: "2026-03-01", tag: "刷題" },
 
   // ---- 數概 ----
+  { cat: "dt", title: "班級搶答", desc: "上課搶答用：用闖關系統的學號登入，自動進到自己那一組，看大螢幕的題目在這裡作答，時間到一起揭曉。", url: "https://iamfefe.kulimi.tw/live/", frame: false, date: "2026-12-14", tag: "課堂遊戲" },
   { cat: "dt", title: "旗立速登", desc: "旗立線上測驗與練習，帳號已經幫你填好老師的帳號，按確定就能進入。", url: "fisp.html", frame: false, pin: true, date: "2026-12-11", tag: "線上測驗" },
   { cat: "dt", title: "數概第三章複習站", desc: "第三章重點整理與每日複習挑戰。", url: "bcc_ch3_adv.html", date: "2026-03-01", tag: "複習" },
   { cat: "dt", title: "數概第三章進階複習系統", desc: "第三章進階題目，一題一題練到熟。", url: "https://iamfefe.github.io/bcc-ch3-review/", date: "2026-11-27", tag: "複習系統" },
@@ -95,6 +96,7 @@ window.PROJECTS = [
 
   // ---- 其他（要輸入密碼才看得到）----
   { cat: "misc", title: "各組座位表", desc: "資一3、商一3、資二1、國二2 依段考成績分組的座位表：講桌在下方、組長在最後面、第 1 組靠右；可單班列印，或四班一起印（每班一張 A4）。", url: "https://iamfefe.kulimi.tw/learn-admin/seating", date: "2026-12-14", tag: "座位表" },
+  { cat: "misc", title: "班級搶答（老師大螢幕）", desc: "像 Kahoot 的分組搶答：選班級、章節、題數開房間，學生在自己電腦作答，大螢幕只顯示各組作答進度，時間到一起揭曉；全組答對率換金幣、全對開寶箱、有道具商店，結束存進寶箱金庫並列出個人成績。", url: "https://iamfefe.kulimi.tw/learn-admin/live", frame: false, date: "2026-12-14", tag: "課堂遊戲" },
   { cat: "misc", title: "寶箱金庫排行", desc: "寶箱大冒險分組對抗的各組累積金幣（資一3、商一3、資二1、國二2），每場比賽的紀錄可以刪除復原，也能手動加減（兌換獎勵、表現加分）。", url: "https://iamfefe.kulimi.tw/learn-admin/vault", date: "2026-12-14", tag: "儀表板" },
   { cat: "misc", title: "寶箱大冒險舉牌 ABCD", desc: "寶箱大冒險各組答題用的舉牌：第 1～5 組，每組 A、B、C、D 各一張，共 20 張 A4，大字、顏色和遊戲答案按鈕一樣。", url: "https://iamfefe.kulimi.tw/teach-files/", frame: false, date: "2026-12-14", tag: "上課用品" },
   { cat: "misc", title: "課本電子書", desc: "數概、數應課本電子書，直接在網站上翻書上課；螢光筆、畫筆、文字畫記會自動存回 PDF，下次打開還在。", url: "https://iamfefe.kulimi.tw/books/", frame: false, date: "2026-12-11", tag: "電子書" },
