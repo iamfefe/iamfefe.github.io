@@ -207,9 +207,11 @@ const toast = msg => { const t = $("#toast"); t.textContent = msg; t.classList.a
 
 /* ---------- 資料 ---------- */
 const KEY = "vocab.v1";
-const blank = () => ({ cards: [], wrong: {}, daily: { start: 1000, pointer: 0, days: {} }, learned: {} });
+const blank = () => ({ cards: [], wrong: {}, recheck: {}, daily: { start: 1000, pointer: 0, days: {} }, learned: {} });
+const WEEK = 7 * 864e5;   // 答錯的字一週後再考一次（使用者 2026-12-15）
 let S;
 try { S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || "{}")); } catch { S = blank(); }
+for (const key in S.wrong) if (!S.recheck[key]) { const w = S.wrong[key]; S.recheck[key] = { en: w.en, zh: w.zh, pos: w.pos || "", due: (w.at || Date.now()) + WEEK }; }
 const save = () => { localStorage.setItem(KEY, JSON.stringify(S)); counts(); };
 const k = en => en.trim().toLowerCase();
 
@@ -261,7 +263,9 @@ function addWrong(c){
   const key = k(c.en);
   const w = S.wrong[key] || { en: c.en, zh: c.zh, pos: c.pos || "", miss: 0, streak: 0, at: Date.now() };
   w.zh = c.zh || w.zh; w.miss++; w.streak = 0; w.at = Date.now();
-  S.wrong[key] = w; save();
+  S.wrong[key] = w;
+  S.recheck[key] = { en: w.en, zh: w.zh, pos: w.pos, due: Date.now() + WEEK };   // 從最後一次答錯起算一週
+  save();
 }
 function rightWrong(c){
   const w = S.wrong[k(c.en)]; if (!w) return;
@@ -446,7 +450,7 @@ function renderCards(){
 }
 function renderWrong(){
   const ws = Object.values(S.wrong).sort((a, b) => (a.streak >= 3) - (b.streak >= 3) || b.at - a.at);
-  $("#wrongList").innerHTML = ws.map(w => item(w, `<span class="meta">${w.streak >= 3 ? `<span class="tag g">練會了</span>` : `錯 ${w.miss} 次・連對 ${w.streak || 0}/3`}</span>`, `data-del-wrong="${esc(k(w.en))}"`)).join("") || `<li class="empty">目前沒有錯題，太棒了！</li>`;
+  $("#wrongList").innerHTML = ws.map(w => item(w, `<span class="meta">${w.streak >= 3 ? `<span class="tag g">練會了</span>` : `錯 ${w.miss} 次・連對 ${w.streak || 0}/3`}${S.recheck[k(w.en)] ? (S.recheck[k(w.en)].due <= Date.now() ? "・今天再考" : `・${fmtDate(S.recheck[k(w.en)].due)} 再考`) : ""}</span>`, `data-del-wrong="${esc(k(w.en))}"`)).join("") || `<li class="empty">目前沒有錯題，太棒了！</li>`;
   document.querySelectorAll('[data-start="wrong"]').forEach(b => b.disabled = !ws.length);
   $("#clearMastered").disabled = !ws.some(w => w.streak >= 3);
 }
@@ -476,15 +480,19 @@ function todaySet(){
     const keys = Object.keys(S.daily.days).sort(); while (keys.length > 60) delete S.daily.days[keys.shift()];
     save();
   }
-  return S.daily.days[t];
+  const d = S.daily.days[t]; d.re = d.re || {};
+  let add = false;   // 到期的一週複習字加進今天（排在最前面）
+  for (const r of Object.values(S.recheck)) if (r.due <= Date.now() && !d.words.some(w => k(w) === k(r.en))) { d.words.unshift(r.en); d.re[r.en] = 1; add = true; }
+  if (add) save();
+  return d;
 }
-const dailyCard = w => { const h = BY_EN.get(k(w)); return { en: w, pos: h ? h[1] : "", zh: h ? h[2] : "" }; };
+const dailyCard = w => { const r = S.recheck[k(w)] || S.wrong[k(w)]; if (r && r.zh) return { en: w, pos: r.pos || "", zh: r.zh }; const h = BY_EN.get(k(w)); return { en: w, pos: h ? h[1] : "", zh: h ? h[2] : "" }; };
 function renderDaily(){
   if (!POOL.length) return;
   const d = todaySet();
   const n = d.words.filter(w => d.done[w]).length;
   $("#dailyHint").textContent = n >= d.words.length ? "今天的字都複習過了，明天會自動換 10 個新字。想多學可以按「再來 10 個」。" : "";
-  $("#dailyList").innerHTML = d.words.map(w => item(dailyCard(w), `<span class="meta">${d.done[w] ? `<span class="tag g">✓ 記得</span>` : ""}</span>`)).join("");
+  $("#dailyList").innerHTML = d.words.map(w => item(dailyCard(w), `<span class="meta">${d.re && d.re[w] ? `<span class="tag r">一週複習</span>` : ""}${d.done[w] ? `<span class="tag g">✓ 記得</span>` : ""}</span>`)).join("");
   $("#startRank").value = String(S.daily.start);
   $("#poolN").textContent = POOL.length;
   $("#learnedN").textContent = Object.keys(S.learned).length;
@@ -541,6 +549,7 @@ function mark(ok){
     R.right++;
     if (R.src === "wrong") rightWrong(c);
     if (R.src === "daily") { const d = todaySet(); d.done[c.en] = 1; S.learned[k(c.en)] = 1; save(); }
+    const rc = S.recheck[k(c.en)]; if (rc && rc.due <= Date.now()) { delete S.recheck[k(c.en)]; save(); }   // 一週後答對就過關
   } else {
     R.wrongs.push(c); addWrong(c);
   }
