@@ -427,8 +427,9 @@ body.viewing .logo:hover{opacity:.7}
   const embedSrc=u=>{const id=ytId(u);return id?'https://www.youtube.com/embed/'+id+'?rel=0':u;};
   const PLAY=`<svg viewBox="0 0 64 64">${SH}<rect x="8" y="12" width="48" height="38" rx="10" fill="${C.br}"/><path d="M27 22v18l15-9z" fill="${C.cr}"/>${HL('M13 18v3M51 42v3')}</svg>`;
   const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
-  // 卡片標題裡「數概／數應第Ｘ章」的Ｘ標紅色
-  const titleHtml=t=>esc(t).replace(/((?:數概|數應)第)([一二三四五六七八九十0-9]+)(章)/g,'$1<span class="chn">$2</span>$3');
+  // 卡片標題裡「數概／數應第Ｘ章」的Ｘ標紅色；章後面的任務類（實作、複習…；章後直接接冒號時就是冒號後的教學網頁、寶箱大冒險…）也標紅色
+  const titleHtml=t=>esc(t).replace(/((?:數概|數應)第)([一二三四五六七八九十0-9]+)(章)(?:([^：:（(]+)|([：:])([^（(]+))?/g,
+    (m,a,n,c,kind,colon,after)=>a+'<span class="chn">'+n+'</span>'+c+(kind?'<span class="chn">'+kind+'</span>':colon?colon+'<span class="chn">'+after+'</span>':''));
   document.getElementById('countMeta').textContent=items.length+' Items';
   document.getElementById('yr').textContent=new Date().getFullYear();
 
