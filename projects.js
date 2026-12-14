@@ -68,7 +68,7 @@ window.PROJECTS = [
   { cat: "da", title: "Word 快速鍵配對大挑戰", desc: "把常用快速鍵配對起來，越快越好。", url: "hotkey.html", date: "2026-03-01", tag: "小遊戲" },
 
   // ---- 多媒體 ----
-  { cat: "mm", title: "節電影片三部曲：電力合夥人", desc: "資二一：第 27 屆瓩設計獎節電影片，3 節課完成腳本、拍攝、威力導演 12 剪輯。靈感抽抽樂、60 秒腳本表與分鏡表可下載貼進 Canva，附拍攝與交件檢核表。", url: "power-video/index.html?v=20261214-2", date: "2026-12-14", featured: true, tag: "互動教材" },
+  { cat: "mm", title: "節電影片三部曲：電力合夥人", desc: "資二一：第 27 屆瓩設計獎節電影片，3 節課完成腳本、拍攝、威力導演 12 剪輯。靈感抽抽樂、60 秒腳本表與分鏡表可下載貼進 Canva，附拍攝與交件檢核表。", url: "power-video/index.html?v=20261214-3", date: "2026-12-14", featured: true, tag: "互動教材" },
   { cat: "mm", title: "光影練習室", desc: "攝影互動教室：主體、構圖、光線與背景。", url: "photo/index.html", date: "2026-03-01", featured: true, tag: "互動教材" },
 
   // ---- 網頁 ----

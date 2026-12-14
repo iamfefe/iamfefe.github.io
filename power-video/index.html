@@ -110,13 +110,79 @@ kbd,.ui{display:inline-block;background:#fff;border:1px solid #cfd5e3;border-rad
 .res small{color:var(--gr);font-size:13.5px;display:block;line-height:1.5}
 footer{margin:40px 0 0;padding:24px 0 40px;border-top:1px solid var(--line);color:var(--gr);font-size:14px}
 @media (max-width:800px){.hero h1{font-size:34px}.segs{grid-template-columns:1fr 1fr}.form,.idea .row{grid-template-columns:1fr}.score div{grid-template-columns:130px 1fr 44px}.sixty{font-size:12px}}
+/* ===== 色塊斜切版型 ===== */
+body{background:#eef1f5}
+.tab-brand{position:fixed;left:0;top:0;z-index:20;width:62px;padding:22px 0 26px;background:#e0312b;color:#fff;writing-mode:vertical-rl;text-align:center;font-weight:700;font-size:22px;letter-spacing:.35em;box-shadow:4px 0 14px rgba(0,0,0,.15);line-height:62px}
+.hero{background:#b9c5d3;color:#0f1b3d;border-radius:0;margin:0;padding:0;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:#d3dbe5;clip-path:polygon(52% 0,100% 0,100% 100%,30% 100%)}
+.hero:after{content:"";position:absolute;inset:0;font-size:0;opacity:1;background:linear-gradient(112deg,transparent 49.85%,rgba(255,255,255,.8) 50%,transparent 50.15%)}
+.hero-in{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:56px 22px 46px 90px;display:grid;grid-template-columns:.9fr 1.1fr;gap:30px;align-items:center}
+.hero-art{position:relative;height:360px;display:grid;place-items:center}
+.ring{position:absolute;border-radius:50%;border:1.5px solid rgba(255,255,255,.85)}
+.r1{width:330px;height:330px}.r2{width:250px;height:250px;background:rgba(255,255,255,.35)}
+.bolt{position:relative;font-size:190px;line-height:1;filter:drop-shadow(0 18px 24px rgba(15,27,61,.25))}
+.plug{position:absolute;right:12%;bottom:8%;font-size:70px;transform:rotate(-18deg)}
+.kicker{color:#e0312b;font-weight:700;letter-spacing:.14em}
+.hero h1{color:#0f1b3d}
+.hero h1 em{color:#e0312b}
+.hero .sub{color:#33415c}
+.stat{background:rgba(255,255,255,.75);border-radius:14px}
+.stat b{color:#e0312b}.stat span{color:#4b5873}
+.count{color:#33415c}.count b{color:#e0312b}
+nav.tabs{margin:0}
+nav.tabs .wrap{max-width:1180px;padding-left:90px}
+nav.tabs a{font-weight:700;letter-spacing:.04em}
+nav.tabs a.p1{background:#b03d7a}nav.tabs a.p2{background:#d6ad2f;color:#3a2c00}nav.tabs a.p3{background:#1f5fd1}
+.band{--bg:#7f93aa;--bg2:#93a6bb;--ink:#fff;--acc:#0f1b3d;--acc-ink:#fff;position:relative;overflow:hidden;padding:70px 0;background:var(--bg)}
+.band:before{content:"";position:absolute;inset:0;background:var(--bg2);clip-path:polygon(0 0,58% 0,34% 100%,0 100%)}
+.band:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 49.9%,rgba(255,255,255,.45) 50%,transparent 50.1%)}
+.b1{--bg:#b03d7a;--bg2:#c4568f;--acc:#b03d7a}
+.b2{--bg:#d6ad2f;--bg2:#e3c04e;--ink:#3a2c00;--acc:#e3c04e;--acc-ink:#3a2c00}
+.b3{--bg:#1f5fd1;--bg2:#3a78e0;--acc:#1f5fd1}
+.b5{--bg:#0f1b3d;--bg2:#1b2a57;--acc:#1f5fd1}
+.band-in{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 22px 0 90px;display:grid;grid-template-columns:290px minmax(0,1fr);gap:40px;align-items:start}
+.side{position:sticky;top:76px;color:var(--ink)}
+.eyebrow{margin:0;font-size:13px;font-weight:700;letter-spacing:.2em;display:flex;align-items:center;gap:12px}
+.eyebrow:after{content:"";flex:none;width:56px;height:1px;background:currentColor;opacity:.7}
+.big{width:200px;height:200px;border-radius:50%;border:1.5px solid rgba(255,255,255,.8);box-shadow:0 0 0 14px rgba(255,255,255,.16);display:grid;place-items:center;margin:26px 0 22px 10px;background:rgba(255,255,255,.14)}
+.big span{font-size:100px;line-height:1;filter:drop-shadow(0 10px 14px rgba(0,0,0,.2))}
+.side h2{display:block;font-size:38px;line-height:1.25;margin:0 0 10px;color:var(--ink)}
+.tagline{margin:0;font-size:16px;opacity:.92}
+.panel{background:#fff;border-radius:22px;padding:30px 34px 26px;box-shadow:0 22px 50px rgba(15,27,61,.18)}
+.panel>.lead:first-child{margin-top:0}
+.panel h3{display:flex;align-items:center;gap:10px}
+.panel h3:before{content:"";width:6px;height:22px;border-radius:3px;background:var(--acc);flex:none}
+.b2 .panel h3:before{background:#d6ad2f}
+.band .period span{background:var(--acc);color:var(--acc-ink)}
+.steps>li:before{background:var(--acc)}
+.band .check input{accent-color:var(--acc)}
+.b2 .check input{accent-color:#a07c10}
+footer{margin:0;background:#0f1b3d;color:#cdd5ea;border:0}
+footer .wrap{padding-left:90px}
+@media (max-width:900px){
+ .tab-brand{display:none}
+ .hero-in{grid-template-columns:1fr;padding:30px 22px;gap:0}
+ .hero-art{height:200px}.r1{width:190px;height:190px}.r2{width:140px;height:140px}.bolt{font-size:110px}.plug{font-size:44px;right:20%}
+ nav.tabs .wrap,footer .wrap{padding-left:22px}
+ .band{padding:40px 0}
+ .band-in{grid-template-columns:minmax(0,1fr);padding:0 16px;gap:18px}
+ .panel table{display:block;overflow-x:auto}
+ .segs{grid-template-columns:minmax(0,1fr)}
+ .side{position:static;display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:center}
+ .side .eyebrow{grid-column:1/-1}
+ .big{width:96px;height:96px;margin:14px 0 0 6px;box-shadow:0 0 0 8px rgba(255,255,255,.16);grid-row:2/4}
+ .big span{font-size:50px}
+ .side h2{font-size:26px;margin:14px 0 2px}.side h2 br{display:none}
+ .panel{padding:22px 18px}
+}
 @media print{nav.tabs,.btns,.idea,.form{display:none}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="hero">
-    <p class="kicker">資二一 多媒體｜第 27 屆瓩設計獎 多媒體設計類 高中職組</p>
+<header class="hero"><div class="hero-in">
+  <div class="hero-art" aria-hidden="true"><span class="ring r1"></span><span class="ring r2"></span><span class="bolt">⚡</span><span class="plug">🔌</span></div>
+  <div class="hero-text">
+  <p class="kicker">資二一 多媒體｜第 27 屆瓩設計獎 多媒體設計類 高中職組</p>
     <h1>節電影片三部曲：<em>電力合夥人</em></h1>
     <p class="sub">寫腳本 → 拍攝 → 威力導演 12 剪輯。三節課，做出一支 60 秒以內、能直接投稿的節電／用電安全短片。</p>
     <div class="stats">
@@ -126,8 +192,9 @@ footer{margin:40px 0 0;padding:24px 0 40px;border-top:1px solid var(--line);colo
       <div class="stat"><b>1920×1080</b><span>橫式・MP4</span></div>
     </div>
     <p class="count" id="count">投稿截止：2027/02/25（四）下午 1:00</p>
-  </header>
-</div>
+  </div>
+</div></header>
+<div class="tab-brand" aria-hidden="true">電力合夥人</div>
 
 <nav class="tabs" aria-label="本頁導覽"><div class="wrap">
   <a href="#rule">比賽重點</a>
@@ -138,11 +205,12 @@ footer{margin:40px 0 0;padding:24px 0 40px;border-top:1px solid var(--line);colo
   <a href="#res">素材資源</a>
 </div></nav>
 
-<main class="wrap">
+<main>
 
 <!-- ================= 比賽重點 ================= -->
-<section id="rule">
-  <h2>比賽重點：先看規則再發想</h2>
+<section id="rule" class="band b0"><div class="band-in">
+  <aside class="side"><p class="eyebrow">RULES · 比賽重點</p><div class="big" aria-hidden="true"><span>🏆</span></div><h2>比賽重點</h2><p class="tagline">先看規則再發想：主題、規格、評分一次看懂。</p></aside>
+  <div class="panel">
   <p class="lead">主題「電力合夥人」：拍出日常裡被忽略的<b>「用電決策瞬間」</b>，聚焦<b>節電行為</b>或<b>用電安全</b>其中一個。不是宣導口號，要有故事、情緒、讓人想分享。</p>
   <div class="grid">
     <div class="card"><b class="t">🎬 規格</b><p>15 秒～1 分鐘、1920×1080 以上（<b>橫式</b>）、MP4。字幕或旁白以中文為主。</p></div>
@@ -161,11 +229,13 @@ footer{margin:40px 0 0;padding:24px 0 40px;border-top:1px solid var(--line);colo
     <div><span>傳播效益與應用價值</span><span class="bar"><i style="width:25%"></i></span><b>10%</b></div>
   </div>
   <p class="note">故事占 40%：剪得再漂亮，故事不清楚也拿不到高分。所以第 1 節最重要。　資料來源：<a href="https://kwd.tw/tw/1u323zekffo9uqb967/home/" target="_blank" rel="noopener">瓩設計獎官網</a>（以官網最新公告為準）</p>
-</section>
+  </div>
+</div></section>
 
 <!-- ================= 第 1 節 腳本 ================= -->
-<section id="p1" class="s1">
-  <h2><span class="no" style="background:var(--c1)">1</span>第 1 節：腳本撰寫</h2>
+<section id="p1" class="band b1 s1"><div class="band-in">
+  <aside class="side"><p class="eyebrow">STEP 01 · SCRIPT</p><div class="big" aria-hidden="true"><span>✍️</span></div><h2>第 1 節<br>腳本撰寫</h2><p class="tagline">找到一個「用電決策瞬間」，寫成 60 秒的故事。</p></aside>
+  <div class="panel">
   <p class="lead">目標：下課前每組有「一句話主題＋60 秒四段腳本＋6 格分鏡」，貼進自己的 Canva。</p>
   <div class="period">
     <div><span>0–10 分</span><p style="margin:0">看範例、讀規則：60 秒只夠講<b>一件事</b>。</p></div>
@@ -232,11 +302,13 @@ footer{margin:40px 0 0;padding:24px 0 40px;border-top:1px solid var(--line);colo
   </div>
 
   <div class="warn"><b>Canva 筆記要寫的重點：</b>片名／一句話主題／組員分工／60 秒腳本表／6 格分鏡／打算用的音樂與素材（附網址）／有沒有用 AI、用哪個。</div>
-</section>
+  </div>
+</div></section>
 
 <!-- ================= 第 2 節 拍攝 ================= -->
-<section id="p2" class="s2">
-  <h2><span class="no" style="background:var(--bl)">2</span>第 2 節：影片拍攝</h2>
+<section id="p2" class="band b2 s2"><div class="band-in">
+  <aside class="side"><p class="eyebrow">STEP 02 · SHOOTING</p><div class="big" aria-hidden="true"><span>🎥</span></div><h2>第 2 節<br>影片拍攝</h2><p class="tagline">照分鏡拍，每一鏡都多拍一次。</p></aside>
+  <div class="panel">
   <p class="lead">目標：照分鏡把每一鏡拍完，素材集中到同一台電腦或雲端資料夾。</p>
   <div class="period">
     <div><span>0–10 分</span><p style="margin:0">看鏡頭語言、讀拍攝檢核表，導演確認今天要拍哪幾鏡。</p></div>
@@ -278,11 +350,13 @@ footer{margin:40px 0 0;padding:24px 0 40px;border-top:1px solid var(--line);colo
     <button class="btn" data-dl="shoot" data-fmt="png">⬇ 下載拍攝檢核表 PNG</button>
     <button class="btn ghost" data-dl="shoot" data-fmt="svg">下載 SVG</button>
   </div>
-</section>
+  </div>
+</div></section>
 
 <!-- ================= 第 3 節 剪輯 ================= -->
-<section id="p3" class="s3">
-  <h2><span class="no" style="background:var(--c3)">3</span>第 3 節：威力導演 12 剪輯</h2>
+<section id="p3" class="band b3 s3"><div class="band-in">
+  <aside class="side"><p class="eyebrow">STEP 03 · EDITING</p><div class="big" aria-hidden="true"><span>🎬</span></div><h2>第 3 節<br>威力導演 12</h2><p class="tagline">剪接、字幕、配樂、Logo，輸出 1080p。</p></aside>
+  <div class="panel">
   <p class="lead">目標：下課前輸出第一版 1080p MP4，存好專案檔。沒剪完的下次接著剪。</p>
   <div class="period">
     <div><span>0–10 分</span><p style="margin:0">老師示範步驟 1–9 一輪。</p></div>
@@ -304,19 +378,23 @@ footer{margin:40px 0 0;padding:24px 0 40px;border-top:1px solid var(--line);colo
     <li><b class="t">打包專案帶走</b><p><span class="ui">檔案</span> → <span class="ui">打包專案資料</span>，存到隨身碟或雲端，下次換電腦也能接著剪。</p></li>
   </ol>
   <div class="warn"><b>剪輯檢查：</b>前 3 秒有沒有抓住人？字幕有沒有錯字？音樂有沒有蓋過對白？片尾有沒有不小心放了組員名字？</div>
-</section>
+  </div>
+</div></section>
 
 <!-- ================= 交件檢核 ================= -->
-<section id="submit">
-  <h2>交件檢核：投稿前逐項打勾</h2>
+<section id="submit" class="band b4"><div class="band-in">
+  <aside class="side"><p class="eyebrow">CHECK · 交件檢核</p><div class="big" aria-hidden="true"><span>✅</span></div><h2>交件檢核</h2><p class="tagline">投稿前逐項打勾，一項都不能漏。</p></aside>
+  <div class="panel">
   <p class="lead">報名網站在比賽官網，截止 2027/02/25（四）下午 1:00，建議提早一天交。</p>
   <ul class="check" id="submit-check"></ul>
   <p class="progress" id="submit-progress"></p>
-</section>
+  </div>
+</div></section>
 
 <!-- ================= 資源 ================= -->
-<section id="res" class="res">
-  <h2>素材資源</h2>
+<section id="res" class="band b5 res"><div class="band-in">
+  <aside class="side"><p class="eyebrow">RESOURCES · 素材資源</p><div class="big" aria-hidden="true"><span>🎵</span></div><h2>素材資源</h2><p class="tagline">可商用的影片、音樂、音效，記得記下來源。</p></aside>
+  <div class="panel">
   <p class="lead">比賽要求可商用授權。每用一個素材，就把網址記到 Canva 筆記裡。</p>
   <div class="grid">
     <a class="card" href="https://kwd.tw/tw/1u323zekffo9uqb967/home/" target="_blank" rel="noopener"><b class="t">⚡ 瓩設計獎官網</b><small>辦法、報名、台電 Logo 下載</small></a>
@@ -328,7 +406,8 @@ footer{margin:40px 0 0;padding:24px 0 40px;border-top:1px solid var(--line);colo
     <a class="card" href="https://www.youtube.com/playlist?list=PLxr4B20a9iY6fXKy32Y62wVwAiPdleXyR" target="_blank" rel="noopener"><b class="t">▶ 學長姐作品：校慶系列</b><small>看腳本和鏡頭怎麼安排</small></a>
     <a class="card" href="https://www.youtube.com/watch?v=GI5qDsUvTeM" target="_blank" rel="noopener"><b class="t">🎬 蒙太奇手法</b><small>不同畫面接在一起，產生新的意思</small></a>
   </div>
-</section>
+  </div>
+</div></section>
 
 </main>
 <footer><div class="wrap">多媒體｜節電影片三部曲・資二一　比賽規定以瓩設計獎官網最新公告為準。本頁填寫的內容只存在你的瀏覽器。</div></footer>
