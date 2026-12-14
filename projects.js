@@ -94,6 +94,8 @@ window.PROJECTS = [
   { cat: "proj", title: "AEIOU 圖書館分類挑戰", desc: "AEIOU Library Challenge 分類闖關。", url: "game2.html", date: "2026-03-01", tag: "觀察練習" },
 
   // ---- 其他（要輸入密碼才看得到）----
+  { cat: "misc", title: "各組座位表", desc: "資一3、商一3、資二1、國二2 依段考成績分組的座位表：講桌在下方、組長在最後面、第 1 組靠右；可單班列印，或四班一起印（每班一張 A4）。", url: "https://iamfefe.kulimi.tw/learn-admin/seating", date: "2026-12-14", tag: "座位表" },
+  { cat: "misc", title: "寶箱大冒險舉牌 ABCD", desc: "寶箱大冒險各組答題用的舉牌：第 1～5 組，每組 A、B、C、D 各一張，共 20 張 A4，大字、顏色和遊戲答案按鈕一樣。", url: "https://iamfefe.kulimi.tw/teach-files/", frame: false, date: "2026-12-14", tag: "上課用品" },
   { cat: "misc", title: "課本電子書", desc: "數概、數應課本電子書，直接在網站上翻書上課；螢光筆、畫筆、文字畫記會自動存回 PDF，下次打開還在。", url: "https://iamfefe.kulimi.tw/books/", frame: false, date: "2026-12-11", tag: "電子書" },
   { cat: "misc", title: "打字成績儀表板", desc: "看學生回家練習送來的打字成績（每人次數、中英文最佳、每一次的輸入內容），還有教室考試成績與考試試卷設定，可匯出 Excel。", url: "https://iamfefe.kulimi.tw/typing-admin/", date: "2026-12-11", tag: "儀表板" },
   { cat: "misc", title: "數應花園：分組對抗", desc: "第八章複習的上課投影版：2～6 組搶答，答對的組開種子包種花，有蜜蜂採花、交換花圃、蟲蟲來搗蛋，花圃總分最高的組獲勝。", url: "https://iamfefe.kulimi.tw/garden/battle.html", frame: false, date: "2026-12-13", tag: "課堂遊戲" },
