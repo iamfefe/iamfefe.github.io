@@ -124,7 +124,7 @@ select{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--lin
         <input id="q" type="search" placeholder="輸入中文或英文，例如：apple、蘋果" autocomplete="off" autocapitalize="off" spellcheck="false">
         <button class="btn" id="go">查詢</button>
       </div>
-      <p class="hint">會自動判斷中文或英文，邊打邊查；按 Enter 一定會存成單字卡（英文單字查到字典就會自動存）。</p>
+      <p class="hint">會自動判斷中文或英文，邊打邊查；按 Enter 一定會存成單字卡（英文單字查到字典就會自動存），存好就清空輸入框，可以直接查下一個。</p>
       <div class="status" id="status"></div>
     </div>
     <div class="box result" id="result" hidden></div>
@@ -343,6 +343,11 @@ async function lookup(raw, commit){
   // 要不要自動存：按 Enter／查詢鈕一定存；邊打邊查時，英文要字典查得到（或在內建字表），中文直接存
   const auto = commit || zh || !!res.dict || res.local.length > 0;
   renderResult(res, auto);
+  // 查完（有存成單字卡）就清空輸入框；邊打邊查的多等 2 秒，免得打到一半停一下就被清掉
+  if (auto && $("#result")._card) {
+    const clear = () => { if (my === seq && $("#q").value.trim() === q) { $("#q").value = ""; $("#q").focus(); } };
+    commit ? clear() : setTimeout(clear, 2000);
+  }
 }
 
 function cardFromResult(res){
