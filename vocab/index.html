@@ -161,7 +161,7 @@ select{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--lin
         <span class="hint grow" style="margin:0">從常用度第
           <select id="startRank">
             <option value="1">1</option><option value="300">300</option><option value="600">600</option>
-            <option value="1000">1000</option><option value="1500">1500</option><option value="2000">2000</option><option value="2500">2500</option>
+            <option value="1000">1000</option><option value="1500">1500</option><option value="2000">2000</option><option value="2500">2500</option><option value="3000">3000</option><option value="4000">4000</option><option value="5000">5000</option><option value="6000">6000</option><option value="8000">8000</option><option value="10000">10000</option><option value="12000">12000</option><option value="15000">15000</option><option value="18000">18000</option>
           </select> 個字開始（共 <span id="poolN"></span> 字，已學 <span id="learnedN">0</span>）</span>
         <button class="btn ghost sm" id="moreDaily">再來 10 個</button>
       </div>
@@ -187,7 +187,7 @@ select{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--lin
   <div class="foot">
     資料只存在這台裝置的瀏覽器（換電腦或清除瀏覽資料會不見），可以
     <a href="#" id="exportBtn">匯出備份</a>・<a href="#" id="importBtn">匯入備份</a><input type="file" id="importFile" accept="application/json" hidden>。<br>
-    每日單字：<a href="https://www.newgeneralservicelist.com/" target="_blank" rel="noopener">New General Service List 1.2</a>（Browne, Culligan &amp; Phillips）英語最常用 2800 字，CC BY-SA 4.0；詞性與中文由本站整理。<br>
+    每日單字：<a href="https://www.newgeneralservicelist.com/" target="_blank" rel="noopener">New General Service List 1.2</a>（Browne, Culligan &amp; Phillips）英語最常用 2800 字，CC BY-SA 4.0；詞性與中文由本站整理。第 2801～20000 字：<a href="https://github.com/skywind3000/ECDICT" target="_blank" rel="noopener">ECDICT</a>（MIT License），依 COCA 詞頻排序，中文由 OpenCC 簡轉繁。<br>
     線上查詢：<a href="https://mymemory.translated.net/" target="_blank" rel="noopener">MyMemory</a> 翻譯、<a href="https://dictionaryapi.dev/" target="_blank" rel="noopener">Free Dictionary API</a>（音標、英文解釋）；發音用瀏覽器內建語音。
   </div>
 </div>
@@ -336,8 +336,8 @@ async function lookup(raw, commit){
   if (res.err) {
     st.className = "status err";
     st.textContent = res.err === "quota"
-      ? "線上翻譯今天的免費額度用完了，明天再試；下面先顯示內建 2800 字表的結果。"
-      : "線上查詢失敗（可能沒有網路或翻譯服務暫時連不上）" + (res.local.length ? "，下面先顯示內建 2800 字表的結果。" : "，請稍後再按一次查詢。");
+      ? "線上翻譯今天的免費額度用完了，明天再試；下面先顯示內建兩萬字表的結果。"
+      : "線上查詢失敗（可能沒有網路或翻譯服務暫時連不上）" + (res.local.length ? "，下面先顯示內建兩萬字表的結果。" : "，請稍後再按一次查詢。");
   } else st.textContent = "";
   // 要不要自動存：按 Enter／查詢鈕一定存；邊打邊查時，英文要字典查得到（或在內建字表），中文直接存
   const auto = commit || zh || !!res.dict || res.local.length > 0;
@@ -620,7 +620,7 @@ function render(){ counts(); renderRecent(); renderCards(); renderWrong(); rende
 
 /* ---------- 啟動 ---------- */
 render();
-fetch("words.json?v=20261214").then(r => r.json()).then(d => {
+fetch("words.json?v=20261215").then(r => r.json()).then(d => {
   WORDS = d.words;
   WORDS.forEach((w, i) => { w[3] = i + 1; BY_EN.set(k(w[0]), w); });
   POOL = WORDS.filter(w => !FUNC.has(w[1]));
