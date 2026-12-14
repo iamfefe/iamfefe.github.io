@@ -602,7 +602,7 @@ body.viewing .logo:hover{opacity:.7}
     // 分類裡：2026/11/27（含）以前建的放後半段，中間一條水平線（使用者 2026-12-14）
     const OLD='2026-11-27', isOld=p=>cur!=='all'&&!p.pin&&p.date&&p.date<=OLD;
     const fresh=rows.filter(p=>!isOld(p)), old=rows.filter(isOld);
-    const html=fresh.map(card).join('')+(fresh.length&&old.length?'<div class="old-sep" role="separator">2026/11/27 以前</div>':'')+old.map(card).join('');
+    const html=fresh.map(card).join('')+(fresh.length&&old.length?'<div class="old-sep" role="separator">二段以前</div>':'')+old.map(card).join('');
     lEl.innerHTML=rows.length?html:`<div class="empty">${kw?'找不到符合「'+esc(q)+'」的教材。':'這個分類還在準備中，敬請期待 ✻'}</div>`;
     fEl.querySelectorAll('.pill').forEach(b=>b.classList.toggle('on',b.dataset.cat===cur));
     tilesEl.querySelectorAll('.tile').forEach(b=>b.classList.toggle('on',b.dataset.cat===cur));
