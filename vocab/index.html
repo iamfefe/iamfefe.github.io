@@ -534,6 +534,7 @@ document.addEventListener("click", e => {
   const b = e.target.closest("[data-start]"); if (b) startReview(b.dataset.start, b.dataset.mode);
   if (e.target.closest("[data-stop]")) stopReview();
   if (e.target.closest("[data-again]")) { const { src, mode } = R; stopReview(); startReview(src, mode); }
+  if (e.target.closest("[data-more10]")) { const { mode } = R; const d = todaySet(); d.words = d.words.concat(nextBatch()); save(); stopReview(); startReview("daily", mode); }   // 每日翻卡結束：再背新的 10 個（使用者 2026-12-15）
   if (e.target.closest("[data-redo]")) { const w = R.wrongs; R.deck = shuffle(w); R.i = 0; R.right = 0; R.wrongs = []; drawReview(); }
 });
 function distractors(c){
@@ -560,7 +561,7 @@ function drawReview(){
   if (R.i >= R.deck.length) {
     box.innerHTML = `<div class="done"><div class="hint">${esc(title)}</div><div class="big">${R.right} / ${R.deck.length}</div>
       <p>${R.wrongs.length ? `答錯的 ${R.wrongs.length} 個字已加進錯題本。` : "全部答對，太厲害了！"}</p>
-      <div class="row" style="justify-content:center">${R.wrongs.length ? `<button class="btn bad" data-redo>只練錯的 ${R.wrongs.length} 個</button>` : ""}<button class="btn ghost" data-again>再一輪</button><button class="btn" data-stop>回列表</button></div></div>`;
+      <div class="row" style="justify-content:center">${R.wrongs.length ? `<button class="btn bad" data-redo>只練錯的 ${R.wrongs.length} 個</button>` : ""}${R.src === "daily" ? `<button class="btn good" data-more10>再背新的 10 個</button>` : `<button class="btn ghost" data-again>再一輪</button>`}<button class="btn" data-stop>回列表</button></div></div>`;
     return;
   }
   const c = R.deck[R.i];
