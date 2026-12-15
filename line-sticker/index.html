@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="多媒體：用 AI 設計自己的 LINE 貼圖。角色設定、提示詞、AI 生圖、Photopea 去背修圖、LINE Creators Market 上架，一步一步完成 8 張貼圖。">
+<title>AI 做 LINE 貼圖｜多媒體</title>
+<style>
+:root{--nv:#0f2e24;--dk:#24302b;--gr:#5f6b66;--lg:#f2f7f4;--line:#dfe8e3;--g:#06c755;--g2:#0b7d52;--c1:#0b7d52;--c2:#d9573a;--c3:#6a4fc9;--yl:#ffd84d}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#edf3ef;color:var(--dk);font:17px/1.75 "Microsoft JhengHei","Noto Sans TC","PingFang TC",sans-serif}
+a{color:var(--g2)}
+.wrap{max-width:1480px;margin:0 auto;padding:0 22px 0 90px}
+/* hero：斜切色塊 */
+.tab-brand{position:fixed;left:0;top:0;z-index:20;width:62px;padding:22px 0 26px;background:var(--g2);color:#fff;writing-mode:vertical-rl;text-align:center;font-weight:700;font-size:22px;letter-spacing:.35em;box-shadow:4px 0 14px rgba(0,0,0,.15);line-height:62px}
+.hero{background:#bfe3cd;color:var(--nv);position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:#d9efe1;clip-path:polygon(52% 0,100% 0,100% 100%,30% 100%)}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(112deg,transparent 49.85%,rgba(255,255,255,.8) 50%,transparent 50.15%)}
+.hero-in{position:relative;z-index:1;max-width:1480px;margin:0 auto;padding:56px 22px 46px 90px;display:grid;grid-template-columns:.9fr 1.1fr;gap:30px;align-items:center}
+.hero-art{position:relative;height:360px;display:grid;place-items:center}
+.ring{position:absolute;border-radius:50%;border:1.5px solid rgba(255,255,255,.9)}
+.r1{width:330px;height:330px}.r2{width:250px;height:250px;background:rgba(255,255,255,.4)}
+.stk{position:absolute;display:grid;place-items:center;background:#fff;border-radius:28px;box-shadow:0 0 0 5px #fff,6px 10px 14px rgba(15,46,36,.25);line-height:1}
+.stk b{display:block;font-size:15px;color:var(--nv);margin-top:4px;font-weight:900}
+.s-main{width:170px;height:170px;font-size:96px;flex-direction:column;display:flex;align-items:center;justify-content:center}
+.s-a{width:96px;height:96px;font-size:56px;left:4%;top:6%;transform:rotate(-12deg)}
+.s-b{width:96px;height:96px;font-size:56px;right:6%;top:2%;transform:rotate(10deg)}
+.s-c{width:104px;height:104px;font-size:58px;left:8%;bottom:4%;transform:rotate(-6deg)}
+.s-d{width:90px;height:90px;font-size:50px;right:10%;bottom:6%;transform:rotate(12deg)}
+.bubble{position:absolute;right:20%;top:18%;background:var(--g);color:#fff;font-weight:900;font-size:20px;padding:6px 16px;border-radius:999px;transform:rotate(6deg);box-shadow:0 6px 12px rgba(0,0,0,.15)}
+.kicker{color:var(--g2);font-weight:700;letter-spacing:.14em;margin:0;font-size:15px}
+.hero h1{color:var(--nv);font-family:"Noto Serif TC","PMingLiU",serif;font-weight:900;font-size:clamp(40px,5.4vw,76px);line-height:1.15;letter-spacing:.02em;margin:8px 0 10px}
+.hero h1 em{font-style:normal;color:var(--g2)}
+.hero .sub{color:#33493f;margin:0 0 20px;max-width:720px}
+.stats{display:flex;gap:14px;flex-wrap:wrap}
+.stat{background:rgba(255,255,255,.75);border-radius:14px;padding:10px 18px;min-width:120px}
+.stat b{display:block;font-size:26px;color:var(--g2);line-height:1.2}
+.stat span{font-size:13.5px;color:#4b5f56}
+/* nav */
+nav.tabs{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.6)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+nav.tabs a{flex:none;text-decoration:none;color:var(--dk);padding:6px 14px;border-radius:999px;font-size:15.5px;white-space:nowrap;font-weight:700;letter-spacing:.04em}
+nav.tabs a:hover{background:#fff}
+nav.tabs a.p1{background:var(--c1);color:#fff}nav.tabs a.p2{background:var(--c2);color:#fff}nav.tabs a.p3{background:var(--c3);color:#fff}nav.tabs a.p4{background:#1b5e8c;color:#fff}
+/* bands */
+.band{--bg:#5f8a77;--bg2:#739d8a;--ink:#fff;position:relative;overflow:hidden;padding:70px 0;background:var(--bg)}
+.band:before{content:"";position:absolute;inset:0;background:var(--bg2);clip-path:polygon(0 0,58% 0,34% 100%,0 100%)}
+.band:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 49.9%,rgba(255,255,255,.45) 50%,transparent 50.1%)}
+.b0{--bg:#3f6f5b;--bg2:#4f8069}
+.b1{--bg:#0b7d52;--bg2:#1b9465}
+.b2{--bg:#c74c30;--bg2:#d9633f}
+.b3{--bg:#6a4fc9;--bg2:#7d64d6}
+.b4{--bg:#1b5e8c;--bg2:#2a72a3}
+.b5{--bg:#0f2e24;--bg2:#1a4235}
+.band-in{position:relative;z-index:1;max-width:1480px;margin:0 auto;padding:0 28px 0 88px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:32px;align-items:start}
+.side{position:sticky;top:76px;color:var(--ink)}
+.eyebrow{margin:0;font-size:13px;font-weight:700;letter-spacing:.2em;display:flex;align-items:center;gap:12px}
+.eyebrow:after{content:"";flex:none;width:56px;height:1px;background:currentColor;opacity:.7}
+.big{width:200px;height:200px;border-radius:50%;border:1.5px solid rgba(255,255,255,.8);box-shadow:0 0 0 14px rgba(255,255,255,.16);display:grid;place-items:center;margin:26px 0 22px 10px;background:rgba(255,255,255,.14)}
+.big span{font-size:96px;line-height:1;filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(6px 9px 8px rgba(0,0,0,.3))}
+.side h2{display:block;font-size:38px;line-height:1.25;margin:0 0 10px;color:var(--ink)}
+.tagline{margin:0;font-size:16px;opacity:.92}
+.panel{background:rgba(255,255,255,.07);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);border:2px solid rgba(255,255,255,.92);border-radius:22px;padding:30px 34px 26px;color:#fff}
+.panel h3{font-size:21px;margin:26px 0 8px;display:flex;align-items:center;gap:10px}
+.panel h3:first-child{margin-top:0}
+.panel h3:before{content:"";width:6px;height:22px;border-radius:3px;background:#fff;flex:none}
+.lead{margin:0 0 14px;color:rgba(255,255,255,.85)}
+.note{font-size:14.5px;color:rgba(255,255,255,.82)}
+.panel a:not(.btn){color:#fff;text-decoration:underline;text-underline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.card{border-radius:16px;padding:16px 18px;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.55)}
+.card b.t{display:block;font-size:18px;margin-bottom:4px}
+.card p{margin:0;font-size:15.5px}
+a.card{text-decoration:none!important;display:block}
+a.card:hover{background:rgba(255,255,255,.16)}
+a.card small{display:block;color:rgba(255,255,255,.8);font-size:13.5px;line-height:1.5}
+.warn{background:rgba(255,255,255,.1);border-left:5px solid #fff;border-radius:12px;padding:12px 16px;margin:14px 0}
+.warn b{color:#ffe27a}
+table{width:100%;border-collapse:collapse;font-size:15.5px;margin:8px 0}
+th,td{border:1px solid rgba(255,255,255,.45);padding:8px 10px;vertical-align:top;text-align:left}
+th{background:rgba(255,255,255,.16);white-space:nowrap}
+.steps{counter-reset:s;list-style:none;padding:0;margin:10px 0;display:grid;gap:10px}
+.steps>li{counter-increment:s;border-radius:14px;padding:12px 16px 12px 62px;position:relative;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.55)}
+.steps>li:before{content:counter(s);position:absolute;left:14px;top:12px;width:34px;height:34px;border-radius:50%;background:#fff;color:var(--bg);display:grid;place-items:center;font-weight:700}
+.steps>li b.t{display:block;font-size:17.5px}
+.steps p{margin:2px 0;font-size:15.5px}
+kbd,.ui{display:inline-block;border-radius:6px;padding:0 6px;font-size:14px;font-family:inherit;line-height:1.6;margin:0 1px}
+kbd{background:#fff;color:#222;border:1px solid #cfd5e3}
+.ui{background:var(--nv);color:#fff;border:1px solid var(--nv)}
+.words{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.words span{background:#fff;color:var(--nv);font-weight:700;border-radius:999px;padding:4px 14px;font-size:15.5px}
+/* prompt boxes */
+.prompt{border-radius:14px;border:1.5px solid rgba(255,255,255,.55);background:rgba(0,0,0,.14);margin:10px 0;overflow:hidden}
+.prompt .hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;background:rgba(255,255,255,.12);font-weight:700;font-size:15.5px}
+.prompt pre{margin:0;padding:12px 14px;white-space:pre-wrap;word-break:break-word;font:15px/1.7 "Microsoft JhengHei","Noto Sans TC",sans-serif}
+.copy{font:inherit;font-size:14px;font-weight:700;background:#fff;color:var(--nv);border:0;border-radius:999px;padding:4px 14px;cursor:pointer}
+.copy.ok{background:var(--yl)}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.form label{display:block;font-size:14.5px;font-weight:700}
+.form input{width:100%;font:inherit;font-size:15.5px;border:0;border-radius:10px;padding:8px 10px;margin-top:4px;color:#222}
+.check{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}
+.check li label{display:flex;gap:10px;align-items:flex-start;border-radius:10px;padding:8px 12px;cursor:pointer;font-size:15.5px;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.55)}
+.check input{width:20px;height:20px;margin-top:4px;flex:none;accent-color:#fff}
+.check li label:has(input:checked){background:rgba(255,255,255,.24)}
+.progress{font-size:15px;color:rgba(255,255,255,.85)}
+footer{background:var(--nv);color:#cfe3d8;font-size:14px;padding:24px 0 40px}
+@media (max-width:900px){
+ .tab-brand{display:none}
+ .wrap{padding-left:22px}
+ .hero-in{grid-template-columns:1fr;padding:30px 22px;gap:0}
+ .hero-art{height:240px;margin-bottom:6px}.r1{width:190px;height:190px}.r2{width:140px;height:140px}
+ .s-main{width:110px;height:110px;font-size:60px}.s-a,.s-b,.s-c,.s-d{width:64px;height:64px;font-size:36px;border-radius:18px}
+ .bubble{font-size:15px;right:8%;top:30%}
+ .band{padding:40px 0}
+ .band-in{grid-template-columns:minmax(0,1fr);padding:0 16px;gap:18px}
+ .side{position:static;display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:center}
+ .side .eyebrow{grid-column:1/-1}
+ .big{width:96px;height:96px;margin:14px 0 0 6px;box-shadow:0 0 0 8px rgba(255,255,255,.16);grid-row:2/4}
+ .big span{font-size:48px}
+ .side h2{font-size:26px;margin:14px 0 2px}.side h2 br{display:none}
+ .panel{padding:22px 18px}
+ .panel table{display:block;overflow-x:auto}
+ .form{grid-template-columns:1fr}
+}
+@media print{nav.tabs,.copy{display:none}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="hero-in">
+  <div class="hero-art" aria-hidden="true">
+    <span class="ring r1"></span><span class="ring r2"></span>
+    <span class="stk s-main">🐻<b>收到！</b></span>
+    <span class="stk s-a">🥹</span><span class="stk s-b">👍</span><span class="stk s-c">😴</span><span class="stk s-d">🙏</span>
+    <span class="bubble">謝啦～</span>
+  </div>
+  <div>
+    <p class="kicker">資二一 多媒體｜AI × 平面設計</p>
+    <h1>AI 做 LINE 貼圖：<br><em>我的第一組貼圖</em></h1>
+    <p class="sub">設計一個角色 → 用 AI 生出 8 種表情 → Photopea 去背、加字 → 照 LINE 規格輸出，走完上架流程。</p>
+    <div class="stats">
+      <div class="stat"><b>8 張</b><span>最少的一組</span></div>
+      <div class="stat"><b>370×320</b><span>貼圖尺寸上限（px）</span></div>
+      <div class="stat"><b>PNG 去背</b><span>透明背景</span></div>
+      <div class="stat"><b>10px</b><span>四周留白</span></div>
+    </div>
+  </div>
+</div></header>
+<div class="tab-brand" aria-hidden="true">我的貼圖</div>
+
+<nav class="tabs" aria-label="本頁導覽"><div class="wrap">
+  <a href="#rule">規格與規定</a>
+  <a href="#p1" class="p1">① 角色與提示詞</a>
+  <a href="#p2" class="p2">② AI 生圖</a>
+  <a href="#p3" class="p3">③ 去背修圖</a>
+  <a href="#p4" class="p4">④ 上架流程</a>
+  <a href="#check">交件檢核</a>
+  <a href="#res">資源</a>
+</div></nav>
+
+<main>
+<!-- ================= 規格 ================= -->
+<section id="rule" class="band b0"><div class="band-in">
+  <aside class="side"><p class="eyebrow">RULES · 規格與規定</p><div class="big" aria-hidden="true"><span>📏</span></div><h2>規格與規定</h2><p class="tagline">先看規定再畫，尺寸不對、不能用在聊天都會被退件。</p></aside>
+  <div class="panel">
+  <h3>LINE 貼圖尺寸速查（一般靜態貼圖）</h3>
+  <table>
+    <tr><th>圖片</th><th>尺寸（px）</th><th>張數</th><th>說明</th></tr>
+    <tr><td>貼圖圖片</td><td>最大 370 × 320</td><td>8／16／24／32／40</td><td>寬高要是<b>偶數</b>，圖案四周留約 <b>10px</b> 空白</td></tr>
+    <tr><td>主要圖片</td><td>240 × 240</td><td>1</td><td>貼圖小舖的封面，通常用最有代表性的一張</td></tr>
+    <tr><td>聊天室標籤圖片</td><td>96 × 74</td><td>1</td><td>聊天室貼圖選單上的小圖示</td></tr>
+  </table>
+  <p class="note">全部都是 <b>PNG、透明背景、RGB、72dpi 以上</b>，每張 1MB 以下；打包成 ZIP 要小於 60MB。資料來源：LINE Creators Market 製作準則。</p>
+
+  <h3>常見退件原因（審核準則）</h3>
+  <div class="grid">
+    <div class="card"><b class="t">🚫 不好用在聊天</b><p>圖案太扁長、全身 8 頭身看不清楚、只有文字沒有圖。</p></div>
+    <div class="card"><b class="t">🚫 字寫錯</b><p>貼圖裡的文字有錯字。AI 生出來的中文字最常錯，字要自己加。</p></div>
+    <div class="card"><b class="t">🚫 侵權、二次創作</b><p>不能用卡通、動漫、名人、品牌 Logo 當角色，也不能模仿別人已上架的貼圖。</p></div>
+    <div class="card"><b class="t">🚫 整組失衡</b><p>例如全部顏色都太淡、每張都長一樣。</p></div>
+  </div>
+
+  <div class="warn"><b>關於 AI：</b>LINE 允許用 AI 輔助製作，但會在販售頁標上「AI 生成」圖示。角色要是你自己設計的，不能叫 AI「畫成某某卡通的樣子」。</div>
+  <div class="warn"><b>未成年要家長同意：</b>LINE Creators Market 的條款規定，未成年要先取得父母或監護人同意才能使用（含販售、收款）。課堂上我們做到「送審前」為止，要正式上架請先跟家長討論。</div>
+  </div>
+</div></section>
+
+<!-- ================= ① 角色與提示詞 ================= -->
+<section id="p1" class="band b1"><div class="band-in">
+  <aside class="side"><p class="eyebrow">STEP 01 · CHARACTER</p><div class="big" aria-hidden="true"><span>✏️</span></div><h2>①<br>角色與提示詞</h2><p class="tagline">先想好角色和 8 句常用語，再請 AI 幫你把提示詞寫好。</p></aside>
+  <div class="panel">
+  <h3>老師的建議作法</h3>
+  <ol class="steps">
+    <li><b class="t">先看別人的作品</b><p>到 LINE 貼圖小舖看排行榜，觀察：表情多誇張？字多大？哪些句子最常用？</p></li>
+    <li><b class="t">想題目與角度</b><p>角色是誰？可以是動物、食物、物品擬人、你的寵物、學校吉祥物。給它一個名字和個性。</p></li>
+    <li><b class="t">找畫風</b><p>Q 版、粗黑框、水彩、像素風……找 2～3 張喜歡的畫風當參考（只參考風格，不能拿別人的角色）。</p></li>
+    <li><b class="t">提示詞工程：先用 AI 修正提示詞</b><p>把你的想法丟給 ChatGPT／Gemini，請它整理成清楚的生圖提示詞（用下面的模板）。</p></li>
+  </ol>
+
+  <h3>我的角色設定（填好就會自動帶進提示詞）</h3>
+  <div class="form">
+    <label>角色名字<input id="f-name" placeholder="例：電電熊"></label>
+    <label>角色是什麼<input id="f-what" placeholder="例：一隻圓滾滾的棕色小熊"></label>
+    <label>個性<input id="f-mood" placeholder="例：懶洋洋但很講義氣"></label>
+    <label>外型特徵、配色<input id="f-look" placeholder="例：戴綠色毛帽、臉頰紅紅、白肚子"></label>
+    <label>畫風<input id="f-style" placeholder="例：Q 版、粗黑色外框、扁平上色"></label>
+    <label>8 句常用語（用、分開）<input id="f-words" placeholder="例：早安、謝謝、OK、哈哈哈、拜託、辛苦了、收到、晚安"></label>
+  </div>
+  <p class="note">常用語靈感：</p>
+  <div class="words"><span>早安</span><span>晚安</span><span>謝謝</span><span>OK</span><span>收到</span><span>哈哈哈</span><span>拜託</span><span>辛苦了</span><span>好餓</span><span>等我一下</span><span>對不起</span><span>讚啦</span></div>
+
+  <div class="prompt"><div class="hd">提示詞 A：請 AI 幫你整理角色設定<button class="copy" data-for="pa" type="button">複製</button></div><pre id="pa"></pre></div>
+  </div>
+</div></section>
+
+<!-- ================= ② AI 生圖 ================= -->
+<section id="p2" class="band b2"><div class="band-in">
+  <aside class="side"><p class="eyebrow">STEP 02 · AI IMAGE</p><div class="big" aria-hidden="true"><span>🤖</span></div><h2>②<br>AI 生圖</h2><p class="tagline">先生一張「定裝照」，之後每張表情都拿它當參考，角色才會長一樣。</p></aside>
+  <div class="panel">
+  <h3>可以用的工具</h3>
+  <div class="grid">
+    <div class="card"><b class="t">ChatGPT</b><p>可以上傳參考圖，改圖、保持角色一致性比較好。</p></div>
+    <div class="card"><b class="t">Gemini</b><p>同樣可以上傳角色圖，叫它「同一個角色換表情」。</p></div>
+    <div class="card"><b class="t">Bing Image Creator</b><p>免費文字生圖，適合先找角色造型。</p></div>
+  </div>
+
+  <h3>生圖步驟</h3>
+  <ol class="steps">
+    <li><b class="t">生角色定裝照</b><p>用下面的提示詞 B，生出正面、全身、白底的角色。多生幾次，挑一張最喜歡的存下來。</p></li>
+    <li><b class="t">用定裝照生 8 種表情</b><p>在同一個對話上傳定裝照，用提示詞 C，一次生一個表情（一次生太多張，角色容易走樣）。</p></li>
+    <li><b class="t">指定規格</b><p>提示詞裡寫：純白或純綠背景、粗外框、角色置中、不要文字。背景越單純，等一下越好去背。</p></li>
+    <li><b class="t">檢查</b><p>8 張放在一起看：角色有沒有長一樣？手指、耳朵有沒有怪怪的？表情是不是一眼就看懂？</p></li>
+  </ol>
+  <div class="warn"><b>不要讓 AI 寫字：</b>AI 生出來的中文字常常是錯字或亂碼。字到第 ③ 步再用 Photopea 自己加。</div>
+
+  <div class="prompt"><div class="hd">提示詞 B：角色定裝照<button class="copy" data-for="pb" type="button">複製</button></div><pre id="pb"></pre></div>
+  <div class="prompt"><div class="hd">提示詞 C：同一個角色換表情（每次改最後一行）<button class="copy" data-for="pc" type="button">複製</button></div><pre id="pc"></pre></div>
+  </div>
+</div></section>
+
+<!-- ================= ③ 去背修圖 ================= -->
+<section id="p3" class="band b3"><div class="band-in">
+  <aside class="side"><p class="eyebrow">STEP 03 · PHOTOPEA</p><div class="big" aria-hidden="true"><span>✂️</span></div><h2>③<br>去背修圖</h2><p class="tagline">用 Photopea 去背、縮到 370×320、加字、描白邊，輸出 PNG。</p></aside>
+  <div class="panel">
+  <p class="lead">Photopea（photopea.com）是免費的線上版 Photoshop，在家也能用，快速鍵跟 Photoshop 一樣。</p>
+  <ol class="steps">
+    <li><b class="t">開新檔 370 × 320、透明背景</b><p><span class="ui">檔案</span> → <span class="ui">新增</span>，寬 370、高 320 像素，背景選 <b>透明</b>。</p></li>
+    <li><b class="t">放進 AI 圖</b><p><span class="ui">檔案</span> → <span class="ui">開啟並置入</span>，選 AI 生的圖。</p></li>
+    <li><b class="t">去背</b><p>用 <b>魔術棒</b> 點背景，按 <kbd>Delete</kbd> 刪掉（背景越單純越好選）；或用 <b>選取主體</b> 選角色。邊緣有殘留用橡皮擦清乾淨。</p></li>
+    <li><b class="t">調大小、留 10px 空白</b><p><kbd>Ctrl</kbd>+<kbd>T</kbd> 縮放，按住 <kbd>Shift</kbd> 等比例。角色四周離邊框留一點空白，不要貼邊。</p></li>
+    <li><b class="t">加文字</b><p>用文字工具 <b>T</b> 打上常用語，字要大、粗、好讀，放在不擋臉的位置。字型要選可以商用的（例如 Google Fonts 的思源黑體、jf open 粉圓）。</p></li>
+    <li><b class="t">描白邊</b><p>在角色和文字圖層按 <span class="ui">圖層</span> → <span class="ui">圖層樣式</span> → <span class="ui">筆畫</span>，白色、6～8px、外側。聊天室是深色背景時才看得清楚。</p></li>
+    <li><b class="t">輸出 PNG</b><p><span class="ui">檔案</span> → <span class="ui">匯出為</span> → <span class="ui">PNG</span>，檔名用 01.png～08.png。</p></li>
+    <li><b class="t">做主要圖片與標籤圖片</b><p>挑最有代表性的一張，另存 <b>main.png（240×240）</b> 和 <b>tab.png（96×74）</b>：<span class="ui">影像</span> → <span class="ui">畫布尺寸</span> 改大小後再縮放角色。</p></li>
+  </ol>
+  <p class="note">也可以用 Canva：上傳 AI 圖 → 用「背景移除工具」→ 自訂尺寸 370×320 → 下載 PNG 時勾 <b>透明背景</b>。加入老師的 Canva 班級才有教育版功能。</p>
+  </div>
+</div></section>
+
+<!-- ================= ④ 上架流程 ================= -->
+<section id="p4" class="band b4"><div class="band-in">
+  <aside class="side"><p class="eyebrow">STEP 04 · SUBMIT</p><div class="big" aria-hidden="true"><span>📤</span></div><h2>④<br>上架流程</h2><p class="tagline">LINE Creators Market 線上送審，課堂做到「送審前」。</p></aside>
+  <div class="panel">
+  <ol class="steps">
+    <li><b class="t">登入 LINE Creators Market</b><p>到 creator.line.me 用 LINE 帳號登入，第一次要註冊創作者資料（未成年請先徵得家長同意）。</p></li>
+    <li><b class="t">新增貼圖</b><p><span class="ui">我的頁面</span> → <span class="ui">新增</span> → 選 <b>貼圖</b>。</p></li>
+    <li><b class="t">填基本資料</b><p>貼圖名稱（40 字內）、說明（160 字內），要填英文和中文；版權標記用英文或數字，例如 ©2026 你的英文名字。</p></li>
+    <li><b class="t">上傳圖片</b><p>選張數（8 張），把 main、tab、01～08 上傳；也可以全部壓成一個 ZIP 一次上傳。上傳後看系統預覽，有錯會顯示紅字。</p></li>
+    <li><b class="t">設定販售資訊</b><p>選價格與販售地區，再看一次預覽。</p></li>
+    <li><b class="t">送審（要家長同意後才按）</b><p>送出後等 LINE 審核，結果會寄通知；被退件會寫原因，改好可以再送。</p></li>
+  </ol>
+  <div class="warn"><b>交作業：</b>把 main.png、tab.png、01～08.png 放進一個資料夾，命名「學號姓名_貼圖」，上傳到多媒體作業上傳區。</div>
+  </div>
+</div></section>
+
+<!-- ================= 檢核 ================= -->
+<section id="check" class="band b2"><div class="band-in">
+  <aside class="side"><p class="eyebrow">CHECK · 交件檢核</p><div class="big" aria-hidden="true"><span>✅</span></div><h2>交件檢核</h2><p class="tagline">逐項打勾，會記在這台電腦上。</p></aside>
+  <div class="panel">
+  <ul class="check" id="check-list"></ul>
+  <p class="progress" id="check-progress"></p>
+  </div>
+</div></section>
+
+<!-- ================= 資源 ================= -->
+<section id="res" class="band b5"><div class="band-in">
+  <aside class="side"><p class="eyebrow">RESOURCES · 資源</p><div class="big" aria-hidden="true"><span>🧰</span></div><h2>資源</h2><p class="tagline">教學影片、官方規定、工具。</p></aside>
+  <div class="panel">
+  <div class="grid">
+    <a class="card" href="https://www.youtube.com/watch?v=C1Ns72EBirg" target="_blank" rel="noopener"><b class="t">▶ AI LINE 貼圖教學影片</b><small>老師筆記裡的教學影片（YouTube）</small></a>
+    <a class="card" href="https://creator.line.me/zh-hant/guideline/sticker/" target="_blank" rel="noopener"><b class="t">LINE 貼圖製作準則</b><small>尺寸、張數、檔案格式（官方）</small></a>
+    <a class="card" href="https://creator.line.me/zh-hant/review_guideline/" target="_blank" rel="noopener"><b class="t">LINE 貼圖審核準則</b><small>哪些貼圖會被退件（官方）</small></a>
+    <a class="card" href="https://creator.line.me/zh-hant/" target="_blank" rel="noopener"><b class="t">LINE Creators Market</b><small>登入、新增貼圖、送審</small></a>
+    <a class="card" href="https://www.photopea.com/" target="_blank" rel="noopener"><b class="t">Photopea</b><small>免費線上修圖、去背</small></a>
+    <a class="card" href="https://www.canva.com/brand/join?token=CwEOU0WCFmVilKR1Nwvhvg&amp;brandingVariant=edu&amp;referrer=team-invite" target="_blank" rel="noopener"><b class="t">加入老師的 Canva 班級</b><small>教育版素材與背景移除</small></a>
+    <a class="card" href="https://drive.google.com/drive/folders/1mrgwcnPYfdYfZ6UWsC-dDYFlIeowmO3a" target="_blank" rel="noopener"><b class="t">多媒體作業上傳區</b><small>資料夾命名：學號姓名_貼圖</small></a>
+  </div>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap">多媒體製作與應用｜AI 做 LINE 貼圖。規格依 LINE Creators Market 官方準則整理，實際以官網最新公告為準。</div></footer>
+
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var KEY='lineSticker.v1',st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+var F=['name','what','mood','look','style','words'];
+function v(k,d){var x=(st.f&&st.f[k]||'').trim();return x||d}
+function draw(){
+  var name=v('name','（角色名字）'),what=v('what','（角色是什麼）'),mood=v('mood','（個性）'),look=v('look','（外型特徵、配色）'),style=v('style','Q 版、粗黑色外框、扁平上色'),words=v('words','早安、謝謝、OK、哈哈哈、拜託、辛苦了、收到、晚安');
+  $('pa').textContent='我要設計一組 LINE 貼圖，角色是我自己原創的：\n名字：'+name+'\n角色：'+what+'\n個性：'+mood+'\n外型：'+look+'\n畫風：'+style+'\n8 句常用語：'+words+'\n\n請幫我：\n1. 把角色外型整理成一段清楚的生圖提示詞（中英文各一版）。\n2. 為每一句常用語設計一個誇張、好懂的表情和動作。\n3. 提醒我哪些設計在小尺寸（370×320）會看不清楚。';
+  $('pb').textContent='請畫一個原創角色的定裝照：'+what+'，名字叫'+name+'，個性'+mood+'。\n外型：'+look+'。\n畫風：'+style+'，適合做 LINE 貼圖。\n正面、全身、角色置中，比例 Q 版（頭大身體小），表情開心。\n純白背景，沒有陰影，畫面中不要有任何文字。';
+  var w=words.split(/[、,，\s]+/).filter(Boolean)[0]||'謝謝';
+  $('pc').textContent='這是我的原創角色（附上定裝照），請保持完全相同的外型、配色和畫風，只改表情和動作。\n角色置中、四周留一點空白、粗黑框、純白背景、沒有陰影。\n畫面中不要有任何文字，我會自己加字。\n這一張的情境：「'+w+'」，表情和動作要誇張、一眼就看懂。';
+}
+F.forEach(function(k){var el=$('f-'+k);el.value=st.f&&st.f[k]||'';el.addEventListener('input',function(){st.f=st.f||{};st.f[k]=el.value;save();draw()})});
+draw();
+document.querySelectorAll('.copy').forEach(function(b){b.onclick=function(){
+  var t=$(b.getAttribute('data-for')).textContent;
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(function(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()})
+  .then(function(){b.textContent='已複製 ✔';b.classList.add('ok');setTimeout(function(){b.textContent='複製';b.classList.remove('ok')},1500)});
+}});
+var LIST=['角色是自己原創的，沒有用卡通、名人、品牌','8 張角色長得一樣（臉、配色、畫風一致）','每張的表情一眼就看懂，可以用在聊天','文字自己加、沒有錯字','PNG 透明背景，去背邊緣乾淨','貼圖 370×320 以內、寬高是偶數、四周留約 10px','有描白邊，深色背景也看得清楚','main.png 240×240、tab.png 96×74 都做好了','檔名 01～08、main、tab','資料夾「學號姓名_貼圖」上傳到作業上傳區'];
+st.c=st.c||{};var ul=$('check-list');
+ul.innerHTML=LIST.map(function(t,i){return '<li><label><input type="checkbox" data-i="'+i+'"'+(st.c[i]?' checked':'')+'><span>'+t+'</span></label></li>'}).join('');
+function prog(){var n=ul.querySelectorAll('input:checked').length;$('check-progress').textContent='已完成 '+n+' / '+LIST.length+(n===LIST.length?'　全部完成 ✔':'')}
+ul.addEventListener('change',function(e){st.c[e.target.getAttribute('data-i')]=e.target.checked;save();prog()});prog();
+})();
+</script>
+</body>
+</html>
