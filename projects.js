@@ -95,6 +95,7 @@ window.PROJECTS = [
   { cat: "proj", title: "115各組上傳區", desc: "各組作品與檔案上傳到這個雲端資料夾。", url: "https://drive.google.com/drive/folders/1g3fgN_ef2nMlWAeY2BXgZh2VM2sxC4QJ?usp=sharing", frame: false, date: "2026-12-09", tag: "上傳" },
   { cat: "proj", title: "學習反思與建議箱", desc: "用學號登入：上課前寫期待、下課前寫 3-2-1，還可以給網站建議、幫複習系統出題。", url: "https://iamfefe.kulimi.tw/reflect/", frame: false, date: "2026-12-09", tag: "反思回饋" },
   { cat: "proj", title: "LINE 官方帳號一步一步做", desc: "跟著步驟做出自己的 LINE 官方帳號：歡迎訊息、關鍵字自動回答、圖文選單；進階版教 LIFF 寫程式。", url: "line-oa/index.html", date: "2026-12-08", tag: "專題實作" },
+  { cat: "proj", title: "NFC 貼片怎麼設定", desc: "用手機把網址寫進 NFC 貼片，一靠就打開 LINE 官方帳號、作品網站或表單：Android／iPhone 的 NFC Tools 步驟、測試與上鎖、iPhone 捷徑，附推薦影片。", url: "nfc/index.html", date: "2026-12-15", tag: "互動教材" },
   { cat: "proj", title: "小小貼片，大大創意！迷你物聯網 × 互動專題", desc: "Canva 簡報：不用花大錢也能做出實用的作品，學會找問題、選工具、算成本、做出第一版。", url: "https://canva.link/nehmxqs4xiuk5o2", frame: false, date: "2026-12-08", tag: "專題實作" },
   { cat: "proj", title: "AI 生活解題設計師", desc: "四人一組，用 Canva 跟著四個階段完成提案簡報。", url: "mdproject.html", date: "2026-03-01", tag: "專題實作" },
   { cat: "proj", title: "問卷研究所", desc: "高中專題闖關自學：12 個問卷研究任務。", url: "query.html", date: "2026-03-01", tag: "研究方法" },

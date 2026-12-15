@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="專題：用手機把網址寫進 NFC 貼片，Android 與 iPhone 的 NFC Tools 步驟、測試與上鎖、專題應用與推薦影片。">
+<title>NFC 貼片怎麼設定｜專題</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@900&display=swap">
+<style>
+:root{--nv:#14305e;--dk:#1d2738;--gr:#56637a;--lg:#eef3fb;--line:#d5e0f2;--g:#1f5fd1;--g2:#1f5fd1;--c1:#1f5fd1;--c2:#0e7c86;--c3:#4b3fa8;--yl:#d6e6ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#eef3fb;color:var(--dk);font:17px/1.75 "Microsoft JhengHei","Noto Sans TC","PingFang TC",sans-serif}
+a{color:#1f5fd1}
+.wrap{max-width:1480px;margin:0 auto;padding:0 22px 0 90px}
+/* hero：斜切色塊 */
+.tab-brand{position:fixed;left:0;top:0;z-index:20;width:62px;padding:22px 0 26px;background:var(--g2);color:#fff;writing-mode:vertical-rl;text-align:center;font-weight:700;font-size:22px;letter-spacing:.35em;box-shadow:4px 0 14px rgba(0,0,0,.15);line-height:62px}
+.hero{background:#c9dcf6;color:var(--nv);position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:#e2ecfa;clip-path:polygon(52% 0,100% 0,100% 100%,30% 100%)}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(112deg,transparent 49.85%,rgba(255,255,255,.8) 50%,transparent 50.15%)}
+.hero-in{position:relative;z-index:1;max-width:1480px;margin:0 auto;padding:56px 22px 46px 90px;display:grid;grid-template-columns:.9fr 1.1fr;gap:30px;align-items:center}
+.hero-art{position:relative;height:360px;display:grid;place-items:center}
+.ring{position:absolute;border-radius:50%;border:1.5px solid rgba(255,255,255,.9)}
+.r1{width:330px;height:330px}.r2{width:250px;height:250px;background:rgba(255,255,255,.4)}
+.stk{position:absolute;display:grid;place-items:center;background:#fff;border-radius:28px;box-shadow:0 0 0 5px #fff,6px 10px 14px rgba(20,48,94,.25);line-height:1}
+.stk b{display:block;font-size:15px;color:var(--nv);margin-top:4px;font-weight:900}
+.s-main{width:170px;height:170px;font-size:96px;flex-direction:column;display:flex;align-items:center;justify-content:center}
+.s-a{width:96px;height:96px;font-size:56px;left:4%;top:6%;transform:rotate(-12deg)}
+.s-b{width:96px;height:96px;font-size:56px;right:6%;top:2%;transform:rotate(10deg)}
+.s-c{width:104px;height:104px;font-size:58px;left:8%;bottom:4%;transform:rotate(-6deg)}
+.s-d{width:90px;height:90px;font-size:50px;right:10%;bottom:6%;transform:rotate(12deg)}
+.bubble{position:absolute;right:20%;top:18%;background:var(--g);color:#fff;font-weight:900;font-size:20px;padding:6px 16px;border-radius:999px;transform:rotate(6deg);box-shadow:0 6px 12px rgba(0,0,0,.15)}
+.kicker{color:var(--g2);font-weight:700;letter-spacing:.14em;margin:0;font-size:15px}
+.hero h1{color:var(--nv);font-family:"Noto Serif TC","Source Han Serif TC","PMingLiU",serif;font-weight:900;-webkit-text-stroke:.6px currentColor;font-size:clamp(40px,5.4vw,76px);line-height:1.15;letter-spacing:.02em;margin:8px 0 10px}
+.hero h1 em{font-style:normal;color:var(--g2)}
+.hero .sub{color:#33415c;margin:0 0 20px;max-width:720px}
+.stats{display:flex;gap:14px;flex-wrap:wrap}
+.stat{background:rgba(255,255,255,.75);border-radius:14px;padding:10px 18px;min-width:120px}
+.stat b{display:block;font-size:26px;color:var(--g2);line-height:1.2}
+.stat span{font-size:13.5px;color:#4b5873}
+/* nav */
+nav.tabs{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.6)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+nav.tabs a{flex:none;text-decoration:none;color:var(--dk);padding:6px 14px;border-radius:999px;font-size:15.5px;white-space:nowrap;font-weight:700;letter-spacing:.04em}
+nav.tabs a:hover{background:#fff}
+nav.tabs a.p1{background:var(--c1);color:#fff}nav.tabs a.p2{background:var(--c2);color:#fff}nav.tabs a.p3{background:var(--c3);color:#fff}nav.tabs a.p4{background:var(--nv);color:#fff}
+/* bands */
+.band{--bg:#5f8a77;--bg2:#739d8a;--ink:#fff;position:relative;overflow:hidden;padding:70px 0;background:var(--bg)}
+.band:before{content:"";position:absolute;inset:0;background:var(--bg2);clip-path:polygon(0 0,58% 0,34% 100%,0 100%)}
+.band:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 49.9%,rgba(255,255,255,.45) 50%,transparent 50.1%)}
+.b0{--bg:#14305e;--bg2:#1b3c72}
+.b1{--bg:#1f5fd1;--bg2:#3070dd}
+.b2{--bg:#0e7c86;--bg2:#178d97}
+.b3{--bg:#4b3fa8;--bg2:#5a4eb8}
+.b4{--bg:#24508f;--bg2:#2f5f9f}
+.b5{--bg:#0d2142;--bg2:#152c54}
+.band-in{position:relative;z-index:1;max-width:1480px;margin:0 auto;padding:0 28px 0 88px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:32px;align-items:start}
+.side{position:sticky;top:76px;color:var(--ink)}
+.eyebrow{margin:0;font-size:13px;font-weight:700;letter-spacing:.2em;display:flex;align-items:center;gap:12px}
+.eyebrow:after{content:"";flex:none;width:56px;height:1px;background:currentColor;opacity:.7}
+.big{width:200px;height:200px;border-radius:50%;border:1.5px solid rgba(255,255,255,.8);box-shadow:0 0 0 14px rgba(255,255,255,.16);display:grid;place-items:center;margin:26px 0 22px 10px;background:rgba(255,255,255,.14)}
+.big span{font-size:96px;line-height:1;filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(6px 9px 8px rgba(0,0,0,.3))}
+.side h2{display:block;font-family:"Noto Serif TC","Source Han Serif TC","PMingLiU",serif;font-weight:900;font-size:38px;line-height:1.25;margin:0 0 10px;color:var(--ink)}
+.tagline{margin:0;font-size:16px;opacity:.92}
+.panel{background:rgba(255,255,255,.07);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);border:2px solid rgba(255,255,255,.92);border-radius:22px;padding:30px 34px 26px;color:#fff}
+.panel h3{font-size:21px;margin:26px 0 8px;display:flex;align-items:center;gap:10px}
+.panel h3:first-child{margin-top:0}
+.panel h3:before{content:"";width:6px;height:22px;border-radius:3px;background:#fff;flex:none}
+.lead{margin:0 0 14px;color:rgba(255,255,255,.85)}
+.note{font-size:14.5px;color:rgba(255,255,255,.82)}
+.panel a:not(.btn){color:#fff;text-decoration:underline;text-underline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.card{border-radius:16px;padding:16px 18px;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.55)}
+.card b.t{display:block;font-size:18px;margin-bottom:4px}
+.card p{margin:0;font-size:15.5px}
+a.card{text-decoration:none!important;display:block}
+a.card:hover{background:rgba(255,255,255,.16)}
+a.card small{display:block;color:rgba(255,255,255,.8);font-size:13.5px;line-height:1.5}
+.warn{background:rgba(255,255,255,.1);border-left:5px solid #fff;border-radius:12px;padding:12px 16px;margin:14px 0}
+.warn b{color:#ffe27a}
+table{width:100%;border-collapse:collapse;font-size:15.5px;margin:8px 0}
+th,td{border:1px solid rgba(255,255,255,.45);padding:8px 10px;vertical-align:top;text-align:left}
+th{background:rgba(255,255,255,.16);white-space:nowrap}
+.steps{counter-reset:s;list-style:none;padding:0;margin:10px 0;display:grid;gap:10px}
+.steps>li{counter-increment:s;border-radius:14px;padding:12px 16px 12px 62px;position:relative;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.55)}
+.steps>li:before{content:counter(s);position:absolute;left:14px;top:12px;width:34px;height:34px;border-radius:50%;background:#fff;color:var(--bg);display:grid;place-items:center;font-weight:700}
+.steps>li b.t{display:block;font-size:17.5px}
+.steps p{margin:2px 0;font-size:15.5px}
+kbd,.ui{display:inline-block;border-radius:6px;padding:0 6px;font-size:14px;font-family:inherit;line-height:1.6;margin:0 1px}
+kbd{background:#fff;color:#222;border:1px solid #cfd5e3}
+.ui{background:var(--nv);color:#fff;border:1px solid var(--nv)}
+.words{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.words span{background:#fff;color:var(--nv);font-weight:700;border-radius:999px;padding:4px 14px;font-size:15.5px}
+/* prompt boxes */
+.prompt{border-radius:14px;border:1.5px solid rgba(255,255,255,.55);background:rgba(0,0,0,.14);margin:10px 0;overflow:hidden}
+.prompt .hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;background:rgba(255,255,255,.12);font-weight:700;font-size:15.5px}
+.prompt pre{margin:0;padding:12px 14px;white-space:pre-wrap;word-break:break-word;font:15px/1.7 "Microsoft JhengHei","Noto Sans TC",sans-serif}
+.copy{font:inherit;font-size:14px;font-weight:700;background:#fff;color:var(--nv);border:0;border-radius:999px;padding:4px 14px;cursor:pointer}
+.copy.ok{background:var(--yl);color:var(--nv)}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.form label{display:block;font-size:14.5px;font-weight:700}
+.form input{width:100%;font:inherit;font-size:15.5px;border:0;border-radius:10px;padding:8px 10px;margin-top:4px;color:#222}
+.check{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}
+.check li label{display:flex;gap:10px;align-items:flex-start;border-radius:10px;padding:8px 12px;cursor:pointer;font-size:15.5px;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.55)}
+.check input{width:20px;height:20px;margin-top:4px;flex:none;accent-color:#fff}
+.check li label:has(input:checked){background:rgba(255,255,255,.24)}
+.progress{font-size:15px;color:rgba(255,255,255,.85)}
+footer{background:#0d2142;color:#d6e6ff;font-size:14px;padding:24px 0 40px}
+@media (max-width:900px){
+ .tab-brand{display:none}
+ .wrap{padding-left:22px}
+ .hero-in{grid-template-columns:1fr;padding:30px 22px;gap:0}
+ .hero-art{height:240px;margin-bottom:6px}.r1{width:190px;height:190px}.r2{width:140px;height:140px}
+ .s-main{width:110px;height:110px;font-size:60px}.s-a,.s-b,.s-c,.s-d{width:64px;height:64px;font-size:36px;border-radius:18px}
+ .bubble{font-size:15px;right:8%;top:30%}
+ .band{padding:40px 0}
+ .band-in{grid-template-columns:minmax(0,1fr);padding:0 16px;gap:18px}
+ .side{position:static;display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:center}
+ .side .eyebrow{grid-column:1/-1}
+ .big{width:96px;height:96px;margin:14px 0 0 6px;box-shadow:0 0 0 8px rgba(255,255,255,.16);grid-row:2/4}
+ .big span{font-size:48px}
+ .side h2{font-size:26px;margin:14px 0 2px}.side h2 br{display:none}
+ .panel{padding:22px 18px}
+ .panel table{display:block;overflow-x:auto}
+ .form{grid-template-columns:1fr}
+}
+@media print{nav.tabs,.copy{display:none}}
+</style>
+<style>
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.vid{display:block;border-radius:14px;overflow:hidden;border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.06);text-decoration:none!important;color:#fff!important}
+.vid img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#0004}
+.vid span{display:block;padding:8px 12px;font-size:15.5px;line-height:1.5;font-weight:700}
+.vid small{display:block;font-weight:400;color:rgba(255,255,255,.8);font-size:13.5px}
+.vid:hover{background:rgba(255,255,255,.16)}
+.chip{display:inline-block;background:#fff;color:var(--nv);border-radius:8px;padding:0 8px;font-weight:700;font-size:14px;margin-right:4px}
+</style>
+</head>
+<body>
+<header class="hero"><div class="hero-in">
+  <div class="hero-art" aria-hidden="true">
+    <span class="ring r1"></span><span class="ring r2"></span>
+    <span class="stk s-main">📱<b>嗶！</b></span>
+    <span class="stk s-a">🏷️</span><span class="stk s-b">🔗</span><span class="stk s-c">📶</span><span class="stk s-d">✨</span>
+    <span class="bubble">靠近就打開</span>
+  </div>
+  <div>
+    <p class="kicker">專題｜實體互動</p>
+    <h1>NFC 貼片：<br><em>手機一靠就打開</em></h1>
+    <p class="sub">把網址寫進 NFC 貼片，別人用手機一靠，就打開你的 LINE 官方帳號、作品網站或表單。不用掃 QR code，也不用裝 App。</p>
+    <div class="stats">
+      <div class="stat"><b>NTAG213</b><span>最常見的貼片</span></div>
+      <div class="stat"><b>1～3 公分</b><span>感應距離</span></div>
+      <div class="stat"><b>NFC Tools</b><span>寫入用的免費 App</span></div>
+      <div class="stat"><b>可重寫</b><span>沒上鎖就能改</span></div>
+    </div>
+  </div>
+</div></header>
+<div class="tab-brand" aria-hidden="true">一靠就開</div>
+
+<nav class="tabs" aria-label="本頁導覽"><div class="wrap">
+  <a href="#rule">先認識 NFC</a>
+  <a href="#p1" class="p1">① Android 寫入</a>
+  <a href="#p2" class="p2">② iPhone 寫入</a>
+  <a href="#p3" class="p3">③ 測試與上鎖</a>
+  <a href="#p4" class="p4">④ 專題應用</a>
+  <a href="#video">推薦影片</a>
+  <a href="#check">檢核</a>
+</div></nav>
+
+<main>
+<!-- ================= 認識 ================= -->
+<section id="rule" class="band b0"><div class="band-in">
+  <aside class="side"><p class="eyebrow">BASICS · 先認識</p><div class="big" aria-hidden="true"><span>🏷️</span></div><h2>先認識 NFC</h2><p class="tagline">貼片裡有一個小晶片和天線，手機靠近時用電磁感應讀資料。</p></aside>
+  <div class="panel">
+  <h3>貼片要買哪一種？</h3>
+  <table>
+    <tr><th>型號</th><th>容量</th><th>適合</th></tr>
+    <tr><td>NTAG213</td><td>約 144 位元組</td><td>一個網址（短網址最穩）。最便宜、最常見，上課用這個就夠</td></tr>
+    <tr><td>NTAG215</td><td>約 504 位元組</td><td>比較長的網址、聯絡人資料</td></tr>
+    <tr><td>NTAG216</td><td>約 888 位元組</td><td>電子名片、多筆資料</td></tr>
+  </table>
+  <div class="warn"><b>要貼在金屬上？</b>一般貼片貼在金屬表面（鐵櫃、筆電背面）會感應不到，要買「<b>抗金屬</b>」NFC 貼片。另外不要買 MIFARE Classic（門禁卡那種），手機的 App 常常寫不進去。</div>
+
+  <h3>手機要先確認</h3>
+  <div class="grid">
+    <div class="card"><b class="t">🤖 Android</b><p><span class="ui">設定</span> → 搜尋「NFC」→ 打開。感應區通常在<b>背面中間</b>。</p></div>
+    <div class="card"><b class="t">🍎 iPhone</b><p>iPhone XS 以後的機型不用設定，螢幕亮著就能自動讀。感應區在<b>背面最上方</b>（鏡頭附近）。</p></div>
+    <div class="card"><b class="t">📶 感應距離</b><p>只有 1～3 公分，要貼很近。手機殼太厚、有磁吸環會比較難感應。</p></div>
+  </div>
+  </div>
+</div></section>
+
+<!-- ================= ① Android ================= -->
+<section id="p1" class="band b1"><div class="band-in">
+  <aside class="side"><p class="eyebrow">STEP 01 · ANDROID</p><div class="big" aria-hidden="true"><span>🤖</span></div><h2>①<br>Android 寫入網址</h2><p class="tagline">用免費的 NFC Tools，五步寫好。</p></aside>
+  <div class="panel">
+  <ol class="steps">
+    <li><b class="t">安裝 NFC Tools</b><p>Play 商店搜尋「<b>NFC Tools</b>」，開發者是 wakdev（圖示是藍色的 NFC 字樣）。</p></li>
+    <li><b class="t">準備網址</b><p>先把要寫的網址複製起來。網址太長可以先用短網址（例如 reurl.cc）縮短，貼片比較寫得下。</p></li>
+    <li><b class="t">新增一筆網址紀錄</b><p>打開 App → 上方切到 <span class="ui">寫入</span> → <span class="ui">添加記錄</span> → 選 <span class="ui">網址/URL</span> → 貼上網址 → <span class="ui">確定</span>。</p></li>
+    <li><b class="t">寫進貼片</b><p>按 <span class="ui">寫入</span>（會顯示要寫入幾個位元組），畫面出現「靠近 NFC 標籤」時，把貼片貼到手機背面中間，不要動。</p></li>
+    <li><b class="t">看到「寫入完成」</b><p>出現打勾或「寫入完成」就好了。失敗就換個位置再試一次。</p></li>
+  </ol>
+  <p class="note">App 是中文介面時按鈕名稱可能略有不同，例如「新增記錄」「寫」。看到相似的字就對了。</p>
+  </div>
+</div></section>
+
+<!-- ================= ② iPhone ================= -->
+<section id="p2" class="band b2"><div class="band-in">
+  <aside class="side"><p class="eyebrow">STEP 02 · IPHONE</p><div class="big" aria-hidden="true"><span>🍎</span></div><h2>②<br>iPhone 寫入網址</h2><p class="tagline">iPhone 也能寫，貼片要靠在手機最上面。</p></aside>
+  <div class="panel">
+  <ol class="steps">
+    <li><b class="t">安裝 NFC Tools</b><p>App Store 搜尋「<b>NFC Tools</b>」，選 wakdev 的版本（免費）。</p></li>
+    <li><b class="t">新增網址紀錄</b><p><span class="ui">Write</span>（寫入）→ <span class="ui">Add a record</span>（添加記錄）→ <span class="ui">URL / URI</span> → 貼上網址 → <span class="ui">OK</span>。</p></li>
+    <li><b class="t">寫入</b><p>按 <span class="ui">Write</span>，跳出「準備掃描」視窗後，把貼片靠在<b>手機背面最上方</b>。</p></li>
+    <li><b class="t">完成</b><p>手機震動、出現打勾就寫好了。</p></li>
+  </ol>
+  <h3>加分：用「捷徑」做實體按鈕（iPhone 限定）</h3>
+  <p class="lead">除了打開網址，iPhone 還能讓貼片觸發一串動作，例如一靠就打開 LINE 官方帳號並播放音樂。</p>
+  <ol class="steps">
+    <li><b class="t">打開「捷徑」App → 自動化</b><p>下方 <span class="ui">自動化</span> → 右上 <span class="ui">＋</span> → 選 <span class="ui">NFC</span>。</p></li>
+    <li><b class="t">掃描並命名貼片</b><p>按 <span class="ui">掃描</span>，把手機靠近貼片，替它取名字（例如「教室門口」）。</p></li>
+    <li><b class="t">選要做的事</b><p>選 <b>立即執行</b>，再加入動作，例如「打開 URL」「播放音樂」「傳送訊息」。</p></li>
+  </ol>
+  <p class="note">捷徑自動化只在<b>設定的那支 iPhone</b> 上有用；要讓所有人都能用，還是要用 ① ② 把網址寫進貼片。</p>
+  </div>
+</div></section>
+
+<!-- ================= ③ 測試與上鎖 ================= -->
+<section id="p3" class="band b3"><div class="band-in">
+  <aside class="side"><p class="eyebrow">STEP 03 · TEST</p><div class="big" aria-hidden="true"><span>🔍</span></div><h2>③<br>測試與上鎖</h2><p class="tagline">換三支手機測過，最後才決定要不要上鎖。</p></aside>
+  <div class="panel">
+  <ol class="steps">
+    <li><b class="t">用 NFC Tools 讀讀看</b><p>切到 <span class="ui">讀取</span>，靠近貼片，看到網址紀錄就表示寫進去了。</p></li>
+    <li><b class="t">關掉 App，直接感應</b><p>手機回到主畫面（螢幕亮著、解鎖），靠近貼片，上方會跳出通知，點一下就打開網址。</p></li>
+    <li><b class="t">換不同手機測</b><p>至少用一支 Android、一支 iPhone 測，兩種都要能打開。</p></li>
+    <li><b class="t">貼上去再測一次</b><p>貼到展示的位置（海報、桌牌、作品）後再測，確認隔著材質還感應得到。</p></li>
+  </ol>
+  <div class="warn"><b>上鎖前想清楚：</b>NFC Tools 的 <span class="ui">其他</span> → <span class="ui">上鎖標籤</span> 可以防止別人改寫，但<b>上鎖後永遠不能再改，也不能解鎖</b>。專題還在修改時不要鎖；確定網址不會再換（例如用短網址，之後改短網址的目的地就好）再鎖。</div>
+  <p class="note">想清掉重寫：<span class="ui">其他</span> → <span class="ui">清除標籤</span>，沒上鎖的貼片都可以。</p>
+  </div>
+</div></section>
+
+<!-- ================= ④ 專題應用 ================= -->
+<section id="p4" class="band b4"><div class="band-in">
+  <aside class="side"><p class="eyebrow">STEP 04 · PROJECT</p><div class="big" aria-hidden="true"><span>💡</span></div><h2>④<br>專題應用</h2><p class="tagline">NFC 貼片可以寫什麼？</p></aside>
+  <div class="panel">
+  <div class="grid">
+    <div class="card"><b class="t">💬 加 LINE 官方帳號</b><p>到 LINE 官方帳號後台 <span class="ui">增加好友工具</span> 複製「加入好友網址」寫進去，一靠就加好友。可以搭配我們的 LINE 官方帳號教材。</p></div>
+    <div class="card"><b class="t">🌐 作品網站</b><p>專題成果展的桌牌、海報貼一片，參觀者一靠就看到作品介紹、影片。</p></div>
+    <div class="card"><b class="t">📝 Google 表單</b><p>問卷、報名、回饋表，貼在攤位上，比掃 QR code 更快。</p></div>
+    <div class="card"><b class="t">🗺️ 校園導覽</b><p>每個地點貼一片，寫入那個地點的介紹網頁或語音導覽。</p></div>
+    <div class="card"><b class="t">📶 Wi-Fi</b><p>NFC Tools 的紀錄類型選 Wi-Fi 網路，手機一靠就連線（iPhone 支援度較低）。</p></div>
+    <div class="card"><b class="t">👤 電子名片</b><p>寫入聯絡人資料，或寫入一個介紹自己的網頁網址（建議用網址，比較不會寫不下）。</p></div>
+  </div>
+  <div class="warn"><b>貼片也要搭配 QR code：</b>有些手機沒有 NFC 或沒打開，旁邊放一個同網址的 QR code，大家都能用。</div>
+  </div>
+</div></section>
+
+<!-- ================= 影片 ================= -->
+<section id="video" class="band b2"><div class="band-in">
+  <aside class="side"><p class="eyebrow">VIDEOS · 推薦影片</p><div class="big" aria-hidden="true"><span>▶️</span></div><h2>推薦影片</h2><p class="tagline">看別人操作一次，比看文字快。</p></aside>
+  <div class="panel">
+  <h3>寫入網址（中文）</h3>
+  <div class="vgrid">
+    <a class="vid" href="https://www.youtube.com/watch?v=NQrkEnvyQ8A" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/NQrkEnvyQ8A/mqdefault.jpg" alt="" loading="lazy"><span>把網址寫入 NFC 晶片：使用 NFC Tools<small>中文・寫入網址的完整流程</small></span></a>
+    <a class="vid" href="https://www.youtube.com/watch?v=-qS_x16DhLA" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/-qS_x16DhLA/mqdefault.jpg" alt="" loading="lazy"><span>NFC 卡片教學：NFC Tools 寫入設定<small>中文・感應卡怎麼用、怎麼寫</small></span></a>
+    <a class="vid" href="https://www.youtube.com/watch?v=7ZNM76tZXR8" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/7ZNM76tZXR8/mqdefault.jpg" alt="" loading="lazy"><span>怎麼設定 NFC：寫入超連結<small>中文・短示範</small></span></a>
+  </div>
+  <h3>NFC Tools 官方示範（英文，看畫面就懂）</h3>
+  <div class="vgrid">
+    <a class="vid" href="https://www.youtube.com/watch?v=DtzMie4U8RM" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/DtzMie4U8RM/mqdefault.jpg" alt="" loading="lazy"><span>How to write a URL on your NFC tag<small>Android 版</small></span></a>
+    <a class="vid" href="https://www.youtube.com/watch?v=e_j_OPDnqT0" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/e_j_OPDnqT0/mqdefault.jpg" alt="" loading="lazy"><span>NFC Tools for iOS：用 iPhone 寫入網址<small>iPhone 版</small></span></a>
+  </div>
+  <h3>延伸：iPhone 捷徑 × NFC</h3>
+  <div class="vgrid">
+    <a class="vid" href="https://www.youtube.com/watch?v=HGHh6owrPo4" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/HGHh6owrPo4/mqdefault.jpg" alt="" loading="lazy"><span>iPhone NFC 的 5 個實用玩法<small>中文・塔科女子・捷徑變實體按鈕</small></span></a>
+  </div>
+  </div>
+</div></section>
+
+<!-- ================= 檢核 ================= -->
+<section id="check" class="band b1"><div class="band-in">
+  <aside class="side"><p class="eyebrow">CHECK · 檢核</p><div class="big" aria-hidden="true"><span>✅</span></div><h2>完成檢核</h2><p class="tagline">逐項打勾，會記在這台電腦上。</p></aside>
+  <div class="panel">
+  <ul class="check" id="check-list"></ul>
+  <p class="progress" id="check-progress"></p>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap">專題｜NFC 貼片怎麼設定。App 按鈕名稱會隨版本更新，找不到時看相似的字。</div></footer>
+<script>
+(function(){
+var KEY='nfcTag.v1',st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+var LIST=['手機的 NFC 已打開，知道感應區在哪','裝好 NFC Tools','網址準備好（太長先縮短）','成功寫入網址','Android 手機感應測試成功','iPhone 感應測試成功','貼到展示位置後再測一次','旁邊有放同網址的 QR code','確定網址不會再改，才決定要不要上鎖'];
+var ul=document.getElementById('check-list');
+ul.innerHTML=LIST.map(function(t,i){return '<li><label><input type="checkbox" data-i="'+i+'"'+(st[i]?' checked':'')+'><span>'+t+'</span></label></li>'}).join('');
+function prog(){var n=ul.querySelectorAll('input:checked').length;document.getElementById('check-progress').textContent='已完成 '+n+' / '+LIST.length+(n===LIST.length?'　全部完成 ✔':'')}
+ul.addEventListener('change',function(e){st[e.target.getAttribute('data-i')]=e.target.checked;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(_){}prog()});prog();
+})();
+</script>
+</body>
+</html>
