@@ -112,6 +112,7 @@ window.PROJECTS = [
   { cat: "misc", title: "數應花園儀表板", sub: "數應", desc: "看資二一、國二二每位學生的花園：今天和累積答對幾題、正確率、花幣、雜草、模擬考最佳成績，還有全班最常答錯的題目。", url: "https://iamfefe.kulimi.tw/garden-admin/", date: "2026-12-13", tag: "儀表板" },
   { cat: "misc", id: "第九章園遊會飲料攤：老師答案版", title: "數應第九章實作：園遊會飲料攤（老師答案版）", sub: "數應", desc: "數應第九章 Excel 練習的完整答案檔（12 個任務都已完成，另附學生拿到的原樣），需密碼才能下載。", url: "https://iamfefe.kulimi.tw/ch9-teacher/", frame: false, date: "2026-12-13", tag: "教師解答" },
   { cat: "misc", id: "第八章校園尋寶：老師答案版", title: "數應第八章實作：校園尋寶（老師答案版）", sub: "數應", desc: "數應第八章 PowerPoint 闖關簡報的完整答案檔（含隱藏的任務頁與三組自訂放映），需密碼才能下載。", url: "https://iamfefe.kulimi.tw/ch8-teacher/", frame: false, date: "2026-12-07", tag: "教師解答" },
+  { cat: "misc", title: "二年級學生密碼重設", sub: "班級經營", desc: "資二1、國二2 學生忘記密碼時，按「重設」把密碼改回學號，學生再登入設新密碼。數應花園、打字、學習反思、分鏡表共用同一組帳號。", url: "https://iamfefe.kulimi.tw/learn-admin/pw", date: "2026-12-15", tag: "帳號" },
   { cat: "misc", title: "網站瀏覽統計", sub: "班級經營", desc: "後端儀表板：每日瀏覽、教材點擊、訪客從哪裡來、什麼時候在看。", url: "https://iamfefe.kulimi.tw/", date: "2026-12-06", tag: "儀表板" },
   { cat: "misc", title: "數概闖關進度", sub: "數概", desc: "老師儀表板（第 4、5 章可切換）：即時看每位學生闖到第幾關、答題狀況和筆記，可退回重寫、重設密碼。", url: "https://iamfefe.kulimi.tw/learn-admin/", date: "2026-12-06", tag: "儀表板" },
   { cat: "misc", title: "分鏡表總覽（資二一）", sub: "多媒體", desc: "每位資二一同學的節電影片分鏡表：作品名稱、鏡數、總秒數、最後儲存時間，點開看正式版並下載。", url: "https://iamfefe.kulimi.tw/storyboard-admin/", date: "2026-12-14", tag: "儀表板" },
