@@ -505,9 +505,10 @@ body.viewing .logo:hover{opacity:.7}
     }
     const stu=cat==='da'||cat==='mm';   // 數應: 資二一、國二二；多媒體: 只有資二一 — log in with 學號 (same accounts as the 闖關 pages)
     const stuMsg=cat==='mm'?'多媒體課程限資二一。':'數應課程限資二一、國二二。';
+    const proj=cat==='proj';   // 專題：多一一用學號登入，直接打開 AI 生活解題設計師（使用者 2026-12-15）
     lockEl.innerHTML=`<form class="lock-box" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
-        <h3 id="lockTitle">🔒 ${stu?'學號登入':'需要密碼'}</h3><p>${stu?stuMsg+'第一次登入的密碼就是學號。':'這個分類要輸入密碼才看得到。'}</p>
-        ${stu?'<input name="id" inputmode="numeric" autocomplete="username" placeholder="學號（老師免填）" aria-label="學號" style="margin-bottom:8px">':''}
+        <h3 id="lockTitle">🔒 ${stu?'學號登入':proj?'學號登入或輸入密碼':'需要密碼'}</h3><p>${stu?stuMsg+'第一次登入的密碼就是學號。':proj?'多一一：輸入學號和密碼（第一次的密碼就是學號）。其他同學：學號空白，直接輸入密碼。':'這個分類要輸入密碼才看得到。'}</p>
+        ${stu||proj?'<input name="id" inputmode="numeric" autocomplete="username" placeholder="'+(proj?'學號（多一一填，其他人空白）':'學號（老師免填）')+'" aria-label="學號" style="margin-bottom:8px">':''}
         <input name="pw" type="password" autocomplete="current-password" placeholder="密碼" aria-label="密碼" required>
         <div class="newpw" hidden><p style="margin:12px 0 6px;color:inherit;font-weight:700">第一次登入，請設定新密碼（至少 6 個字，不能和學號一樣）</p>
         <input name="np" type="password" autocomplete="new-password" placeholder="新密碼" aria-label="新密碼" style="margin-bottom:8px">
