@@ -35,3 +35,14 @@ footer{font-size:16px}
 footer button{font-size:17px;padding:10px 20px}
 @media(max-width:680px){body{font-size:18px}.act{font-size:19px}.steps li{padding:16px 16px 16px 62px}.steps li:before{left:14px}}
 @media print{.btn{border:1px solid #087d48;color:#087d48;background:none}.teacher{display:none!important}.shot.missing{display:none!important}}
+
+/* 參考影片 */
+.vids{background:#f1f8f3;border:1px solid #cfe6d6;border-radius:14px;padding:12px 14px;margin:0 0 18px}
+.vids>b{display:block;font-size:19px;color:var(--green);margin-bottom:8px}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.vid{display:block;text-decoration:none;color:inherit;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.vid img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#ddd}
+.vid span{display:block;padding:6px 10px;font-size:16px;line-height:1.4}
+.vid:hover{box-shadow:0 3px 10px rgba(0,0,0,.2)}
+.vlist{font-size:18px}
+@media print{.vids{display:none}}

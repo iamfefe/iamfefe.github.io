@@ -15,6 +15,9 @@ const ok = t => `<div class="success"><b>✔ 做到這樣就對了</b>${t}</div>
 const tip = t => `<div class="note"><b>注意</b>${btn(t)}</div>`;
 const teacher = t => `<details class="teacher"><summary>給老師看</summary><p>${t}</p></details>`;
 const say = t => `<span class="say">${t}</span>`;
+// 參考影片：小綿羊資訊小教室「LINE官方帳號入門教學」播放清單（使用者 2026-12-15 推薦）
+const PL = 'https://www.youtube.com/playlist?list=PLSNQWUiY_IE_RQgQsVE6fzK3K3XVVk1NC';
+const vids = (list, label = '先看影片') => `<div class="vids"><b>▶ ${label}</b><div class="vgrid">${list.map(([id, t]) => `<a class="vid" href="https://www.youtube.com/watch?v=${id}&list=PLSNQWUiY_IE_RQgQsVE6fzK3K3XVVk1NC" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/${id}/mqdefault.jpg" alt="" loading="lazy"><span>${t}</span></a>`).join('')}</div></div>`;
 const checks = list => `<div class="check">${list.map(x => `<label><input type="checkbox">${x}</label>`).join('')}</div>`;
 
 const lessons = [
@@ -37,7 +40,8 @@ const lessons = [
   <div class="card"><strong>1. 打招呼</strong><p>有人加好友，自動說歡迎。</p></div>
   <div class="card"><strong>2. 自動回答</strong><p>有人打「介紹」，自動回答。</p></div>
   <div class="card"><strong>3. 選單按鈕</strong><p>聊天室下面有一排按鈕。</p></div>
-</div>` },
+</div>
+<p class="vlist">📺 每一步上面都有教學影片可以看。整套影片：<a href="${PL}" target="_blank" rel="noopener">LINE官方帳號入門教學（小綿羊資訊小教室）</a></p>` },
 
 { title: '先認識 7 個詞', group: '開始', sub: '看不懂的時候，回來這裡查。', body: () => `
 <div class="words">
@@ -62,7 +66,7 @@ const lessons = [
 <tr><td>聯絡</td><td>請找 3 號王小明。</td></tr>
 </tbody></table>` + teacher('每組 2–4 人：1 人操作後台、1 人用手機測試、1 人記錄截圖。後台介面偶爾會改版，按鈕名稱以畫面為準。') },
 
-{ title: '建立官方帳號', group: '第 1 步', sub: '用電腦做。', body: () => steps([
+{ title: '建立官方帳號', group: '第 1 步', sub: '用電腦做。', body: () => vids([['HpA_xaEtUFM', '1 官方帳號註冊及好友加入']]) + steps([
   S(`打開後台網頁：<a href="${OA}" target="_blank" rel="noopener">manager.line.biz</a>`, '', '03-1.png'),
   S('按綠色的 [[LINE帳號]]。', '用手機 LINE 掃畫面上的 QR code，就能登入。', '03-2.png'),
   S('在左上角，按 [[建立]]。', '', '03-3.png'),
@@ -72,7 +76,7 @@ const lessons = [
   S('按 [[確定]]，再照畫面按完成。', '', '03-4.png'),
 ]) + ok('後台最上面，看得到你的帳號名稱。') + teacher('首次登入可能要先建立 LINE Business ID 並同意條款，請學生依畫面完成。提醒不要用真實店家或品牌名稱。') },
 
-{ title: '加好友＋歡迎訊息', group: '第 2 步', sub: '讓別人加你，並收到歡迎。', body: () => `<h2>A. 讓手機加你好友</h2>` + steps([
+{ title: '加好友＋歡迎訊息', group: '第 2 步', sub: '讓別人加你，並收到歡迎。', body: () => vids([['HpA_xaEtUFM', '1 官方帳號註冊及好友加入'], ['GHi4jzqa67M', '3 自動回應訊息及加入好友歡迎訊息'], ['fwGdrpGvaiA', '2 聊天功能介紹（延伸）']]) + `<h2>A. 讓手機加你好友</h2>` + steps([
   S('在後台左邊，按 [[增加好友工具]]。', '左邊找不到？先按「增加好友人數」打開。', '04-1.png'),
   S('按 [[建立行動條碼]]。畫面會出現 QR code。', '', '04-2.png'),
   S('拿手機打開 LINE，掃這個 QR code。'),
@@ -84,7 +88,7 @@ const lessons = [
   S('請同學用手機掃 QR code 加你好友。'),
 ]) + ok('同學一加好友，就收到你寫的歡迎訊息。') },
 
-{ title: '自動回答', group: '第 3 步', sub: '別人打「介紹」，帳號自動回答。', body: () => `<h2>A. 先打開開關</h2>` + steps([
+{ title: '自動回答', group: '第 3 步', sub: '別人打「介紹」，帳號自動回答。', body: () => vids([['GHi4jzqa67M', '3 自動回應訊息設定及加入好友歡迎訊息']]) + `<h2>A. 先打開開關</h2>` + steps([
   S('在後台左邊，按 [[自動回應訊息]]。看上面寫「自動回應訊息：關閉」嗎？', '寫「開啟」的話，直接跳到 B。', '05-0.png'),
   S('按右上角 [[設定]] → 左邊 [[回應設定]]，把「自動回應訊息」打開（變綠色）。', '', '05-0b.png'),
 ]) + `<h2>B. 做一個自動回答</h2>` + steps([
@@ -97,7 +101,7 @@ const lessons = [
   S('拿手機，在聊天室打：介紹'),
 ]).replace('<ol class="steps">', '<ol class="steps" start="3" style="counter-reset:step 2">') + ok('手機收到你寫的答案。') + `<h2>再做 2 次</h2><p>照 B 的步驟，再做「<b>時間</b>」和「<b>聯絡</b>」。</p>` + tip('要打一模一樣的字。打「介紹一下」不會回答。') },
 
-{ title: '圖文選單', group: '第 4 步', sub: '在聊天室下面，做一排按鈕。', body: () => steps([
+{ title: '圖文選單', group: '第 4 步', sub: '在聊天室下面，做一排按鈕。', body: () => vids([['MYIm-6Zj-_A', '5-1 圖文選單'], ['MLtdljI-PLA', '5-2 圖文選單'], ['jRHzCyxjh70', '5-3 圖文選單']]) + steps([
   S('在後台左邊，按 [[圖文選單]]，再按右上角 [[建立]]。', '', '06-1.png'),
   S(`「標題」打：${say('主選單')}`, '', '06-2.png'),
   S('「使用期間」：點日期，選今天；第二格選到學期結束。', '一定要自己點選日期，不然存不了。', '06-9.png'),
@@ -116,7 +120,7 @@ const lessons = [
   S('手機關掉聊天室，再打開，點下面的按鈕試試看。'),
 ]) .replace('<ol class="steps">', '<ol class="steps" start="9" style="counter-reset:step 8">') + ok('點「介紹」，就收到第 3 步寫的答案。') + tip('按鈕沒出現？等 1 分鐘，再重開聊天室。') },
 
-{ title: '傳一則測試訊息', group: '第 5 步', sub: '只傳給自己看，不會傳給大家。', body: () => steps([
+{ title: '傳一則測試訊息', group: '第 5 步', sub: '只傳給自己看，不會傳給大家。', body: () => vids([['1A2FZ3iulXs', '4 群發訊息'], ['QiGlfeXipDY', '6 多頁訊息（延伸）']]) + steps([
   S('在後台左邊，按 [[建立新訊息]]（在「群發訊息」下面）。', '', '07-1.png'),
   S(`往下滑，在訊息框打：${say('校園探索活動開始了！')}`, '', '07-2.png'),
   S('捲回上面，按 [[傳送測試訊息]]。', '只有管理員會收到。'),
