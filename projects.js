@@ -71,6 +71,7 @@ window.PROJECTS = [
   // ---- 多媒體 ----
   { cat: "mm", title: "分鏡表編輯器", desc: "資二一用學號登入：每一鏡直接用滑鼠畫或上傳擺拍照片，填秒數、景別、運鏡、口白、字幕、配音、特效，自動存到伺服器，一鍵輸出正式版分鏡表。", url: "https://iamfefe.kulimi.tw/storyboard/", frame: false, date: "2026-12-14", tag: "分鏡表" },
   { cat: "mm", title: "多媒體作業上傳區", desc: "實作任務、作品檔案都交到這個雲端資料夾，檔名寫上學號姓名。", url: "https://drive.google.com/drive/folders/1mrgwcnPYfdYfZ6UWsC-dDYFlIeowmO3a", frame: false, date: "2026-12-14", pin: true, tag: "上傳" },
+  { cat: "mm", title: "多媒體回報區", desc: "你的筆記連結、作品集連結都貼到這張回報表。", url: "https://docs.google.com/spreadsheets/d/1OJRvrrhk7U9SqhmxdNz2fhSOhvQ0a5VRojRcltIrZ1M/edit?usp=sharing", frame: false, date: "2026-12-15", pin: true, tag: "回報" },
   { cat: "mm", title: "節電影片三部曲：電力合夥人", desc: "資二一：第 27 屆瓩設計獎節電影片，3 節課完成腳本、拍攝、威力導演 12 剪輯。靈感抽抽樂、60 秒腳本表與分鏡表可下載貼進 Canva，附拍攝與交件檢核表。", url: "power-video/index.html?v=20261214-11", date: "2026-12-14", featured: true, tag: "互動教材" },
   { cat: "mm", title: "光影練習室", desc: "攝影互動教室：主體、構圖、光線與背景。", url: "photo/index.html", date: "2026-03-01", featured: true, tag: "互動教材" },
 
