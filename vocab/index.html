@@ -145,7 +145,7 @@ select{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--lin
         <button class="btn" data-start="cards" data-mode="flip">翻卡複習</button>
         <button class="btn ghost" data-start="cards" data-mode="quiz">選擇題</button>
       </div>
-      <p class="hint">查過的字都在這裡。翻卡按「不記得」或選擇題答錯，會自動加進錯題本。</p>
+      <p class="hint">按「查詢」存下的字都在這裡。翻卡按「不記得」或選擇題答錯，會自動加進錯題本。</p>
       <ul class="list" id="cardList" style="margin-top:8px"></ul>
     </div>
     <div class="box review" id="rv-cards"></div>
@@ -346,14 +346,11 @@ async function lookup(raw, commit){
       ? "線上翻譯今天的免費額度用完了，明天再試；下面先顯示內建兩萬字表的結果。"
       : "線上查詢失敗（可能沒有網路或翻譯服務暫時連不上）" + (res.local.length ? "，下面先顯示內建兩萬字表的結果。" : "，請稍後再按一次查詢。");
   } else st.textContent = "";
-  // 要不要自動存：按 Enter／查詢鈕一定存；邊打邊查時，英文要字典查得到（或在內建字表），中文直接存
-  const auto = commit || zh || !!res.dict || res.local.length > 0;
+  // 邊打邊查只顯示結果；按 Enter 或「查詢」才加入單字卡（使用者 2026-12-16）
+  const auto = !!commit;
   renderResult(res, auto);
-  // 查完（有存成單字卡）就清空輸入框；邊打邊查的多等 2 秒，免得打到一半停一下就被清掉
-  if (auto && $("#result")._card) {
-    const clear = () => { if (my === seq && $("#q").value.trim() === q) { $("#q").value = ""; $("#q").focus(); } };
-    commit ? clear() : setTimeout(clear, 2000);
-  }
+  // 按查詢存成單字卡後就清空輸入框
+  if (auto && $("#result")._card && $("#q").value.trim() === q) { $("#q").value = ""; $("#q").focus(); }
 }
 
 function cardFromResult(res){
@@ -398,7 +395,7 @@ function renderResult(res, autosave){
     h += `<div class="saved">✓ ${isNew ? "已加入單字卡" : "單字卡裡已經有，已更新"}</div>`;
     renderRecent();
   } else if (card && res.online !== null) {
-    h += `<div class="row" style="margin-top:12px"><button class="btn sm" id="saveNow">存成單字卡</button><span class="hint" style="margin:0">（拼字還沒打完？打完按 Enter 就會存）</span></div>`;
+    h += `<div class="row" style="margin-top:12px"><button class="btn sm" id="saveNow">存成單字卡</button><span class="hint" style="margin:0">（還沒加入；按 Enter 或「查詢」才會加入單字卡）</span></div>`;
   }
   box.innerHTML = h;
   box._card = card; box._res = res;
@@ -417,7 +414,7 @@ $("#result").addEventListener("click", e => {
     return;
   }
   const lk = e.target.closest("[data-lookup]");
-  if (lk) { e.preventDefault(); $("#q").value = lk.dataset.lookup; lookup(lk.dataset.lookup, true); }
+  if (lk) { e.preventDefault(); $("#q").value = lk.dataset.lookup; lookup(lk.dataset.lookup, false); }
 });
 
 $("#q").addEventListener("input", e => {
