@@ -106,8 +106,8 @@ th{background:var(--lg);white-space:nowrap}
 kbd,.ui{display:inline-block;background:#fff;border:1px solid #cfd5e3;border-radius:6px;padding:0 6px;font-size:14px;font-family:inherit;line-height:1.6;margin:0 1px}
 .ui{background:var(--nv);color:#fff;border-color:var(--nv)}
 .note{font-size:14px;color:var(--gr)}
-.pdlink{display:inline-block;background:var(--bl);color:#fff;text-decoration:none;padding:8px 16px;border-radius:12px;font-weight:600}
-.pdlink:hover{filter:brightness(1.1)}
+.steps ul.more{margin:4px 0 0;padding-left:1.2em;font-size:15.5px}
+.steps ul.more li{margin:2px 0}
 .res a{display:block;text-decoration:none;color:var(--dk)}
 .res .card:hover{background:#e6ecfa}
 .res small{color:var(--gr);font-size:13.5px;display:block;line-height:1.5}
@@ -409,7 +409,6 @@ footer .wrap{padding-left:90px}
     <div><span>45–50 分</span><p style="margin:0">輸出 MP4、存專案、打包專案資料，帶走或上傳雲端。</p></div>
   </div>
   <p class="note">按鈕名稱以教室電腦的威力導演 2024 畫面為準；找不到時把滑鼠停在圖示上看提示文字。</p>
-  <p><a class="pdlink" href="pd2024.html">📘 威力導演 2024 完整操作步驟：慢動作、倒轉、綠幕去背、調色、運鏡、畫面切割、多機剪輯、字卡、字幕檔 →</a></p>
 
   <ol class="steps">
     <li><b class="t">開始前：關掉硬體加速，比較不會當</b><p>功能表 <span class="ui">編輯</span> → <span class="ui">偏好設定</span> → <span class="ui">硬體加速</span>，取消勾選。</p></li>
@@ -419,7 +418,18 @@ footer .wrap{padding-left:90px}
     <li><b class="t">標題與字幕</b><p>片名用 <span class="ui">文字工房</span> 挑一個樣式拖進時間軸再改字；台詞字幕用 <span class="ui">字幕工房</span>，播放到位置按 <b>＋</b> 新增，一行不要超過畫面 2/3。</p></li>
     <li><b class="t">配樂與音效</b><p>音樂拖到音樂軌，在音量線上點一下加控制點，把最後一點往下拉＝<b>淡出</b>。對白時音樂要壓低；整體音量用 <span class="ui">音訊混音工房</span> 調。</p></li>
     <li><b class="t">放台電 Logo</b><p>把 Logo PNG 拖到第 2 軌（片尾或整段），雙擊開 <span class="ui">子母畫面設計師</span> 調大小、放角落。綠幕素材也在這裡勾 <b>色度去背</b>。</p></li>
-    <li><b class="t">加分技巧（有時間再做）</b><p>轉場用 <span class="ui">轉場特效工房</span>，<b>少用</b>，硬切通常最俐落。慢動作、倒轉、綠幕去背、調色、運鏡、畫面切割、多機剪輯的步驟看 <a href="pd2024.html">威力導演 2024 完整操作步驟</a>。</p></li>
+    <li><b class="t">加分技巧（有時間再做）</b><p>轉場用 <span class="ui">轉場特效工房</span>，<b>少用</b>，硬切通常最俐落。</p>
+      <ul class="more">
+        <li><b>威力工具</b>：去背、調色與重播。慢動作、倒轉、快轉都屬於這一類。</li>
+        <li><b>運鏡</b>：在「修改」裡用關鍵格做上下、左右、拉近拉遠的移動。</li>
+        <li><b>畫面切割</b>。</li>
+        <li><b>多機剪輯</b>：匯入同時錄的多段影片，用音訊同步對齊（拍的時候要打板或大聲喊），再依情緒選片段。</li>
+        <li><b>字卡三種做法</b>：Canva 動態字卡輸出成影片、Canva 或 AI 做去背 PNG 再搭配轉場特效工房、內建的文字工房。</li>
+        <li><b>字幕檔</b>：先把文字打成 txt 再匯入字幕工房，調整時間點，統一字型後按全部套用。另外可以用 pyTranscriber 自動打字幕。</li>
+        <li><b>調色</b>：樣式特效（木刻、鉛筆素描，可以做出劇情轉折）、色彩風格檔（光線、人像膚色）。</li>
+        <li><b>聲音</b>：用關鍵畫格調音樂的淡入淡出。</li>
+        <li><b>小提醒</b>：「編輯／功能設定」裡取消硬體加速，威力導演會跑得比較順。</li>
+      </ul></li>
     <li><b class="t">輸出 1080p MP4</b><p>上方 <span class="ui">輸出檔案</span> → <span class="ui">標準 2D</span> → <b>H.264 AVC</b>，設定檔選 <b>MPEG-4 1920 x 1080/30p</b>（不要選 720），按 <span class="ui">開始</span>。輸出後檢查長度在 15–60 秒內。</p></li>
     <li><b class="t">打包專案帶走</b><p><span class="ui">檔案</span> → <span class="ui">打包專案資料</span>，存到隨身碟或雲端，下次換電腦也能接著剪。</p></li>
   </ol>
