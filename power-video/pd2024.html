@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="威力導演 2024 操作步驟：基本剪輯流程，加上慢動作、倒轉、綠幕去背、調色、運鏡、畫面切割、多機剪輯、字卡、字幕檔、聲音淡入淡出。">
+<title>威力導演 2024 操作步驟｜多媒體</title>
+<style>
+:root{--nv:#0f1b3d;--nv2:#1b2a57;--yl:#ffd23f;--bl:#1f5fd1;--dk:#2b2f38;--gr:#5f6675;--lg:#f4f6fb;--line:#e2e6ef;--c1:#ff7a3d;--c3:#8b6cf0;--c4:#1a9a5c}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--dk);font:17px/1.75 "Microsoft JhengHei","Noto Sans TC","PingFang TC",sans-serif}
+a{color:var(--bl)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 22px}
+.hero{background:var(--nv);color:#fff;border-radius:24px;margin-top:22px;padding:34px 38px 30px;position:relative;overflow:hidden}
+.hero:after{content:"🎬";position:absolute;right:10px;top:-24px;font-size:200px;opacity:.08;line-height:1}
+.kicker{color:var(--yl);letter-spacing:.12em;font-size:15px;margin:0}
+.hero h1{margin:6px 0 6px;font-size:40px;line-height:1.25}
+.hero h1 em{font-style:normal;color:var(--yl)}
+.hero p{color:#cdd5ea;margin:0;max-width:720px}
+.hero .back{display:inline-block;margin-top:14px;color:#fff;background:var(--bl);padding:6px 16px;border-radius:999px;text-decoration:none;font-size:15px}
+nav.toc{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);margin-top:16px}
+nav.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+nav.toc a{flex:none;text-decoration:none;color:var(--dk);padding:5px 13px;border-radius:999px;font-size:15px;white-space:nowrap;background:var(--lg)}
+nav.toc a:hover{background:var(--bl);color:#fff}
+section{padding:26px 0 4px;scroll-margin-top:56px}
+h2{font-size:28px;margin:0 0 4px;display:flex;align-items:center;gap:12px}
+h2 .no{display:grid;place-items:center;min-width:44px;height:44px;padding:0 8px;border-radius:22px;background:var(--bl);color:#fff;font-size:18px;flex:none}
+h2.adv .no{background:var(--c3)}
+h3{font-size:21px;margin:22px 0 6px;scroll-margin-top:60px}
+.lead{color:var(--gr);margin:0 0 10px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:8px 0;display:grid;gap:9px}
+.steps>li{counter-increment:s;background:var(--lg);border-radius:14px;padding:11px 16px 11px 60px;position:relative}
+.steps>li:before{content:counter(s);position:absolute;left:14px;top:11px;width:32px;height:32px;border-radius:50%;background:var(--bl);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px}
+.adv-box .steps>li:before{background:var(--c3)}
+.steps>li b.t{display:block;font-size:17.5px}
+.steps p{margin:2px 0;font-size:16px}
+kbd,.ui{display:inline-block;background:#fff;border:1px solid #cfd5e3;border-radius:6px;padding:0 6px;font-size:14.5px;font-family:inherit;line-height:1.6;margin:0 1px}
+.ui{background:var(--nv);color:#fff;border-color:var(--nv)}
+.note{font-size:15px;color:var(--gr)}
+.tip{background:#eef8f1;border-left:5px solid var(--c4);border-radius:12px;padding:10px 16px;margin:10px 0;font-size:16px}
+.warn{background:#fff4e5;border-left:5px solid var(--c1);border-radius:12px;padding:10px 16px;margin:10px 0;font-size:16px}
+.warn b{color:#b44a12}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin:8px 0}
+.card{background:var(--lg);border-radius:14px;padding:14px 16px}
+.card h4{margin:0 0 4px;font-size:17.5px}
+.card p{margin:0;font-size:15.5px}
+.adv-box{border-top:4px solid var(--c3);margin-top:26px}
+footer{color:var(--gr);font-size:14px;text-align:center;padding:30px 0 40px}
+@media(max-width:600px){.hero{padding:26px 22px}.hero h1{font-size:30px}h2{font-size:23px}.steps>li{padding-left:54px}}
+@media print{nav.toc,.hero .back{display:none}.hero{background:#fff;color:#000;border:2px solid #000}.hero p{color:#333}.steps>li{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <p class="kicker">POWERDIRECTOR 2024 · 操作步驟</p>
+  <h1>威力導演 <em>2024</em> 操作步驟</h1>
+  <p>先照「基本流程」剪出一支完整影片，再挑幾個「進階技巧」讓作品更有味道。每個技巧都是：選片段 → 找按鈕 → 調參數。</p>
+  <a class="back" href="index.html#p3">← 回節電影片第 3 節</a>
+</header>
+</div>
+
+<nav class="toc" aria-label="本頁目錄"><div class="wrap">
+  <a href="#basic">基本流程</a>
+  <a href="#speed">慢動作／倒轉／重播</a>
+  <a href="#key">綠幕去背</a>
+  <a href="#color">調色</a>
+  <a href="#move">運鏡</a>
+  <a href="#snap">截圖加說明</a>
+  <a href="#split">畫面切割</a>
+  <a href="#multi">多機剪輯</a>
+  <a href="#title">字卡</a>
+  <a href="#sub">字幕檔</a>
+  <a href="#audio">聲音淡入淡出</a>
+  <a href="#out">輸出</a>
+</div></nav>
+
+<main class="wrap">
+<p class="note" style="margin-top:14px">按鈕名稱以威力導演 2024 繁體中文版為準。365 訂閱版、舊版的位置可能略有不同；找不到時，把滑鼠停在圖示上看提示文字，或選好片段後按右鍵找功能。</p>
+
+<!-- ================= 基本流程 ================= -->
+<section id="basic">
+  <h2><span class="no">基本</span>基本流程：從匯入到輸出</h2>
+  <p class="lead">一定要會的 10 步。下課前至少輸出一版、存好專案。</p>
+  <ol class="steps">
+    <li><b class="t">開始前：關掉硬體加速，比較不會當</b><p>功能表 <span class="ui">編輯</span> → <span class="ui">偏好設定</span>（有些版本叫「功能設定」）→ <span class="ui">硬體加速</span>，把裡面的勾都取消，按 <span class="ui">確定</span>。預覽卡卡、常當機時特別有用。</p></li>
+    <li><b class="t">新專案、確認 16:9</b><p>開啟後選 <span class="ui">完整功能編輯器</span>，畫面比例選 <b>16:9</b>。先按 <kbd>Ctrl</kbd>+<kbd>S</kbd> 存專案（.pds），檔名寫組別，之後隨時存。</p></li>
+    <li><b class="t">匯入素材</b><p><span class="ui">媒體工房</span> → <span class="ui">匯入媒體</span> → <span class="ui">匯入媒體資料夾</span>，一次把整組素材拉進來。</p></li>
+    <li><b class="t">粗剪：排順序、切掉多餘的</b><p>照分鏡順序把片段拖到時間軸第 1 軌。播放到要切的地方按時間軸上方的 <span class="ui">分割</span>（剪刀），刪掉 NG 和前後多錄的部分。<kbd>空白鍵</kbd> 播放／暫停。</p></li>
+    <li><b class="t">片名與字卡</b><p><span class="ui">文字工房</span> 挑一個樣式拖到第 2 軌，雙擊打開 <span class="ui">文字設計師</span> 改字、字型、顏色。更多做法看 <a href="#title">字卡三種做法</a>。</p></li>
+    <li><b class="t">台詞字幕</b><p><span class="ui">字幕工房</span>：播放到要出現的位置按 <b>＋</b> 新增一句，一行不要超過畫面 2/3。字幕多的話用 <a href="#sub">字幕檔匯入</a> 比較快。</p></li>
+    <li><b class="t">配樂與音效</b><p>音樂拖到音樂軌。對白時音樂要壓低；頭尾做 <a href="#audio">淡入淡出</a>。整體音量用 <span class="ui">音訊混音工房</span> 調。</p></li>
+    <li><b class="t">放 Logo、圖片</b><p>PNG 拖到第 2 軌，雙擊（或按 <span class="ui">工具</span> → <span class="ui">子母畫面設計師</span>）調大小、放角落。</p></li>
+    <li><b class="t">加分技巧（有時間再做）</b><p>轉場用 <span class="ui">轉場特效工房</span>，<b>少用</b>，硬切通常最俐落。其他技巧看下面的 <a href="#speed">進階技巧</a>。</p></li>
+    <li><b class="t">輸出、打包</b><p>輸出 1080p MP4，再打包專案帶走，詳細看 <a href="#out">輸出與打包</a>。</p></li>
+  </ol>
+</section>
+
+<div class="adv-box"></div>
+
+<!-- ================= 1 威力工具 ================= -->
+<section id="speed">
+  <h2 class="adv"><span class="no">1</span>威力工具：慢動作、快轉、倒轉、重播</h2>
+  <p class="lead">一個動作放慢、倒回去、再重播一次，最能做出「關鍵瞬間」。</p>
+  <h3>慢動作／快轉／倒轉</h3>
+  <ol class="steps">
+    <li><b class="t">選片段</b><p>在時間軸點一下要變速的影片片段。只想讓一小段變慢，先用 <span class="ui">分割</span> 把那一段切出來。</p></li>
+    <li><b class="t">打開威力工具</b><p>時間軸上方 <span class="ui">工具</span> → <span class="ui">威力工具</span>（右鍵選單也有）。</p></li>
+    <li><b class="t">調速度</b><p>勾 <b>影片速度</b>，速度倍率 <b>0.5</b>＝慢一倍、<b>2</b>＝快一倍。慢動作時聲音會變怪，可以順便把音訊靜音。</p></li>
+    <li><b class="t">倒轉</b><p>同一個視窗勾 <b>影片倒轉</b>，片段就會倒著播（例如插頭自己跳回插座）。</p></li>
+    <li><b class="t">按確定看效果</b><p>按 <span class="ui">確定</span>，播放檢查。不滿意就再開一次威力工具取消勾選。</p></li>
+  </ol>
+  <h3>重播、定格（動作攝影機工作室）</h3>
+  <ol class="steps">
+    <li><b class="t">選片段 → 動作攝影機工作室</b><p><span class="ui">工具</span> → <span class="ui">動作攝影機工作室</span>。</p></li>
+    <li><b class="t">設定效果</b><p>在 <span class="ui">效果</span> 分頁，播放到關鍵動作的位置，選 <b>重播</b>（同一段再播一次，可設慢速）或 <b>定格</b>（畫面停住幾秒，適合加說明字）。</p></li>
+    <li><b class="t">確定</b><p>按 <span class="ui">確定</span> 回到時間軸，播放檢查。</p></li>
+  </ol>
+  <p class="tip">💡 一支 60 秒的影片，慢動作／重播用 1～2 次就好，放在「轉」的關鍵瞬間最有感。</p>
+</section>
+
+<!-- ================= 2 綠幕去背 ================= -->
+<section id="key">
+  <h2 class="adv"><span class="no">2</span>綠幕去背（色度去背）</h2>
+  <p class="lead">在綠布前拍人物或物品，把綠色去掉，就能放到任何背景上（例如人走進電表裡、穿牆）。</p>
+  <ol class="steps">
+    <li><b class="t">背景放第 1 軌、綠幕片段放第 2 軌</b><p>上面的軌道會蓋住下面的，所以綠幕片段一定要放在背景的<b>上一軌</b>。</p></li>
+    <li><b class="t">打開子母畫面設計師</b><p>雙擊第 2 軌的綠幕片段（或 <span class="ui">工具</span> → <span class="ui">子母畫面設計師</span>）。</p></li>
+    <li><b class="t">勾色度去背</b><p>左邊屬性找到 <b>色度去背</b> 打勾 → 按 <b>滴管</b> → 在預覽畫面點一下綠色的地方。</p></li>
+    <li><b class="t">調乾淨</b><p>拉 <b>色彩範圍</b>、<b>降噪</b>（或邊緣）滑桿，直到綠邊不見、人物沒有破洞。陰影太多就再加一次色度去背點另一塊綠。</p></li>
+    <li><b class="t">調位置大小、確定</b><p>在預覽畫面拖拉人物到想要的位置，按 <span class="ui">確定</span>。</p></li>
+  </ol>
+  <div class="warn"><b>拍綠幕的訣竅：</b>綠布要拉平、打亮、不要有皺摺陰影；演員不要穿綠色；人離綠布 1 公尺以上，比較不會有綠色反光。</div>
+  <p class="note">沒有綠布？到 YouTube 搜尋 <b>green screen</b> 加關鍵字（例如 green screen lightning、green screen explosion），可以找到綠幕特效素材，用同樣方法去背疊上去。記得看授權、記下來源。</p>
+</section>
+
+<!-- ================= 3 調色 ================= -->
+<section id="color">
+  <h2 class="adv"><span class="no">3</span>調色：樣式特效、色彩風格</h2>
+  <p class="lead">顏色會說故事：黑白＝回憶、偏藍＝冷漠、暖黃＝溫馨。</p>
+  <ol class="steps">
+    <li><b class="t">樣式特效（做出劇情轉折）</b><p><span class="ui">特效工房</span> → 左邊分類選 <b>樣式特效</b>，把 <b>木刻</b>、<b>鉛筆素描</b>、<b>黑白</b> 等效果拖到片段上（或拖到特效軌，蓋住那一段時間）。例如：浪費電的過去用鉛筆素描，醒悟後變回彩色。</p></li>
+    <li><b class="t">色彩風格（統一整支片的色調）</b><p><span class="ui">特效工房</span> → 色彩相關分類（色彩風格檔／色彩 LUT），挑 <b>光線明亮</b>、<b>人像膚色</b> 這類效果，拖到片段上。</p></li>
+    <li><b class="t">手動微調亮度、對比</b><p>選片段 → <span class="ui">工具</span> → <span class="ui">修正/加強</span> → <b>色彩調整</b>，拉亮度、對比、飽和度。室內拍太暗時特別好用。</p></li>
+    <li><b class="t">調整特效強度</b><p>雙擊時間軸上的特效，可以改參數；不要了就選起來按 <kbd>Delete</kbd>。</p></li>
+  </ol>
+  <p class="note">進階：Premiere 可以下載 LUT 檔調色，有興趣可以搜尋「PR LUT 調色」。</p>
+</section>
+
+<!-- ================= 4 運鏡 ================= -->
+<section id="move">
+  <h2 class="adv"><span class="no">4</span>運鏡：用關鍵畫格做上下、左右、拉近拉遠</h2>
+  <p class="lead">拍的時候沒運鏡也沒關係，剪輯時可以用「放大＋移動」做出慢慢推近的效果。</p>
+  <ol class="steps">
+    <li><b class="t">選片段 → 關鍵畫格</b><p>點選片段，按時間軸上方的 <span class="ui">關鍵畫格</span>（或 <span class="ui">修改</span> 裡的子母畫面設計師，屬性旁也有關鍵畫格按鈕）。</p></li>
+    <li><b class="t">起點加第一個關鍵畫格</b><p>把播放指針移到片段開頭，在 <b>片段屬性</b> 的 <b>位置</b>、<b>縮放</b> 按 <b>◆ 新增關鍵畫格</b>，維持原本大小。</p></li>
+    <li><b class="t">終點加第二個關鍵畫格</b><p>指針移到片段後面，把 <b>縮放</b> 調到 120～150%（拉近），或改 <b>位置</b>（往左右上下移），會自動新增關鍵畫格。</p></li>
+    <li><b class="t">播放檢查</b><p>畫面會在兩個關鍵畫格之間慢慢變化。太快就把兩個關鍵畫格拉遠一點。</p></li>
+  </ol>
+  <p class="tip">💡 放大太多畫質會變差，縮放建議不要超過 150%。照片可以用 <span class="ui">工具</span> 裡的平移和縮放（魔術動態）一鍵做出運鏡。</p>
+</section>
+
+<!-- ================= 5 截圖 ================= -->
+<section id="snap">
+  <h2 class="adv"><span class="no">5</span>畫面截圖加說明</h2>
+  <p class="lead">把關鍵畫面停住，加上箭頭或文字說明（例如「待機電源一直亮著」）。</p>
+  <ol class="steps">
+    <li><b class="t">播放到要截的畫面</b><p>在預覽視窗暫停在那一格。</p></li>
+    <li><b class="t">按快照</b><p>預覽視窗下方的 <b>相機圖示（快照）</b>，存成圖片，會出現在媒體庫。</p></li>
+    <li><b class="t">把截圖放進時間軸</b><p>把截圖插在那一段影片後面，拉長成 2～3 秒（或直接用 <a href="#speed">定格</a>）。</p></li>
+    <li><b class="t">加說明</b><p>上一軌放 <span class="ui">文字工房</span> 的文字，或 <span class="ui">子母畫面物件工房</span> 的箭頭、圈圈。</p></li>
+  </ol>
+</section>
+
+<!-- ================= 6 畫面切割 ================= -->
+<section id="split">
+  <h2 class="adv"><span class="no">6</span>畫面切割（多視窗、分割畫面）</h2>
+  <p class="lead">同一時間放兩三個畫面，適合「同時發生」或「前後對比」：左邊開著冷氣開窗，右邊關窗省電。</p>
+  <h3>做法 A：影片拼貼設計師（最快）</h3>
+  <ol class="steps">
+    <li><b class="t">打開影片拼貼設計師</b><p>功能表 <span class="ui">外掛程式</span> → <span class="ui">影片拼貼設計師</span>。</p></li>
+    <li><b class="t">選版型</b><p>左邊挑分割方式（左右兩格、上下兩格、三格……），可以調邊框顏色、粗細。</p></li>
+    <li><b class="t">把影片拖進每一格</b><p>從右邊媒體拖到格子裡，雙擊可以調整每格露出的範圍。</p></li>
+    <li><b class="t">設定播放方式、確定</b><p>選同時播放或依序出現，按 <span class="ui">確定</span>，拼好的畫面會放回時間軸。</p></li>
+  </ol>
+  <h3>做法 B：多軌 ＋ 子母畫面（比較自由）</h3>
+  <ol class="steps">
+    <li><b class="t">每個畫面放一軌</b><p>第 1 軌放左邊畫面、第 2 軌放右邊畫面，時間對齊。</p></li>
+    <li><b class="t">各自縮小、擺位置</b><p>分別雙擊開 <span class="ui">子母畫面設計師</span>，把大小縮成一半，拖到左邊／右邊，可加邊框。</p></li>
+  </ol>
+</section>
+
+<!-- ================= 7 多機剪輯 ================= -->
+<section id="multi">
+  <h2 class="adv"><span class="no">7</span>多機剪輯</h2>
+  <p class="lead">同一場戲用 2～4 台手機從不同角度同時錄，剪輯時像導播一樣即時切換鏡頭。</p>
+  <div class="warn"><b>拍的時候就要準備：</b>每台都要同時開始錄；開拍前<b>打板</b>或大聲拍手、喊「開始」，讓每台都錄到同一個聲音，等一下才能自動對齊。</div>
+  <ol class="steps">
+    <li><b class="t">匯入所有角度的影片</b><p>把每台手機的同一場戲都匯入媒體庫。</p></li>
+    <li><b class="t">打開多機剪輯設計師</b><p>功能表 <span class="ui">外掛程式</span> → <span class="ui">多機剪輯設計師</span>。</p></li>
+    <li><b class="t">放進攝影機 1～4</b><p>把各角度的影片拖到攝影機 1、2、3、4，音訊來源選一台收音最好的。</p></li>
+    <li><b class="t">用音訊同步</b><p>同步方式選 <b>音訊</b>，按 <span class="ui">同步</span>，四個畫面就會自動對齊。</p></li>
+    <li><b class="t">邊播邊切換</b><p>按 <b>錄製</b>（或播放），看到想換角度時點那個攝影機的畫面，依劇情情緒選鏡頭：講話給近景、反應給特寫、交代環境給遠景。</p></li>
+    <li><b class="t">確定、回時間軸微調</b><p>按 <span class="ui">確定</span>，切好的片段會放回時間軸，切換點不準可以再拖拉修剪。</p></li>
+  </ol>
+  <p class="note">練習素材：<a href="https://drive.google.com/drive/folders/1tjlgBU1EeCDkMimDlLfGHavLBzeuGFCn?usp=sharing" target="_blank" rel="noopener">多機剪輯素材下載</a>（在教室也可以用瀏覽器打 192.168.102.50:8080 下載）。</p>
+</section>
+
+<!-- ================= 8 字卡 ================= -->
+<section id="title">
+  <h2 class="adv"><span class="no">8</span>片頭或場景字卡：三種做法</h2>
+  <div class="cards">
+    <div class="card"><h4>① Canva 動態字卡 → 影片</h4><p>在 Canva 做 16:9 的動態字卡，<b>分享 → 下載 → MP4 影片</b>，再匯入威力導演放第 1 軌。效果最漂亮，但不能在威力導演改字。</p></div>
+    <div class="card"><h4>② 去背 PNG 字卡 ＋ 轉場</h4><p>用 Canva（下載時勾 <b>透明背景</b>）或 AI 做去背 PNG 字卡，放第 2 軌疊在影片上，頭尾從 <span class="ui">轉場特效工房</span> 拖一個轉場（淡化、擦去）讓它進場、出場。</p></div>
+    <div class="card"><h4>③ 內建文字工房</h4><p><span class="ui">文字工房</span> 挑樣式拖到時間軸，雙擊開 <span class="ui">文字設計師</span> 改字、字型、顏色、動畫。最快、隨時可以改。</p></div>
+  </div>
+  <p class="note">加入 <a href="https://www.canva.com/brand/join?token=CwEOU0WCFmVilKR1Nwvhvg&amp;brandingVariant=edu&amp;referrer=team-invite" target="_blank" rel="noopener">Canva 老師的班級</a> 可以用教育版素材。照片多的話也可以用 <span class="ui">外掛程式</span> 裡的幻燈片秀編輯器、創意主題設計師快速做出片花。</p>
+</section>
+
+<!-- ================= 9 字幕檔 ================= -->
+<section id="sub">
+  <h2 class="adv"><span class="no">9</span>字幕檔：一次匯入全部台詞</h2>
+  <p class="lead">台詞多時一句一句打太慢，先打成文字檔再匯入。</p>
+  <ol class="steps">
+    <li><b class="t">先打成 txt 文字檔</b><p>用記事本把台詞或歌詞打好，<b>一句一行</b>，每行不要超過畫面 2/3（約 15 個字），存成 .txt（編碼選 UTF-8）。</p></li>
+    <li><b class="t">在字幕工房標出時間點</b><p>打開 <span class="ui">字幕工房</span>，把預覽畫面縮小，一邊對照文字檔，播放到每句開始的地方按 <b>＋</b>，先把每一句的位置標出來。</p></li>
+    <li><b class="t">一起微調時間</b><p>如果整體都慢了一點，按住 <kbd>Shift</kbd> 連選全部字幕，一起往前拉一點。</p></li>
+    <li><b class="t">匯入字幕文字</b><p>按字幕工房的 <b>匯入字幕檔</b>，選剛剛的 txt，文字會依序填進每個時間點。</p></li>
+    <li><b class="t">統一字型、全部套用</b><p>按 <b>變更字幕格式</b>（T 字圖示），設定字型、大小、顏色、陰影或外框，按 <b>全部套用</b>。</p></li>
+  </ol>
+  <p class="tip">💡 自動打字幕：可以用 <a href="https://github.com/raryelcostasouza/pyTranscriber/releases" target="_blank" rel="noopener">pyTranscriber</a> 把影片聲音轉成 .srt 字幕檔，再到字幕工房匯入；如果你的字幕工房有 <b>語音轉文字</b> 按鈕，也可以直接用。自動產生的字一定要逐句檢查錯字。</p>
+</section>
+
+<!-- ================= 10 聲音 ================= -->
+<section id="audio">
+  <h2 class="adv"><span class="no">10</span>聲音：用關鍵畫格做淡入淡出</h2>
+  <ol class="steps">
+    <li><b class="t">在音量線上加控制點</b><p>音樂軌的片段中間有一條音量線。在開頭附近和結尾附近各點一下，加上關鍵畫格（控制點）。</p></li>
+    <li><b class="t">淡入、淡出</b><p>把最前面的點往下拉到底＝<b>淡入</b>；把最後面的點往下拉到底＝<b>淡出</b>。</p></li>
+    <li><b class="t">對白時壓低音樂</b><p>在有對白的前後各加兩個點，把中間那段往下拉，讓對白聽得清楚。</p></li>
+    <li><b class="t">也可以用關鍵畫格視窗</b><p>選片段 → <span class="ui">關鍵畫格</span> → <b>音量</b>，用數字設定更精準。</p></li>
+  </ol>
+  <p class="note">音樂、音效素材：<a href="https://maou.audio/" target="_blank" rel="noopener">魔王魂</a>、<a href="https://freesound.org/" target="_blank" rel="noopener">freesound</a>，記得記下來源。</p>
+</section>
+
+<!-- ================= 輸出 ================= -->
+<section id="out">
+  <h2><span class="no">輸出</span>輸出與打包</h2>
+  <ol class="steps">
+    <li><b class="t">輸出 1080p MP4</b><p>上方 <span class="ui">輸出檔案</span> → <span class="ui">標準 2D</span> → <b>H.264 AVC</b>，副檔名 MP4，設定檔選 <b>1920 x 1080/30p</b>（不要選 720），按 <span class="ui">開始</span>。</p></li>
+    <li><b class="t">檢查成品</b><p>用播放器從頭看一次：長度、字幕錯字、音量、畫面有沒有黑一格。</p></li>
+    <li><b class="t">打包專案帶走</b><p><span class="ui">檔案</span> → <span class="ui">打包專案資料</span>，存到隨身碟或雲端，下次換電腦也能接著剪。</p></li>
+  </ol>
+  <div class="warn"><b>剪輯檢查：</b>前 3 秒有沒有抓住人？特效是不是太多太花？字幕有沒有錯字？音樂有沒有蓋過對白？</div>
+</section>
+</main>
+<footer>多媒體製作與應用・威力導演 2024 操作步驟</footer>
+</body>
+</html>
