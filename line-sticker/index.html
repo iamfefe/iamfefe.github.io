@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="多媒體：用 AI 設計自己的 LINE 貼圖。角色設定、提示詞、AI 生圖、Photopea 去背修圖、LINE Creators Market 上架，一步一步完成 8 張貼圖。">
 <title>AI 做 LINE 貼圖｜多媒體</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@900&display=swap">
 <style>
 :root{--nv:#163d2c;--dk:#1f2e27;--gr:#566b60;--lg:#eef7f1;--line:#d4e8db;--g:#06c755;--g2:#18834a;--c1:#18834a;--c2:#4f7d1f;--c3:#0f7a6a;--yl:#d8f3c4}
 *{box-sizing:border-box}
@@ -30,7 +32,7 @@ a{color:#18834a}
 .s-d{width:90px;height:90px;font-size:50px;right:10%;bottom:6%;transform:rotate(12deg)}
 .bubble{position:absolute;right:20%;top:18%;background:var(--g);color:#fff;font-weight:900;font-size:20px;padding:6px 16px;border-radius:999px;transform:rotate(6deg);box-shadow:0 6px 12px rgba(0,0,0,.15)}
 .kicker{color:var(--g2);font-weight:700;letter-spacing:.14em;margin:0;font-size:15px}
-.hero h1{color:var(--nv);font-family:"Noto Serif TC","PMingLiU",serif;font-weight:900;font-size:clamp(40px,5.4vw,76px);line-height:1.15;letter-spacing:.02em;margin:8px 0 10px}
+.hero h1{color:var(--nv);font-family:"Noto Serif TC","Source Han Serif TC","PMingLiU",serif;font-weight:900;-webkit-text-stroke:.6px currentColor;font-size:clamp(40px,5.4vw,76px);line-height:1.15;letter-spacing:.02em;margin:8px 0 10px}
 .hero h1 em{font-style:normal;color:var(--g2)}
 .hero .sub{color:#2f4a3d;margin:0 0 20px;max-width:720px}
 .stats{display:flex;gap:14px;flex-wrap:wrap}
@@ -59,7 +61,7 @@ nav.tabs a.p1{background:var(--c1);color:#fff}nav.tabs a.p2{background:var(--c2)
 .eyebrow:after{content:"";flex:none;width:56px;height:1px;background:currentColor;opacity:.7}
 .big{width:200px;height:200px;border-radius:50%;border:1.5px solid rgba(255,255,255,.8);box-shadow:0 0 0 14px rgba(255,255,255,.16);display:grid;place-items:center;margin:26px 0 22px 10px;background:rgba(255,255,255,.14)}
 .big span{font-size:96px;line-height:1;filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(6px 9px 8px rgba(0,0,0,.3))}
-.side h2{display:block;font-size:38px;line-height:1.25;margin:0 0 10px;color:var(--ink)}
+.side h2{display:block;font-family:"Noto Serif TC","Source Han Serif TC","PMingLiU",serif;font-weight:900;font-size:38px;line-height:1.25;margin:0 0 10px;color:var(--ink)}
 .tagline{margin:0;font-size:16px;opacity:.92}
 .panel{background:rgba(255,255,255,.07);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);border:2px solid rgba(255,255,255,.92);border-radius:22px;padding:30px 34px 26px;color:#fff}
 .panel h3{font-size:21px;margin:26px 0 8px;display:flex;align-items:center;gap:10px}

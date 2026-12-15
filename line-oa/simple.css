@@ -46,3 +46,5 @@ footer button{font-size:17px;padding:10px 20px}
 .vid:hover{box-shadow:0 3px 10px rgba(0,0,0,.2)}
 .vlist{font-size:18px}
 @media print{.vids{display:none}}
+/* 標題：粗明體（使用者 2026-12-15） */
+h1{font-family:"Noto Serif TC","Source Han Serif TC","PMingLiU",serif;font-weight:900;letter-spacing:0;-webkit-text-stroke:.6px currentColor}
