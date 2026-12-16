@@ -503,12 +503,11 @@ body.viewing .logo:hover{opacity:.7}
       lockEl.className='lock-bg'; lockEl.hidden=true;
       document.body.appendChild(lockEl);
     }
-    const stu=cat==='da'||cat==='mm';   // 數應: 資二一、國二二；多媒體: 只有資二一 — log in with 學號 (same accounts as the 闖關 pages)
-    const stuMsg=cat==='mm'?'多媒體課程限資二一。':'數應課程限資二一、國二二。';
-    const proj=cat==='proj';   // 專題：多一一用學號登入，直接打開 AI 生活解題設計師（使用者 2026-12-15）
+    const stu=cat==='da'||cat==='mm'||cat==='proj';   // 專題：網頁組開整個專題、多一一只開 AI 生活解題設計師（使用者 2026-12-16）   // 數應: 資二一、國二二；多媒體: 只有資二一 — log in with 學號 (same accounts as the 闖關 pages)
+    const stuMsg=cat==='mm'?'多媒體課程限資二一。':cat==='proj'?'專題限網頁組、多一一（網頁組和資二一用同一組帳密）。':'數應課程限資二一、國二二。';
     lockEl.innerHTML=`<form class="lock-box" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
-        <h3 id="lockTitle">🔒 ${stu?'學號登入':proj?'學號登入或輸入密碼':'需要密碼'}</h3><p>${stu?stuMsg+'第一次登入的密碼就是學號。':proj?'多一一：輸入學號和密碼（第一次的密碼就是學號）。其他同學：學號空白，直接輸入密碼。':'這個分類要輸入密碼才看得到。'}</p>
-        ${stu||proj?'<input name="id" inputmode="numeric" autocomplete="username" placeholder="'+(proj?'學號（多一一填，其他人空白）':'學號（老師免填）')+'" aria-label="學號" style="margin-bottom:8px">':''}
+        <h3 id="lockTitle">🔒 ${stu?'學號登入':'需要密碼'}</h3><p>${stu?stuMsg+'第一次登入的密碼就是學號。':'這個分類要輸入密碼才看得到。'}</p>
+        ${stu?'<input name="id" inputmode="numeric" autocomplete="username" placeholder="學號（老師免填）" aria-label="學號" style="margin-bottom:8px">':''}
         <input name="pw" type="password" autocomplete="current-password" placeholder="密碼" aria-label="密碼" required>
         <div class="newpw" hidden><p style="margin:12px 0 6px;color:inherit;font-weight:700">第一次登入，請設定新密碼（至少 6 個字，不能和學號一樣）</p>
         <input name="np" type="password" autocomplete="new-password" placeholder="新密碼" aria-label="新密碼" style="margin-bottom:8px">
@@ -582,7 +581,7 @@ body.viewing .logo:hover{opacity:.7}
       <span class="char">${c.char}</span><span class="lab">${c.en}</span>
       <span class="nm">${c.name}</span><span class="ds">${c.desc}</span>
       <span class="ic">${ICONS[c.icon]}</span>
-      <span class="bt"><span>${c.lock?(c.id==='mm'?'🔒 資二一登入':'🔒 需要密碼'):n?n+' ITEMS':'COMING SOON'}</span><span class="arrow">→</span></span></button>`;
+      <span class="bt"><span>${c.lock?(c.id==='mm'?'🔒 資二一登入':c.id==='proj'?'🔒 學號登入':'🔒 需要密碼'):n?n+' ITEMS':'COMING SOON'}</span><span class="arrow">→</span></span></button>`;
   }).join('');
 
   // list + filters
