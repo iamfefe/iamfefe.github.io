@@ -84,14 +84,14 @@ details[open] summary{margin-bottom:4px}
 <header class="hero"><div class="in">
   <div class="k">HTML · CSS · BOOTSTRAP CHEAT SHEET</div>
   <h1>常用網頁基礎語法</h1>
-  <p><b>學習目標：</b>讀懂 HTML 結構、熟悉常見標籤、用 CSS 設計排版，最後完成一張個人介紹卡。<br>寫網頁時翻這頁就好：HTML 標籤、CSS 屬性、單位、選擇器、圖示、Bootstrap。每段程式都能複製，也能丟進「練習區」馬上看結果。</p>
+  <p><b>學習目標：</b>讀懂 HTML 結構、熟悉常見標籤、用 CSS 設計排版，最後完成一張個人介紹卡。<br>寫網頁時翻這頁就好：HTML 標籤、CSS 屬性、單位、手機版、選擇器、圖示、Bootstrap、除錯。每段程式都能複製，也能丟進「練習區」馬上看結果。</p>
   <div class="btns"><a href="#play">✍️ 直接去練習區</a><a href="#ws">📝 學習單</a><a href="webbasics-worksheet.pdf" target="_blank">⬇ 學習單 PDF</a><button type="button" onclick="print()">🖨️ 列印講義</button></div>
 </div></header>
 
 <nav class="tabs"><div class="in">
   <a href="#tools">工具</a><a href="#skeleton">基本結構</a><a href="#html">HTML 標籤</a><a href="#semantic">結構標籤</a>
-  <a href="#css">CSS 屬性</a><a href="#unit">單位</a><a href="#selector">選擇器</a><a href="#icon">圖示</a>
-  <a href="#bs">Bootstrap</a><a href="#ws">學習單</a><a href="#play">練習區</a>
+  <a href="#css">CSS 屬性</a><a href="#unit">單位</a><a href="#rwd">手機版 RWD</a><a href="#selector">選擇器</a><a href="#icon">圖示</a>
+  <a href="#bs">Bootstrap</a><a href="#debug">除錯</a><a href="#ws">學習單</a><a href="#play">練習區</a>
 </div></nav>
 
 <main>
@@ -154,6 +154,22 @@ details[open] summary{margin-bottom:4px}
   <div class="card" style="font-family:Consolas,monospace;font-size:15px;line-height:1.6">
     html<br>&nbsp;&nbsp;├ head<br>&nbsp;&nbsp;│&nbsp;&nbsp;├ meta（編碼、手機縮放）<br>&nbsp;&nbsp;│&nbsp;&nbsp;├ title<br>&nbsp;&nbsp;│&nbsp;&nbsp;├ link（外部 CSS、圖示）<br>&nbsp;&nbsp;│&nbsp;&nbsp;└ style（CSS）<br>&nbsp;&nbsp;└ body（內容）
   </div>
+
+  <h3>檔案放哪裡：路徑寫法<span class="star">重要</span></h3>
+  <p>圖片不出來、CSS 沒套到，八成是<b>路徑寫錯</b>。先把網站的資料夾整理好：</p>
+  <div class="grid">
+    <div class="card" style="font-family:Consolas,monospace;font-size:15px;line-height:1.7">
+      📁 mysite<br>&nbsp;&nbsp;├ index.html<br>&nbsp;&nbsp;├ about.html<br>&nbsp;&nbsp;├ 📁 css<br>&nbsp;&nbsp;│&nbsp;&nbsp;└ style.css<br>&nbsp;&nbsp;└ 📁 img<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└ cat.jpg
+    </div>
+    <div class="card"><b>從「寫這行的檔案」出發</b><br>
+      在 index.html 裡：<br>
+      <code>css/style.css</code> → 進 css 資料夾<br>
+      <code>img/cat.jpg</code> → 進 img 資料夾<br>
+      <code>about.html</code> → 同一層<br>
+      在 css/style.css 裡要找圖：<br>
+      <code>url("../img/cat.jpg")</code> → <code>../</code> 是<b>先退回上一層</b></div>
+  </div>
+  <div class="tip"><b>路徑三不：</b>① 不要寫 <code>C:\Users\…</code> 這種電腦裡的路徑（別人的電腦、網站上都打不開）② 檔名不要用中文和空白 ③ 大小寫要一樣（<code>Cat.JPG</code> 和 <code>cat.jpg</code> 上網後是不同檔案）。</div>
 </section>
 
 <!-- 3 HTML 標籤 -->
@@ -183,14 +199,61 @@ details[open] summary{margin-bottom:4px}
   </table>
   <div class="grid">
     <div class="card"><b>id 和 class 差在哪？</b><br><code>id</code> 在一頁裡只能有一個（頁內跳轉靠它）；<code>class</code> 可以讓很多元素共用同一組樣式。</div>
-    <div class="card"><b>其他建議認識</b><br><code>button</code> 按鈕、<code>form</code> 表單、<code>label</code> 欄位名稱、<code>input</code> 輸入框、<code>textarea</code> 多行輸入</div>
+    <div class="card"><b>表單相關標籤</b><br><code>form</code> 表單、<code>label</code> 欄位名稱、<code>input</code> 輸入框（<code>type</code> 可以是 text、email、date、radio、checkbox…）、<code>select</code> 下拉選單、<code>textarea</code> 多行輸入、<code>button</code> 按鈕</div>
   </div>
+  <textarea class="src" hidden data-cap="表單範例：社團報名表（label 的 for 要對到 input 的 id，點字也能選到欄位）">
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>報名表</title>
+<style>
+    body { font-family: 微軟正黑體; padding: 20px; }
+    form { max-width: 360px; display: flex; flex-direction: column; gap: 10px; }
+    input, select, textarea { font: inherit; padding: 6px; }
+    button { background-color: #1f5fd1; color: #fff; border: 0; padding: 8px; border-radius: 6px; }
+</style>
+</head>
+<body>
+    <h1>社團報名</h1>
+    <form>
+        <label for="name">姓名</label>
+        <input type="text" id="name" placeholder="請輸入姓名" required>
+
+        <label for="day">生日</label>
+        <input type="date" id="day">
+
+        <label for="club">想參加的社團</label>
+        <select id="club">
+            <option>網頁設計社</option>
+            <option>熱舞社</option>
+            <option>籃球社</option>
+        </select>
+
+        <div>年級：
+            <label><input type="radio" name="grade"> 一年級</label>
+            <label><input type="radio" name="grade"> 二年級</label>
+        </div>
+
+        <label><input type="checkbox"> 我同意社團規定</label>
+
+        <label for="msg">想說的話</label>
+        <textarea id="msg" rows="3"></textarea>
+
+        <button type="submit">送出</button>
+    </form>
+</body>
+</html></textarea>
   <textarea class="src" hidden data-cap="HTML 標籤綜合練習">
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
     <meta charset="UTF-8">
     <title>HTML 練習</title>
+    <style>
+        /* 表格框線用 CSS 加 */
+        table, th, td { border: 1px solid #999; border-collapse: collapse; padding: 4px 10px; }
+    </style>
 </head>
 <body>
     <h1>我的小店</h1>
@@ -212,7 +275,7 @@ details[open] summary{margin-bottom:4px}
         <li>冷凍貨運</li>
         <li>自取</li>
     </ol>
-    <table border="1">
+    <table>
         <tr><th>品名</th><th>價格</th></tr>
         <tr><td>蔥油餅</td><td>50</td></tr>
         <tr><td colspan="2">跨兩欄的備註</td></tr>
@@ -245,7 +308,24 @@ details[open] summary{margin-bottom:4px}
 <!-- 5 CSS 屬性 -->
 <section id="css">
   <h2><span class="n">05</span>常用 CSS 屬性</h2>
-  <p>CSS 寫在 <code>&lt;style&gt;</code> 裡：<code>選擇器 { 屬性: 值; }</code>。註解用 <code>/* */</code>（<kbd>Ctrl</kbd>+<kbd>/</kbd>）。</p>
+  <p>基本寫法：<code>選擇器 { 屬性: 值; }</code>，每個屬性後面加分號。註解用 <code>/* */</code>（<kbd>Ctrl</kbd>+<kbd>/</kbd>）。</p>
+  <h3>CSS 寫在哪裡：三種寫法<span class="star">重要</span></h3>
+  <table>
+    <tr><th>寫法</th><th>範例</th><th>什麼時候用</th></tr>
+    <tr><td>① 寫在標籤裡（行內）</td><td><code>&lt;p style="color:red"&gt;</code></td><td>只改一個地方、臨時測試</td></tr>
+    <tr><td>② 寫在 <code>&lt;style&gt;</code>（內部）</td><td><code>&lt;style&gt; p { color: red; } &lt;/style&gt;</code>，放在 head 裡</td><td>只有一頁的小網站、上課練習</td></tr>
+    <tr><td>③ 另外存成 <code>.css</code> 檔（外部）</td><td><code>&lt;link rel="stylesheet" href="css/style.css"&gt;</code>，放在 head 裡</td><td><b>正式網站</b>：很多頁共用一份樣式，改一次全部跟著變</td></tr>
+  </table>
+  <p>外部 CSS 檔裡<b>只寫 CSS</b>，不要再寫 <code>&lt;style&gt;</code> 標籤。三種同時改到同一個地方時，越靠近標籤的越優先（① &gt; ② ≈ ③，② 和 ③ 是寫在後面的贏）。</p>
+  <textarea class="src" hidden data-cap="外部 CSS：index.html 和 css/style.css 兩個檔案">
+<!-- index.html -->
+<head>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+/* css/style.css（這個檔案裡只放 CSS） */
+body { background-color: #e8f6ee; }
+h1 { color: #1f7a43; }</textarea>
   <div class="grid">
     <div class="card"><b>尺寸與框線</b><br>
       <code>width</code> 寬　<code>height</code> 高<br>
@@ -270,6 +350,17 @@ details[open] summary{margin-bottom:4px}
   <h3>內距、外距、框線<span class="star">重要</span></h3>
   <div class="box3"><div class="bm">margin 外距<div class="bb">border 框線<div class="bp">padding 內距<div class="bc">內容</div></div></div></div></div>
   <p><code>padding: 10px 20px 30px 40px;</code> 和 <code>margin</code> 都是 <b>上 右 下 左</b>（順時針），這個例子右內距是 20px。<code>margin: auto;</code> 讓盒子置中。</p>
+
+  <h3>display：區塊和行內</h3>
+  <table>
+    <tr><th>值</th><th>特性</th><th>例子</th></tr>
+    <tr><td><code>block</code> 區塊</td><td>自己佔一整行，可以設寬高</td><td>div、p、h1、ul、section</td></tr>
+    <tr><td><code>inline</code> 行內</td><td>跟文字排在一起，<b>設寬高沒有用</b></td><td>a、span、b、em</td></tr>
+    <tr><td><code>inline-block</code></td><td>跟文字排在一起，又可以設寬高</td><td>把 a 做成按鈕時常用</td></tr>
+    <tr><td><code>none</code></td><td>整個藏起來（不佔位置）</td><td>手機版藏掉某個區塊</td></tr>
+    <tr><td><code>flex</code></td><td>變成彈性盒子，裡面的東西排成一列（見下面）</td><td>導覽列、圖片排排站</td></tr>
+  </table>
+  <p>常見問題：「a 設 width 沒反應」→ 因為 a 是 inline，加上 <code>display: inline-block;</code> 就可以。</p>
 
   <h3>排版：flex 彈性盒子<span class="star">重要</span></h3>
   <table>
@@ -400,14 +491,81 @@ details[open] summary{margin-bottom:4px}
   </table>
 </section>
 
+<!-- RWD -->
+<section id="rwd">
+  <h2><span class="n">07</span>手機版：RWD 與 @media<span class="star">重要</span></h2>
+  <p>同一個網頁，在電腦和手機上自動換排法，叫做<b>響應式設計（RWD）</b>。需要兩樣東西：</p>
+  <ol>
+    <li>head 裡要有這行（打 <code>!</code> + Tab 就有了）：<code>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</code></li>
+    <li>用 <code>@media</code> 寫「螢幕小於多少時，改成這樣」</li>
+  </ol>
+  <div class="grid">
+    <div class="card"><b>常用寫法</b><br>
+      <code>@media (max-width: 600px) { … }</code><br>螢幕寬度 <b>600px 以下</b>（手機）才套用<br><br>
+      <code>flex-wrap: wrap;</code> 排不下就換行<br>
+      <code>flex-direction: column;</code> 改成直排<br>
+      <code>max-width: 100%;</code> 圖片不會超出螢幕</div>
+    <div class="card"><b>怎麼測試</b><br>
+      瀏覽器按 <kbd>F12</kbd> → 點左上角的「手機平板」圖示 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd> → 上方選 iPhone 等機型，就能看手機版。<br><br>
+      在練習區也可以直接拉窄視窗看看。</div>
+  </div>
+  <textarea class="src" hidden data-cap="RWD 範例：電腦三欄並排，手機（600px 以下）變直排">
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RWD 練習</title>
+<style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 微軟正黑體; }
+    .row {
+        display: flex;
+        gap: 16px;
+        padding: 16px;
+    }
+    .box {
+        flex: 1;                 /* 三個平分寬度 */
+        background-color: #bfe3c9;
+        padding: 20px;
+        border-radius: 12px;
+    }
+    img { max-width: 100%; }  /* 圖片不超出盒子 */
+
+    /* 螢幕 600px 以下：改成直排、字變小 */
+    @media (max-width: 600px) {
+        .row { flex-direction: column; }
+        h1 { font-size: 24px; }
+    }
+</style>
+</head>
+<body>
+    <h1>把視窗拉窄看看</h1>
+    <div class="row">
+        <div class="box"><img src="https://picsum.photos/id/21/400/200" alt="">第一欄</div>
+        <div class="box"><img src="https://picsum.photos/id/22/400/200" alt="">第二欄</div>
+        <div class="box"><img src="https://picsum.photos/id/23/400/200" alt="">第三欄</div>
+    </div>
+</body>
+</html></textarea>
+</section>
+
 <!-- 7 選擇器 -->
 <section id="selector">
-  <h2><span class="n">07</span>選擇器<span class="star">重要</span></h2>
+  <h2><span class="n">08</span>選擇器<span class="star">重要</span></h2>
   <div class="grid">
     <div class="card"><b>1. 標籤</b>：改所有這種標籤<br><code>body { background-color: #fff; }</code></div>
     <div class="card"><b>2. class（點 .）</b>：改 <code>class="pics"</code> 的<br><code>.pics { background-color: #fff; }</code></div>
     <div class="card"><b>3. id（井號 #）</b>：改 <code>id="a2"</code> 的<br><code>#a2 { background-color: #fff; }</code></div>
   </div>
+  <h3>組合寫法</h3>
+  <table>
+    <tr><th>寫法</th><th>意思</th><th>例子</th></tr>
+    <tr><td><code>nav ul li</code>（空格）</td><td><b>後代</b>：nav 裡面的 ul 裡面的 li（不管隔幾層）</td><td>只改導覽列的 li，不影響其他清單</td></tr>
+    <tr><td><code>.pics img, .pics2 img</code>（逗號）</td><td><b>群組</b>：這幾個都套一樣的樣式</td><td>兩個區塊的圖片一起改</td></tr>
+    <tr><td><code>ul &gt; li</code>（大於）</td><td><b>子元素</b>：只選直接下一層</td><td>清單裡還有清單時用</td></tr>
+    <tr><td><code>a.btn</code>（黏在一起）</td><td>同時是 a <b>而且</b> class 是 btn</td><td>只改做成按鈕的連結</td></tr>
+  </table>
   <div class="grid" style="margin-top:10px">
     <div class="card"><b>虛擬類別</b><br>
       <code>:hover</code> 滑鼠移入<br><code>:first-child</code> 第一個<br><code>:last-child</code> 最後一個<br>
@@ -487,7 +645,7 @@ details[open] summary{margin-bottom:4px}
 
 <!-- 8 圖示 -->
 <section id="icon">
-  <h2><span class="n">08</span>圖示寫法<span class="star">重要</span></h2>
+  <h2><span class="n">09</span>圖示寫法<span class="star">重要</span></h2>
   <div class="grid">
     <div class="card"><b>做法一：<a href="https://fontawesome.com/" target="_blank" rel="noopener">Font Awesome</a></b>
       <ol><li>在 <code>&lt;head&gt;</code> 貼上 CDN（下面那行）</li><li>點想要的圖示，把語法貼在要放的地方</li><li>可以變大、加動畫：<a href="https://docs.fontawesome.com/web/style/size" target="_blank" rel="noopener">寫法參考</a></li></ol></div>
@@ -503,13 +661,13 @@ details[open] summary{margin-bottom:4px}
 <ion-icon name="chatbubble-ellipses-outline"></ion-icon>
 <ion-icon name="diamond-outline"></ion-icon>
 
-<script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
-<script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script></textarea>
+<script type="module" src="https://unpkg.com/ionicons@7.4.0/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@7.4.0/dist/ionicons/ionicons.js"></script></textarea>
 </section>
 
 <!-- 9 Bootstrap -->
 <section id="bs">
-  <h2><span class="n">09</span>Bootstrap 快速排版</h2>
+  <h2><span class="n">10</span>Bootstrap 快速排版</h2>
   <div class="links"><a href="https://bootstrap5.hexschool.com/" target="_blank" rel="noopener">中文教學與元件</a><a href="https://getbootstrap.com/docs/5.3/getting-started/introduction/" target="_blank" rel="noopener">官方英文版</a><a href="https://getbootstrap.com/docs/5.3/examples/" target="_blank" rel="noopener">範例下載</a></div>
   <div class="tip">沒有網路的環境，也可以用 Dreamweaver 範本做網頁。</div>
 
@@ -587,21 +745,17 @@ details[open] summary{margin-bottom:4px}
 </body>
 </html></textarea>
 
-  <h3>導覽列點了平滑捲到段落（jQuery）</h3>
+  <h3>導覽列點了平滑捲到段落</h3>
   <ol>
-    <li>導覽列的超連結加 <code>class="gogo"</code>，<code>href</code> 寫 <code>#p1</code>、<code>#p2</code>…</li>
+    <li>導覽列的超連結 <code>href</code> 寫 <code>#p1</code>、<code>#p2</code>…</li>
     <li>要被連到的地方加 <code>id="p1"</code>、<code>id="p2"</code>…</li>
-    <li>網頁最後加上這段（要先載入 jQuery）</li>
+    <li>CSS 加一行 <code>scroll-behavior: smooth;</code>，就會平滑捲過去（不用 jQuery）</li>
   </ol>
-  <textarea class="src" hidden data-cap="平滑捲動">
-<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-<script>
-$(".gogo").click(function () {
-    var t = $(this).attr("href");    // 要去哪一段
-    var st = $(t).offset().top;      // 那一段離頂端多遠
-    $("html,body").animate({ scrollTop: st }, 500);   // 0.5 秒捲過去
-});
-</script></textarea>
+  <textarea class="src" hidden data-cap="平滑捲動：一行 CSS 搞定">
+html {
+    scroll-behavior: smooth;   /* 點 #錨點 時平滑捲動 */
+    scroll-padding-top: 70px;  /* 有 fixed-top 導覽列時，留出它的高度，標題才不會被蓋住 */
+}</textarea>
 
   <h3>背景聲音</h3>
   <textarea class="src" hidden data-cap="controls 出現播放器、autoplay 自動播放（音樂檔的位置要對）">
@@ -609,9 +763,43 @@ $(".gogo").click(function () {
   <p class="tip">音樂請找<b>無版權</b>的來源，注意著作權。</p>
 </section>
 
+<!-- 除錯 -->
+<section id="debug">
+  <h2><span class="n">11</span>除錯：F12 與常見錯誤<span class="star">重要</span></h2>
+  <div class="grid">
+    <div class="card"><b>F12 開發者工具</b>
+      <ol style="margin:4px 0 0;padding-left:20px">
+        <li>在網頁上按 <kbd>F12</kbd>（或右鍵 →「檢查」）</li>
+        <li>點左上角的箭頭 ↖，再點網頁上有問題的地方</li>
+        <li>右邊「樣式」會列出套到的 CSS：<b>被劃掉</b>的代表被別的規則蓋掉了；完全沒出現代表選擇器沒選到</li>
+        <li>可以直接在上面改數字試效果（重新整理就會恢復）</li>
+        <li>「主控台 Console」出現紅字，代表有東西載入失敗（常常是路徑錯）</li>
+      </ol></div>
+    <div class="card"><b>改了沒反應？先檢查這三件事</b>
+      <ol style="margin:4px 0 0;padding-left:20px">
+        <li>有沒有<b>存檔</b>？（VS Code 分頁標題有白點 ● 就是還沒存）</li>
+        <li>有沒有<b>重新整理</b>？（<kbd>Ctrl</kbd>+<kbd>F5</kbd> 強制重新整理）</li>
+        <li>開的是不是<b>同一個檔案</b>？（看網址列的路徑）</li>
+      </ol></div>
+  </div>
+  <h3>常見錯誤對照表</h3>
+  <table>
+    <tr><th>症狀</th><th>常見原因</th><th>怎麼改</th></tr>
+    <tr><td>圖片出現破圖</td><td>路徑或檔名錯、大小寫不同、副檔名是 .jpeg 不是 .jpg</td><td>對照資料夾檢查路徑；F12 Console 看紅字</td></tr>
+    <tr><td>CSS 完全沒套到</td><td>link 的 href 路徑錯；外部 CSS 檔裡多寫了 <code>&lt;style&gt;</code></td><td>F12 → Network 看 style.css 有沒有 404</td></tr>
+    <tr><td>某一行之後的 CSS 都失效</td><td>少了 <code>}</code> 或 <code>;</code>、用了全形符號（；：｛）</td><td>看 VS Code 有沒有紅色波浪線；輸入法切回英文</td></tr>
+    <tr><td>class 的樣式沒套到</td><td>CSS 少了點 <code>.</code>，或 <code>.</code> 和 <code>#</code> 搞混；名稱拼錯、大小寫不同</td><td>HTML 的 class 名稱複製貼到 CSS</td></tr>
+    <tr><td>後面整頁都變粗體 / 變連結</td><td>標籤沒有關（少了 <code>&lt;/b&gt;</code>、<code>&lt;/a&gt;</code>）</td><td>存檔時讓 Prettier 自動排版，縮排怪的地方就是沒關好</td></tr>
+    <tr><td>改了樣式被蓋掉</td><td>有優先權更高的規則（id、行內、Bootstrap）</td><td>F12 看是誰贏；把選擇器寫更精確，最後才用 <code>!important</code></td></tr>
+    <tr><td>寬度設了沒用</td><td>元素是 inline（a、span）</td><td>加 <code>display: inline-block;</code> 或 <code>block</code></td></tr>
+    <tr><td>點頁內連結沒跳過去</td><td>href 的 #名字 和 id 對不上，或寫成 class</td><td>確定是 <code>id="intro"</code> 配 <code>href="#intro"</code></td></tr>
+    <tr><td>中文變亂碼</td><td>少了 <code>&lt;meta charset="UTF-8"&gt;</code></td><td>用 <code>!</code> + Tab 產生的骨架就有</td></tr>
+  </table>
+</section>
+
 <!-- 學習單 -->
 <section id="ws">
-  <h2><span class="n">10</span>學習單</h2>
+  <h2><span class="n">12</span>學習單</h2>
   <p>紙本版：<a href="webbasics-worksheet.pdf" target="_blank">⬇ 下載學習單 PDF</a>（可直接印）</p>
 
   <h3>觀念填空</h3>
@@ -710,7 +898,7 @@ $(".gogo").click(function () {
 
 <!-- 10 練習區 -->
 <section id="play">
-  <h2><span class="n">11</span>練習區</h2>
+  <h2><span class="n">13</span>練習區</h2>
   <p>左邊改程式，右邊馬上看到結果。上面每段程式按「▶ 練習」也會跑到這裡。</p>
   <div class="row">
     <select id="preset" aria-label="選範例"></select>
