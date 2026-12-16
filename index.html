@@ -585,9 +585,9 @@ body.viewing .logo:hover{opacity:.7}
     const me=j.teacher?'老師':j.me?esc(j.me.cls+' '+j.me.name):'';
     let h=`<h3>📌 課堂提醒與作業 <small>${me?'已登入：'+me:'登入後可以回覆'}</small>${!j.teacher&&!j.can_reply?' <button type="button" data-blogin>學號登入</button>':''}</h3>`;
     if(j.teacher) h+=`<div class="bnew"><textarea placeholder="寫給學生的課堂提醒或作業（網址會自動變成連結）" maxlength="1000"></textarea>
-      <div class="brow"><select aria-label="給哪個班"><option value="">全部班級</option>${j.classes.map(c=>`<option>${esc(c)}</option>`).join('')}</select><button type="button" class="pri" data-bpost>發布</button><span class="berr"></span></div></div>`;
+      <div class="brow"><select aria-label="給哪個班"><option value="">${esc(byId[cat].name)}的學生（${esc(j.classes.join('、'))}）</option>${j.classes.map(c=>`<option>${esc(c)}</option>`).join('')}</select><button type="button" class="pri" data-bpost>發布</button><span class="berr"></span></div></div>`;
     h+=j.posts.length?j.posts.map(p=>`<div class="bpost" data-id="${p.id}">
-      <div class="bmeta">${p.cls?`<span class="bcls">${esc(p.cls)}</span>`:''}<span>${esc(p.ts)}</span>${j.teacher?`<button type="button" class="x" data-bdel="post" data-id="${p.id}">刪除</button>`:''}</div>
+      <div class="bmeta"><span class="bcls">${esc(p.cls||(byId[cat].name+'全部'))}</span><span>${esc(p.ts)}</span>${j.teacher?`<button type="button" class="x" data-bdel="post" data-id="${p.id}">刪除</button>`:''}</div>
       <div class="bbody">${linkify(p.body)}</div>
       <div class="breps">${p.replies.map(r=>`<div class="brep${r.teacher?' t':''}"><b>${esc(r.who)}</b>${linkify(r.body)} <span class="bmeta" style="display:inline">${esc(r.ts)}</span>${j.teacher||r.mine?` <button type="button" class="x" data-bdel="reply" data-id="${r.id}">刪除</button>`:''}</div>`).join('')}
       ${j.can_reply?`<div class="brow"><input maxlength="300" placeholder="回覆…" aria-label="回覆"><button type="button" data-breply="${p.id}">送出</button><span class="berr"></span></div>`:''}</div></div>`).join('')
