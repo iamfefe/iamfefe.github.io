@@ -464,18 +464,22 @@ $("#clearMastered").addEventListener("click", () => {
 });
 
 /* ---------- 每日 10 字 ---------- */
-function nextBatch(){
+function nextBatch(n = 10, skip = []){
   const out = [];
+  if (n <= 0) return out;
   let p = S.daily.pointer;
-  while (out.length < 10 && p < POOL.length) { const w = POOL[p++][0]; if (!S.learned[k(w)]) out.push(w); }
-  if (out.length < 10) { p = 0; while (out.length < 10 && p < POOL.length) { const w = POOL[p++][0]; if (!out.includes(w) && !S.learned[k(w)]) out.push(w); } }
+  while (out.length < n && p < POOL.length) { const w = POOL[p++][0]; if (!S.learned[k(w)]) out.push(w); }
+  if (out.length < n) { p = 0; while (out.length < n && p < POOL.length) { const w = POOL[p++][0]; if (!out.includes(w) && !skip.includes(w) && !S.learned[k(w)]) out.push(w); } }
   S.daily.pointer = p;
   return out;
 }
 function todaySet(){
   const t = today();
   if (!S.daily.days[t]) {
-    S.daily.days[t] = { words: nextBatch(), done: {} };
+    // 上一次沒練到（沒答對）的字補到今天，排在前面；新字只補到一天 10 個（使用者 2026-12-16）
+    const prev = Object.keys(S.daily.days).filter(x => x < t).sort().pop(), pd = prev && S.daily.days[prev];
+    const carry = pd ? pd.words.filter(w => !(pd.done || {})[w] && !(pd.re || {})[w] && !S.learned[k(w)]) : [];
+    S.daily.days[t] = { words: carry.concat(nextBatch(10 - carry.length, carry)), done: {}, carry };
     const keys = Object.keys(S.daily.days).sort(); while (keys.length > 60) delete S.daily.days[keys.shift()];
     save();
   }
@@ -490,8 +494,8 @@ function renderDaily(){
   if (!POOL.length) return;
   const d = todaySet();
   const n = d.words.filter(w => d.done[w]).length;
-  $("#dailyHint").textContent = n >= d.words.length ? "今天的字都複習過了，明天會自動換 10 個新字。想多學可以按「再來 10 個」。" : "";
-  $("#dailyList").innerHTML = d.words.map(w => item(dailyCard(w), `<span class="meta">${d.re && d.re[w] ? `<span class="tag r">一週複習</span>` : ""}${d.done[w] ? `<span class="tag g">✓ 記得</span>` : ""}</span>`)).join("");
+  $("#dailyHint").textContent = n >= d.words.length ? "今天的字都複習過了，明天會自動換 10 個新字。想多學可以按「再來 10 個」。" : "今天沒練到（或沒答對）的字，明天會自動補上。";
+  $("#dailyList").innerHTML = d.words.map(w => item(dailyCard(w), `<span class="meta">${d.re && d.re[w] ? `<span class="tag r">一週複習</span>` : ""}${d.carry && d.carry.includes(w) ? `<span class="tag">補昨天</span>` : ""}${d.done[w] ? `<span class="tag g">✓ 記得</span>` : ""}</span>`)).join("");
   $("#startRank").value = String(S.daily.start);
   $("#poolN").textContent = POOL.length;
   $("#learnedN").textContent = Object.keys(S.learned).length;
