@@ -119,6 +119,28 @@ a{color:inherit;text-decoration:none}
 .l-grid .thumb{height:110px}
 .l-grid .thumb svg{width:64px;height:64px}
 .l-grid .thumb .big{font-size:100px;bottom:-26px}
+/* 課堂提醒與作業留言板（每個課程分類最上面一張；使用者 2026-12-16） */
+.board{grid-column:1/-1;background:var(--paper);border:2px solid var(--ink);border-radius:16px;padding:16px 18px;box-shadow:4px 4px 0 var(--ink)}
+.board h3{margin:0 0 8px;font-size:20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.board h3 small{font-size:13px;font-weight:400;color:var(--muted)}
+.board .bpost{border-top:1px dashed var(--line);padding:10px 0}
+.board .bpost:first-of-type{border-top:0}
+.board .bmeta{font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.board .bcls{background:#1f5fd1;color:#fff;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:700}
+.board .bbody{white-space:pre-wrap;word-break:break-word;font-size:16px;margin:4px 0}
+.board .breps{margin:6px 0 0 14px;padding-left:10px;border-left:3px solid var(--line)}
+.board .brep{font-size:14.5px;margin:4px 0;white-space:pre-wrap;word-break:break-word}
+.board .brep b{font-size:13px;color:var(--muted);font-weight:700;margin-right:6px}
+.board .brep.t b{color:#1f5fd1}
+.board textarea,.board select,.board input{font:inherit;font-size:15px;border:2px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff;color:#222}
+.board textarea{width:100%;box-sizing:border-box;min-height:70px;resize:vertical}
+.board .brow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.board .brow input{flex:1;min-width:160px}
+.board button{font:inherit;font-size:14px;font-weight:700;padding:6px 14px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:inherit;cursor:pointer}
+.board button.pri{background:#1f5fd1;border-color:#1f5fd1;color:#fff}
+.board button.x{border:0;padding:0 4px;font-size:13px;color:var(--muted);font-weight:400}
+.board .bempty{color:var(--muted);font-size:14px}
+.board .berr{color:#d03b3b;font-size:13px}
 .old-sep{grid-column:1/-1;display:flex;align-items:center;gap:12px;margin:10px 0;color:var(--muted);font-size:14px;font-weight:800}
 .old-sep::before,.old-sep::after{content:"";flex:1;border-top:2px solid currentColor;opacity:.45}
 .sub-sep{color:var(--ink);font-size:16px}.sub-sep::before{flex:0 0 18px}
@@ -503,8 +525,8 @@ body.viewing .logo:hover{opacity:.7}
       lockEl.className='lock-bg'; lockEl.hidden=true;
       document.body.appendChild(lockEl);
     }
-    const stu=cat==='da'||cat==='mm'||cat==='proj';   // 專題：網頁組開整個專題、多一一只開 AI 生活解題設計師（使用者 2026-12-16）   // 數應: 資二一、國二二；多媒體: 只有資二一 — log in with 學號 (same accounts as the 闖關 pages)
-    const stuMsg=cat==='mm'?'多媒體課程限資二一。':cat==='proj'?'專題限網頁組、多一一（網頁組和資二一用同一組帳密）。':'數應課程限資二一、國二二。';
+    const stu=cat==='da'||cat==='mm'||cat==='proj'||cat.startsWith('b-');   // 專題：網頁組開整個專題、多一一只開 AI 生活解題設計師（使用者 2026-12-16）   // 數應: 資二一、國二二；多媒體: 只有資二一 — log in with 學號 (same accounts as the 闖關 pages)
+    const stuMsg=cat.startsWith('b-')?'登入後就可以回覆老師的留言。':cat==='mm'?'多媒體課程限資二一。':cat==='proj'?'專題限網頁組、多一一（網頁組和資二一用同一組帳密）。':'數應課程限資二一、國二二。';
     lockEl.innerHTML=`<form class="lock-box" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
         <h3 id="lockTitle">🔒 ${stu?'學號登入':'需要密碼'}</h3><p>${stu?stuMsg+'第一次登入的密碼就是學號。':'這個分類要輸入密碼才看得到。'}</p>
         ${stu?'<input name="id" inputmode="numeric" autocomplete="username" placeholder="學號（老師免填）" aria-label="學號" style="margin-bottom:8px">':''}
@@ -535,6 +557,7 @@ body.viewing .logo:hover{opacity:.7}
           const j=await r.json().catch(()=>({}));
           if(j.need_change&&npBox.hidden){ npBox.hidden=false; np.required=np2.required=true; err.textContent=(j.name?j.name+'，':'')+'請先設定新密碼再按「進入」'; np.focus(); return; }
           if(!r.ok){ err.textContent=j.error||'無法驗證，請稍後再試'; (j.need_change?np:inp).select(); return; }
+          if(j.stoken){ try{ sessionStorage.setItem(STU_KEY,JSON.stringify({token:j.stoken,name:j.name||'',expires:j.expires})); }catch(_){} }
           if(j.go){ try{ sessionStorage.setItem(LOCK_KEY+'-go',JSON.stringify({url:j.go,expires:j.expires})); }catch(_){} done(j.go); return; }
           try{ if(j.token) sessionStorage.setItem(LOCK_KEY,JSON.stringify({token:j.token,expires:j.expires})); else sessionStorage.setItem(LOCK_KEY+'-'+(j.cat||cat),JSON.stringify({expires:j.expires})); }catch(_){}
           done(true);
@@ -542,6 +565,56 @@ body.viewing .logo:hover{opacity:.7}
       };
     });
   }
+
+  // ---- 課堂提醒與作業留言板：老師（「其他」密碼登入）發布，學生學號登入後回覆 ----
+  const STU_KEY='fefe-stu';
+  function stuToken(){ try{ const s=JSON.parse(sessionStorage.getItem(STU_KEY)||'null'); if(s&&s.expires*1000>Date.now()) return s.token; }catch(_){} return null; }
+  const authTok=()=>lockToken()||stuToken();
+  const linkify=t=>esc(t).replace(/https?:\/\/[^\s<]+/g,u=>`<a href="${u}" target="_blank" rel="noopener">${u}</a>`);
+  async function boardApi(path,body){
+    const h={}; const t=authTok(); if(t) h.Authorization='Bearer '+t;
+    if(body) h['Content-Type']='application/json';
+    const r=await fetch(STATS+path,{method:body?'POST':'GET',headers:h,body:body?JSON.stringify(body):undefined,cache:'no-store'});
+    const j=await r.json().catch(()=>({})); if(!r.ok) throw new Error(j.error||'連不上伺服器'); return j;
+  }
+  async function loadBoard(cat){
+    const el=document.getElementById('board'); if(!el||el.dataset.cat!==cat) return;
+    let j; try{ j=await boardApi('/api/board?cat='+encodeURIComponent(cat)); }
+    catch(e){ el.innerHTML=`<h3>📌 課堂提醒與作業 <small>${esc(e.message)}</small></h3>`; return; }
+    if(el!==document.getElementById('board')) return;
+    const me=j.teacher?'老師':j.me?esc(j.me.cls+' '+j.me.name):'';
+    let h=`<h3>📌 課堂提醒與作業 <small>${me?'已登入：'+me:'登入後可以回覆'}</small>${!j.teacher&&!j.can_reply?' <button type="button" data-blogin>學號登入</button>':''}</h3>`;
+    if(j.teacher) h+=`<div class="bnew"><textarea placeholder="寫給學生的課堂提醒或作業（網址會自動變成連結）" maxlength="1000"></textarea>
+      <div class="brow"><select aria-label="給哪個班"><option value="">全部班級</option>${j.classes.map(c=>`<option>${esc(c)}</option>`).join('')}</select><button type="button" class="pri" data-bpost>發布</button><span class="berr"></span></div></div>`;
+    h+=j.posts.length?j.posts.map(p=>`<div class="bpost" data-id="${p.id}">
+      <div class="bmeta">${p.cls?`<span class="bcls">${esc(p.cls)}</span>`:''}<span>${esc(p.ts)}</span>${j.teacher?`<button type="button" class="x" data-bdel="post" data-id="${p.id}">刪除</button>`:''}</div>
+      <div class="bbody">${linkify(p.body)}</div>
+      <div class="breps">${p.replies.map(r=>`<div class="brep${r.teacher?' t':''}"><b>${esc(r.who)}</b>${linkify(r.body)} <span class="bmeta" style="display:inline">${esc(r.ts)}</span>${j.teacher||r.mine?` <button type="button" class="x" data-bdel="reply" data-id="${r.id}">刪除</button>`:''}</div>`).join('')}
+      ${j.can_reply?`<div class="brow"><input maxlength="300" placeholder="回覆…" aria-label="回覆"><button type="button" data-breply="${p.id}">送出</button><span class="berr"></span></div>`:''}</div></div>`).join('')
+      :`<div class="bempty">老師還沒有留言。</div>`;
+    el.innerHTML=h;
+  }
+  document.addEventListener('click',async e=>{
+    const el=document.getElementById('board'); if(!el||!el.contains(e.target)) return;
+    const cat=el.dataset.cat, b=e.target.closest('button'); if(!b) return;
+    const errOf=x=>x.closest('.brow')?.querySelector('.berr');
+    try{
+      if(b.hasAttribute('data-blogin')){ if(await askPassword('b-'+cat)) loadBoard(cat); return; }
+      if(b.hasAttribute('data-bpost')){
+        const box=b.closest('.bnew'), body=box.querySelector('textarea').value.trim(); if(!body) return;
+        b.disabled=true; await boardApi('/api/board/post',{cat,cls:box.querySelector('select').value,body}); loadBoard(cat); return;
+      }
+      if(b.dataset.breply){
+        const inp=b.closest('.brow').querySelector('input'), body=inp.value.trim(); if(!body) return;
+        b.disabled=true; await boardApi('/api/board/reply',{post:+b.dataset.breply,body}); loadBoard(cat); return;
+      }
+      if(b.dataset.bdel){
+        if(!confirm(b.dataset.bdel==='post'?'刪除這則留言和底下所有回覆？':'刪除這則回覆？')) return;
+        await boardApi('/api/board/del',{kind:b.dataset.bdel,id:+b.dataset.id}); loadBoard(cat); return;
+      }
+    }catch(err){ b.disabled=false; const x=errOf(b); if(x) x.textContent=err.message; else alert(err.message); }
+  });
+  document.addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.isComposing&&e.target.matches('.board .brow input')){ e.preventDefault(); e.target.parentNode.querySelector('[data-breply]')?.click(); } });
 
   function card(p){
     const c=byId[p.cat]||cats[cats.length-1];
@@ -611,7 +684,9 @@ body.viewing .logo:hover{opacity:.7}
       const groups=[...new Set(rows.map(gi))].sort((a,b)=>a-b);
       html=groups.map(g=>'<div class="old-sep sub-sep" role="heading" aria-level="3">'+esc(SUBS[g]||'未分類')+'</div>'+rows.filter(p=>gi(p)===g).sort((x,y)=>((+x.subFirst||99)-(+y.subFirst||99))||titleCmp(x,y)).map(card).join('')).join('');
     }
-    lEl.innerHTML=rows.length?html:`<div class="empty">${kw?'找不到符合「'+esc(q)+'」的教材。':'這個分類還在準備中，敬請期待 ✻'}</div>`;
+    const hasBoard=cur!=='all'&&cur!=='misc'&&!kw;   // 課堂提醒與作業留言板
+    lEl.innerHTML=(hasBoard?`<section class="board" id="board" data-cat="${cur}"><h3>📌 課堂提醒與作業 <small>讀取中…</small></h3></section>`:'')+(rows.length?html:`<div class="empty">${kw?'找不到符合「'+esc(q)+'」的教材。':'這個分類還在準備中，敬請期待 ✻'}</div>`);
+    if(hasBoard) loadBoard(cur);
     fEl.querySelectorAll('.pill').forEach(b=>b.classList.toggle('on',b.dataset.cat===cur));
     tilesEl.querySelectorAll('.tile').forEach(b=>b.classList.toggle('on',b.dataset.cat===cur));
   }
