@@ -122,5 +122,6 @@ window.PROJECTS = [
   { cat: "misc", title: "學習反思儀表板", sub: "班級經營", desc: "學生最期待的課程排行（可依期待程度、類型、達成率排序）、今天誰沒填、3-2-1、學生問題、建議箱與學生出的題目，可下載 Excel。", url: "https://iamfefe.kulimi.tw/reflect-admin/", date: "2026-12-09", tag: "儀表板" },
   { cat: "misc", title: "單字本：查字・單字卡・每日 10 字", sub: "個人", desc: "輸入中文自動查英文、輸入英文查中文，按「查詢」的字存成單字卡可以翻卡複習；每天從英語最常用 2800 字（NGSL）換 10 個新字，答錯的字自動進錯題本，練會了再移出。資料存在自己的瀏覽器。", url: "vocab/", date: "2026-12-14", tag: "小工具" },
   { cat: "misc", title: "快記行事曆", sub: "個人", desc: "打一句「12/5 15:00 看牙醫」就記好行程，資料存在自己的瀏覽器。", url: "https://iamfefe.github.io/ccalendar/", date: "2026-11-25", tag: "小工具" },
+  { cat: "misc", title: "教學網站開發記錄", sub: "個人", desc: "教學網站和 k-server 後端每次的重點製作與修改歷程，依日期排、可搜尋。原稿在本機「教學網站開發記錄」資料夾。", url: "https://iamfefe.kulimi.tw/devlog/", frame: false, date: "2026-12-16", tag: "記錄" },
   { cat: "misc", title: "德州日光 · 2026 旅行手記", sub: "個人", desc: "從奧斯汀到休士頓，德州旅行與進修生活的互動影像手記。", url: "https://iamfefe.kulimi.tw/texas/", frame: false, date: "2026-10-24", tag: "手記" }
 ];
