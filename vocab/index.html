@@ -67,6 +67,21 @@ nav button.on .n{background:rgba(255,255,255,.25);color:#fff}
 .alt button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:3px 10px;font-size:24px}
 .saved{margin-top:12px;font-size:24px;color:var(--good);font-weight:700}
 .speak{border:0;background:var(--blue2);color:var(--blue);border-radius:50%;width:34px;height:34px;font-size:28px;flex:none}
+.goal .big{font-size:44px;font-weight:800;color:var(--blue);line-height:1.2}
+.goal .big small{font-size:24px;color:var(--muted);font-weight:500}
+.gbar{height:18px;background:var(--blue2);border-radius:999px;overflow:hidden;margin:8px 0}
+.gbar i{display:block;height:100%;background:var(--blue);border-radius:999px;min-width:4px}
+.gstat{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:21px;color:var(--muted)}
+.gstat b{color:var(--ink)}
+.dlog{list-style:none;margin:8px 0 0;padding:0}
+.dlog li{border-bottom:1px solid var(--line);padding:6px 0}
+.dlog summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;font-size:22px}
+.dlog summary::-webkit-details-marker{display:none}
+.dlog .dd{width:86px;flex:none;color:var(--muted)}
+.dlog .db{flex:1;height:14px;background:var(--blue2);border-radius:999px;overflow:hidden}
+.dlog .db i{display:block;height:100%;background:var(--good);border-radius:999px}
+.dlog .dn{width:70px;flex:none;text-align:right;font-weight:700}
+.dlog .dw{font-size:20px;color:var(--muted);padding:6px 0 2px 96px;line-height:1.6}
 .list{list-style:none;margin:0;padding:0}
 .list li{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line)}
 .list li:last-child{border-bottom:0}
@@ -167,6 +182,7 @@ select{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--lin
 
   <!-- 每日 10 字 -->
   <section class="panel" id="p-daily">
+    <div class="box goal" id="goalBox"></div>
     <div class="box" id="dailyHome">
       <div class="row">
         <button class="btn" data-start="daily" data-mode="flip">翻卡複習</button>
@@ -221,7 +237,8 @@ const toast = msg => { const t = $("#toast"); t.textContent = msg; t.classList.a
 
 /* ---------- 資料 ---------- */
 const KEY = "vocab.v1";
-const blank = () => ({ cards: [], wrong: {}, recheck: {}, daily: { start: 1000, pointer: 0, days: {} }, learned: {} });
+const blank = () => ({ cards: [], wrong: {}, recheck: {}, daily: { start: 1000, pointer: 0, days: {} }, learned: {}, log: {}, seen: {} });
+const GOAL = 20000;   // 目標：背完兩萬字（使用者 2026-12-17）
 const WEEK = 7 * 864e5;   // 答錯的字一週後再考一次（使用者 2026-12-15）
 let S;
 try { S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || "{}")); } catch { S = blank(); }
@@ -513,22 +530,25 @@ $("#clearMastered").addEventListener("click", () => {
 });
 
 /* ---------- 每日 10 字 ---------- */
+// 每天出的新字都不一樣：出過的字記在 S.seen，不再當新字出（使用者 2026-12-17）
 function nextBatch(n = 10, skip = []){
   const out = [];
   if (n <= 0) return out;
+  const ok = w => !S.learned[k(w)] && !S.seen[k(w)] && !out.includes(w) && !skip.includes(w);
   let p = S.daily.pointer;
-  while (out.length < n && p < POOL.length) { const w = POOL[p++][0]; if (!S.learned[k(w)]) out.push(w); }
-  if (out.length < n) { p = 0; while (out.length < n && p < POOL.length) { const w = POOL[p++][0]; if (!out.includes(w) && !skip.includes(w) && !S.learned[k(w)]) out.push(w); } }
+  while (out.length < n && p < POOL.length) { const w = POOL[p++][0]; if (ok(w)) out.push(w); }
+  if (out.length < n) { p = 0; while (out.length < n && p < POOL.length) { const w = POOL[p++][0]; if (ok(w)) out.push(w); } }
   S.daily.pointer = p;
+  out.forEach(w => S.seen[k(w)] = 1);
   return out;
 }
 function todaySet(){
   const t = today();
   if (!S.daily.days[t]) {
-    // 上一次沒練到（沒答對）的字補到今天，排在前面；新字只補到一天 10 個（使用者 2026-12-16）
+    // 上一次沒練到（沒答對）的字補到今天，排在前面（最多 10 個）；新字每天固定 10 個、都是沒出過的（使用者 2026-12-16、12-17）
     const prev = Object.keys(S.daily.days).filter(x => x < t).sort().pop(), pd = prev && S.daily.days[prev];
-    const carry = pd ? pd.words.filter(w => !(pd.done || {})[w] && !(pd.re || {})[w] && !S.learned[k(w)]) : [];
-    S.daily.days[t] = { words: carry.concat(nextBatch(10 - carry.length, carry)), done: {}, carry };
+    const carry = pd ? pd.words.filter(w => !(pd.done || {})[w] && !(pd.re || {})[w] && !S.learned[k(w)]).slice(0, 10) : [];
+    S.daily.days[t] = { words: carry.concat(nextBatch(10, carry)), done: {}, carry };
     const keys = Object.keys(S.daily.days).sort(); while (keys.length > 60) delete S.daily.days[keys.shift()];
     save();
   }
@@ -538,16 +558,48 @@ function todaySet(){
   if (add) save();
   return d;
 }
+function learn(w){
+  if (S.learned[k(w)]) return;
+  S.learned[k(w)] = 1;
+  const t = today(); (S.log[t] = S.log[t] || []).push(w);
+}
+// 舊資料補進度：以前每日的「記得」字補進 S.log，出過的字補進 S.seen
+function migrate(){
+  for (const [day, d] of Object.entries(S.daily.days)) {
+    for (const w of d.words || []) S.seen[k(w)] = 1;
+    for (const w of Object.keys(d.done || {})) { const L = (S.log[day] = S.log[day] || []); if (!L.some(x => k(x) === k(w))) L.push(w); }
+  }
+}
+function renderGoal(){
+  const n = Object.keys(S.learned).length, pct = n / GOAL * 100;
+  const days = Object.keys(S.log).filter(d => S.log[d].length).sort();
+  const t = today(), wk = [];
+  for (let i = 0; i < 7; i++) { const d = new Date(); d.setDate(d.getDate() - i); wk.push(`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`); }
+  const avg = wk.reduce((a, d) => a + (S.log[d] ? S.log[d].length : 0), 0) / 7;
+  let eta = "照每天的速度算預計完成日（先背幾天就會出現）";
+  if (avg > 0) { const left = Math.max(0, GOAL - n), d = new Date(); d.setDate(d.getDate() + Math.ceil(left / avg)); eta = `照最近 7 天平均每天 <b>${avg.toFixed(1)}</b> 字，預計 <b>${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}</b> 背完（還要 ${Math.ceil(left / avg)} 天）`; }
+  let streak = 0; for (let i = 0; ; i++) { const d = new Date(); d.setDate(d.getDate() - i); const s = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; if (S.log[s] && S.log[s].length) streak++; else if (i > 0) break; }
+  const shown = days.slice(-30).reverse(), mx = Math.max(10, ...shown.map(d => S.log[d].length));
+  const before = n - days.reduce((a, d) => a + S.log[d].length, 0);
+  $("#goalBox").innerHTML = `<div class="row"><h2 class="grow">目標：背完 20,000 字</h2></div>
+    <div class="big">${n.toLocaleString()} <small>/ 20,000 字（${pct < 1 && n ? pct.toFixed(2) : pct.toFixed(1)}%）</small></div>
+    <div class="gbar"><i style="width:${Math.min(100, pct)}%"></i></div>
+    <div class="gstat"><span>今天背了 <b>${S.log[t] ? S.log[t].length : 0}</b> 字</span><span>連續 <b>${streak}</b> 天</span><span>還剩 <b>${Math.max(0, GOAL - n).toLocaleString()}</b> 字</span></div>
+    <div class="gstat" style="margin-top:4px"><span>${eta}</span></div>
+    ${shown.length ? `<h2 style="margin:14px 0 0">每天的進度</h2><ul class="dlog">${shown.map(d => { const L = S.log[d]; const dt = d.slice(5).replace("-", "/").replace(/^0/, "").replace("/0", "/"); return `<li><details><summary><span class="dd">${d === t ? "今天" : dt}</span><span class="db"><i style="width:${L.length / mx * 100}%"></i></span><span class="dn">${L.length} 字</span></summary><div class="dw">${L.map(esc).join("、")}</div></details></li>`; }).join("")}</ul>${days.length > 30 ? `<p class="hint">只列最近 30 天，總共背了 ${days.length} 天。</p>` : ""}` : ""}
+    ${before > 0 ? `<p class="hint" style="margin-bottom:0">另有 ${before} 字是開始記錄進度前就背的。</p>` : ""}`;
+}
 const dailyCard = w => { const r = S.recheck[k(w)] || S.wrong[k(w)]; if (r && r.zh) return { en: w, pos: r.pos || "", zh: r.zh }; const h = BY_EN.get(k(w)); return { en: w, pos: h ? h[1] : "", zh: h ? h[2] : "" }; };
 function renderDaily(){
   if (!POOL.length) return;
   const d = todaySet();
   const n = d.words.filter(w => d.done[w]).length;
-  $("#dailyHint").textContent = n >= d.words.length ? "今天的字都複習過了，明天會自動換 10 個新字。想多學可以按「再來 10 個」。" : "今天沒練到（或沒答對）的字，明天會自動補上。";
+  $("#dailyHint").textContent = n >= d.words.length ? "今天的字都背完了，明天會換 10 個沒出過的新字。想多學可以按「再來 10 個」。" : "每天 10 個新字都不重複；今天沒練到（或沒答對）的字，明天會另外補上，不佔新字的名額。";
   $("#dailyList").innerHTML = d.words.map(w => item(dailyCard(w), `<span class="meta">${d.re && d.re[w] ? `<span class="tag r">一週複習</span>` : ""}${d.carry && d.carry.includes(w) ? `<span class="tag">補昨天</span>` : ""}${d.done[w] ? `<span class="tag g">✓ 記得</span>` : ""}</span>`)).join("");
   $("#startRank").value = String(S.daily.start);
   $("#poolN").textContent = POOL.length;
   $("#learnedN").textContent = Object.keys(S.learned).length;
+  renderGoal();
 }
 $("#startRank").addEventListener("change", e => {
   S.daily.start = +e.target.value;
@@ -587,7 +639,7 @@ document.addEventListener("click", e => {
   if (e.target.closest("[data-stop]")) stopReview();
   if (e.target.closest("[data-again]")) { const { src, mode } = R; stopReview(); startReview(src, mode); }
   if (e.target.closest("[data-more10]")) { const { mode } = R; const d = todaySet(); d.words = d.words.concat(nextBatch()); save(); stopReview(); startReview("daily", mode); }   // 每日翻卡結束：再背新的 10 個（使用者 2026-12-15）
-  if (e.target.closest("[data-redo]")) { const w = R.wrongs; R.deck = shuffle(w); R.i = 0; R.right = 0; R.wrongs = []; drawReview(); }
+  if (e.target.closest("[data-redo]")) { const w = R.wrongs.map(c => ({ en: c.en, zh: c.zh, pos: c.pos })); R.deck = shuffle(w); R.i = 0; R.right = 0; R.wrongs = []; drawReview(); }
 });
 function distractors(c){
   const pool = [];
@@ -596,12 +648,19 @@ function distractors(c){
   while (pool.length < 3) { const w = src[Math.floor(Math.random() * src.length)]; if (k(w[0]) !== k(c.en) && !pool.includes(w[2]) && w[2] !== c.zh) pool.push(w[2]); }
   return pool;
 }
+function distractorsEn(c){
+  const pool = [];
+  const samePos = WORDS.filter(w => w[1] === c.pos && k(w[0]) !== k(c.en));
+  const src = samePos.length > 20 ? samePos : WORDS;
+  while (pool.length < 3) { const w = src[Math.floor(Math.random() * src.length)]; if (k(w[0]) !== k(c.en) && !pool.includes(w[0])) pool.push(w[0]); }
+  return pool;
+}
 function mark(ok){
   const c = R.deck[R.i];
   if (ok) {
     R.right++;
     if (R.src === "wrong") rightWrong(c);
-    if (R.src === "daily") { const d = todaySet(); d.done[c.en] = 1; S.learned[k(c.en)] = 1; save(); }
+    if (R.src === "daily") { const d = todaySet(); d.done[c.en] = 1; learn(c.en); save(); }
     const rc = S.recheck[k(c.en)]; if (rc && rc.due <= Date.now()) { delete S.recheck[k(c.en)]; save(); }   // 一週後答對就過關
   } else {
     R.wrongs.push(c); addWrong(c);
@@ -632,15 +691,19 @@ function drawReview(){
     $("#no").onclick = () => { mark(false); R.i++; drawReview(); };
     $("#dirBtn").onclick = e => { e.preventDefault(); R.dir = R.dir === "en" ? "zh" : "en"; drawReview(); };
   } else {
-    const opts = shuffle([c.zh, ...distractors(c)]);
-    box.innerHTML = head + `<div class="quiz"><div class="qword">${esc(c.en)} <button class="speak" data-say="${esc(c.en)}">🔊</button></div>
-      <div class="qsub">${c.pos ? esc(c.pos) + "・" : ""}選出正確的中文意思（可按 1～4）</div>
+    // 題型每次隨機：看英文選中文、或看中文選英文（使用者 2026-12-17：每天題目要不一樣）
+    if (c._zhq === undefined) c._zhq = Math.random() < 0.5;
+    const zq = c._zhq, ansTxt = zq ? c.en : c.zh;
+    if (!c._opts) c._opts = shuffle([ansTxt, ...(zq ? distractorsEn(c) : distractors(c))]);
+    const opts = c._opts;
+    box.innerHTML = head + `<div class="quiz"><div class="qword">${zq ? esc(c.zh) : `${esc(c.en)} <button class="speak" data-say="${esc(c.en)}">🔊</button>`}</div>
+      <div class="qsub">${c.pos ? esc(c.pos) + "・" : ""}${zq ? "選出正確的英文" : "選出正確的中文意思"}（可按 1～4）</div>
       <div class="opts">${opts.map((o, i) => `<button data-opt="${i}">${i + 1}. ${esc(o)}</button>`).join("")}</div>
       <div id="after" style="margin-top:12px;min-height:44px"></div></div>`;
     box.querySelectorAll("[data-opt]").forEach(b => b.onclick = () => {
       if (R.answered) return; R.answered = true;
-      const ok = opts[+b.dataset.opt] === c.zh;
-      box.querySelectorAll("[data-opt]").forEach(x => { x.disabled = true; if (opts[+x.dataset.opt] === c.zh) x.classList.add("ok"); });
+      const ok = opts[+b.dataset.opt] === ansTxt;
+      box.querySelectorAll("[data-opt]").forEach(x => { x.disabled = true; if (opts[+x.dataset.opt] === ansTxt) x.classList.add("ok"); });
       if (!ok) b.classList.add("no");
       mark(ok);
       $("#after").innerHTML = `<div class="row"><span class="grow" style="font-weight:700;color:${ok ? "var(--good)" : "var(--bad)"}">${ok ? "✓ 答對了！" : "✗ 答錯了，已加進錯題本"}</span><button class="btn" id="nextQ">下一題 →</button></div>`;
@@ -687,7 +750,8 @@ render();
 fetch("words.json?v=20261215").then(r => r.json()).then(d => {
   WORDS = d.words;
   WORDS.forEach((w, i) => { w[3] = i + 1; BY_EN.set(k(w[0]), w); });
-  POOL = WORDS.filter(w => !FUNC.has(w[1]));
+  POOL = WORDS;   // 目標兩萬字，代名詞、介系詞等也算進去（使用者 2026-12-17）
+  migrate(); save();
   if (!S.daily.pointer && S.daily.start > 1) S.daily.pointer = Math.max(0, POOL.findIndex(x => x[3] >= S.daily.start));
   render();
 }).catch(() => { $("#dailyHint").textContent = "內建單字表載入失敗，請重新整理頁面。"; });
