@@ -77,7 +77,7 @@ window.PROJECTS = [
   { cat: "mm", title: "光影練習室", desc: "攝影互動教室：主體、構圖、光線與背景。", url: "photo/index.html", date: "2026-03-01", featured: true, tag: "互動教材" },
 
   // ---- 網頁 ----
-  { cat: "web", title: "網頁選手集訓", desc: "技藝競賽網頁設計選手專用：職種介紹、訓練時程、116 集訓公告與記錄、常用語法和 CSS 新功能。學號登入，只開放給選手。", url: "https://iamfefe.kulimi.tw/webteam/", frame: false, date: "2026-12-16", tag: "選手集訓" },
+  { cat: "web", title: "網頁選手集訓", desc: "技藝競賽網頁設計選手專用：職種介紹、訓練時程、116 集訓公告與記錄、常用語法和 CSS 新功能。學號登入，只開放給有意成為選手的種子群。", url: "https://iamfefe.kulimi.tw/webteam/", frame: false, date: "2026-12-16", tag: "選手集訓" },
   { cat: "web", title: "Modern UI Team Card", desc: "網頁課範例：做一張有音樂、影片的團隊名片。", url: "sample.html", date: "2026-03-01", tag: "範例" },
   { cat: "web", title: "可愛留言板", desc: "網頁範例：輸入名字和留言的小留言板。", url: "https://iamfefe.github.io/board/", date: "2026-09-29", tag: "範例" },
   { cat: "web", title: "專業測驗系統", desc: "串接 Google 試算表的隨機測驗與成績表。", url: "https://iamfefe.github.io/construct/", date: "2026-04-15", tag: "範例" },
