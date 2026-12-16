@@ -49,6 +49,12 @@ td:first-child{white-space:nowrap}
 .bb{background:#2b2b2b;color:#fff;padding:8px;border-radius:4px}
 .bp{background:#bfe3c9;color:var(--ink);padding:16px}
 .bc{background:#fff;color:var(--ink);padding:10px 26px;border:1px dashed #888}
+.qs li{margin:6px 0}
+details summary{cursor:pointer;color:var(--gd);font-size:14px}
+details[open] summary{margin-bottom:4px}
+.qs details{display:inline-block;margin-left:8px}
+.qs details[open]{display:block;margin-left:0;background:var(--gl);border-radius:8px;padding:2px 10px}
+.chk label{display:inline-block;margin-right:14px;white-space:nowrap}
 .links{display:flex;flex-wrap:wrap;gap:8px}
 .links a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 14px;text-decoration:none;font-size:15px}
 /* 練習區 */
@@ -66,6 +72,7 @@ td:first-child{white-space:nowrap}
   body{background:#fff;font-size:12px}
   header.hero{background:#fff;color:#000;padding:0 0 6px;border-bottom:2px solid #000}
   .card,table,.code{break-inside:avoid}
+  details>summary{display:none}
   .code pre{background:#f4f4f4;color:#000;max-height:none;border:1px solid #ccc;font-size:11px}
   th{background:#ddd!important;color:#000!important}
   section{padding-top:10px}
@@ -77,14 +84,14 @@ td:first-child{white-space:nowrap}
 <header class="hero"><div class="in">
   <div class="k">HTML · CSS · BOOTSTRAP CHEAT SHEET</div>
   <h1>常用網頁基礎語法</h1>
-  <p>寫網頁時翻這頁就好：HTML 標籤、CSS 屬性、單位、選擇器、圖示、Bootstrap。每段程式都能複製，也能丟進「練習區」馬上看結果。</p>
-  <div class="btns"><a href="#play">✍️ 直接去練習區</a><button type="button" onclick="print()">🖨️ 列印講義</button></div>
+  <p><b>學習目標：</b>讀懂 HTML 結構、熟悉常見標籤、用 CSS 設計排版，最後完成一張個人介紹卡。<br>寫網頁時翻這頁就好：HTML 標籤、CSS 屬性、單位、選擇器、圖示、Bootstrap。每段程式都能複製，也能丟進「練習區」馬上看結果。</p>
+  <div class="btns"><a href="#play">✍️ 直接去練習區</a><a href="#ws">📝 學習單</a><a href="webbasics-worksheet.pdf" target="_blank">⬇ 學習單 PDF</a><button type="button" onclick="print()">🖨️ 列印講義</button></div>
 </div></header>
 
 <nav class="tabs"><div class="in">
   <a href="#tools">工具</a><a href="#skeleton">基本結構</a><a href="#html">HTML 標籤</a><a href="#semantic">結構標籤</a>
   <a href="#css">CSS 屬性</a><a href="#unit">單位</a><a href="#selector">選擇器</a><a href="#icon">圖示</a>
-  <a href="#bs">Bootstrap</a><a href="#play">練習區</a>
+  <a href="#bs">Bootstrap</a><a href="#ws">學習單</a><a href="#play">練習區</a>
 </div></nav>
 
 <main>
@@ -92,6 +99,13 @@ td:first-child{white-space:nowrap}
 <!-- 1 工具 -->
 <section id="tools">
   <h2><span class="n">01</span>開始之前：工具</h2>
+  <h3>先分清楚：HTML、CSS 與 Emmet</h3>
+  <table>
+    <tr><th>名稱</th><th>用途／記憶重點</th></tr>
+    <tr><td><b>HTML</b></td><td>負責<b>內容與結構</b>，例如標題、段落、圖片、連結</td></tr>
+    <tr><td><b>CSS</b></td><td>負責<b>外觀與布局</b>，例如顏色、間距、排列、動畫</td></tr>
+    <tr><td><b>Emmet</b></td><td>編輯器裡的<b>縮寫展開</b>功能，不是 HTML 語法；打縮寫後按 Tab 展開（例如 <code>!</code>、<code>ul&gt;li*5</code>、<code>lorem</code>）</td></tr>
+  </table>
   <div class="grid">
     <div class="card"><b>寫程式的地方</b><br><a href="https://code.visualstudio.com/" target="_blank" rel="noopener">VS Code</a>（電腦）或 <a href="https://codepen.io/pen/" target="_blank" rel="noopener">CodePen</a>（線上）</div>
     <div class="card"><b>VS Code 常用套件</b><br>HTML、Live Server、Prettier、Chinese（中文介面）、HTML Format、Bootstrap</div>
@@ -122,14 +136,19 @@ td:first-child{white-space:nowrap}
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>網站標題（分頁上看到的字）</title>
-    <link rel="icon" href="logo.png">  <!-- 分頁小圖示 -->
+    <link rel="icon" href="123.jpg">          <!-- 分頁小圖示 -->
+    <link rel="stylesheet" href="style.css">  <!-- 外部 CSS 檔 -->
     <style>
-        /* CSS 寫在這裡 */
+        /* CSS 也可以直接寫在這裡 */
     </style>
 </head>
 <body>
     <!-- 看得到的內容寫在這裡 -->
-    <h1>Hi～</h1>
+    <header><h1>我的名字</h1></header>
+    <main>
+        <section id="about"><p>自我介紹</p></section>
+    </main>
+    <footer>2026</footer>
 </body>
 </html></textarea>
   <div class="card" style="font-family:Consolas,monospace;font-size:15px;line-height:1.6">
@@ -145,22 +164,27 @@ td:first-child{white-space:nowrap}
     <tr><td><code>!</code> + Tab</td><td>產生網頁基本架構</td><td>見上方「網頁基本結構」</td></tr>
     <tr><td><code>title</code></td><td>網站標題（瀏覽器分頁上的字），寫在 head 裡</td><td><code>&lt;title&gt;我的小店&lt;/title&gt;</code></td></tr>
     <tr><td><code>link rel="icon"</code></td><td>網站小圖示（分頁上的小圖），寫在 head 裡</td><td><code>&lt;link rel="icon" href="123.jpg"&gt;</code></td></tr>
-    <tr><td><code>h1</code>～<code>h6</code></td><td>大標題，h1 最大</td><td><code>&lt;h1&gt;我是大標題&lt;/h1&gt;</code></td></tr>
+    <tr><td><code>h1</code>～<code>h6</code></td><td>六層標題，h1 最大；照內容的層級用，不要只為了字大</td><td><code>&lt;h1&gt;我是大標題&lt;/h1&gt;</code></td></tr>
     <tr><td><code>p</code></td><td>段落</td><td>打 <code>lorem</code> + Tab 產生假字</td></tr>
     <tr><td><code>br</code></td><td>換行</td><td><code>&lt;br&gt;</code>（不用結尾）</td></tr>
     <tr><td><code>hr</code></td><td>分隔線</td><td><code>&lt;hr&gt;</code></td></tr>
-    <tr><td><code>pre</code></td><td>照原本的空白和換行顯示</td><td></td></tr>
-    <tr><td><code>a</code></td><td>超連結<br><code>href</code> 放網址或 <code>#段落id</code><br><code>target="_blank"</code> 另開分頁、<code>_self</code> 同一頁</td><td><code>&lt;a href="https://tw.yahoo.com" target="_blank"&gt;yahoo&lt;/a&gt;</code><br><code>&lt;a href="mailto:信箱"&gt;寫信&lt;/a&gt;</code></td></tr>
+    <tr><td><code>pre</code></td><td>照原本的空白和換行顯示</td><td><code>lorem</code> 是 Emmet 假字縮寫，<b>不是標籤</b></td></tr>
+    <tr><td><code>a</code></td><td>超連結<br><code>href</code> 放網址或 <code>#段落id</code><br><code>target="_blank"</code> 另開分頁、<code>_self</code> 同一頁<br>外部連結另開時可加 <code>rel="noopener noreferrer"</code></td><td><code>&lt;a href="https://tw.yahoo.com" target="_blank"&gt;yahoo&lt;/a&gt;</code><br><code>&lt;a href="mailto:信箱"&gt;寫信&lt;/a&gt;</code></td></tr>
     <tr><td>頁內跳轉</td><td>點了跳到同一頁的某一段：<br>① 那一段先命名 <code>id="a1"</code><br>② 連結的 <code>href</code> 寫 <code>#a1</code></td><td><code>&lt;section id="a1"&gt;…&lt;/section&gt;</code><br><code>&lt;a href="#a1"&gt;去第一段&lt;/a&gt;</code></td></tr>
-    <tr><td><code>b</code> <code>i</code> <code>u</code> <code>em</code></td><td>粗體、斜體、底線、強調（斜體）</td><td></td></tr>
-    <tr><td><code>span</code></td><td>段落裡的一小段（拿來單獨改樣式）</td><td><code>&lt;span style="font-size:50px"&gt;L&lt;/span&gt;orem</code></td></tr>
-    <tr><td><code>ul</code> &gt; <code>li</code></td><td>項目符號清單</td><td>打 <code>ul&gt;li*5</code> + Tab（5 個項目）</td></tr>
-    <tr><td><code>ol</code> &gt; <code>li</code></td><td>項目編號清單</td><td>打 <code>ol&gt;li*3</code> + Tab（3 個項目）</td></tr>
-    <tr><td><code>table</code> <code>tr</code> <code>td</code></td><td>表格、列、欄<br><code>colspan</code> 跨欄、<code>rowspan</code> 跨列</td><td>打 <code>table&gt;tr*3&gt;td*4</code> + Tab</td></tr>
-    <tr><td><code>img</code></td><td>圖片：<code>src</code> 圖片位置、<code>alt</code> 圖片說明</td><td><code>&lt;img src="https://picsum.photos/200/300" alt="說明"&gt;</code></td></tr>
-    <tr><td><code>div</code></td><td>盒子，用來把內容包起來排版</td><td>打 <code>div.pics</code> + Tab → <code>&lt;div class="pics"&gt;</code></td></tr>
+    <tr><td><code>strong</code> <code>em</code></td><td><code>strong</code> 表示重要（粗體）、<code>em</code> 表示強調（斜體）</td><td>有意義的強調用這兩個</td></tr>
+    <tr><td><code>b</code> <code>i</code> <code>u</code></td><td>粗體、斜體、底線</td><td>只是外觀，樣式最好交給 CSS</td></tr>
+    <tr><td><code>span</code></td><td><b>行內</b>容器：段落裡的一小段（拿來單獨改樣式）</td><td><code>&lt;span style="font-size:50px"&gt;L&lt;/span&gt;orem</code></td></tr>
+    <tr><td><code>ul</code> &gt; <code>li</code></td><td>無序清單（項目符號）</td><td>打 <code>ul&gt;li*5</code> + Tab（5 個項目）</td></tr>
+    <tr><td><code>ol</code> &gt; <code>li</code></td><td>有序清單（編號）</td><td>打 <code>ol&gt;li*3</code> + Tab（3 個項目）</td></tr>
+    <tr><td><code>table</code> <code>tr</code> <code>th</code> <code>td</code></td><td>表格、列、標題儲存格、資料儲存格<br><code>colspan</code> 跨欄、<code>rowspan</code> 跨列</td><td>打 <code>table&gt;tr*3&gt;td*4</code> + Tab</td></tr>
+    <tr><td><code>img</code></td><td>圖片：<code>src</code> 圖片位置、<code>alt</code> 替代文字（圖片載入失敗或報讀時用，要寫有意義的說明）</td><td><code>&lt;img src="https://picsum.photos/200/300" alt="說明"&gt;</code></td></tr>
+    <tr><td><code>div</code></td><td><b>區塊</b>容器：把內容包起來排版，本身沒有特殊意義</td><td>打 <code>div.pics</code> + Tab → <code>&lt;div class="pics"&gt;</code></td></tr>
     <tr><td><code>&lt;!-- --&gt;</code></td><td>註解（不會顯示）</td><td><kbd>Ctrl</kbd>+<kbd>/</kbd></td></tr>
   </table>
+  <div class="grid">
+    <div class="card"><b>id 和 class 差在哪？</b><br><code>id</code> 在一頁裡只能有一個（頁內跳轉靠它）；<code>class</code> 可以讓很多元素共用同一組樣式。</div>
+    <div class="card"><b>其他建議認識</b><br><code>button</code> 按鈕、<code>form</code> 表單、<code>label</code> 欄位名稱、<code>input</code> 輸入框、<code>textarea</code> 多行輸入</div>
+  </div>
   <textarea class="src" hidden data-cap="HTML 標籤綜合練習">
 <!DOCTYPE html>
 <html lang="zh-Hant">
@@ -189,7 +213,7 @@ td:first-child{white-space:nowrap}
         <li>自取</li>
     </ol>
     <table border="1">
-        <tr><td>品名</td><td>價格</td></tr>
+        <tr><th>品名</th><th>價格</th></tr>
         <tr><td>蔥油餅</td><td>50</td></tr>
         <tr><td colspan="2">跨兩欄的備註</td></tr>
     </table>
@@ -226,9 +250,10 @@ td:first-child{white-space:nowrap}
     <div class="card"><b>尺寸與框線</b><br>
       <code>width</code> 寬　<code>height</code> 高<br>
       <code>border: 1px solid red;</code> 粗細 實線 顏色<br>
-      <code>border-radius: 50%;</code> 圓角（50% 變圓形）</div>
+      <code>border-radius: 50%;</code> 圓角（50% 變圓形）<br>
+      <code>box-sizing: border-box;</code> 寬高包含 padding 和 border，比較好算</div>
     <div class="card"><b>顏色（4 種寫法）</b><br>
-      <code>color: red;</code> 英文<br><code>rgb(255,0,0)</code>　<code>rgba(255,0,0,.5)</code> 半透明<br><code>#ff0000</code> 色碼<br>
+      <code>color</code> 文字色：<code>red</code> 英文、<code>#ff0000</code> 色碼、<code>rgb(255,0,0)</code>、<code>rgba(255,0,0,.5)</code> 半透明<br>
       <code>background-color</code> 背景色</div>
     <div class="card"><b>背景</b><br>
       <code>background-image: url("img/2.jpg");</code><br>
@@ -237,21 +262,30 @@ td:first-child{white-space:nowrap}
     <div class="card"><b>文字</b><br>
       <code>font-size</code> 大小　<code>font-family</code> 字型<br>
       <code>font-weight</code> 粗細　<code>letter-spacing</code> 字距<br>
+      <code>line-height</code> 行高　<code>text-align: center;</code> 對齊<br>
       <code>text-shadow: 5px 5px 10px black;</code> 字陰影<br>
       <code>box-shadow</code> 方塊陰影　<code>text-decoration: none;</code> 去底線</div>
   </div>
 
   <h3>內距、外距、框線<span class="star">重要</span></h3>
   <div class="box3"><div class="bm">margin 外距<div class="bb">border 框線<div class="bp">padding 內距<div class="bc">內容</div></div></div></div></div>
-  <p><code>padding: 10px 20px 10px 20px;</code> 和 <code>margin</code> 都是 <b>上 右 下 左</b>（順時針）。<code>margin: auto;</code> 讓盒子置中。</p>
+  <p><code>padding: 10px 20px 30px 40px;</code> 和 <code>margin</code> 都是 <b>上 右 下 左</b>（順時針），這個例子右內距是 20px。<code>margin: auto;</code> 讓盒子置中。</p>
 
   <h3>排版：flex 彈性盒子<span class="star">重要</span></h3>
   <table>
     <tr><th>屬性</th><th>說明</th><th>Emmet 縮寫</th></tr>
     <tr><td><code>display: flex;</code></td><td>變成彈性盒子，裡面的東西會橫排</td><td><code>df</code></td></tr>
     <tr><td><code>justify-content: center;</code></td><td>主軸（橫向）置中，也可以 <code>space-around</code> 平均分散</td><td><code>jcc</code></td></tr>
-    <tr><td><code>align-items: center;</code></td><td>交錯軸（直向）置中</td><td><code>aic</code></td></tr>
+    <tr><td><code>align-items: center;</code></td><td>交叉軸（直向）置中</td><td><code>aic</code></td></tr>
+    <tr><td><code>gap: 12px;</code></td><td>裡面每個項目之間的間距</td><td></td></tr>
   </table>
+  <textarea class="src" hidden data-cap="Flexbox 置中＋間距">
+.row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+}</textarea>
   <div class="links"><a href="https://flexboxfroggy.com/#zh-tw" target="_blank" rel="noopener">🐸 青蛙排版練習</a><a href="https://ithelp.ithome.com.tw/articles/10267398" target="_blank" rel="noopener">flex 好用神器</a><a href="https://www.oxxostudio.tw/articles/201501/css-flexbox.html" target="_blank" rel="noopener">flex 細節</a></div>
 
   <h3>定位與圖層</h3>
@@ -260,19 +294,28 @@ td:first-child{white-space:nowrap}
     <tr><td><code>position: relative;</code></td><td>相對定位（以自己原本的位置移動）</td></tr>
     <tr><td><code>position: absolute;</code></td><td>絕對定位（以外層有定位的盒子為準）</td></tr>
     <tr><td><code>position: fixed;</code></td><td>固定定位（捲動也不動，常用在導覽列）</td></tr>
-    <tr><td><code>overflow: hidden;</code></td><td>超出的部分隱藏</td></tr>
+    <tr><td><code>position: sticky;</code></td><td>捲到那裡就黏住（例如這頁上方的分頁列）</td></tr>
+    <tr><td><code>top</code> <code>right</code> <code>bottom</code> <code>left</code></td><td>搭配 position 決定往哪裡偏移多少</td></tr>
+    <tr><td><code>overflow: hidden;</code></td><td>超出的部分隱藏；<code>auto</code> 需要時才出現捲軸</td></tr>
     <tr><td><code>z-index</code></td><td>圖層順序，數字大的在上面</td></tr>
   </table>
 
   <h3>特效與動畫</h3>
   <table>
     <tr><th>屬性</th><th>說明</th></tr>
-    <tr><td><code>transform</code></td><td>變形：<code>rotate(360deg)</code> 旋轉、<code>scale(1.2)</code> 放大、<code>translate(10px,0)</code> 移動，也有 3D</td></tr>
+    <tr><td><code>transform</code></td><td>變形：<code>rotate(360deg)</code> 旋轉、<code>scale(1.2)</code> 放大、<code>translateX(20px)</code> 移動，3D 可用 <code>rotateY()</code></td></tr>
+    <tr><td><code>box-shadow</code></td><td>方塊陰影，例：<code>box-shadow: 0 0 20px yellow;</code></td></tr>
     <tr><td><code>filter</code></td><td>濾鏡：<code>contrast(200%)</code>、<code>blur(5px)</code>、<code>grayscale(100%)</code></td></tr>
     <tr><td><code>transition: all 0.5s ease;</code></td><td>變化時要不要有動畫：全部屬性、0.5 秒、平滑</td></tr>
     <tr><td><code>animation</code> + <code>@keyframes</code></td><td>自己定義的動畫，可以一直重播</td></tr>
   </table>
-  <p><b>速度曲線：</b><code>ease</code> 平滑、<code>ease-in</code> 由慢到快、<code>ease-out</code> 由快到慢、<code>ease-in-out</code> 慢快慢、<code>linear</code> 等速。　<a href="https://cubic-bezier.com/" target="_blank" rel="noopener">貝茲曲線</a>・<a href="https://cssreference.io/property/transition-timing-function/" target="_blank" rel="noopener">運作方式</a>・<a href="https://ithelp.ithome.com.tw/articles/10200713" target="_blank" rel="noopener">變形說明</a>・<a href="https://www.w3schools.com/css/css3_animations.asp" target="_blank" rel="noopener">動畫說明</a></p>
+  <textarea class="src" hidden data-cap="漂浮動畫：@keyframes + animation">
+@keyframes float {
+    from { transform: translateY(0); }
+    to   { transform: translateY(-10px); }
+}
+.card { animation: float 2s ease-in-out infinite alternate; }</textarea>
+  <p><b>速度曲線：</b><code>ease</code> 平滑、<code>ease-in</code> 由慢到快、<code>ease-out</code> 由快到慢、<code>ease-in-out</code> 慢快慢、<code>linear</code> 等速。<br><b>小建議：</b>transition 只設定需要變的屬性，動畫優先用 <code>transform</code>、<code>opacity</code> 做，比較順。<br><a href="https://cubic-bezier.com/" target="_blank" rel="noopener">貝茲曲線</a>・<a href="https://cssreference.io/property/transition-timing-function/" target="_blank" rel="noopener">運作方式</a>・<a href="https://ithelp.ithome.com.tw/articles/10200713" target="_blank" rel="noopener">變形說明</a>・<a href="https://www.w3schools.com/css/css3_animations.asp" target="_blank" rel="noopener">動畫說明</a></p>
 
   <textarea class="src" hidden data-cap="CSS 實作：導覽列＋圖片區（滑鼠移上去看看）">
 <!DOCTYPE html>
@@ -566,9 +609,108 @@ $(".gogo").click(function () {
   <p class="tip">音樂請找<b>無版權</b>的來源，注意著作權。</p>
 </section>
 
+<!-- 學習單 -->
+<section id="ws">
+  <h2><span class="n">10</span>學習單</h2>
+  <p>紙本版：<a href="webbasics-worksheet.pdf" target="_blank">⬇ 下載學習單 PDF</a>（可直接印）</p>
+
+  <h3>觀念填空</h3>
+  <div class="card">
+    <ol class="qs">
+      <li><code>ul&gt;li*5</code> 是 <u>　　　　</u> 的縮寫，會展開出 <u>　　</u> 個 li。<details><summary>看答案</summary>Emmet、5</details></li>
+      <li>站內連結 <code>href="#intro"</code> 要對應元素的 <u>　　　　</u>="intro"。<details><summary>看答案</summary>id</details></li>
+      <li><code>padding: 10px 20px 30px 40px;</code> 的右內距是 <u>　　</u> px。<details><summary>看答案</summary>20（順序是上、右、下、左）</details></li>
+      <li><code>justify-content</code> 控制 <u>　　</u> 軸；<code>align-items</code> 控制 <u>　　</u> 軸。<details><summary>看答案</summary>主、交叉</details></li>
+      <li>滑鼠移入時平滑放大，需要用 <code>:hover</code>、<code>transform</code> 和 <u>　　　　</u>。<details><summary>看答案</summary>transition</details></li>
+      <li>圖片載入失敗時，還能讓人知道圖片用途的屬性是 <u>　　　　</u>。<details><summary>看答案</summary>alt</details></li>
+    </ol>
+  </div>
+
+  <h3>實作挑戰：我的第一張網頁名片</h3>
+  <div class="card">
+    <p style="margin-top:0">建立 <code>index.html</code> 和 <code>style.css</code>，瀏覽器可以正常打開。</p>
+    <ul>
+      <li><b>HTML：</b>有網站標題、h1 姓名、p 自我介紹、img 圖片（含 alt）、至少一個超連結</li>
+      <li><b>語意結構：</b>至少用 header、main、section、footer；section 設定 id</li>
+      <li><b>CSS：</b>設定背景色、文字顏色、字體大小、padding、border、border-radius</li>
+      <li><b>布局：</b>用 Flexbox 水平或垂直對齊並加 gap；做一個 :hover 的 transition 效果</li>
+      <li><b>加分：</b>頁內跳轉、表格（th/td）、@keyframes 動畫，或手機小螢幕的 @media</li>
+    </ul>
+    <p class="chk"><b>自我檢核：</b>
+      <label><input type="checkbox"> HTML 骨架</label><label><input type="checkbox"> 圖片替代文字</label><label><input type="checkbox"> 連結可用</label>
+      <label><input type="checkbox"> CSS 已連接</label><label><input type="checkbox"> Flexbox</label><label><input type="checkbox"> Hover</label></p>
+  </div>
+  <textarea class="src" hidden data-cap="名片起手式：先跑起來，再照上面的需求慢慢改">
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>我的網頁名片</title>
+<style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background-color: #e8f6ee; font-family: 微軟正黑體; }
+    nav { padding: 10px; text-align: center; }
+    .card {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        width: 480px;
+        margin: 40px auto;
+        padding: 20px;
+        background-color: #fff;
+        border: 2px solid #2e9d5a;
+        border-radius: 16px;
+        transition: transform 0.3s ease;
+    }
+    .card:hover { transform: scale(1.05); }
+    .card img { border-radius: 50%; }
+    h1 { color: #1f7a43; margin: 0 0 8px; }
+    footer { text-align: center; color: #888; }
+</style>
+</head>
+<body>
+    <header>
+        <nav><a href="#about">關於我</a></nav>
+    </header>
+    <main>
+        <section id="about" class="card">
+            <img src="https://picsum.photos/id/64/120/120" alt="我的大頭照">
+            <div>
+                <h1>我的名字</h1>
+                <p>一句自我介紹。</p>
+                <a href="https://www.w3schools.com/" target="_blank" rel="noopener noreferrer">我常去的網站</a>
+            </div>
+        </section>
+    </main>
+    <footer>2026</footer>
+</body>
+</html></textarea>
+
+  <h3>延伸小題：請修正錯誤</h3>
+  <textarea class="src" hidden data-cap="找出三處可以改進的地方，並寫下理由">
+<a href="#intro" target="blank">■■■</a>
+<section class="intro"><img src="photo.jpg"></section>
+<style>
+    .intro { padding: 10px 20px 30px 40px;
+             display: flex; justify-content: center; }
+</style></textarea>
+  <details class="card"><summary><b>看參考答案</b></summary>
+    <ol>
+      <li><code>target="blank"</code> 少了底線，要改成 <code>target="_blank"</code>。</li>
+      <li><code>href="#intro"</code> 找不到 <code>id="intro"</code>：section 要加 <code>id="intro"</code>（<code>class="intro"</code> 本身沒錯，只是跳轉要靠 id）。</li>
+      <li><code>img</code> 少了 <code>alt</code>，補上例如 <code>alt="個人照片"</code>。</li>
+    </ol>
+    <p>注意：四個值的 padding 是正確寫法，不是錯誤。</p>
+  </details>
+
+  <h3>學習反思</h3>
+  <div class="card">今天我最熟悉的三個語法：<u>　　　　　　　　　　　　　　　　</u><br>今天最需要再練習的是：<u>　　　　　　　　　　　　　　　　　　</u></div>
+</section>
+
 <!-- 10 練習區 -->
 <section id="play">
-  <h2><span class="n">10</span>練習區</h2>
+  <h2><span class="n">11</span>練習區</h2>
   <p>左邊改程式，右邊馬上看到結果。上面每段程式按「▶ 練習」也會跑到這裡。</p>
   <div class="row">
     <select id="preset" aria-label="選範例"></select>
