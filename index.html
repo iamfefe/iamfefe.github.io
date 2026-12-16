@@ -585,7 +585,7 @@ body.viewing .logo:hover{opacity:.7}
   async function loadBoard(cat){
     const el=document.getElementById('board'); if(!el||el.dataset.cat!==cat) return;
     let j; try{ j=await boardApi('/api/board?cat='+encodeURIComponent(cat)); }
-    catch(e){ el.innerHTML=`<h3>📌 課堂提醒與作業 <small>${esc(e.message)}</small></h3>`; return; }
+    catch(e){ el.innerHTML=`<h3>📌 課堂提醒與作業 <small>${esc(e.message)}（老師：學號空白，輸入主密碼）</small> <button type="button" data-blogin>登入</button></h3>`; return; }
     if(el!==document.getElementById('board')) return;
     const me=j.teacher?'老師':j.me?esc(j.me.cls+' '+j.me.name):'';
     let h=`<h3>📌 課堂提醒與作業 <small>${me?'已登入：'+me:'登入後可以回覆'}</small>${!j.teacher&&!j.can_reply?' <button type="button" data-blogin>學號登入</button>':''}</h3>`;
