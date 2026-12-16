@@ -597,7 +597,7 @@ function drawReview(){
       $("#after").innerHTML = `<div class="row"><span class="grow" style="font-weight:700;color:${ok ? "var(--good)" : "var(--bad)"}">${ok ? "✓ 答對了！" : "✗ 答錯了，已加進錯題本"}</span><button class="btn" id="nextQ">下一題 →</button></div>`;
       $("#nextQ").onclick = () => { R.answered = false; R.i++; drawReview(); };
       $("#nextQ").focus();
-      if (ok) setTimeout(() => { if (R && R.answered && R.deck[R.i] === c) { R.answered = false; R.i++; drawReview(); } }, 900);
+      if (ok) setTimeout(() => { if (R && R.answered && R.deck[R.i] === c) { R.answered = false; R.i++; drawReview(); } }, 200);   // 答對幾乎馬上換下一張，只留一下綠色（使用者 2026-12-16）
     });
   }
 }
