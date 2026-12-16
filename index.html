@@ -128,6 +128,11 @@ a{color:inherit;text-decoration:none}
 .board .bmeta{font-size:13px;color:var(--muted);display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap;margin-right:8px}
 .board .bcls{background:#1f5fd1;color:#fff;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:700}
 .board .bbody{white-space:pre-wrap;word-break:break-word;font-size:16px;margin:2px 0;display:inline}
+.board .bbody.blist{display:block;white-space:normal}
+.board .bli{display:flex;gap:8px;align-items:flex-start;margin:4px 0}
+.board .bli .bn{flex:none;min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:#1f5fd1;color:#fff;font-size:14px;font-weight:700;line-height:24px;text-align:center;margin-top:1px}
+.board .bli .bn.dot{min-width:10px;width:10px;height:10px;padding:0;margin:8px 7px 0}
+.board .bli .bt{flex:1;min-width:0;white-space:pre-wrap;word-break:break-word}
 .board .bline{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
 .board .bline>div{flex:1;min-width:0}
 .board button.bopen{font-size:13px;padding:2px 10px;border-width:1px;white-space:nowrap;flex:none}
@@ -577,6 +582,22 @@ body.viewing .logo:hover{opacity:.7}
   function stuToken(){ try{ const s=JSON.parse(sessionStorage.getItem(STU_KEY)||'null'); if(s&&s.expires*1000>Date.now()) return s.token; }catch(_){} return null; }
   const authTok=()=>lockToken()||stuToken();
   const linkify=t=>esc(t).replace(/https?:\/\/[^\s<]+/g,u=>`<a href="${u}" target="_blank" rel="noopener">${u}</a>`);
+  // 公告裡有列點（1. 1、 (1) ① 或 - • ）就把項目符號變成深底白字的圈，文字對齊；沒有列點就照原樣
+  const LI_RE=/^\s*(?:(\d{1,2})\s*[.．、)）]|[(（](\d{1,2})[)）]|([①-⑳])|([-*•・●]))\s*(.*)$/;
+  function postBody(t){
+    const lines=String(t).split('\n'), m=lines.map(l=>l.match(LI_RE));
+    if(!m.some(x=>x&&x[5]!=='')) return `<div class="bbody">${linkify(t)}</div>`;
+    let out='';
+    lines.forEach((l,i)=>{
+      const x=m[i];
+      if(x&&x[5]!==''){
+        const n=x[1]||x[2]||(x[3]?String(x[3].charCodeAt(0)-9311):'');
+        out+=`<div class="bli"><span class="bn${n?'':' dot'}">${esc(n)}</span><span class="bt">${linkify(x[5])}</span></div>`;
+      }else if(l.trim()===''){ out+='<div style="height:6px"></div>'; }
+      else{ out+=`<div class="bt">${linkify(l)}</div>`; }
+    });
+    return `<div class="bbody blist">${out}</div>`;
+  }
   async function boardApi(path,body){
     const h={}; const t=authTok(); if(t) h.Authorization='Bearer '+t;
     if(body) h['Content-Type']='application/json';
@@ -594,7 +615,7 @@ body.viewing .logo:hover{opacity:.7}
       <div class="brow"><select aria-label="給哪個班"><option value="">${esc(byId[cat].name)}的學生（${esc(j.classes.join('、'))}）</option>${j.classes.map(c=>`<option>${esc(c)}</option>`).join('')}</select><button type="button" class="pri" data-bpost>發布</button><span class="berr"></span></div></div>`;
     h+=j.posts.length?j.posts.map(p=>`<div class="bpost${boardOpen.has(p.id)?' open':''}" data-id="${p.id}">
       <div class="bline"><div><div class="bmeta"><span class="bcls">${esc(p.cls||(byId[cat].name+'全部'))}</span><span>${esc(p.ts)}</span>${j.teacher?`<button type="button" class="x" data-bdel="post" data-id="${p.id}">刪除</button>`:''}</div>
-      <div class="bbody">${linkify(p.body)}</div></div>${j.can_reply||p.replies.length?`<button type="button" class="bopen" data-bopen="${p.id}">💬 ${p.replies.length?'回覆 '+p.replies.length:'回覆'}</button>`:''}</div>
+      ${postBody(p.body)}</div>${j.can_reply||p.replies.length?`<button type="button" class="bopen" data-bopen="${p.id}">💬 ${p.replies.length?'回覆 '+p.replies.length:'回覆'}</button>`:''}</div>
       <div class="breps">${p.replies.map(r=>`<div class="brep${r.teacher?' t':''}"><b>${esc(r.who)}</b>${linkify(r.body)} <span class="bmeta" style="display:inline">${esc(r.ts)}</span>${j.teacher||r.mine?` <button type="button" class="x" data-bdel="reply" data-id="${r.id}">刪除</button>`:''}</div>`).join('')}
       ${j.can_reply?`<div class="brow"><input maxlength="300" placeholder="回覆…" aria-label="回覆"><button type="button" data-breply="${p.id}">送出</button><span class="berr"></span></div>`:''}</div></div>`).join('')
       :`<div class="bempty">老師還沒有留言。</div>`;
