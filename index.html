@@ -123,11 +123,15 @@ a{color:inherit;text-decoration:none}
 .board{grid-column:1/-1;background:var(--paper);border:2px solid var(--ink);border-radius:16px;padding:16px 18px;box-shadow:4px 4px 0 var(--ink)}
 .board h3{margin:0 0 8px;font-size:20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .board h3 small{font-size:13px;font-weight:400;color:var(--muted)}
-.board .bpost{border-top:1px dashed var(--line);padding:10px 0}
+.board .bpost{border-top:1px dashed var(--line);padding:6px 0}
 .board .bpost:first-of-type{border-top:0}
-.board .bmeta{font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.board .bmeta{font-size:13px;color:var(--muted);display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap;margin-right:8px}
 .board .bcls{background:#1f5fd1;color:#fff;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:700}
-.board .bbody{white-space:pre-wrap;word-break:break-word;font-size:16px;margin:4px 0}
+.board .bbody{white-space:pre-wrap;word-break:break-word;font-size:16px;margin:2px 0;display:inline}
+.board .bline{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.board .bline>div{flex:1;min-width:0}
+.board button.bopen{font-size:13px;padding:2px 10px;border-width:1px;white-space:nowrap;flex:none}
+.board .bpost:not(.open) .breps{display:none}
 .board .breps{margin:6px 0 0 14px;padding-left:10px;border-left:3px solid var(--line)}
 .board .brep{font-size:14.5px;margin:4px 0;white-space:pre-wrap;word-break:break-word}
 .board .brep b{font-size:13px;color:var(--muted);font-weight:700;margin-right:6px}
@@ -568,6 +572,7 @@ body.viewing .logo:hover{opacity:.7}
 
   // ---- 課堂提醒與作業留言板：老師（「其他」密碼登入）發布，學生學號登入後回覆 ----
   const STU_KEY='fefe-stu';
+  const boardOpen=new Set();   // 展開了回覆的留言（重新載入後維持）
   function stuToken(){ try{ const s=JSON.parse(sessionStorage.getItem(STU_KEY)||'null'); if(s&&s.expires*1000>Date.now()) return s.token; }catch(_){} return null; }
   const authTok=()=>lockToken()||stuToken();
   const linkify=t=>esc(t).replace(/https?:\/\/[^\s<]+/g,u=>`<a href="${u}" target="_blank" rel="noopener">${u}</a>`);
@@ -586,9 +591,9 @@ body.viewing .logo:hover{opacity:.7}
     let h=`<h3>📌 課堂提醒與作業 <small>${me?'已登入：'+me:'登入後可以回覆'}</small>${!j.teacher&&!j.can_reply?' <button type="button" data-blogin>學號登入</button>':''}</h3>`;
     if(j.teacher) h+=`<div class="bnew"><textarea placeholder="寫給學生的課堂提醒或作業（網址會自動變成連結）" maxlength="1000"></textarea>
       <div class="brow"><select aria-label="給哪個班"><option value="">${esc(byId[cat].name)}的學生（${esc(j.classes.join('、'))}）</option>${j.classes.map(c=>`<option>${esc(c)}</option>`).join('')}</select><button type="button" class="pri" data-bpost>發布</button><span class="berr"></span></div></div>`;
-    h+=j.posts.length?j.posts.map(p=>`<div class="bpost" data-id="${p.id}">
-      <div class="bmeta"><span class="bcls">${esc(p.cls||(byId[cat].name+'全部'))}</span><span>${esc(p.ts)}</span>${j.teacher?`<button type="button" class="x" data-bdel="post" data-id="${p.id}">刪除</button>`:''}</div>
-      <div class="bbody">${linkify(p.body)}</div>
+    h+=j.posts.length?j.posts.map(p=>`<div class="bpost${boardOpen.has(p.id)?' open':''}" data-id="${p.id}">
+      <div class="bline"><div><div class="bmeta"><span class="bcls">${esc(p.cls||(byId[cat].name+'全部'))}</span><span>${esc(p.ts)}</span>${j.teacher?`<button type="button" class="x" data-bdel="post" data-id="${p.id}">刪除</button>`:''}</div>
+      <div class="bbody">${linkify(p.body)}</div></div>${j.can_reply||p.replies.length?`<button type="button" class="bopen" data-bopen="${p.id}">💬 ${p.replies.length?'回覆 '+p.replies.length:'回覆'}</button>`:''}</div>
       <div class="breps">${p.replies.map(r=>`<div class="brep${r.teacher?' t':''}"><b>${esc(r.who)}</b>${linkify(r.body)} <span class="bmeta" style="display:inline">${esc(r.ts)}</span>${j.teacher||r.mine?` <button type="button" class="x" data-bdel="reply" data-id="${r.id}">刪除</button>`:''}</div>`).join('')}
       ${j.can_reply?`<div class="brow"><input maxlength="300" placeholder="回覆…" aria-label="回覆"><button type="button" data-breply="${p.id}">送出</button><span class="berr"></span></div>`:''}</div></div>`).join('')
       :`<div class="bempty">老師還沒有留言。</div>`;
@@ -599,6 +604,7 @@ body.viewing .logo:hover{opacity:.7}
     const cat=el.dataset.cat, b=e.target.closest('button'); if(!b) return;
     const errOf=x=>x.closest('.brow')?.querySelector('.berr');
     try{
+      if(b.dataset.bopen){ const p=b.closest('.bpost'), id=+b.dataset.bopen, on=p.classList.toggle('open'); on?boardOpen.add(id):boardOpen.delete(id); if(on) p.querySelector('.brow input')?.focus(); return; }
       if(b.hasAttribute('data-blogin')){ if(await askPassword('b-'+cat)) loadBoard(cat); return; }
       if(b.hasAttribute('data-bpost')){
         const box=b.closest('.bnew'), body=box.querySelector('textarea').value.trim(); if(!body) return;
