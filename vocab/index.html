@@ -51,6 +51,18 @@ nav button.on .n{background:rgba(255,255,255,.25);color:#fff}
 .sec{margin-top:12px;font-size:24px}
 .sec b{display:block;color:var(--muted);font-size:21px;letter-spacing:.05em;margin-bottom:2px}
 .sec ul{margin:0;padding-left:18px}
+.gram{margin-top:14px;border-radius:14px;padding:12px 16px;font-size:23px}
+.gram.ok{background:var(--good2);color:var(--good)}
+.gram.bad{background:var(--bad2)}
+.gram .gt{font-weight:700;color:var(--bad);margin-bottom:6px}
+.gram .sent{line-height:1.9;color:var(--ink)}
+.gram mark{background:#ffd9d6;color:var(--bad);border-bottom:2px solid var(--bad);border-radius:3px;padding:0 2px}
+.gram ol{margin:8px 0 0;padding-left:26px;color:var(--ink)}
+.gram li{margin:6px 0}
+.gram .fix{color:var(--good);font-weight:700}
+.gram .msg{display:block;color:var(--muted);font-size:19px}
+.gram .fixed{margin-top:10px;padding-top:8px;border-top:1px dashed #e7b4b0;color:var(--ink)}
+.gram .fixed b{color:var(--good)}
 .alt{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 .alt button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:3px 10px;font-size:24px}
 .saved{margin-top:12px;font-size:24px;color:var(--good);font-weight:700}
@@ -127,7 +139,7 @@ select{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--lin
   <section class="panel on" id="p-look">
     <div class="box">
       <div class="search">
-        <input id="q" type="search" placeholder="輸入中文或英文，例如：apple、蘋果" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <input id="q" type="search" placeholder="輸入中文或英文，例如：apple、蘋果；英文句子會順便檢查文法" autocomplete="off" autocapitalize="off" spellcheck="false">
         <button class="btn" id="go">查詢</button>
       </div>
       <div class="status" id="status"></div>
@@ -193,7 +205,7 @@ select{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--lin
     資料只存在這台裝置的瀏覽器（換電腦或清除瀏覽資料會不見），可以
     <a href="#" id="exportBtn">匯出備份</a>・<a href="#" id="importBtn">匯入備份</a><input type="file" id="importFile" accept="application/json" hidden>。<br>
     每日單字：<a href="https://www.newgeneralservicelist.com/" target="_blank" rel="noopener">New General Service List 1.2</a>（Browne, Culligan &amp; Phillips）英語最常用 2800 字，CC BY-SA 4.0；詞性與中文由本站整理。第 2801～20000 字：<a href="https://github.com/skywind3000/ECDICT" target="_blank" rel="noopener">ECDICT</a>（MIT License），依 COCA 詞頻排序，中文由 OpenCC 簡轉繁。<br>
-    線上查詢：<a href="https://mymemory.translated.net/" target="_blank" rel="noopener">MyMemory</a> 翻譯、<a href="https://dictionaryapi.dev/" target="_blank" rel="noopener">Free Dictionary API</a>（音標、英文解釋）；發音用瀏覽器內建語音。
+    線上查詢：<a href="https://mymemory.translated.net/" target="_blank" rel="noopener">MyMemory</a> 翻譯、<a href="https://languagetool.org/" target="_blank" rel="noopener">LanguageTool</a> 文法檢查（輸入 3 個字以上的英文句子時）、<a href="https://dictionaryapi.dev/" target="_blank" rel="noopener">Free Dictionary API</a>（音標、英文解釋）；發音用瀏覽器內建語音。
   </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -322,6 +334,41 @@ async function dictEn(word){
   for (const m of e.meanings || []) for (const d of (m.definitions || []).slice(0, 2)) if (defs.length < 4) defs.push({ pos: m.partOfSpeech, def: d.definition, ex: d.example });
   return { ph, defs };
 }
+// 英文句子文法檢查：LanguageTool 公開 API（免費、每分鐘 20 次以內）
+const GCAT = { grammar: "文法", misspelling: "拼字", typographical: "標點／格式", style: "用字建議", duplication: "重複字", uncategorized: "其他" };
+const isSentence = q => !isZh(q) && /[a-zA-Z]/.test(q) && q.trim().split(/\s+/).length >= 3;
+async function grammarCheck(text){
+  const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 10000);
+  try {
+    const r = await fetch("https://api.languagetool.org/v2/check", { method: "POST", signal: ctl.signal,
+      body: new URLSearchParams({ text, language: "en-US" }) });
+    if (!r.ok) throw new Error("http " + r.status);
+    const d = await r.json();
+    return (d.matches || []).map(m => ({ off: m.offset, len: m.length, msg: m.message, kind: (m.rule && m.rule.issueType) || "uncategorized",
+      rep: (m.replacements || []).slice(0, 3).map(x => x.value) }));
+  } finally { clearTimeout(t); }
+}
+function gramHTML(q, g){
+  if (g === undefined) return `<div class="gram"><span class="hint" style="margin:0">文法檢查中…</span></div>`;
+  if (g === "err") return `<div class="gram"><span class="hint" style="margin:0">文法檢查暫時連不上，等一下再按一次查詢。</span></div>`;
+  if (!g.length) return `<div class="gram ok">✓ 沒有發現文法或拼字錯誤</div>`;
+  let sent = "", fixed = "", pos = 0;
+  g.forEach((m, i) => {
+    const bad = q.slice(m.off, m.off + m.len);
+    sent += esc(q.slice(pos, m.off)) + `<mark>${esc(bad)}<sup>${i + 1}</sup></mark>`;
+    fixed += esc(q.slice(pos, m.off)) + (m.rep[0] !== undefined ? `<b>${esc(m.rep[0])}</b>` : esc(bad));
+    pos = m.off + m.len;
+  });
+  sent += esc(q.slice(pos)); fixed += esc(q.slice(pos));
+  const items = g.map(m => {
+    const bad = q.slice(m.off, m.off + m.len);
+    return `<li><span class="tag r">${GCAT[m.kind] || "其他"}</span><b style="color:var(--bad)">${esc(bad)}</b>${m.rep.length ? ` → <span class="fix">${m.rep.map(esc).join(" / ")}</span>` : ""}<span class="msg">${esc(m.msg)}</span></li>`;
+  }).join("");
+  return `<div class="gram bad"><div class="gt">⚠ 發現 ${g.length} 個可能的錯誤</div><div class="sent">${sent}</div><ol>${items}</ol>`
+    + (g.some(m => m.rep.length) ? `<div class="fixed">建議改成：${fixed} <button class="speak" data-say="${esc(fixed.replace(/<[^>]+>/g, "").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&#39;/g,"'"))}" title="發音">🔊</button></div>` : "")
+    + `</div>`;
+}
+
 const POSMAP = { noun: "n.", verb: "v.", adjective: "adj.", adverb: "adv.", pronoun: "pron.", preposition: "prep.", conjunction: "conj.", interjection: "int." };
 const cleanZh = s => s.replace(/[。.]$/, "").trim();
 const cleanEn = s => { s = s.trim().replace(/[.。]$/, ""); return /^[A-Z][a-z]+$/.test(s) ? s.toLowerCase() : s; };
@@ -332,13 +379,14 @@ async function lookup(raw, commit){
   const my = ++seq;
   const zh = isZh(q);
   const st = $("#status"); st.className = "status"; st.textContent = zh ? "中文 → 英文，查詢中…" : "英文 → 中文，查詢中…";
-  const res = { q, zh, local: [], online: null, dict: null, err: "" };
+  const res = { q, zh, local: [], online: null, dict: null, err: "", gram: isSentence(q) ? undefined : null };
   if (zh) res.local = localZh(q);
   else { const h = localEn(q); if (h) res.local = [{ en: h[0], pos: h[1], zh: h[2], score: 3 }]; }
   renderResult(res, false); // 先顯示內建字表
   const tasks = [
     mymemory(q, zh ? "zh-TW" : "en", zh ? "en" : "zh-TW").then(v => res.online = v).catch(e => res.err = e.message),
-    zh ? Promise.resolve() : dictEn(q).then(v => res.dict = v).catch(() => {})
+    zh ? Promise.resolve() : dictEn(q).then(v => res.dict = v).catch(() => {}),
+    res.gram === undefined ? grammarCheck(q).then(v => res.gram = v).catch(() => res.gram = "err") : Promise.resolve()
   ];
   await Promise.all(tasks);
   if (my !== seq) return;
@@ -383,6 +431,7 @@ function renderResult(res, autosave){
     const ph = res.dict && res.dict.ph ? res.dict.ph : "";
     h += `<div class="head"><span class="q">${esc(res.q)}</span>${ph ? `<span class="ph">${esc(ph)}</span>` : ""}<button class="speak" data-say="${esc(res.q)}" title="發音">🔊</button><span class="tag">英 → 中</span></div>`;
     if (card) h += `<div class="ans">${card.pos ? `<span class="tag">${esc(card.pos)}</span>` : ""}${esc(card.zh)}</div>`;
+    if (res.gram !== null) h += gramHTML(res.q, res.gram);
     const others = [];
     if (res.online && res.online.main && card && cleanZh(res.online.main) !== card.zh) others.push(cleanZh(res.online.main));
     if (res.online) for (const a of res.online.alts) if (isZh(a) && !others.includes(cleanZh(a)) && (!card || cleanZh(a) !== card.zh)) others.push(cleanZh(a));
