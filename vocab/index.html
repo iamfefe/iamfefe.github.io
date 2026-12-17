@@ -576,25 +576,25 @@ function renderGoal(){
   const t = today(), wk = [];
   for (let i = 0; i < 7; i++) { const d = new Date(); d.setDate(d.getDate() - i); wk.push(`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`); }
   const avg = wk.reduce((a, d) => a + (S.log[d] ? S.log[d].length : 0), 0) / 7;
-  let eta = "照每天的速度算預計完成日（先背幾天就會出現）";
-  if (avg > 0) { const left = Math.max(0, GOAL - n), d = new Date(); d.setDate(d.getDate() + Math.ceil(left / avg)); eta = `照最近 7 天平均每天 <b>${avg.toFixed(1)}</b> 字，預計 <b>${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}</b> 背完（還要 ${Math.ceil(left / avg)} 天）`; }
+  let eta = "";
+  if (avg > 0) { const left = Math.max(0, GOAL - n), d = new Date(); d.setDate(d.getDate() + Math.ceil(left / avg)); eta = `<span>預計 <b>${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}</b> 背完</span>`; }
   let streak = 0; for (let i = 0; ; i++) { const d = new Date(); d.setDate(d.getDate() - i); const s = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; if (S.log[s] && S.log[s].length) streak++; else if (i > 0) break; }
-  const shown = days.slice(-30).reverse(), mx = Math.max(10, ...shown.map(d => S.log[d].length));
-  const before = n - days.reduce((a, d) => a + S.log[d].length, 0);
-  $("#goalBox").innerHTML = `<div class="row"><h2 class="grow">目標：背完 20,000 字</h2></div>
-    <div class="big">${n.toLocaleString()} <small>/ 20,000 字（${pct < 1 && n ? pct.toFixed(2) : pct.toFixed(1)}%）</small></div>
+  // 只顯示今天，其他天收合起來（使用者 2026-12-17）
+  const L = S.log[t] || [], past = days.filter(d => d !== t).reverse().slice(0, 30), mx = Math.max(10, L.length, ...past.map(d => S.log[d].length));
+  const row = (d, W, label) => `<summary><span class="dd">${label}</span><span class="db"><i style="width:${W.length / mx * 100}%"></i></span><span class="dn">${W.length} 字</span></summary>${W.length ? `<div class="dw">${W.map(esc).join("、")}</div>` : ""}`;
+  const md = d => d.slice(5).replace("-", "/").replace(/^0/, "").replace("/0", "/");
+  $("#goalBox").innerHTML = `<h2>目標 20,000 字</h2>
+    <div class="big">${n.toLocaleString()} <small>字（${pct < 1 && n ? pct.toFixed(2) : pct.toFixed(1)}%）</small></div>
     <div class="gbar"><i style="width:${Math.min(100, pct)}%"></i></div>
-    <div class="gstat"><span>今天背了 <b>${S.log[t] ? S.log[t].length : 0}</b> 字</span><span>連續 <b>${streak}</b> 天</span><span>還剩 <b>${Math.max(0, GOAL - n).toLocaleString()}</b> 字</span></div>
-    <div class="gstat" style="margin-top:4px"><span>${eta}</span></div>
-    ${shown.length ? `<h2 style="margin:14px 0 0">每天的進度</h2><ul class="dlog">${shown.map(d => { const L = S.log[d]; const dt = d.slice(5).replace("-", "/").replace(/^0/, "").replace("/0", "/"); return `<li><details><summary><span class="dd">${d === t ? "今天" : dt}</span><span class="db"><i style="width:${L.length / mx * 100}%"></i></span><span class="dn">${L.length} 字</span></summary><div class="dw">${L.map(esc).join("、")}</div></details></li>`; }).join("")}</ul>${days.length > 30 ? `<p class="hint">只列最近 30 天，總共背了 ${days.length} 天。</p>` : ""}` : ""}
-    ${before > 0 ? `<p class="hint" style="margin-bottom:0">另有 ${before} 字是開始記錄進度前就背的。</p>` : ""}`;
+    <div class="gstat"><span>連續 <b>${streak}</b> 天</span>${eta}</div>
+    <ul class="dlog"><li><details>${row(t, L, "今天")}</details></li>${past.length ? `<li><details><summary><span class="dd" style="width:auto">▸ 前 ${past.length} 天</span></summary><ul class="dlog">${past.map(d => `<li><details>${row(d, S.log[d], md(d))}</details></li>`).join("")}</ul></details></li>` : ""}</ul>`;
 }
 const dailyCard = w => { const r = S.recheck[k(w)] || S.wrong[k(w)]; if (r && r.zh) return { en: w, pos: r.pos || "", zh: r.zh }; const h = BY_EN.get(k(w)); return { en: w, pos: h ? h[1] : "", zh: h ? h[2] : "" }; };
 function renderDaily(){
   if (!POOL.length) return;
   const d = todaySet();
   const n = d.words.filter(w => d.done[w]).length;
-  $("#dailyHint").textContent = n >= d.words.length ? "今天的字都背完了，明天會換 10 個沒出過的新字。想多學可以按「再來 10 個」。" : "每天 10 個新字都不重複；今天沒練到（或沒答對）的字，明天會另外補上，不佔新字的名額。";
+  $("#dailyHint").textContent = n >= d.words.length ? "今天背完了！" : "";
   $("#dailyList").innerHTML = d.words.map(w => item(dailyCard(w), `<span class="meta">${d.re && d.re[w] ? `<span class="tag r">一週複習</span>` : ""}${d.carry && d.carry.includes(w) ? `<span class="tag">補昨天</span>` : ""}${d.done[w] ? `<span class="tag g">✓ 記得</span>` : ""}</span>`)).join("");
   $("#startRank").value = String(S.daily.start);
   $("#poolN").textContent = POOL.length;
