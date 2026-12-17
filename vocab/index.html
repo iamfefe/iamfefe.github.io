@@ -623,14 +623,15 @@ function startReview(src, mode){
   const deck = deckOf(src);
   if (!deck.length) return toast("沒有可以複習的字");
   R = { src, mode, deck, i: 0, right: 0, wrongs: [], dir: "en", answered: false };
-  document.querySelector(`#p-${src} .box:not(.review)`).style.display = "none";
+  document.querySelectorAll(`#p-${src} .box:not(.review)`).forEach(b => b.style.display = "none");   // 複習時藏起清單和進度框（修正 2026-12-17）
+  window.scrollTo(0, 0);
   $(`#rv-${src}`).classList.add("on");
   drawReview();
 }
 function stopReview(){
   if (!R) return;
   const src = R.src; R = null;
-  document.querySelector(`#p-${src} .box:not(.review)`).style.display = "";
+  document.querySelectorAll(`#p-${src} .box:not(.review)`).forEach(b => b.style.display = "");
   $(`#rv-${src}`).classList.remove("on");
   render();
 }
