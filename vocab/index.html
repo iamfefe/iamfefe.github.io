@@ -594,8 +594,9 @@ function renderDaily(){
   if (!POOL.length) return;
   const d = todaySet();
   const n = d.words.filter(w => d.done[w]).length;
-  $("#dailyHint").textContent = n >= d.words.length ? "今天背完了！" : "";
-  $("#dailyList").innerHTML = d.words.map(w => item(dailyCard(w), `<span class="meta">${d.re && d.re[w] ? `<span class="tag r">一週複習</span>` : ""}${d.carry && d.carry.includes(w) ? `<span class="tag">補昨天</span>` : ""}${d.done[w] ? `<span class="tag g">✓ 記得</span>` : ""}</span>`)).join("");
+  // 清單只列還沒背的字；背過的在上面「今天」進度裡看（使用者 2026-12-17）
+  $("#dailyHint").textContent = n >= d.words.length ? `今天背了 ${n} 個！按「翻卡複習」會出新的 10 個。` : n ? `今天已背 ${n} 個，下面是還沒背的：` : "";
+  $("#dailyList").innerHTML = d.words.filter(w => !d.done[w]).map(w => item(dailyCard(w), `<span class="meta">${d.re && d.re[w] ? `<span class="tag r">一週複習</span>` : ""}${d.carry && d.carry.includes(w) ? `<span class="tag">補昨天</span>` : ""}${d.done[w] ? `<span class="tag g">✓ 記得</span>` : ""}</span>`)).join("");
   $("#startRank").value = String(S.daily.start);
   $("#poolN").textContent = POOL.length;
   $("#learnedN").textContent = Object.keys(S.learned).length;
@@ -616,8 +617,10 @@ let R = null;
 function deckOf(src){
   if (src === "cards") return shuffle(S.cards.map(c => ({ en: c.en, zh: c.zh, pos: c.pos })));
   if (src === "wrong") return shuffle(Object.values(S.wrong).map(c => ({ en: c.en, zh: c.zh, pos: c.pos })));
-  const d = todaySet(); const left = d.words.filter(w => !d.done[w]);
-  return shuffle((left.length ? left : d.words).map(dailyCard));
+  // 只出還沒背起來的字；今天的都背完了就自動加新的 10 個，不再把背過的重出一次（修正 2026-12-17）
+  const d = todaySet(); let left = d.words.filter(w => !d.done[w]);
+  if (!left.length) { left = nextBatch(); d.words = d.words.concat(left); save(); }
+  return shuffle(left.map(dailyCard));
 }
 function startReview(src, mode){
   const deck = deckOf(src);
