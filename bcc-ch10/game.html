@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,-apple-system,"Segoe UI",sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,-apple-system,"Segoe UI",sans-serif}img{max-width:100%}[hidden]{display:none!important}.cci { width: 1.35em; height: 1.35em; vertical-align: -.3em; margin-right: 1px; }
+.ccw { white-space: nowrap; margin-right: 3px; }
+</style>
 <title>寶箱大冒險 第10章</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1115,6 +1117,22 @@ canvas.confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function rand(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
   function radio(name) { var r = document.querySelector('input[name="' + name + '"]:checked'); return r ? r.value : null; }
+  /* CC 標章圖示（和 k-server 第十章教材同一組自己畫的 SVG；2026-12-17） */
+  var CCR = '<circle cx="32" cy="32" r="28.5" fill="none" stroke="currentColor" stroke-width="5"/>';
+  var CCI = {
+    BY: CCR + '<circle cx="32" cy="15.5" r="5.5"/><path d="M23.5 24.5h17a2 2 0 0 1 2 2v13h-4.5v14h-12v-14h-4.5v-13a2 2 0 0 1 2-2z"/>',
+    ND: CCR + '<rect x="17" y="22" width="30" height="7" rx="1"/><rect x="17" y="35" width="30" height="7" rx="1"/>',
+    SA: CCR + '<path transform="rotate(-10 32 32)" d="M23.6 39.1A11 11 0 1 0 23.6 24.9" fill="none" stroke="currentColor" stroke-width="6.5"/><path d="M15 24.5h17l-8.5 9.5z"/>',
+    NC: CCR + '<text x="32" y="44" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="34">$</text><path d="M12.5 12.5l39 39" stroke="currentColor" stroke-width="5"/>'
+  };
+  function ccIcon(k) { return '<svg class="cci" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">' + CCI[k] + '</svg>'; }
+  // 文字裡的 BY、BY-NC-SA 這類代號前面加上圖示（不加說明文字，免得洩漏答案）
+  function ccHTML(s) {
+    return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; })
+      .replace(/(^|[^A-Za-z0-9])((?:BY|NC|ND|SA)(?:-(?:BY|NC|ND|SA))*)(?![A-Za-z0-9])/g, function (m, pre, code) {
+        return pre + '<span class="ccw">' + code.split('-').map(ccIcon).join('') + '</span>' + code;
+      });
+  }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
   function store(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || 'null'); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
   function wait(ms) { return new Promise(function (r) { setTimeout(r, REDUCE ? Math.min(ms, 60) : ms); }); }
@@ -1474,13 +1492,13 @@ canvas.confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-
     $('q-progress').textContent = '第 ' + (G.idx + 1) + ' / ' + G.qs.length + ' 題';
     $('mini-ship').style.left = 'calc(14px + (100% - 40px) * ' + (G.qs.length > 1 ? G.idx / (G.qs.length - 1) : 0) + ')';
     $('q-num').textContent = '考題第 ' + q.n + ' 題';
-    var qt = $('q-text'); qt.textContent = q.text; qt.style.animation = 'none'; void qt.offsetWidth; qt.style.animation = '';
+    var qt = $('q-text'); qt.innerHTML = ccHTML(q.text); qt.style.animation = 'none'; void qt.offsetWidth; qt.style.animation = '';
     $('qbox').classList.remove('flash-good', 'flash-bad');
     renderHud();
     var box = $('answers'); box.innerHTML = ''; box.classList.remove('done');
     q.opts.forEach(function (o, i) {
       var b = el('button', 'ans'); b.type = 'button'; b.id = 'ans-' + i; b.setAttribute('data-sfx', '');
-      b.appendChild(el('span', 'k', LETTERS[i])); b.appendChild(el('span', '', o));
+      b.appendChild(el('span', 'k', LETTERS[i])); var os = el('span', ''); os.innerHTML = ccHTML(o); b.appendChild(os);
       if (G.mode === 'solo') b.addEventListener('click', function () { soloAnswer(i); });
       else b.disabled = true;
       box.appendChild(b);
@@ -1516,7 +1534,7 @@ canvas.confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-
     var tx = el('div', 'txt');
     tx.appendChild(el('b', '', head));
     if (!ok) tx.appendChild(el('span', '', '正確答案：(' + LETTERS[q.correct] + ') ' + q.opts[q.correct]));
-    tx.appendChild(el('span', 'muted', EXP[q.n] || ''));
+    var ex = el('span', 'muted'); ex.innerHTML = ccHTML(EXP[q.n] || ''); tx.appendChild(ex);
     fb.appendChild(tx);
     fb.hidden = false;
     setCaptain(cap, ok ? 'happy' : 'sad');

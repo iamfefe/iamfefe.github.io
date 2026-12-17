@@ -189,6 +189,9 @@ body.reduce *, body.reduce *::before, body.reduce *::after { animation: none !im
   .li { break-inside: avoid; background: #fff; border-color: #999; color: #000; }
   .li .a, b { color: #000; }
 }
+.cci { width: 1.35em; height: 1.35em; vertical-align: -.3em; margin-right: 1px; }
+.ccw { white-space: nowrap; margin-right: 3px; }
+.ccw.big .cci { width: 1.6em; height: 1.6em; vertical-align: -.4em; margin-right: 6px; }
 </style>
 </head>
 <body>
@@ -299,6 +302,22 @@ body.reduce *, body.reduce *::before, body.reduce *::after { animation: none !im
   ];
   // 一張卡只背一個重點。g：'tb' = 課本畫記，其他 = 考題出處。ab = 英文縮寫卡：正面出英文，背面考中文。
   // 自動產生（fefe-stats/learn/build_cards_ch10.py），要改卡片請改那邊再重產。
+  /* CC 標章圖示（和 k-server 第十章教材同一組自己畫的 SVG；2026-12-17） */
+  var CCR = '<circle cx="32" cy="32" r="28.5" fill="none" stroke="currentColor" stroke-width="5"/>';
+  var CCI = {
+    BY: CCR + '<circle cx="32" cy="15.5" r="5.5"/><path d="M23.5 24.5h17a2 2 0 0 1 2 2v13h-4.5v14h-12v-14h-4.5v-13a2 2 0 0 1 2-2z"/>',
+    ND: CCR + '<rect x="17" y="22" width="30" height="7" rx="1"/><rect x="17" y="35" width="30" height="7" rx="1"/>',
+    SA: CCR + '<path transform="rotate(-10 32 32)" d="M23.6 39.1A11 11 0 1 0 23.6 24.9" fill="none" stroke="currentColor" stroke-width="6.5"/><path d="M15 24.5h17l-8.5 9.5z"/>',
+    NC: CCR + '<text x="32" y="44" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="34">$</text><path d="M12.5 12.5l39 39" stroke="currentColor" stroke-width="5"/>'
+  };
+  function ccIcon(k) { return '<svg class="cci" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">' + CCI[k] + '</svg>'; }
+  // 文字裡的 BY、BY-NC-SA 這類代號前面加上圖示（不加說明文字，免得洩漏答案）
+  function ccHTML(s) {
+    return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; })
+      .replace(/(^|[^A-Za-z0-9])((?:BY|NC|ND|SA)(?:-(?:BY|NC|ND|SA))*)(?![A-Za-z0-9])/g, function (m, pre, code) {
+        return pre + '<span class="ccw">' + code.split('-').map(ccIcon).join('') + '</span>' + code;
+      });
+  }
   var CARDS = [
     { t: 'r1', g: ['tb'], q: '智慧財產是什麼？', a: '一般人的<b>創意、商譽和專業技術</b>等<b>腦力勞動的結晶</b>' },
     { t: 'r1', g: ['tb'], q: '智慧財產舉 4 個例子？', a: '<b>文章、圖畫、音樂、電腦程式</b>' },
@@ -406,6 +425,11 @@ body.reduce *, body.reduce *::before, body.reduce *::after { animation: none !im
     { t: 'ab', g: ['tb'], q: 'NC', a: '<b>Noncommercial</b><br>非商業性' },
     { t: 'ab', g: ['tb'], q: 'CC0', a: '<b>公眾領域貢獻宣告</b>（不保留權利）' }
   ];
+  // 速記卡：BY／ND／SA／NC 縮寫卡和「4 個標章」卡加上圖示（2026-12-17）
+  CARDS.forEach(function (c) {
+    if (c.t === 'ab' && CCI[c.q]) c.q = '<span class="ccw big">' + ccIcon(c.q) + '</span>' + c.q;
+    if (c.q === 'CC 有哪 4 個標章？') c.a = c.a.replace(/<b>([^<]*?) (BY|ND|SA|NC)<\/b>/g, function (m, zh, k) { return '<span class="ccw">' + ccIcon(k) + '</span><b>' + zh + ' ' + k + '</b>'; });
+  });
 
   CARDS.forEach(function (c, i) { c.id = 'k' + (i + 1); c.n = i + 1; });
   var byId = {}; CARDS.forEach(function (c) { byId[c.id] = c; });
