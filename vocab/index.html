@@ -409,6 +409,32 @@ function gramHTML(q, g){
     + `</div>`;
 }
 
+// 拼錯字：內建字表和英文字典都查不到的單字，找拼法最接近的字給使用者選（使用者 2026-12-18：dealth 線上翻成「死亡」，Google 是「交易」）
+function editDist(a, b){
+  const m = a.length, n = b.length; if (Math.abs(m - n) > 2) return 9;
+  let p2 = null, p = Array.from({ length: n + 1 }, (_, j) => j);
+  for (let i = 1; i <= m; i++) {
+    const c = [i];
+    for (let j = 1; j <= n; j++) {
+      c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (p2 && i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) c[j] = Math.min(c[j], p2[j - 2] + 1);   // 前後字母對調算 1
+    }
+    p2 = p; p = c;
+  }
+  return p[n];
+}
+function suggest(q){
+  q = k(q); if (!/^[a-z]{3,}$/.test(q)) return [];
+  const max = q.length <= 4 ? 1 : 2, out = [];
+  for (const w of WORDS) {
+    const e = k(w[0]); if (!/^[a-z]+$/.test(e) || e === q) continue;
+    let d = editDist(q, e);
+    if (d > 1 && e.length >= 3 && q.startsWith(e)) d = 1;   // dealth → deal（後面多打字）
+    if (d <= max) out.push({ en: w[0], pos: w[1], zh: w[2], d, r: w[3] });
+  }
+  return out.sort((a, b) => a.d - b.d || a.r - b.r).slice(0, 6);
+}
+
 const POSMAP = { noun: "n.", verb: "v.", adjective: "adj.", adverb: "adv.", pronoun: "pron.", preposition: "prep.", conjunction: "conj.", interjection: "int." };
 const cleanZh = s => s.replace(/[。.]$/, "").trim();
 const cleanEn = s => { s = s.trim().replace(/[.。]$/, ""); return /^[A-Z][a-z]+$/.test(s) ? s.toLowerCase() : s; };
@@ -430,6 +456,8 @@ async function lookup(raw, commit){
   ];
   await Promise.all(tasks);
   if (my !== seq) return;
+  // 單一英文字：字表沒有、英文字典也查不到 → 很可能拼錯，不自動存成單字卡
+  if (!zh && !res.local.length && !res.dict && /^[a-zA-Z]+$/.test(q)) { res.sugg = suggest(q); res.typo = true; }
   if (res.err) {
     st.className = "status err";
     st.textContent = res.err === "quota"
@@ -444,6 +472,7 @@ async function lookup(raw, commit){
 }
 
 function cardFromResult(res){
+  if (res.typo) return null;
   const best = res.local[0];
   if (res.zh) {
     const en = res.online && res.online.main ? cleanEn(res.online.main) : best && best.en;
@@ -470,16 +499,22 @@ function renderResult(res, autosave){
   } else {
     const ph = res.dict && res.dict.ph ? res.dict.ph : "";
     h += `<div class="head"><span class="q">${esc(res.q)}</span>${ph ? `<span class="ph">${esc(ph)}</span>` : ""}<button class="speak" data-say="${esc(res.q)}" title="發音">🔊</button><span class="tag">英 → 中</span></div>`;
+    if (res.typo) {
+      h += `<div class="gram bad"><div class="gt">⚠ 字典裡找不到「${esc(res.q)}」，可能拼錯了</div>`
+        + (res.sugg.length ? `<div style="margin-top:6px">你是不是要找：</div><ul style="margin:6px 0 0">${res.sugg.map(x => `<li><a href="#" data-lookup="${esc(x.en)}"><b style="display:inline;color:var(--ink);font-size:24px">${esc(x.en)}</b></a> <span class="tag">${esc(x.pos)}</span>${esc(x.zh)}</li>`).join("")}</ul>` : "")
+        + (res.online && res.online.main && isZh(res.online.main) ? `<div class="hint" style="margin:8px 0 0">線上翻譯猜的是「${esc(cleanZh(res.online.main))}」，不一定可靠。</div>` : "")
+        + `</div>`;
+    }
     if (card) h += `<div class="ans">${card.pos ? `<span class="tag">${esc(card.pos)}</span>` : ""}${esc(card.zh)}</div>`;
     if (res.gram !== null) h += gramHTML(res.q, res.gram);
     const others = [];
-    if (res.online && res.online.main && card && cleanZh(res.online.main) !== card.zh) others.push(cleanZh(res.online.main));
-    if (res.online) for (const a of res.online.alts) if (isZh(a) && !others.includes(cleanZh(a)) && (!card || cleanZh(a) !== card.zh)) others.push(cleanZh(a));
+    if (!res.typo && res.online && res.online.main && card && cleanZh(res.online.main) !== card.zh) others.push(cleanZh(res.online.main));
+    if (res.online && !res.typo) for (const a of res.online.alts) if (isZh(a) && !others.includes(cleanZh(a)) && (!card || cleanZh(a) !== card.zh)) others.push(cleanZh(a));
     if (others.length) h += `<div class="sec"><b>線上翻譯的其他意思（點一下改用這個）</b><div class="alt">${others.slice(0, 5).map(a => `<button data-pick-zh="${esc(a)}">${esc(a)}</button>`).join("")}</div></div>`;
     if (res.dict && res.dict.defs.length) h += `<div class="sec"><b>英文解釋</b><ul>${res.dict.defs.map(d => `<li><i>${esc(d.pos)}</i> ${esc(d.def)}${d.ex ? `<br><span style="color:var(--muted)">例：${esc(d.ex)}</span>` : ""}</li>`).join("")}</ul></div>`;
   }
   if (!card && res.online === null && !res.err) h += `<div class="status">查詢中…</div>`;
-  else if (!card) h += `<div class="status">${res.err ? "" : "沒有查到結果，換個說法試試。"}</div>`;
+  else if (!card && !res.typo) h += `<div class="status">${res.err ? "" : "沒有查到結果，換個說法試試。"}</div>`;
   if (card && autosave) {
     const isNew = !S.cards.some(x => k(x.en) === k(card.en));
     addCard(card); last = card;
