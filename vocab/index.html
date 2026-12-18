@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>單字本：查字・單字卡・每日 10 字・錯題本</title>
+<title>單字本：查字・單字卡（含錯題）・每日 10 字</title>
 <link rel="icon" href="../favicon.svg">
 <style>
 /* 手機上連點「記得」「答對」不要變成點兩下放大（使用者 2026-12-16）；雙指縮放仍可用 */
@@ -27,6 +27,9 @@ nav button{flex:1;border:0;background:transparent;padding:10px 4px;border-radius
 nav button .n{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;border-radius:10px;background:var(--line);font-size:21px;line-height:20px}
 nav button.on{background:var(--blue);color:#fff}
 nav button.on .n{background:rgba(255,255,255,.25);color:#fff}
+nav button .n.r{background:var(--bad);color:#fff}
+nav button .n.r:empty{display:none}
+nav button .n.r:not(:empty){display:inline-block}
 .panel{display:none}.panel.on{display:block}
 .box{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:18px;margin-bottom:14px}
 .search{display:flex;gap:8px}
@@ -145,9 +148,8 @@ select{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--lin
 
   <nav id="tabs">
     <button data-tab="look" class="on">查詢</button>
-    <button data-tab="cards">單字卡<span class="n" id="nCards">0</span></button>
+    <button data-tab="cards">單字卡<span class="n" id="nCards">0</span><span class="n r" id="nWrong" title="要練的錯題"></span></button>
     <button data-tab="daily">每日 10 字<span class="n" id="nDaily">0</span></button>
-    <button data-tab="wrong">錯題本<span class="n" id="nWrong">0</span></button>
   </nav>
 
   <!-- 查詢 -->
@@ -168,16 +170,27 @@ select{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--lin
 
   <!-- 單字卡 -->
   <section class="panel" id="p-cards">
+    <div class="box" id="wrongHome">
+      <div class="row">
+        <h2 class="grow">錯題</h2>
+        <button class="btn" data-start="wrong" data-mode="quiz">練錯題</button>
+        <button class="btn ghost" data-start="wrong" data-mode="flip">翻卡</button>
+      </div>
+      <p class="hint">答錯的字另外記在這裡。答對一次後，<b>一星期後</b>和<b>一個月後</b>各再考一次（也會排進每日 10 字），兩次都答對才移除；中間答錯就重來。</p>
+      <ul class="list" id="wrongList"></ul>
+      <p class="hint" id="goneN" style="margin:8px 0 0"></p>
+    </div>
     <div class="box" id="cardsHome">
       <div class="row">
         <h2 class="grow">我的單字卡</h2>
         <button class="btn" data-start="cards" data-mode="flip">翻卡複習</button>
         <button class="btn ghost" data-start="cards" data-mode="quiz">選擇題</button>
       </div>
-      <p class="hint">按「查詢」存下的字都在這裡。翻卡按「不記得」或選擇題答錯，會自動加進錯題本。</p>
+      <p class="hint">按「查詢」存下的字都在這裡。</p>
       <ul class="list" id="cardList" style="margin-top:8px"></ul>
     </div>
     <div class="box review" id="rv-cards"></div>
+    <div class="box review" id="rv-wrong"></div>
   </section>
 
   <!-- 每日 10 字 -->
@@ -202,20 +215,6 @@ select{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--lin
     <div class="box review" id="rv-daily"></div>
   </section>
 
-  <!-- 錯題本 -->
-  <section class="panel" id="p-wrong">
-    <div class="box" id="wrongHome">
-      <div class="row">
-        <h2 class="grow">錯題本</h2>
-        <button class="btn" data-start="wrong" data-mode="quiz">選擇題練習</button>
-        <button class="btn ghost" data-start="wrong" data-mode="flip">翻卡</button>
-      </div>
-      <p class="hint">答錯的字會自動進來。連續答對 3 次會標成「練會了」，可以一鍵移出；也可以隨時按 ✕ 自己移出。</p>
-      <div class="row" style="margin:8px 0 4px"><span class="grow"></span><button class="btn good sm" id="clearMastered">移出所有「練會了」的字</button></div>
-      <ul class="list" id="wrongList"></ul>
-    </div>
-    <div class="box review" id="rv-wrong"></div>
-  </section>
 
   <div class="foot">
     資料只存在這台裝置的瀏覽器（換電腦或清除瀏覽資料會不見），可以
@@ -237,12 +236,28 @@ const toast = msg => { const t = $("#toast"); t.textContent = msg; t.classList.a
 
 /* ---------- 資料 ---------- */
 const KEY = "vocab.v1";
-const blank = () => ({ cards: [], wrong: {}, recheck: {}, daily: { start: 1000, pointer: 0, days: {} }, learned: {}, log: {}, seen: {} });
+const blank = () => ({ cards: [], wrong: {}, daily: { start: 1000, pointer: 0, days: {} }, learned: {}, log: {}, seen: {}, gone: 0 });
 const GOAL = 20000;   // 目標：背完兩萬字（使用者 2026-12-17）
-const WEEK = 7 * 864e5;   // 答錯的字一週後再考一次（使用者 2026-12-15）
+// 錯題：答對一次後，一星期後、一個月後各再考一次，兩次都對才移除；中間答錯就重來（使用者 2026-12-18）
+// S.wrong[key] = { en, zh, pos, miss, at, stage: 0 還沒答對／1 等一週複習／2 等一個月複習, first: 第一次答對的時間, due }
+const DAY = 864e5, WEEK = 7 * DAY, MONTH = 30 * DAY;
 let S;
 try { S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || "{}")); } catch { S = blank(); }
-for (const key in S.wrong) if (!S.recheck[key]) { const w = S.wrong[key]; S.recheck[key] = { en: w.en, zh: w.zh, pos: w.pos || "", due: (w.at || Date.now()) + WEEK }; }
+// 舊資料（錯題本 streak＋一週複習 recheck）轉成新的錯題階段
+function normalize(){
+  const rc = S.recheck || {};
+  for (const key in rc) {
+    const r = rc[key], w = S.wrong[key];
+    if (!w) S.wrong[key] = { en: r.en, zh: r.zh, pos: r.pos || "", miss: 1, at: r.due - WEEK, stage: 1, first: r.due - WEEK, due: r.due };
+    else if (w.stage === undefined && w.streak > 0) Object.assign(w, { stage: 1, first: r.due - WEEK, due: r.due });
+  }
+  for (const key in S.wrong) { const w = S.wrong[key]; if (w.stage === undefined) w.stage = 0; delete w.streak; }
+  delete S.recheck;
+  S.gone = S.gone || 0;
+}
+normalize();
+const isDue = w => w.stage >= 1 && w.due <= Date.now();
+const toDo = w => !w.stage || isDue(w);   // 現在要練的錯題
 const save = () => { localStorage.setItem(KEY, JSON.stringify(S)); counts(); };
 const k = en => en.trim().toLowerCase();
 
@@ -262,7 +277,8 @@ document.addEventListener("click", e => { const g = e.target.closest("[data-goto
 
 function counts(){
   $("#nCards").textContent = S.cards.length;
-  $("#nWrong").textContent = Object.keys(S.wrong).length;
+  const nw = Object.values(S.wrong).filter(toDo).length;
+  $("#nWrong").textContent = nw ? nw : "";
   const d = S.daily.days[today()];
   $("#nDaily").textContent = d ? d.words.filter(w => !d.done[w]).length : 10;
 }
@@ -292,15 +308,22 @@ function addCard(c){
 }
 function addWrong(c){
   const key = k(c.en);
-  const w = S.wrong[key] || { en: c.en, zh: c.zh, pos: c.pos || "", miss: 0, streak: 0, at: Date.now() };
-  w.zh = c.zh || w.zh; w.miss++; w.streak = 0; w.at = Date.now();
+  const w = S.wrong[key] || { en: c.en, zh: c.zh, pos: c.pos || "", miss: 0, at: Date.now() };
+  w.zh = c.zh || w.zh; w.miss++; w.at = Date.now();
+  w.stage = 0; delete w.first; delete w.due;   // 答錯就重來
   S.wrong[key] = w;
-  S.recheck[key] = { en: w.en, zh: w.zh, pos: w.pos, due: Date.now() + WEEK };   // 從最後一次答錯起算一週
   save();
 }
+// 答對：還沒答對過 → 一週後再考；一週複習（到期）答對 → 一個月後（從第一次答對算）再考；一個月複習答對 → 移除
 function rightWrong(c){
-  const w = S.wrong[k(c.en)]; if (!w) return;
-  w.streak = (w.streak || 0) + 1; save();
+  const key = k(c.en), w = S.wrong[key]; if (!w) return;
+  const now = Date.now();
+  if (!w.stage) { w.stage = 1; w.first = now; w.due = now + WEEK; }
+  else if (w.due <= now) {
+    if (w.stage === 1) { w.stage = 2; w.due = Math.max((w.first || now) + MONTH, now + DAY); }
+    else { delete S.wrong[key]; S.gone = (S.gone || 0) + 1; toast(`「${w.en}」一週、一個月都答對，移出錯題了！`); }
+  }
+  save();
 }
 
 /* ---------- 查詢 ---------- */
@@ -513,20 +536,22 @@ function renderCards(){
   $("#cardList").innerHTML = S.cards.map(c => item(c, `<span class="meta">${S.wrong[k(c.en)] ? `<span class="tag r">錯題</span>` : ""}${fmtDate(c.at)}</span>`, `data-del-card="${esc(k(c.en))}"`)).join("") || `<li class="empty">查過的字會自動變成單字卡，先到「查詢」查幾個字吧。</li>`;
   document.querySelectorAll('[data-start="cards"]').forEach(b => b.disabled = !S.cards.length);
 }
+const STAGE = { 1: "一週複習", 2: "一個月複習" };
+function wrongMeta(w){
+  if (!w.stage) return `<span class="tag r">還沒答對</span>錯 ${w.miss} 次`;
+  return isDue(w) ? `<span class="tag r">今天考・${STAGE[w.stage]}</span>` : `<span class="tag">${fmtDate(w.due)} ${STAGE[w.stage]}</span>`;
+}
 function renderWrong(){
-  const ws = Object.values(S.wrong).sort((a, b) => (a.streak >= 3) - (b.streak >= 3) || b.at - a.at);
-  $("#wrongList").innerHTML = ws.map(w => item(w, `<span class="meta">${w.streak >= 3 ? `<span class="tag g">練會了</span>` : `錯 ${w.miss} 次・連對 ${w.streak || 0}/3`}${S.recheck[k(w.en)] ? (S.recheck[k(w.en)].due <= Date.now() ? "・今天再考" : `・${fmtDate(S.recheck[k(w.en)].due)} 再考`) : ""}</span>`, `data-del-wrong="${esc(k(w.en))}"`)).join("") || `<li class="empty">目前沒有錯題，太棒了！</li>`;
+  const rank = w => toDo(w) ? (w.stage ? 0 : 1) : 2;
+  const ws = Object.values(S.wrong).sort((a, b) => rank(a) - rank(b) || (rank(a) === 2 ? a.due - b.due : b.at - a.at));
+  $("#wrongList").innerHTML = ws.map(w => item(w, `<span class="meta">${wrongMeta(w)}</span>`, `data-del-wrong="${esc(k(w.en))}"`)).join("") || `<li class="empty">目前沒有錯題，太棒了！</li>`;
   document.querySelectorAll('[data-start="wrong"]').forEach(b => b.disabled = !ws.length);
-  $("#clearMastered").disabled = !ws.some(w => w.streak >= 3);
+  $("#goneN").textContent = S.gone ? `已經確定記住、移出錯題的字：${S.gone} 個` : "";
 }
 document.addEventListener("click", e => {
   const dc = e.target.closest("[data-del-card]"), dw = e.target.closest("[data-del-wrong]");
   if (dc) { S.cards = S.cards.filter(c => k(c.en) !== dc.dataset.delCard); save(); render(); toast("已從單字卡移除"); }
-  if (dw) { delete S.wrong[dw.dataset.delWrong]; save(); render(); toast("已移出錯題本"); }
-});
-$("#clearMastered").addEventListener("click", () => {
-  let n = 0; for (const key in S.wrong) if (S.wrong[key].streak >= 3) { delete S.wrong[key]; n++; }
-  save(); render(); toast(`已移出 ${n} 個練會的字`);
+  if (dw) { delete S.wrong[dw.dataset.delWrong]; save(); render(); toast("已移出錯題"); }
 });
 
 /* ---------- 每日 10 字 ---------- */
@@ -553,8 +578,8 @@ function todaySet(){
     save();
   }
   const d = S.daily.days[t]; d.re = d.re || {};
-  let add = false;   // 到期的一週複習字加進今天（排在最前面）
-  for (const r of Object.values(S.recheck)) if (r.due <= Date.now() && !d.words.some(w => k(w) === k(r.en))) { d.words.unshift(r.en); d.re[r.en] = 1; add = true; }
+  let add = false;   // 到期的錯題（一週／一個月複習）加進今天，排在最前面
+  for (const r of Object.values(S.wrong)) if (isDue(r) && !d.words.some(w => k(w) === k(r.en))) { d.words.unshift(r.en); d.re[r.en] = r.stage; add = true; }
   if (add) save();
   return d;
 }
@@ -589,14 +614,14 @@ function renderGoal(){
     <div class="gstat"><span>連續 <b>${streak}</b> 天</span>${eta}</div>
     <ul class="dlog"><li><details>${row(t, L, "今天")}</details></li>${past.length ? `<li><details><summary><span class="dd" style="width:auto">▸ 前 ${past.length} 天</span></summary><ul class="dlog">${past.map(d => `<li><details>${row(d, S.log[d], md(d))}</details></li>`).join("")}</ul></details></li>` : ""}</ul>`;
 }
-const dailyCard = w => { const r = S.recheck[k(w)] || S.wrong[k(w)]; if (r && r.zh) return { en: w, pos: r.pos || "", zh: r.zh }; const h = BY_EN.get(k(w)); return { en: w, pos: h ? h[1] : "", zh: h ? h[2] : "" }; };
+const dailyCard = w => { const r = S.wrong[k(w)]; if (r && r.zh) return { en: w, pos: r.pos || "", zh: r.zh }; const h = BY_EN.get(k(w)); return { en: w, pos: h ? h[1] : "", zh: h ? h[2] : "" }; };
 function renderDaily(){
   if (!POOL.length) return;
   const d = todaySet();
   const n = d.words.filter(w => d.done[w]).length;
   // 清單只列還沒背的字；背過的在上面「今天」進度裡看（使用者 2026-12-17）
   $("#dailyHint").textContent = n >= d.words.length ? `今天背了 ${n} 個！按「翻卡複習」會出新的 10 個。` : n ? `今天已背 ${n} 個，下面是還沒背的：` : "";
-  $("#dailyList").innerHTML = d.words.filter(w => !d.done[w]).map(w => item(dailyCard(w), `<span class="meta">${d.re && d.re[w] ? `<span class="tag r">一週複習</span>` : ""}${d.carry && d.carry.includes(w) ? `<span class="tag">補昨天</span>` : ""}${d.done[w] ? `<span class="tag g">✓ 記得</span>` : ""}</span>`)).join("");
+  $("#dailyList").innerHTML = d.words.filter(w => !d.done[w]).map(w => item(dailyCard(w), `<span class="meta">${d.re && d.re[w] ? `<span class="tag r">${d.re[w] === 2 ? "一個月複習" : "一週複習"}</span>` : ""}${d.carry && d.carry.includes(w) ? `<span class="tag">補昨天</span>` : ""}${d.done[w] ? `<span class="tag g">✓ 記得</span>` : ""}</span>`)).join("");
   $("#startRank").value = String(S.daily.start);
   $("#poolN").textContent = POOL.length;
   $("#learnedN").textContent = Object.keys(S.learned).length;
@@ -616,7 +641,7 @@ $("#moreDaily").addEventListener("click", () => {
 let R = null;
 function deckOf(src){
   if (src === "cards") return shuffle(S.cards.map(c => ({ en: c.en, zh: c.zh, pos: c.pos })));
-  if (src === "wrong") return shuffle(Object.values(S.wrong).map(c => ({ en: c.en, zh: c.zh, pos: c.pos })));
+  if (src === "wrong") return shuffle(Object.values(S.wrong).filter(toDo).map(c => ({ en: c.en, zh: c.zh, pos: c.pos })));   // 只出還沒答對的和今天到期的
   // 只出還沒背起來的字；今天的都背完了就自動加新的 10 個，不再把背過的重出一次（修正 2026-12-17）
   const d = todaySet(); let left = d.words.filter(w => !d.done[w]);
   if (!left.length) { left = nextBatch(); d.words = d.words.concat(left); save(); }
@@ -624,17 +649,21 @@ function deckOf(src){
 }
 function startReview(src, mode){
   const deck = deckOf(src);
-  if (!deck.length) return toast("沒有可以複習的字");
-  R = { src, mode, deck, i: 0, right: 0, wrongs: [], dir: "en", answered: false };
-  document.querySelectorAll(`#p-${src} .box:not(.review)`).forEach(b => b.style.display = "none");   // 複習時藏起清單和進度框（修正 2026-12-17）
+  if (!deck.length) {
+    if (src === "wrong") { const n = Object.values(S.wrong).map(w => w.due).filter(Boolean).sort((a, b) => a - b)[0]; return toast(n ? `今天沒有要練的錯題，下次複習：${fmtDate(n)}` : "沒有錯題"); }
+    return toast("沒有可以複習的字");
+  }
+  const panel = src === "wrong" ? "cards" : src;   // 錯題併在單字卡分頁（使用者 2026-12-18）
+  R = { src, panel, mode, deck, i: 0, right: 0, wrongs: [], dir: "en", answered: false };
+  document.querySelectorAll(`#p-${panel} .box:not(.review)`).forEach(b => b.style.display = "none");   // 複習時藏起清單和進度框（修正 2026-12-17）
   window.scrollTo(0, 0);
   $(`#rv-${src}`).classList.add("on");
   drawReview();
 }
 function stopReview(){
   if (!R) return;
-  const src = R.src; R = null;
-  document.querySelectorAll(`#p-${src} .box:not(.review)`).forEach(b => b.style.display = "");
+  const src = R.src, panel = R.panel; R = null;
+  document.querySelectorAll(`#p-${panel} .box:not(.review)`).forEach(b => b.style.display = "");
   $(`#rv-${src}`).classList.remove("on");
   render();
 }
@@ -663,19 +692,18 @@ function mark(ok){
   const c = R.deck[R.i];
   if (ok) {
     R.right++;
-    if (R.src === "wrong") rightWrong(c);
     if (R.src === "daily") { const d = todaySet(); d.done[c.en] = 1; learn(c.en); save(); }
-    const rc = S.recheck[k(c.en)]; if (rc && rc.due <= Date.now()) { delete S.recheck[k(c.en)]; save(); }   // 一週後答對就過關
+    rightWrong(c);   // 不論從哪裡複習，錯題答對都往下一階段走
   } else {
     R.wrongs.push(c); addWrong(c);
   }
 }
 function drawReview(){
   const box = $(`#rv-${R.src}`);
-  const title = { cards: "我的單字卡", daily: "今日 10 字", wrong: "錯題本" }[R.src] + (R.mode === "quiz" ? "・選擇題" : "・翻卡");
+  const title = { cards: "我的單字卡", daily: "今日 10 字", wrong: "錯題" }[R.src] + (R.mode === "quiz" ? "・選擇題" : "・翻卡");
   if (R.i >= R.deck.length) {
     box.innerHTML = `<div class="done"><div class="hint">${esc(title)}</div><div class="big">${R.right} / ${R.deck.length}</div>
-      <p>${R.wrongs.length ? `答錯的 ${R.wrongs.length} 個字已加進錯題本。` : "全部答對，太厲害了！"}</p>
+      <p>${R.wrongs.length ? `答錯的 ${R.wrongs.length} 個字已記進錯題。` : "全部答對，太厲害了！"}</p>
       <div class="row" style="justify-content:center">${R.wrongs.length ? `<button class="btn bad" data-redo>只練錯的 ${R.wrongs.length} 個</button>` : ""}${R.src === "daily" ? `<button class="btn good" data-more10>再背新的 10 個</button>` : `<button class="btn ghost" data-again>再一輪</button>`}<button class="btn" data-stop>回列表</button></div></div>`;
     return;
   }
@@ -710,7 +738,7 @@ function drawReview(){
       box.querySelectorAll("[data-opt]").forEach(x => { x.disabled = true; if (opts[+x.dataset.opt] === ansTxt) x.classList.add("ok"); });
       if (!ok) b.classList.add("no");
       mark(ok);
-      $("#after").innerHTML = `<div class="row"><span class="grow" style="font-weight:700;color:${ok ? "var(--good)" : "var(--bad)"}">${ok ? "✓ 答對了！" : "✗ 答錯了，已加進錯題本"}</span><button class="btn" id="nextQ">下一題 →</button></div>`;
+      $("#after").innerHTML = `<div class="row"><span class="grow" style="font-weight:700;color:${ok ? "var(--good)" : "var(--bad)"}">${ok ? "✓ 答對了！" : "✗ 答錯了，已記進錯題"}</span><button class="btn" id="nextQ">下一題 →</button></div>`;
       $("#nextQ").onclick = () => { R.answered = false; R.i++; drawReview(); };
       $("#nextQ").focus();
       if (ok) setTimeout(() => { if (R && R.answered && R.deck[R.i] === c) { R.answered = false; R.i++; drawReview(); } }, 200);   // 答對幾乎馬上換下一張，只留一下綠色（使用者 2026-12-16）
@@ -742,7 +770,7 @@ $("#importFile").addEventListener("change", async e => {
     const d = JSON.parse(await f.text());
     if (!Array.isArray(d.cards) || typeof d.wrong !== "object") throw 0;
     if (!confirm(`要用備份取代目前的資料嗎？（備份有 ${d.cards.length} 張單字卡、${Object.keys(d.wrong).length} 個錯題）`)) return;
-    S = Object.assign(blank(), d); save(); render(); toast("已匯入備份");
+    S = Object.assign(blank(), d); normalize(); save(); render(); toast("已匯入備份");
   } catch { alert("這個檔案不是單字本的備份檔。"); }
   e.target.value = "";
 });
