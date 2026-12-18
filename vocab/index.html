@@ -137,19 +137,113 @@ select{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--lin
   .list .z{flex:0 0 100%;order:5;padding-left:52px}
 }
 #dailyHint:empty{display:none}
+
+/* ===== 粉彩大圓角卡片風格（使用者 2026-12-18 給的參考圖）===== */
+:root{
+  --bg:#fbf3e4; --card:#fffaf1; --ink:#1c1c1e; --muted:#5a5550; --line:#efe3cf;
+  --blue:#1c1c1e; --blue2:#f3ead8; --good:#2a8f7f; --good2:#d6f0ea; --bad:#e8566a; --bad2:#fde1e5;
+  --butter:#ffe7a3; --peach:#fddcc4; --pink:#f9bcc5; --lav:#dddbff; --teal:#2f8f7d; --orange:#f7b84a;
+  --shadow:none;
+}
+body{font-weight:500;letter-spacing:.01em}
+.wrap{padding-bottom:140px}
+header{justify-content:space-between;margin:10px 4px 18px}
+header .hi{font-size:24px;font-weight:700}
+header .hd{font-size:20px;color:var(--muted)}
+header h1{font-size:44px;font-weight:800;line-height:1.1;margin-top:6px}
+header .logo{width:64px;height:64px;border-radius:50%;background:var(--orange);color:var(--ink);font-size:34px;border:4px solid #fff;order:2}
+/* 底部深色膠囊導覽列 */
+nav{position:fixed;top:auto;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(600px,calc(100% - 24px));margin:0;background:var(--ink);border-radius:999px;padding:8px;gap:4px;box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:30}
+nav button{color:rgba(255,255,255,.78);border-radius:999px;padding:12px 6px;font-weight:700}
+nav button .ic{margin-right:6px}
+nav button.on{background:var(--bg);color:var(--ink)}
+nav button .n{background:rgba(255,255,255,.18);color:#fff}
+nav button.on .n{background:var(--ink);color:#fff}
+.toast{bottom:calc(110px + env(safe-area-inset-bottom))}
+/* 卡片：大圓角、粉彩底、不要陰影 */
+.box{border-radius:32px;padding:22px;margin-bottom:16px;background:var(--card)}
+h2{font-size:34px;font-weight:800;letter-spacing:-.01em}
+#p-look > .box:first-child{background:var(--butter)}
+#recent{margin-top:6px}
+#p-look > .box:last-child{background:var(--lav)}
+#wrongHome{background:var(--pink)}
+#cardsHome{background:var(--lav)}
+#dailyHome{background:var(--peach)}
+.review.box{background:var(--card)}
+.result.box{background:#fff;border:3px solid var(--ink)}
+.search input{border:0;border-radius:999px;padding:14px 22px;background:#fff}
+.search input:focus{outline:3px solid var(--ink)}
+.btn{border-radius:999px;padding:12px 22px;background:var(--ink);color:#fff}
+.btn.ghost{background:#fff;color:var(--ink)}
+.btn.good{background:var(--teal)}
+.btn.bad{background:var(--bad)}
+.btn.sm{border-radius:999px;padding:6px 14px}
+.tag{border-radius:999px;background:#fff;color:var(--ink);padding:2px 10px}
+.tag.g{background:var(--good2);color:var(--good)}
+.tag.r{background:var(--bad);color:#fff}
+.result .ans{color:var(--teal);font-weight:800}
+.speak{background:#fff;color:var(--ink);width:44px;height:44px;font-size:24px}
+/* 清單：每列一張白色膠囊卡 */
+.list li{background:#fff;border:0;border-radius:24px;padding:10px 14px;margin-bottom:8px}
+.list li:last-child{margin-bottom:0}
+.list li .speak{background:var(--blue2)}
+.list li.empty{background:rgba(255,255,255,.55)}
+.list .z{color:#333}
+/* 目標進度：深綠卡、白字、大數字 */
+.goal.box{background:var(--teal);color:#fff}
+.goal h2{color:#fff;font-size:26px;opacity:.9}
+.goal .big{color:#fff;font-size:76px;letter-spacing:-.02em}
+.goal .big small{color:rgba(255,255,255,.85)}
+.gbar{height:22px;background:rgba(255,255,255,.22)}
+.gbar i{background:var(--butter)}
+.gstat{color:rgba(255,255,255,.9);gap:8px;margin-top:10px}
+.gstat span{background:rgba(255,255,255,.16);border-radius:999px;padding:4px 14px}
+.gstat b{color:#fff;font-size:26px}
+.dlog li{border-bottom:1px solid rgba(255,255,255,.2)}
+.dlog summary,.dlog .dd{color:#fff}
+.dlog .db{background:rgba(255,255,255,.22)}
+.dlog .db i{background:var(--butter)}
+.dlog .dw{color:rgba(255,255,255,.85)}
+/* 翻卡、選擇題 */
+.prog{height:12px;background:var(--line);border-radius:999px}
+.prog i{background:var(--ink)}
+.flash{height:280px}
+.flash .f,.flash .b{border-radius:36px}
+.flash .f{background:var(--butter);border:0}
+.flash .b{background:var(--teal);color:#fff}
+.opts button{border:3px solid transparent;background:var(--lav);border-radius:24px}
+.opts button:hover:not(:disabled){border-color:var(--ink)}
+.opts button.ok{background:var(--teal);border-color:var(--teal)}
+.done .big{color:var(--ink);font-size:84px}
+select{border-radius:999px;border:0;padding:6px 12px}
+.gram{border-radius:24px}
+.alt button{border:0;border-radius:999px;padding:4px 14px}
+.foot{padding:0 6px}
+@media (max-width:520px){
+  nav button{font-size:22px;padding:10px 2px;display:flex;flex-direction:column;align-items:center;line-height:1.2}
+  nav button .ic{margin:0 0 2px;font-size:26px}
+  nav button .n.r:not(:empty){position:absolute;margin:0 0 0 34px;font-size:16px;min-width:22px}
+  nav button{position:relative}
+  .goal .big{font-size:60px}
+  .list .meta{order:6;flex:0 0 100%;padding-left:52px;white-space:normal}
+  .gstat{font-size:19px;gap:6px}
+  .gstat span{padding:2px 12px}
+  .gstat b{font-size:22px}
+  .box{padding:18px;border-radius:28px}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <div class="logo">字</div>
-    <div><h1>單字本</h1></div>
+    <div><div class="hi">Hi 👋 今天也來背幾個字</div><div class="hd" id="hdate"></div><h1>單字本</h1></div>
   </header>
 
   <nav id="tabs">
-    <button data-tab="look" class="on">查詢</button>
-    <button data-tab="cards">單字卡<span class="n" id="nCards">0</span><span class="n r" id="nWrong" title="要練的錯題"></span></button>
-    <button data-tab="daily">每日 10 字<span class="n" id="nDaily">0</span></button>
+    <button data-tab="look" class="on"><span class="ic">🔍</span>查詢</button>
+    <button data-tab="cards"><span class="ic">🃏</span>單字卡<span class="n" id="nCards">0</span><span class="n r" id="nWrong" title="要練的錯題"></span></button>
+    <button data-tab="daily"><span class="ic">📅</span>每日 10 字<span class="n" id="nDaily">0</span></button>
   </nav>
 
   <!-- 查詢 -->
@@ -846,6 +940,7 @@ $("#importFile").addEventListener("change", async e => {
 function render(){ counts(); renderRecent(); renderCards(); renderWrong(); renderDaily(); }
 
 /* ---------- 啟動 ---------- */
+{ const d = new Date(); $("#hdate").textContent = `${d.getMonth() + 1} 月 ${d.getDate()} 日・星期${"日一二三四五六"[d.getDay()]}`; }
 render();
 fetch("words.json?v=20261215").then(r => r.json()).then(d => {
   WORDS = d.words;
