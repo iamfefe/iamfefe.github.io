@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>喵喵甜點屋｜CSS 單元半成品</title>
+
+    <style>
+        /* =====================================================
+           喵喵甜點屋：CSS 單元「半成品」
+           HTML 已經全部寫好了，這節課只要寫 CSS！
+           做法：一關一關把 { } 裡面補上屬性，存檔後重新整理看變化。
+           每關的「提示」是這關會用到的屬性；數值可以自己決定。
+           ===================================================== */
+
+        /* ---------- 第 1 關：整頁的字和顏色（老師示範） ---------- */
+        body {
+            margin: 0;
+            font-family: "Microsoft JhengHei", sans-serif;
+            /* 換你：文字顏色、背景顏色、行高 */
+            /* 提示：color、background-color、line-height */
+
+        }
+
+        /* ---------- 第 2 關：標題與重點字 ---------- */
+        /* 提示：font-size（用 rem）、text-align、color；.hl 用 background-color、padding、border-radius */
+        h1 {
+
+        }
+
+        h2 {
+
+        }
+
+        .hl {
+
+        }
+
+        /* ---------- 第 3 關：盒子模型（寬度、內距、外距） ---------- */
+        /* .wrap：寬 90%、最寬 960px、左右置中 → width、max-width、margin: 0 auto */
+        /* section：上下留白 → padding */
+        .wrap {
+
+        }
+
+        section {
+
+        }
+
+        /* ---------- 第 4 關：導覽列（flex 排成一列） ---------- */
+        /* 提示：background-color、display: flex、justify-content、align-items、
+                 list-style: none、text-decoration: none、padding、:hover */
+        header {
+
+        }
+
+        header .wrap {
+
+        }
+
+        .logo {
+
+        }
+
+        nav ul {
+
+        }
+
+        nav a {
+
+        }
+
+        nav a:hover {
+
+        }
+
+        /* ---------- 第 5 關：大標題區與按鈕 ---------- */
+        /* 提示：#home 的 background-color；#home .wrap 用 flex 讓文字和蛋糕左右排；
+                 .cake 用 font-size 放大；.btn 用 display: inline-block、padding、border-radius、transition；
+                 .btn:hover 用 transform: scale(1.1) */
+        #home {
+
+        }
+
+        #home .wrap {
+
+        }
+
+        .cake {
+
+        }
+
+        .btn {
+
+        }
+
+        .btn:hover {
+
+        }
+
+        /* ---------- 第 6 關：甜點卡片（flex 平分） ---------- */
+        /* 提示：.cards 用 display: flex、gap；.card 用 flex: 1、background-color、padding、
+                 border、border-radius、text-align；.price 用 color、font-weight */
+        .cards {
+
+        }
+
+        .card {
+
+        }
+
+        .card .emoji {
+
+        }
+
+        .price {
+
+        }
+
+        /* ---------- 第 7 關：滑鼠移上去的特效 ---------- */
+        /* 提示：transform: translateY(-10px)、box-shadow；記得回到 .card 加 transition 才會滑順 */
+        .card:hover {
+
+        }
+
+        /* ---------- 第 8 關：價目表 ---------- */
+        /* 提示：table 用 width、border-collapse: collapse；th, td 用 border、padding、text-align；
+                 th 換背景色和字色；tr:hover td 讓滑過的那一列變色 */
+        table {
+
+        }
+
+        th, td {
+
+        }
+
+        th {
+
+        }
+
+        tr:hover td {
+
+        }
+
+        /* ---------- 第 9 關：頁尾 ---------- */
+        /* 提示：padding、text-align、background-color、color、font-size */
+        footer {
+
+        }
+
+        /* ---------- 加分 A：讓蛋糕上下漂浮 ---------- */
+        /* 提示：先寫 @keyframes float { from {...} to {...} }，
+                 再到 .cake 加 animation: float 1.5s ease-in-out infinite alternate; */
+
+
+        /* ---------- 加分 B：手機（寬度 700px 以下）改成直排 ---------- */
+        /* 提示：@media (max-width: 700px) { ... } 裡面用 flex-direction: column */
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="wrap">
+            <div class="logo">🐱 喵喵甜點屋</div>
+            <nav>
+                <ul>
+                    <li><a href="#menu">甜點</a></li>
+                    <li><a href="#price">價目表</a></li>
+                    <li><a href="#shop">店家資訊</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="home">
+            <div class="wrap">
+                <div>
+                    <h1>今天也來一塊<br><span class="hl">幸福的甜點</span>吧</h1>
+                    <p>店長是一隻橘貓，每天陪你挑最好吃的那一塊。</p>
+                    <a class="btn" href="#menu">看看甜點</a>
+                </div>
+                <div class="cake">🍰</div>
+            </div>
+        </section>
+
+        <section id="menu">
+            <div class="wrap">
+                <h2>人氣甜點</h2>
+                <div class="cards">
+                    <div class="card">
+                        <div class="emoji">🍓</div>
+                        <h3>草莓蛋糕</h3>
+                        <p>新鮮草莓配上輕盈的鮮奶油。</p>
+                        <p class="price">NT$ 90</p>
+                    </div>
+                    <div class="card">
+                        <div class="emoji">🍮</div>
+                        <h3>焦糖布丁</h3>
+                        <p>微苦的焦糖，入口即化。</p>
+                        <p class="price">NT$ 60</p>
+                    </div>
+                    <div class="card">
+                        <div class="emoji">🍪</div>
+                        <h3>貓掌餅乾</h3>
+                        <p>做成貓掌形狀，一包六片。</p>
+                        <p class="price">NT$ 50</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="price">
+            <div class="wrap">
+                <h2>價目表</h2>
+                <table>
+                    <tr>
+                        <th>品項</th>
+                        <th>單點</th>
+                        <th>配飲料</th>
+                    </tr>
+                    <tr>
+                        <td>草莓蛋糕</td>
+                        <td>90</td>
+                        <td>130</td>
+                    </tr>
+                    <tr>
+                        <td>焦糖布丁</td>
+                        <td>60</td>
+                        <td>100</td>
+                    </tr>
+                    <tr>
+                        <td>貓掌餅乾</td>
+                        <td>50</td>
+                        <td>90</td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+
+        <section id="shop">
+            <div class="wrap">
+                <h2>店家資訊</h2>
+                <p>地址：學校後門右轉第三間（虛構店家）</p>
+                <ul>
+                    <li>營業時間：週二～週日 11:00 – 19:00</li>
+                    <li>每週一公休，店長要睡覺</li>
+                    <li>可以摸店長，但不能餵牠吃甜點</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        © 2026 喵喵甜點屋｜網頁設計課 CSS 單元範例（店家是虛構的）
+    </footer>
+
+</body>
+</html>
