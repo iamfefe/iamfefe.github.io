@@ -310,7 +310,7 @@ body.viewing .logo:hover{opacity:.7}
 .card .thumb .big,.l-grid .thumb .big{font-size:78px;bottom:-20px}
 .thumb .badge{left:7px;top:7px;font-size:10px;padding:0 6px;border-radius:6px}
 .card .body{padding:8px 4px 2px}
-.card h3{font-size:15px;line-height:1.4;margin:0}
+.card h3{font-size:18px;line-height:1.35;margin:0}
 .card p{display:none}
 .card .ext{font-size:0;border:0;padding:0;margin-left:3px}
 .card .ext::after{content:"↗";font-size:12px;color:var(--muted)}
@@ -318,8 +318,10 @@ body.viewing .logo:hover{opacity:.7}
 .card .foot .d,.card .foot .arrow{display:none}
 .card:hover{box-shadow:0 4px 0 #e2d4ba,0 0 0 3px var(--yellow)}
 .card:active{box-shadow:0 1px 0 #e2d4ba}
-@media (max-width:560px){.f-grid,.l-grid{grid-template-columns:repeat(2,1fr);gap:12px}.card h3{font-size:14px}}
+@media (max-width:560px){.f-grid,.l-grid{grid-template-columns:repeat(2,1fr);gap:12px}.card h3{font-size:16px}}
 .hero h1.brand-title{font-family:var(--en);font-size:clamp(56px,10vw,128px);line-height:1;letter-spacing:-.02em;margin:26px 0 22px}
+#featured.f-grid{grid-template-columns:repeat(4,1fr)}
+@media (max-width:560px){#featured.f-grid{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
@@ -681,8 +683,8 @@ body.viewing .logo:hover{opacity:.7}
   function renderFeatured(){
     const n=p=>counts[keyOf(p)]||0;
     const vis=items.filter(shown);
-    let pick=vis.filter(p=>n(p)>0).sort((a,b)=>n(b)-n(a)).slice(0,3);
-    const fill=list=>{ for(const p of list){ if(pick.length>=3) break; if(!pick.includes(p)) pick.push(p); } };
+    let pick=vis.filter(p=>n(p)>0).sort((a,b)=>n(b)-n(a)).slice(0,4);
+    const fill=list=>{ for(const p of list){ if(pick.length>=4) break; if(!pick.includes(p)) pick.push(p); } };
     fill(vis.filter(p=>p.featured));
     fill([...vis].sort((a,b)=>(b.date||'').localeCompare(a.date||'')));
     const k=pick.map(keyOf).join('|');
