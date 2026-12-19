@@ -67,7 +67,9 @@ details[open] summary{margin-bottom:4px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:8px 18px;border-radius:999px;opacity:0;transition:.2s;pointer-events:none;z-index:9}
 .toast.on{opacity:1}
 @media (max-width:720px){#play .pg{grid-template-columns:1fr}body{font-size:16px}}
+.unit-video{margin:16px 0 0}.unit-video video{display:block;width:100%;max-width:800px;border-radius:12px;border:1px solid var(--line);background:#000}.unit-video figcaption{margin-top:6px;font-size:14px;color:#555}
 @media print{
+  .unit-video{display:none!important}
   nav.tabs,#play,.code .bar,.hero .btns,.toast{display:none!important}
   body{background:#fff;font-size:12px}
   header.hero{background:#fff;color:#000;padding:0 0 6px;border-bottom:2px solid #000}
@@ -489,6 +491,10 @@ h1 { color: #1f7a43; }</textarea>
     <tr><td><code>vh</code></td><td>相對單位，螢幕<b>高度</b>的百分比（100vh = 整個螢幕高）</td></tr>
     <tr><td><code>vw</code></td><td>相對單位，螢幕<b>寬度</b>的百分比（100vw = 整個螢幕寬）</td></tr>
   </table>
+  <figure class="unit-video">
+    <video controls preload="metadata" playsinline poster="media/css-units.jpg?v=1" src="media/css-units.mp4?v=1"></video>
+    <figcaption>🎬 解說動畫：CSS 單位，先找基準（約 1 分半）</figcaption>
+  </figure>
 </section>
 
 <!-- RWD -->
