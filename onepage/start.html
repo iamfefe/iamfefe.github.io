@@ -41,7 +41,7 @@
         }
 
         /* 每一段內容的寬度：最寬 960px，置中 */
-        .container {
+        .row {
             width: 90%;
             max-width: 960px;
             margin: 0 auto;            /* 左右 auto = 置中 */
@@ -59,7 +59,7 @@
             background-color: #3b2a20;
         }
 
-        header .container {
+        header .row {
             /* ✏️ 換你寫｜display: flex、justify-content: space-between、align-items: center（店名在左、選單在右） */
 
         }
@@ -94,7 +94,7 @@
             color: white;
         }
 
-        #home .container {
+        #home .row {
             display: flex;
             align-items: center;
             gap: 40px;
@@ -270,7 +270,7 @@
 
         /* ========== 加分：手機小螢幕（寬度 700px 以下）========== */
         /* ✏️ 換你寫：@media (max-width: 700px) { ... }
-           提示：#home .container, .about, .cards, .two-col 改成 flex-direction: column;
+           提示：#home .row, .about, .cards, .two-col 改成 flex-direction: column;
                  nav a 的 padding 和字縮小、#home h1 字縮小、.cup 寬 60% */
     </style>
 </head>
@@ -278,7 +278,7 @@
 
     <!-- ===== 導覽列：href="#id" 就是頁內跳轉 ===== -->
     <header>
-        <div class="container">
+        <div class="row">
             <div class="logo">☕ 小島咖啡</div>
             <nav>
                 <ul>
@@ -294,7 +294,7 @@
     <main>
         <!-- ===== 大標題區 ===== -->
         <section id="home">
-            <div class="container">
+            <div class="row">
                 <div>
                     <h1>一杯咖啡，<br>一段<span class="hl">好時光</span></h1>
                     <p>每天早上現烘豆子，給你最新鮮的味道。</p>
@@ -306,7 +306,7 @@
 
         <!-- ===== 關於我們 ===== -->
         <section id="about">
-            <div class="container">
+            <div class="row">
                 <h2>關於我們</h2>
                 <div class="about">
                     <img src="images/bean.svg" alt="咖啡豆">
@@ -326,7 +326,7 @@
 
         <!-- ===== 特色卡片：三個 div 用 flex 排成一列 ===== -->
         <section id="feature">
-            <div class="container">
+            <div class="row">
                 <h2>我們的特色</h2>
                 <div class="cards">
                     <div class="card">
@@ -350,7 +350,7 @@
 
         <!-- ===== 菜單：表格、合併儲存格 ===== -->
         <section id="menu">
-            <div class="container">
+            <div class="row">
                 <h2>菜單</h2>
                 <div class="table-box">
                     <table>
@@ -388,7 +388,7 @@
 
         <!-- ===== 怎麼點餐：ol 有編號、ul 沒編號 ===== -->
         <section id="order">
-            <div class="container">
+            <div class="row">
                 <h2>怎麼點餐</h2>
                 <div class="two-col">
                     <div>
@@ -414,7 +414,7 @@
 
         <!-- ===== 聯絡我們：表單 ===== -->
         <section id="contact">
-            <div class="container">
+            <div class="row">
                 <h2>聯絡我們</h2>
                 <form>
                     <label for="name">姓名</label>
