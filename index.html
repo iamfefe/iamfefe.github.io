@@ -303,22 +303,22 @@ body.viewing .logo:hover{opacity:.7}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 /* ---------- compact cards (2026-12-19：參考收藏卡的圓角外框，精簡小卡) ---------- */
 .f-grid,.l-grid{grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:16px}
-.card{background:#fff;border:2px solid #eadfcb;border-radius:18px;padding:7px;position:relative;box-shadow:0 4px 0 #e2d4ba}
+.card{min-width:0;background:#fff;border:2px solid #eadfcb;border-radius:18px;padding:7px;position:relative;box-shadow:0 4px 0 #e2d4ba}
 .card::before{content:"";position:absolute;top:-2px;left:50%;transform:translateX(-50%);width:36%;height:7px;background:#eadfcb;border-radius:0 0 8px 8px;z-index:1}
 .card .thumb,.l-grid .thumb{height:92px;border:0;border-radius:12px}
 .card .thumb svg,.l-grid .thumb svg{width:50px;height:50px}
 .card .thumb .big,.l-grid .thumb .big{font-size:78px;bottom:-20px}
 .thumb .badge{left:7px;top:7px;font-size:10px;padding:0 6px;border-radius:6px}
 .card .body{padding:8px 4px 2px}
-.card h3{font-size:18px;line-height:1.35;margin:0}
-.card p{display:none}
+.card h3{font-size:20px;line-height:1.35;margin:0}
+.card p{display:block;flex:0 0 auto;margin:4px 0 0;font-size:12px;line-height:1.5;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card .ext{font-size:0;border:0;padding:0;margin-left:3px}
 .card .ext::after{content:"↗";font-size:12px;color:var(--muted)}
 .card .foot{margin-top:auto;padding-top:6px;font-size:10.5px;color:var(--muted)}
 .card .foot .d,.card .foot .arrow{display:none}
 .card:hover{box-shadow:0 4px 0 #e2d4ba,0 0 0 3px var(--yellow)}
 .card:active{box-shadow:0 1px 0 #e2d4ba}
-@media (max-width:560px){.f-grid,.l-grid{grid-template-columns:repeat(2,1fr);gap:12px}.card h3{font-size:16px}}
+@media (max-width:560px){.f-grid,.l-grid{grid-template-columns:repeat(2,1fr);gap:12px}.card h3{font-size:17px}}
 .hero h1.brand-title{font-family:var(--en);font-size:clamp(56px,10vw,128px);line-height:1;letter-spacing:-.02em;margin:26px 0 22px}
 #featured.f-grid{grid-template-columns:repeat(4,1fr)}
 @media (max-width:560px){#featured.f-grid{grid-template-columns:repeat(2,1fr)}}
