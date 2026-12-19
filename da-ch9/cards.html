@@ -230,6 +230,8 @@ dialog::backdrop { background: rgba(74, 43, 22, .45); }
 .chest .plant { display: block; width: 100%; height: auto; overflow: visible; }
 dialog .chest .plant { animation: bloom-in .8s cubic-bezier(.3, 1.6, .5, 1) both; transform-origin: 50% 100%; }
 .fname { display: inline-block; margin-top: 2px; font-size: .74rem; font-weight: 900; color: var(--ink2); background: #fff; border: 2px solid #e6c48a; border-radius: 999px; padding: 0 8px; white-space: nowrap; }
+.fname small { display: block; font-size: .68rem; font-weight: 700; opacity: .85; }
+.fname { border-radius: 12px; line-height: 1.35; padding: 1px 9px; }
 .fname.rare { color: #fff; background: linear-gradient(#ff9bbd, #ff6f9f); border-color: #b33b67; }
 .plant .sw { transform-box: view-box; animation: stemSway 3s ease-in-out infinite alternate; }
 .plant .sw.b { animation-duration: 3.6s; animation-delay: -1.2s; }
@@ -340,14 +342,19 @@ dialog .chest .plant { animation: bloom-in .8s cubic-bezier(.3, 1.6, .5, 1) both
 <script src="art.js?v=1"></script>
 <script src="chars.js?v=1"></script>
 <script>
-/* 隨機花朵：普通花各 6、稀有花各 3、彩虹花 1 */
-function pickFlower(id) {
+/* 花朵等級：這個任務答對愈多張，花愈特別。依 A.ORDER 由普通到傳說：
+   鬱金香 → 向日葵 → 雛菊 → 紫菀 → 康乃馨 → 玫瑰(稀有) → 繡球花(稀有) → 彩虹花(傳說)，把任務卡片平均分成 8 段 */
+function flowerLv(m, total) { return total ? Math.min(7, Math.floor(m * 8 / total)) : 0; }
+function flowerName(lv) { var A = window.GArt; return A ? A.FLOWERS[A.ORDER[lv]].name : ''; }
+function pickFlower(id, m, total) {
   var el = document.getElementById(id), A = window.GArt;
   if (!el || !A) return;
-  var bag = [];
-  A.ORDER.forEach(function (k) { var r = A.FLOWERS[k].rare, w = r === '普通' ? 6 : r === '稀有' ? 3 : 1; for (var i = 0; i < w; i++) bag.push(k); });
-  var k = bag[Math.floor(Math.random() * bag.length)], F = A.FLOWERS[k];
-  el.innerHTML = A.plant(k, 4) + '<span class="fname' + (F.rare !== '普通' ? ' rare' : '') + '">' + F.name + (F.rare !== '普通' ? '・' + F.rare : '') + '</span>';
+  var lv = flowerLv(m, total), k = A.ORDER[lv], F = A.FLOWERS[k], tag = F.name + (F.rare !== '普通' ? '・' + F.rare : '');
+  if (lv < 7 && m < total) {
+    var need = Math.ceil((lv + 1) * total / 8) - m;
+    tag += '<small>再答對 ' + need + ' 張開' + flowerName(lv + 1) + '</small>';
+  }
+  el.innerHTML = A.plant(k, 4) + '<span class="fname' + (F.rare !== '普通' ? ' rare' : '') + '">' + tag + '</span>';
 }
 </script>
 <script>
@@ -597,7 +604,7 @@ function pickFlower(id) {
     $('position').textContent = session.wrong.indexOf(c.id) >= 0 ? 'RETRY · 再挑戰' : 'RECALL · 記憶挑戰';
     $('f-tags').innerHTML = tagsHTML(c); $('b-tags').innerHTML = tagsHTML(c);
     $('f-no').textContent = '#' + c.n;
-    pickFlower('f-chest'); $('title').innerHTML = c.q; $('prompt').textContent = c.t === 'ab' ? (/<br>/.test(c.a) ? '先不看答案，說出英文全名和中文。' : '先不看答案，說出它的用途。') : '先不看答案，說出這題的重點。';
+    pickFlower('f-chest', session.mastered.length, session.ids.length); $('title').innerHTML = c.q; $('prompt').textContent = c.t === 'ab' ? (/<br>/.test(c.a) ? '先不看答案，說出英文全名和中文。' : '先不看答案，說出它的用途。') : '先不看答案，說出這題的重點。';
     $('qs').innerHTML = c.q.replace(/<br>/g, ' ');
     $('answer').innerHTML = ansHTML(c);
     $('card').classList.toggle('abbr', c.t === 'ab');
@@ -628,12 +635,14 @@ function pickFlower(id) {
   function answer(ok) {
     if (!flipped || busy || !session.queue.length) return;
     busy = true; $('yes').disabled = $('no').disabled = true;
-    var aid = session.answer(ok); save();
+    var lv0 = flowerLv(session.mastered.length, session.ids.length), aid = session.answer(ok); save();
+    var lv1 = flowerLv(session.mastered.length, session.ids.length);
     if (!ok) addMistake(aid);
     if (ok) {
       drum(session.streak % 10 === 0 ? 8 : session.streak % 5 === 0 ? 5 : session.streak % 3 === 0 ? 3 : 1); hop();
       $('message').textContent = session.streak >= 3 ? '連續 ' + session.streak + ' 張！貓店長幫你澆水，花開滿滿。' : '記住了！又開了一朵花。';
-      if (session.streak % 10 === 0) fireworks(60);
+      if (lv1 > lv0 && session.queue.length) { $('message').textContent = '答對 ' + session.mastered.length + ' 張，花升級了！開出' + flowerName(lv1) + '。'; fireworks(lv1 >= 5 ? 50 : 24); }
+      else if (session.streak % 10 === 0) fireworks(60);
     } else {
       var gap = session.queue.indexOf(aid);
       $('message').textContent = gap > 0 ? '沒關係，再隔 ' + gap + ' 張就會重新出現。' : '沒關係，馬上再挑戰一次。';
@@ -717,7 +726,7 @@ function pickFlower(id) {
 
   var C = window.ISLAND_CHARS;
   var CAT = '<img src="cat.png" alt="">';
-  $('cap').innerHTML = CAT; $('fb-cap').innerHTML = CAT; pickFlower('f-chest'); pickFlower('d-chest');
+  $('cap').innerHTML = CAT; $('fb-cap').innerHTML = CAT; pickFlower('d-chest', 1, 1);
   load();
 })();
 </script>
