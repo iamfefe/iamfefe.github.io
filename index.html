@@ -322,6 +322,9 @@ body.viewing .logo:hover{opacity:.7}
 .hero h1.brand-title{font-family:var(--en);font-size:clamp(56px,10vw,128px);line-height:1;letter-spacing:-.02em;margin:26px 0 22px}
 #featured.f-grid{grid-template-columns:repeat(4,1fr)}
 @media (max-width:560px){#featured.f-grid{grid-template-columns:repeat(2,1fr)}}
+.tool-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tool-links a{font-family:var(--en);font-weight:700;font-size:12px;padding:3px 12px;border:1px solid var(--ink);border-radius:999px;background:var(--paper);transition:transform .2s,box-shadow .2s}
+.tool-links a:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--ink)}
 </style>
 </head>
 <body>
@@ -337,7 +340,6 @@ body.viewing .logo:hover{opacity:.7}
       <a class="pill" href="#cats">分類</a>
       <a class="pill" href="#all">全部教材</a>
       <a class="pill" href="#about">關於</a>
-      <a class="pill" href="https://download.sysinternals.com/files/ZoomIt.zip" title="下載 ZoomIt（微軟官方，約 250 MB）：上課放大、畫重點、倒數計時">ZoomIt ⬇</a>
     </nav>
     <nav class="nav-view">
       <a class="pill" id="openNew" href="#" target="_blank" rel="noopener" title="在新分頁開啟這份教材">新分頁 ↗</a>
@@ -354,6 +356,7 @@ body.viewing .logo:hover{opacity:.7}
 <section class="hero">
   <div class="wrap">
     <span class="chip">Fefe 教學網站 / HACK Fefe 教材</span>
+    <div class="tool-links"><a href="https://download.sysinternals.com/files/ZoomIt.zip" title="下載 ZoomIt（微軟官方，約 250 MB）：上課放大、畫重點、倒數計時">ZoomIt ⬇</a><a href="https://drive.google.com/drive/folders/1NK5syoTObp9CoRBVca7nd9J-cqg89_vS?usp=sharing" target="_blank" rel="noopener" title="廣播軟體（Google 雲端硬碟）">Broadcast ↗</a><a href="https://drive.google.com/file/d/182appLpjFZeMc07laEUFYQeRjv6ufy0j/view?usp=sharing" target="_blank" rel="noopener" title="FTP 上傳練習（Google 雲端硬碟）">FTP ↗</a></div>
     <h1 class="brand-title">FEFE's <em>WEB</em></h1>
     <div class="en-line">TOOLS · PRACTICE · GAMES · GUIDES — FOR MY STUDENTS.</div>
     <div class="note"><span>+</span><div class="hand">點進去就能玩<br>&nbsp;&nbsp;練到會為止<br>&nbsp;&nbsp;&nbsp;&nbsp;一起慢慢累積</div></div>
