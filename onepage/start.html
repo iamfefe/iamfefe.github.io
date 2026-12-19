@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小島咖啡｜CSS 半成品</title>
+    <link rel="icon" href="images/icon.svg">   <!-- 分頁上的小圖示 -->
+
+    <style>
+        /* =====================================================
+           小島咖啡：CSS 半成品
+           HTML 和完整版一模一樣，只是拿掉了一部分 CSS。
+           看到「✏️ 換你寫」的地方，把屬性補進 { } 裡，存檔後重新整理看變化。
+           ===================================================== */
+        /* ========== 1. 全部元素的共同設定 ========== */
+        * {
+            box-sizing: border-box;   /* 寬度包含 padding 和框線，比較好算 */
+        }
+
+        html {
+            scroll-behavior: smooth;  /* 點導覽列時，平滑捲到該段落 */
+        }
+
+        body {
+            margin: 0;
+            font-family: "Microsoft JhengHei", sans-serif;
+            font-size: 17px;
+            line-height: 1.8;          /* 行高：字的 1.8 倍 */
+            color: #3b2a20;            /* 文字顏色 */
+            background-color: #fdf8f3; /* 背景顏色 */
+        }
+
+        h2 {
+            font-size: 2rem;           /* rem：網頁預設字的 2 倍 */
+            text-align: center;
+            margin: 0 0 20px;
+        }
+
+        a {
+            color: #8a5a3c;
+        }
+
+        /* 每一段內容的寬度：最寬 960px，置中 */
+        .wrap {
+            width: 90%;
+            max-width: 960px;
+            margin: 0 auto;            /* 左右 auto = 置中 */
+        }
+
+        section {
+            padding: 70px 0;           /* 上下 70px，左右 0 */
+        }
+
+        /* ========== 2. 導覽列：固定在上方 ========== */
+        header {
+            position: sticky;          /* 捲動時黏在上方 */
+            top: 0;
+            z-index: 10;               /* 疊在其他東西上面 */
+            background-color: #3b2a20;
+        }
+
+        header .wrap {
+            /* ✏️ 換你寫｜display: flex、justify-content: space-between、align-items: center（店名在左、選單在右） */
+
+        }
+
+        .logo {
+            color: white;
+            font-size: 1.3em;          /* em：自己字大小的 1.3 倍 */
+            font-weight: bold;
+        }
+
+        nav ul {
+            /* ✏️ 換你寫｜display: flex、gap、list-style: none、margin: 0、padding: 0 */
+
+        }
+
+        nav a {
+            /* ✏️ 換你寫｜display: block、padding、color: white、text-decoration: none */
+
+        }
+
+        nav a:hover {
+            /* ✏️ 換你寫｜滑鼠移上去換 background-color */
+
+        }
+
+        /* ========== 3. 大標題區 ========== */
+        #home {
+            min-height: 85vh;          /* vh：螢幕高度的 85% */
+            display: flex;
+            align-items: center;
+            background-color: #c98b5e;
+            color: white;
+        }
+
+        #home .wrap {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        #home h1 {
+            font-size: 3rem;
+            line-height: 1.3;
+            margin: 0 0 10px;
+        }
+
+        .hl {                          /* 用 span 包起來的重點字 */
+            color: #3b2a20;
+            background-color: #ffe08a;
+            padding: 0 6px;
+            border-radius: 6px;
+        }
+
+        .btn {
+            /* ✏️ 換你寫｜display: inline-block、margin-top、padding、border-radius、background-color、color、text-decoration、transition */
+
+        }
+
+        .btn:hover {
+            /* ✏️ 換你寫｜transform: scale(1.1) */
+
+        }
+
+        .cup {
+            /* ✏️ 換你寫｜width: 40%;　加分：animation: float 2s ease-in-out infinite alternate; */
+
+        }
+
+        /* ✏️ 加分：自己做上下漂浮的動畫，再到 .cup 加 animation
+           提示：@keyframes float { from { transform: translateY(0); } to { transform: translateY(-20px); } } */
+
+        /* ========== 4. 關於我們 ========== */
+        .about {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .about img {
+            width: 160px;
+            border-radius: 50%;        /* 圓形 */
+            transition: all 1s ease;
+        }
+
+        .about img:hover {
+            /* ✏️ 換你寫｜transform: rotate(360deg)（.about img 已經有 transition） */
+
+        }
+
+        pre {
+            background-color: #3b2a20;
+            color: #ffe08a;
+            padding: 16px 20px;
+            border-radius: 10px;
+            font-size: 15px;
+        }
+
+        /* ========== 5. 特色卡片 ========== */
+        .cards {
+            /* ✏️ 換你寫｜display: flex、gap（三張卡片排成一列） */
+
+        }
+
+        .card {
+            /* ✏️ 換你寫｜flex: 1、background-color、padding、border、border-radius、text-align、transition */
+
+        }
+
+        .card:hover {
+            /* ✏️ 換你寫｜transform: translateY(-10px)、box-shadow */
+
+        }
+
+        .card .emoji {
+            font-size: 3rem;
+        }
+
+        .card h3 {
+            margin: 6px 0;
+        }
+
+        /* ========== 6. 菜單表格 ========== */
+        #menu {
+            background-color: #f3e3d3;
+        }
+
+        .table-box {
+            overflow: auto;            /* 手機太窄時，表格可以左右滑 */
+        }
+
+        table {
+            /* ✏️ 換你寫｜width: 100%、border-collapse: collapse、background-color */
+
+        }
+
+        th, td {
+            /* ✏️ 換你寫｜border、padding、text-align */
+
+        }
+
+        th {
+            /* ✏️ 換你寫｜background-color、color */
+
+        }
+
+        tr:hover td {
+            /* ✏️ 換你寫｜滑過那一列換 background-color */
+
+        }
+
+        .sold-out {
+            opacity: 0.4;              /* 透明度：0 看不到，1 完全看得到 */
+        }
+
+        /* ========== 7. 怎麼點餐（清單） ========== */
+        .two-col {
+            display: flex;
+            gap: 30px;
+        }
+
+        .two-col div {
+            flex: 1;
+            background-color: white;
+            padding: 10px 24px;
+            border-left: 6px solid #c98b5e;  /* 只有左邊有框線 */
+            border-radius: 10px;
+        }
+
+        /* ========== 8. 聯絡我們（表單） ========== */
+        form {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 8px 12px;
+            font-size: 16px;
+            border: 1px solid #c9b29c;
+            border-radius: 8px;
+        }
+
+        button {
+            margin-top: 16px;
+            padding: 10px 28px;
+            font-size: 16px;
+            border: 0;
+            border-radius: 30px;
+            background-color: #8a5a3c;
+            color: white;
+            cursor: pointer;           /* 滑鼠變成手指 */
+        }
+
+        /* ========== 9. 頁尾 ========== */
+        footer {
+            padding: 24px;
+            text-align: center;
+            background-color: #3b2a20;
+            color: #e8d5c2;
+            font-size: 14px;
+        }
+
+        /* ========== 加分：手機小螢幕（寬度 700px 以下）========== */
+        /* ✏️ 換你寫：@media (max-width: 700px) { ... }
+           提示：#home .wrap, .about, .cards, .two-col 改成 flex-direction: column;
+                 nav a 的 padding 和字縮小、#home h1 字縮小、.cup 寬 60% */
+    </style>
+</head>
+<body>
+
+    <!-- ===== 導覽列：href="#id" 就是頁內跳轉 ===== -->
+    <header>
+        <div class="wrap">
+            <div class="logo">☕ 小島咖啡</div>
+            <nav>
+                <ul>
+                    <li><a href="#about">關於</a></li>
+                    <li><a href="#feature">特色</a></li>
+                    <li><a href="#menu">菜單</a></li>
+                    <li><a href="#contact">聯絡</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- ===== 大標題區 ===== -->
+        <section id="home">
+            <div class="wrap">
+                <div>
+                    <h1>一杯咖啡，<br>一段<span class="hl">好時光</span></h1>
+                    <p>每天早上現烘豆子，給你最新鮮的味道。</p>
+                    <a class="btn" href="#menu">看看菜單</a>
+                </div>
+                <img class="cup" src="images/cup.svg" alt="冒著熱氣的咖啡杯">
+            </div>
+        </section>
+
+        <!-- ===== 關於我們 ===== -->
+        <section id="about">
+            <div class="wrap">
+                <h2>關於我們</h2>
+                <div class="about">
+                    <img src="images/bean.svg" alt="咖啡豆">
+                    <div>
+                        <p>小島咖啡開在<b>學校旁邊的小巷子</b>裡，是一間只有六張桌子的小店。</p>
+                        <p>我們<strong>只用當季的豆子</strong>，咖啡要<em>慢慢喝</em>才喝得出味道。
+                           店裡的貓叫做<i>拿鐵</i>，牠<u>不喜歡被抱</u>，請大家摸摸頭就好。</p>
+                        <pre>
+營業時間
+  週一～週五  07:00 – 18:00
+  週六        09:00 – 17:00
+  週日        公休</pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 特色卡片：三個 div 用 flex 排成一列 ===== -->
+        <section id="feature">
+            <div class="wrap">
+                <h2>我們的特色</h2>
+                <div class="cards">
+                    <div class="card">
+                        <div class="emoji">🌱</div>
+                        <h3>新鮮烘焙</h3>
+                        <p>每天早上烘豆，三天內用完。</p>
+                    </div>
+                    <div class="card">
+                        <div class="emoji">🍰</div>
+                        <h3>手作甜點</h3>
+                        <p>蛋糕和餅乾都是店裡自己做的。</p>
+                    </div>
+                    <div class="card">
+                        <div class="emoji">📚</div>
+                        <h3>安靜讀書</h3>
+                        <p>有插座和免費網路，歡迎來讀書。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 菜單：表格、合併儲存格 ===== -->
+        <section id="menu">
+            <div class="wrap">
+                <h2>菜單</h2>
+                <div class="table-box">
+                    <table>
+                        <tr>
+                            <th>種類</th>
+                            <th>品項</th>
+                            <th>中杯</th>
+                            <th>大杯</th>
+                        </tr>
+                        <tr>
+                            <td rowspan="3">咖啡</td>   <!-- rowspan：往下合併 3 格 -->
+                            <td>美式咖啡</td>
+                            <td>50</td>
+                            <td>60</td>
+                        </tr>
+                        <tr>
+                            <td>拿鐵</td>
+                            <td>65</td>
+                            <td>75</td>
+                        </tr>
+                        <tr class="sold-out">
+                            <td>焦糖瑪奇朵（今日賣完）</td>
+                            <td>75</td>
+                            <td>85</td>
+                        </tr>
+                        <tr>
+                            <td>甜點</td>
+                            <td>今日蛋糕</td>
+                            <td colspan="2">80（單一價格）</td>   <!-- colspan：往右合併 2 格 -->
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 怎麼點餐：ol 有編號、ul 沒編號 ===== -->
+        <section id="order">
+            <div class="wrap">
+                <h2>怎麼點餐</h2>
+                <div class="two-col">
+                    <div>
+                        <h3>點餐步驟</h3>
+                        <ol>
+                            <li>在櫃檯看菜單</li>
+                            <li>告訴店員要喝什麼</li>
+                            <li>付錢、拿號碼牌</li>
+                            <li>聽到號碼來取餐</li>
+                        </ol>
+                    </div>
+                    <div>
+                        <h3>小提醒</h3>
+                        <ul>
+                            <li>自備杯子折 5 元</li>
+                            <li>可以加燕麥奶</li>
+                            <li>貓咪不能吃咖啡</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 聯絡我們：表單 ===== -->
+        <section id="contact">
+            <div class="wrap">
+                <h2>聯絡我們</h2>
+                <form>
+                    <label for="name">姓名</label>
+                    <input type="text" id="name" placeholder="請輸入姓名">
+
+                    <label for="drink">想喝什麼</label>
+                    <select id="drink">
+                        <option>美式咖啡</option>
+                        <option>拿鐵</option>
+                        <option>今日蛋糕</option>
+                    </select>
+
+                    <label for="msg">想說的話</label>
+                    <textarea id="msg" rows="4" placeholder="有什麼建議都可以告訴我們"></textarea>
+
+                    <button type="button">送出</button>
+                </form>
+                <p style="text-align:center">
+                    也可以看看
+                    <a href="https://www.google.com/maps" target="_blank">Google 地圖</a>
+                    （target="_blank" 會開新分頁）
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== 頁尾 ===== -->
+    <footer>
+        © 2026 小島咖啡｜網頁設計課範例（店家是虛構的）
+    </footer>
+
+</body>
+</html>

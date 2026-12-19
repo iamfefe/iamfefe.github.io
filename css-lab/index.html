@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CSS 單元：喵喵甜點屋半成品</title>
+<title>CSS 單元：小島咖啡半成品</title>
 <style>
 :root{--p:#d9668c;--pd:#b84a70;--pl:#fff0f5;--ink:#3b2a24;--muted:#6f5a52;--line:#f0d6df;--bg:#fffaf6;--hl:#ffe08a}
 *{box-sizing:border-box}
@@ -41,13 +41,12 @@ label.ck input{width:18px;height:18px;accent-color:var(--p)}
 <body>
 <header><div class="in">
   <div class="k">WEB DESIGN · CSS UNIT</div>
-  <h1>CSS 單元：喵喵甜點屋</h1>
-  <p>HTML 已經全部寫好，這個單元<b>只寫 CSS</b>。從一張「只有字、沒有樣式」的網頁開始，一關一關把它變成完成版。</p>
+  <h1>CSS 單元：小島咖啡半成品</h1>
+  <p>就是上課看過的<b>小島咖啡</b>，HTML 一模一樣，只是拿掉了一部分 CSS。找到「✏️ 換你寫」的地方把屬性補回去，讓它變回完整版。</p>
   <div class="btns">
-    <a class="main" href="start.html" download="start.html">⬇ 下載半成品 start.html</a>
-    <a href="start.html" target="_blank">看半成品</a>
-    <a href="done.html" target="_blank">看完成版（目標）</a>
-    <a href="../onepage/" target="_blank">☕ 完整範例：小島咖啡</a>
+    <a class="main" href="../onepage/onepage-start.zip" download>⬇ 下載半成品（zip，含圖片）</a>
+    <a href="../onepage/start.html" target="_blank">看半成品</a>
+    <a href="../onepage/" target="_blank">看完整版（目標）</a>
   </div>
 </div></header>
 
@@ -55,36 +54,35 @@ label.ck input{width:18px;height:18px;accent-color:var(--p)}
   <h2>怎麼做</h2>
   <div class="card">
     <ol class="steps">
-      <li>按上面「下載半成品」，把 <code>start.html</code> 存到自己的資料夾。</li>
+      <li>按上面「下載半成品」，解壓縮後會有 <code>小島咖啡半成品</code> 資料夾，裡面是 <code>index.html</code> 和 <code>images</code>（圖片要跟網頁放在一起）。</li>
       <li>用編輯器（VS Code、Notepad++）打開，網頁也用瀏覽器打開，兩個視窗並排。</li>
-      <li>只改 <code>&lt;style&gt;</code> 裡面的 CSS：每關的 <code>{ }</code> 已經寫好選擇器，把屬性補進去。</li>
+      <li>只改 <code>&lt;style&gt;</code> 裡面的 CSS：按 <code>Ctrl</code>+<code>F</code> 搜尋「換你寫」，空的 <code>{ }</code> 上面有提示要用哪些屬性。其他 CSS 已經寫好，可以參考。</li>
       <li>每寫完一關就存檔（<code>Ctrl</code>+<code>S</code>），回瀏覽器按 <code>F5</code> 看變化。</li>
       <li>沒反應？按 <code>F12</code> 看看是不是少了 <code>;</code>、<code>}</code> 或屬性拼錯。</li>
     </ol>
-    <p class="note">HTML 不用動，下面的 <code>class</code> 和 <code>id</code> 都已經放好了。數值和顏色可以自己決定，不一定要跟完成版一樣。</p>
+    <p class="note">HTML 不用動。數值和顏色可以自己決定，不一定要跟完整版一樣。</p>
   </div>
 
-  <h2>九個關卡</h2>
+  <h2>要補的地方</h2>
   <table>
     <tr><th>關卡</th><th>這關做什麼</th><th>會用到的屬性</th></tr>
-    <tr><td><label class="ck"><input type="checkbox">第 1 關</label></td><td>整頁的字和顏色（老師示範）</td><td><code>color</code> <code>background-color</code> <code>font-family</code> <code>line-height</code></td></tr>
-    <tr><td><label class="ck"><input type="checkbox">第 2 關</label></td><td>標題大小、置中、重點字加底色</td><td><code>font-size</code> <code>text-align</code> <code>padding</code> <code>border-radius</code></td></tr>
-    <tr><td><label class="ck"><input type="checkbox">第 3 關</label></td><td>盒子模型：內容置中、每段上下留白</td><td><code>width</code> <code>max-width</code> <code>margin: 0 auto</code> <code>padding</code></td></tr>
-    <tr><td><label class="ck"><input type="checkbox">第 4 關</label></td><td>導覽列：店名在左、選單在右排成一列</td><td><code>display: flex</code> <code>justify-content</code> <code>list-style</code> <code>text-decoration</code> <code>:hover</code></td></tr>
-    <tr><td><label class="ck"><input type="checkbox">第 5 關</label></td><td>大標題區：文字和蛋糕左右排、做圓角按鈕</td><td><code>gap</code> <code>display: inline-block</code> <code>transition</code> <code>transform: scale()</code></td></tr>
-    <tr><td><label class="ck"><input type="checkbox">第 6 關</label></td><td>三張甜點卡片平分一列</td><td><code>flex: 1</code> <code>border</code> <code>border-radius</code> <code>font-weight</code></td></tr>
-    <tr><td><label class="ck"><input type="checkbox">第 7 關</label></td><td>滑鼠移到卡片上：往上浮、出現陰影</td><td><code>transform: translateY()</code> <code>box-shadow</code></td></tr>
-    <tr><td><label class="ck"><input type="checkbox">第 8 關</label></td><td>價目表：框線、表頭顏色、滑過變色</td><td><code>border-collapse</code> <code>th, td</code> <code>tr:hover td</code></td></tr>
-    <tr><td><label class="ck"><input type="checkbox">第 9 關</label></td><td>頁尾</td><td><code>padding</code> <code>text-align</code> <code>font-size</code></td></tr>
-    <tr class="bonus"><td><label class="ck"><input type="checkbox">加分 A</label></td><td>讓蛋糕上下漂浮</td><td><code>@keyframes</code> <code>animation</code></td></tr>
+    <tr><td><label class="ck"><input type="checkbox">第 1 關</label></td><td>導覽列：店名在左、選單在右排成一列（<code>header .wrap</code>、<code>nav ul</code>）</td><td><code>display: flex</code> <code>justify-content</code> <code>align-items</code> <code>gap</code> <code>list-style: none</code></td></tr>
+    <tr><td><label class="ck"><input type="checkbox">第 2 關</label></td><td>選單連結變白字、拿掉底線、滑鼠移上去變色（<code>nav a</code>、<code>nav a:hover</code>）</td><td><code>display: block</code> <code>padding</code> <code>color</code> <code>text-decoration</code> <code>:hover</code></td></tr>
+    <tr><td><label class="ck"><input type="checkbox">第 3 關</label></td><td>「看看菜單」做成圓角按鈕，滑上去放大（<code>.btn</code>、<code>.btn:hover</code>）</td><td><code>display: inline-block</code> <code>border-radius</code> <code>transition</code> <code>transform: scale()</code></td></tr>
+    <tr><td><label class="ck"><input type="checkbox">第 4 關</label></td><td>咖啡杯縮小到合適大小（<code>.cup</code>）</td><td><code>width: 40%</code></td></tr>
+    <tr><td><label class="ck"><input type="checkbox">第 5 關</label></td><td>咖啡豆圖片滑上去轉一圈（<code>.about img:hover</code>）</td><td><code>transform: rotate(360deg)</code></td></tr>
+    <tr><td><label class="ck"><input type="checkbox">第 6 關</label></td><td>三張特色卡片平分一列（<code>.cards</code>、<code>.card</code>）</td><td><code>display: flex</code> <code>flex: 1</code> <code>border</code> <code>border-radius</code></td></tr>
+    <tr><td><label class="ck"><input type="checkbox">第 7 關</label></td><td>卡片滑上去往上浮、出現陰影（<code>.card:hover</code>）</td><td><code>transform: translateY()</code> <code>box-shadow</code></td></tr>
+    <tr><td><label class="ck"><input type="checkbox">第 8 關</label></td><td>菜單表格：框線、表頭顏色、滑過那一列變色（<code>table</code>、<code>th, td</code>、<code>th</code>、<code>tr:hover td</code>）</td><td><code>border-collapse</code> <code>border</code> <code>padding</code> <code>background-color</code></td></tr>
+    <tr class="bonus"><td><label class="ck"><input type="checkbox">加分 A</label></td><td>咖啡杯上下漂浮</td><td><code>@keyframes</code> <code>animation</code></td></tr>
     <tr class="bonus"><td><label class="ck"><input type="checkbox">加分 B</label></td><td>手機版改成直排</td><td><code>@media (max-width: 700px)</code> <code>flex-direction: column</code></td></tr>
   </table>
   <p class="note">打勾只是幫自己記進度，重新整理會清掉。</p>
 
   <h2>開始前 vs 完成後</h2>
   <div class="compare">
-    <figure><figcaption>半成品：只有 HTML</figcaption><iframe src="start.html" title="半成品" loading="lazy"></iframe></figure>
-    <figure><figcaption>完成版：寫好 CSS</figcaption><iframe src="done.html" title="完成版" loading="lazy"></iframe></figure>
+    <figure><figcaption>半成品：拿掉部分 CSS</figcaption><iframe src="../onepage/start.html" title="半成品" loading="lazy"></iframe></figure>
+    <figure><figcaption>完整版：小島咖啡</figcaption><iframe src="../onepage/" title="完整版" loading="lazy"></iframe></figure>
   </div>
 </main>
 </body>

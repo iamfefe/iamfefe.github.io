@@ -82,7 +82,7 @@ window.PROJECTS = [
   { cat: "mm", title: "光影練習室", desc: "攝影互動教室：主體、構圖、光線與背景。", url: "photo/index.html", date: "2026-03-01", featured: true, tag: "互動教材" },
 
   // ---- 網頁 ----
-  { cat: "web", title: "CSS 單元：喵喵甜點屋半成品", desc: "HTML 已寫好、只寫 CSS 的半成品：九個關卡（字和顏色、盒子模型、flex 導覽列與卡片、hover 特效、表格），加分做漂浮動畫和手機版，附完成版對照。", url: "css-lab/", date: "2026-12-19", tag: "範例" },
+  { cat: "web", title: "CSS 單元：小島咖啡半成品", desc: "小島咖啡一頁式範例拿掉部分 CSS：導覽列 flex、按鈕、hover 特效、卡片、表格要自己補，加分做漂浮動畫和手機版，附下載檔和完整版對照。", url: "css-lab/", date: "2026-12-19", tag: "範例" },
   { cat: "web", title: "常用網頁基礎語法", desc: "網頁課講義：HTML 標籤、路徑、CSS 三種寫法與常用屬性、手機版 RWD、選擇器、圖示、Bootstrap、F12 除錯，附學習單（填空、名片實作、除錯題，答案可點開），每段程式可複製，還有練習區即時看結果，也能直接列印。", url: "webbasics.html", date: "2026-12-16", tag: "講義" },
   { cat: "web", title: "網頁選手集訓", desc: "技藝競賽網頁設計選手專用：職種介紹、訓練時程、116 集訓公告與記錄、常用語法和 CSS 新功能。學號登入，只開放給有意成為選手的種子群。", url: "https://iamfefe.kulimi.tw/webteam/", frame: false, date: "2026-12-16", tag: "選手集訓" },
   { cat: "web", title: "Modern UI Team Card", desc: "網頁課範例：做一張有音樂、影片的團隊名片。", url: "sample.html", date: "2026-03-01", tag: "範例" },
