@@ -720,7 +720,10 @@ body.viewing .logo:hover{opacity:.7}
   function titleKey(t){return t.replace(/[〇零一二兩三四五六七八九十]+/g,m=>String(zhNum(m)).padStart(3,'0')).replace(/\d+/g,m=>m.padStart(3,'0'))}
   const coll=new Intl.Collator('zh-Hant-TW',{numeric:true});
   const hasCh=t=>/第[〇零一二兩三四五六七八九十\d]+章/.test(t);   // 沒有「第X章」的卡片排在最後（使用者 2026-12-14）
-  function titleCmp(a,b){return (hasCh(b.title)-hasCh(a.title))||coll.compare(titleKey(a.title),titleKey(b.title))}
+  // 數應：同一章依「實作 → 複習 → 速記」排（使用者 2026-12-19）
+  const chNo=t=>{const m=t.match(/第([〇零一二兩三四五六七八九十\d]+)章/);return m?(/\d/.test(m[1])?+m[1]:zhNum(m[1])):0};
+  const KIND=[/實作/,/複習/,/速記/], kindRank=t=>{const i=KIND.findIndex(r=>r.test(t));return i<0?9:i};
+  function titleCmp(a,b){return (hasCh(b.title)-hasCh(a.title))||(a.cat==='da'&&b.cat==='da'&&hasCh(a.title)&&hasCh(b.title)&&((chNo(a.title)-chNo(b.title))||(kindRank(a.title)-kindRank(b.title))))||coll.compare(titleKey(a.title),titleKey(b.title))}
   function render(){
     const kw=q.trim().toLowerCase();
     const rows=items.filter(p=>shown(p)&&(cur==='all'||p.cat===cur)&&(!kw||[p.title,p.desc,p.tag,byId[p.cat]?.name].join(' ').toLowerCase().includes(kw)))
