@@ -506,7 +506,7 @@ canvas.confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-
     <div class="logo">
       <div class="tag">數位科技概論 · 第 5 章 複習</div>
       <h1>寶箱<span>大冒險</span></h1>
-      <p class="muted">海盜船長出了 62 道考題（9 題改寫自歷年統測）。答對就能開寶箱，裡面可能是金幣，也可能是陷阱！</p>
+      <p class="muted">海盜船長出了 65 道考題（10 題改寫自歷年統測）。答對就能開寶箱，裡面可能是金幣，也可能是陷阱！</p>
     </div>
     <div class="ship-wrap">
       <svg class="ship" viewBox="0 0 300 232" aria-label="海盜船插圖" role="img">
@@ -570,7 +570,7 @@ canvas.confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-
     <div class="field">
       <span class="lbl">題目範圍</span>
       <div class="chips" role="radiogroup" aria-label="題目範圍">
-        <label class="chip"><input type="radio" name="solo-set" id="solo-set-all" value="all" checked><span>全部 62 題</span></label>
+        <label class="chip"><input type="radio" name="solo-set" id="solo-set-all" value="all" checked><span>全部 65 題</span></label>
         <label class="chip"><input type="radio" name="solo-set" id="solo-set-run" value="run"><span>系統運作與平行處理</span></label>
         <label class="chip"><input type="radio" name="solo-set" id="solo-set-future" value="future"><span>雲端、微型化與 AI</span></label>
         <label class="chip"><input type="radio" name="solo-set" id="solo-set-tc" value="tc"><span>歷年統測</span></label>
@@ -608,7 +608,7 @@ canvas.confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-
     <div class="field">
       <span class="lbl">題目範圍</span>
       <div class="chips" role="radiogroup" aria-label="題目範圍">
-        <label class="chip"><input type="radio" name="class-set" id="class-set-all" value="all" checked><span>全部 62 題</span></label>
+        <label class="chip"><input type="radio" name="class-set" id="class-set-all" value="all" checked><span>全部 65 題</span></label>
         <label class="chip"><input type="radio" name="class-set" id="class-set-run" value="run"><span>系統運作與平行處理</span></label>
         <label class="chip"><input type="radio" name="class-set" id="class-set-future" value="future"><span>雲端、微型化與 AI</span></label>
         <label class="chip"><input type="radio" name="class-set" id="class-set-tc" value="tc"><span>歷年統測</span></label>
@@ -767,7 +767,10 @@ canvas.confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-
 [59, "【改寫自 115 統測】分組做報告時，希望組員用不同的裝置同時編輯同一份簡報，並隨時看到最新版本。最適合的做法是？", ["用雲端簡報（例如 Google 簡報）分享編輯權限給組員", "每人各做一份，再用隨身碟合併", "把簡報截圖傳到 LINE 群組", "用藍牙把檔案傳給每位組員"], 0, 40],
 [60, "【改寫自 115 統測】關於雲端服務的敘述，下列何者錯誤？", ["一個 Google 帳號只能建立一個 Google 日曆", "用 Google Meet 線上開會可以省下往返的交通時間", "Dropbox 可以用來存放與分享檔案", "雲端服務通常要連上網路才能使用"], 0, 40],
 [61, "小組用 Teachable Machine 教電腦分辨「石頭、剪刀、布」三種手勢。想讓辨識更準，下列哪一種做法最有幫助？", ["每種手勢多拍一些不同角度、不同光線的照片當訓練樣本", "每種手勢只拍一張最清楚的照片", "刪掉大部分照片，讓訓練快一點", "三種手勢都用同一張照片訓練"], 0, 40],
-[62, "關於 Teachable Machine 的「訓練週期（Epochs）」，下列敘述何者正確？", ["週期數越小，模型一定越準", "週期數就是訓練照片的張數", "週期數越大，模型反覆學習訓練資料的次數越多，通常越能學會辨識", "週期數和訓練的效果完全沒有關係"], 2, 40]
+[62, "關於 Teachable Machine 的「訓練週期（Epochs）」，下列敘述何者正確？", ["週期數越小，模型一定越準", "週期數就是訓練照片的張數", "週期數越大，模型反覆學習訓練資料的次數越多，通常越能學會辨識", "週期數和訓練的效果完全沒有關係"], 2, 40],
+[63, "電腦用「循環排程（RR）」：每個程序輪流用 CPU 20 毫秒。時間到了還沒做完的程序會怎樣？", ["排到隊伍後面，等下一輪再繼續", "直接被結束", "繼續做到完成才換人", "換成優先順序最高的程序"], 0, 30],
+[64, "三個程序同時到達，需要時間 P1＝3、P2＝6、P3＝3 毫秒；優先順序 P2 最先、P1 第二、P3 最後。用優先排程，平均等待時間是多少毫秒？", ["5", "3", "4", "6"], 0, 40],
+[65, "【改寫自 115 統測】超市只開一個收銀台，照排隊順序結帳。前面的人推了一大車東西，後面只買一瓶水的人也要等很久。這是哪一種排程的缺點？", ["先來先服務（FCFS）", "最短工作優先（SJF）", "優先排程（PS）", "循環排程（RR）"], 0, 40]
   ];
   var EXP = {
     1: "一支手機（小型）< 學校選課系統（中型）< 全球使用的 YouTube（大型）。",
@@ -831,13 +834,16 @@ canvas.confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-
     59: "雲端化：檔案放在雲端，任何裝置連上網路都看得到最新版本，設定權限後還能一起編輯。",
     60: "同一個 Google 帳號就能建立好幾個日曆，不必再申請新帳號。",
     61: "訓練樣本越多、越多樣，電腦越能抓到每種手勢的特徵，辨識效果通常越好。",
-    62: "1 個週期＝把全部訓練資料完整學過一遍；週期數越大，學習的次數越多，通常越能學會辨識。"
+    62: "1 個週期＝把全部訓練資料完整學過一遍；週期數越大，學習的次數越多，通常越能學會辨識。",
+    63: "RR 每個程序輪流分到相同的時間量子，沒做完就回到隊伍後面，循環到全部做完。",
+    64: "順序 P2 → P1 → P3：等待 0、6、6＋3＝9，平均 (0＋6＋9)÷3＝5 毫秒。",
+    65: "FCFS 先到先做，長的工作排在前面，後面的短工作都要等很久。"
   };
   var SETS = {
     all: function () { return true; },
-    run: function (n) { return [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 53, 54, 55, 57].indexOf(n) >= 0; },
+    run: function (n) { return n === 65 || n === 64 || n === 63 || [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 53, 54, 55, 57].indexOf(n) >= 0; },
     future: function (n) { return [38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 56, 58, 59, 60, 61, 62].indexOf(n) >= 0; },
-    tc: function (n) { return [52, 53, 54, 55, 56, 57, 58, 59, 60].indexOf(n) >= 0; }
+    tc: function (n) { return n === 65 || [52, 53, 54, 55, 56, 57, 58, 59, 60].indexOf(n) >= 0; }
   };
   var LETTERS = ['A', 'B', 'C', 'D'];
   var REDUCE = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
