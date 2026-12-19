@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+TC:wght@500;700;900&display=swap">
 <link rel="stylesheet" href="chars.css?v=1">
 <style>
-/* 外觀和寶箱大冒險同一套（夜空、海浪、金色寶藏）；翻卡流程和第三章重點記憶卡相同。 */
+/* 數應速記卡：外觀照數應花園（藍天草地、木頭圍籬、貓店長、開花）；翻卡流程和數概速記卡相同。 */
 :root {
   --bg: #120f2a; --panel: #221f46; --panel-2: #2e2a5c; --line: #3d3873;
   --ink: #f5f2ff; --muted: #aaa4d8; --gold: #ffc93c; --good: #3ddc97; --bad: #ff5d6c; --sea: #23b8cc;
@@ -192,6 +192,47 @@ body.reduce *, body.reduce *::before, body.reduce *::after { animation: none !im
 .cci { width: 1.35em; height: 1.35em; vertical-align: -.3em; margin-right: 1px; }
 .ccw { white-space: nowrap; margin-right: 3px; }
 .ccw.big .cci { width: 1.6em; height: 1.6em; vertical-align: -.4em; margin-right: 6px; }
+
+/* ===== 數應花園外觀：藍天、草地、木頭圍籬、貓店長 ===== */
+:root { --bg: #bfe6ff; --panel: #fff6e0; --panel-2: #fde9be; --line: #e6c48a; --ink: #4a2b16; --ink2: #7a5236; --muted: #7a5236;
+  --gold: #c2410c; --good: #2f9e44; --bad: #e0453b; --sea: #2f8a2b; --a1: #ff6f9f; --a2: #3f9e3a; --a3: #f08c00; --a4: #8e5bd8; color-scheme: light; }
+body { background: linear-gradient(#9fd8ff 0%, #cdeeff 38%, #eaf8ff 70%, #b6e08f 70.1%, #8fd16a 100%) fixed; }
+.sky { opacity: 1; background: none; overflow: hidden; }
+.sky::before, .sky::after { content: ""; position: absolute; background: #fff; border-radius: 60px; opacity: .9; animation: drift 70s linear infinite; }
+.sky::before { top: 9%; left: 6%; width: 130px; height: 38px; box-shadow: 40px -22px 0 4px #fff; }
+.sky::after { top: 22%; left: 60%; width: 160px; height: 42px; box-shadow: 50px -24px 0 6px #fff; animation-duration: 95s; animation-delay: -40s; }
+@keyframes drift { from { transform: translateX(-30vw); } to { transform: translateX(110vw); } }
+.sea { height: 92px; background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='72' height='56' viewBox='0 0 72 56'><defs><linearGradient id='r' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23e2a676'/><stop offset='1' stop-color='%23a8623a'/></linearGradient><linearGradient id='p' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='%23e5aa7b'/><stop offset='.55' stop-color='%23c47e50'/><stop offset='1' stop-color='%2394532d'/></linearGradient></defs><rect x='-2' y='17' width='76' height='8' fill='url(%23r)' stroke='%236b3a1f' stroke-width='1.2'/><path d='M0 18.6 H72' stroke='%23f6cfa2' stroke-width='1.2'/><rect x='-2' y='33' width='76' height='8' fill='url(%23r)' stroke='%236b3a1f' stroke-width='1.2'/><path d='M0 34.6 H72' stroke='%23f6cfa2' stroke-width='1.2'/><path d='M29 56 V12 Q29 4 36 4 Q43 4 43 12 V56Z' fill='url(%23p)' stroke='%236b3a1f' stroke-width='1.2'/><path d='M31.6 12 V54' stroke='%23f6cfa2' stroke-width='1.3' opacity='.85'/><path d='M22 56 q6 -6 9 0 M42 56 q5 -7 10 0' stroke='%234f9a33' stroke-width='2.4' fill='none' stroke-linecap='round'/></svg>") repeat-x 0 0 / 72px 56px, linear-gradient(transparent 50px, #7fc35a 50px); }
+.sea .w { display: none; }
+b, strong { color: #c2410c; }
+.panel, .stats > div { box-shadow: 0 4px 0 rgba(74, 43, 22, .18); }
+.front { background: linear-gradient(160deg, #fffaf0, #fff1d2); box-shadow: 0 8px 0 rgba(74, 43, 22, .25); }
+.back { background: linear-gradient(160deg, #fffdf5, #fdeccb); box-shadow: 0 8px 0 rgba(74, 43, 22, .25); }
+.tag { border-color: #b8763e; color: #8f5427; }
+.tag.tb { border-color: #ff6f9f; color: #c2255c; }
+.tag.ex { border-color: #3f9e3a; color: #2f7a2b; }
+.btn.gold { background: linear-gradient(#ffe08a, #ffc531); border-color: #8f5427; color: #4a2b16; box-shadow: 0 4px 0 #8f5427; }
+.modes button[aria-pressed="true"] { background: #fff1c2; border-color: #c2410c; color: #c2410c; }
+.toggles button[aria-pressed="true"] { border-color: #c2410c; color: #c2410c; }
+.li .a { color: var(--ink2); }
+#yes { color: #fff; } #yes > span { background: #fff; color: var(--good); }
+.stats .coin strong { color: #c2255c; }
+.stats .coin i { background: radial-gradient(circle, #ffc531 0 30%, #ff8fb4 31%); box-shadow: 0 0 0 2px #b33b67 inset; }
+.progress > div { background: linear-gradient(90deg, #5cc24a, #ff8fb4); }
+dialog { background: #fff6e0; border-color: #ff8fb4; }
+dialog::backdrop { background: rgba(74, 43, 22, .45); }
+.certificate { border-color: #ff6f9f; color: #c2255c; }
+.brand .cap img, .feedback .cap img { width: 100%; height: auto; display: block; }
+.feedback .cap.beat img { animation: cap-jump .5s cubic-bezier(.3, 1.6, .5, 1); }
+.brand .cap, .feedback .cap { width: 52px; }
+.chest .bloom { transform-origin: 50% 100%; animation: sway 3s ease-in-out infinite; }
+dialog .chest .bloom { animation: bloom-in .8s cubic-bezier(.3, 1.6, .5, 1) both, sway 3s .8s ease-in-out infinite; }
+@keyframes sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+@keyframes bloom-in { from { transform: scale(.2); } }
+@media (prefers-reduced-motion: reduce) { .sky::before, .sky::after, .chest .bloom { animation: none; } }
+.feedback #message, .save, .keys { background: rgba(255, 246, 224, .92); border-radius: 999px; padding: 2px 10px; }
+.save, .keys { display: table; margin-left: auto; margin-right: auto; }
+@media print { body { background: #fff; } }
 </style>
 </head>
 <body>
@@ -207,10 +248,10 @@ body.reduce *, body.reduce *::before, body.reduce *::after { animation: none !im
 <main class="app">
   <aside>
     <div id="p-head">
-      <span class="eyebrow">數位科技應用 · CHAPTER 8</span>
-      <h1>簡報的多媒體與放映，<br>背成<span>寶藏。</span></h1>
+      <span class="eyebrow">數應花園 · CHAPTER 8</span>
+      <h1>簡報的多媒體與放映，<br>種成<span>花園。</span></h1>
     </div>
-    <p class="intro">課本畫記重點＋基本考題＋歷年統測必背。<br>翻開一張卡，背對了就收進寶箱；還沒記住的，等一下再練一次。</p>
+    <p class="intro">課本畫記重點＋基本考題＋歷年統測必背。<br>翻開一張卡，背對了就開一朵花；還沒記住的，等一下再澆一次水。</p>
     <div class="panel" id="p-topic">
       <label class="lab" for="topic">選擇你的任務</label>
       <select id="topic"><option value="all">全部重點</option></select>
@@ -238,7 +279,7 @@ body.reduce *, body.reduce *::before, body.reduce *::after { animation: none !im
       <div><span>已掌握</span><strong><i id="score" style="font-style:normal">0</i><small id="total"> / 48</small></strong></div>
       <div><span>連續答對</span><strong id="streak">0</strong></div>
       <div><span>待複習</span><strong id="retry">0</strong></div>
-      <div class="coin"><span>寶箱金幣</span><strong><i></i><em id="coins" style="font-style:normal">0</em></strong></div>
+      <div class="coin"><span>花幣</span><strong><i></i><em id="coins" style="font-style:normal">0</em></strong></div>
     </div>
     <div class="progress"><div id="bar"></div></div>
 
@@ -277,9 +318,9 @@ body.reduce *, body.reduce *::before, body.reduce *::after { animation: none !im
 <dialog id="finish">
   <div class="chest" id="d-chest" aria-hidden="true"></div>
   <p class="eyebrow">MISSION COMPLETE</p>
-  <h2>寶箱全部打開了！</h2>
+  <h2>整座花園都開花了！</h2>
   <p id="result"></p>
-  <div class="certificate">簡報放映記憶達人<small>數位科技應用 / CHAPTER 8</small></div>
+  <div class="certificate">簡報放映小園丁<small>數應花園 / CHAPTER 8</small></div>
   <button id="again" class="btn gold">再挑戰一次</button><button id="closeFinish" class="btn">查看完成進度</button>
   <p style="margin:12px 0 0"><a href="https://iamfefe.kulimi.tw/garden/?ch=8" style="color:var(--sea)">去數應花園練題目 ▶</a></p>
 </dialog>
@@ -483,7 +524,7 @@ body.reduce *, body.reduce *::before, body.reduce *::after { animation: none !im
     if ($('topic').value === 'mistakes' && !mistakes.length) $('topic').value = 'all';
     session = new Session(topicIds(), reset ? null : storage.get(key()));
     busy = false; settings(); save(); render();
-    $('message').textContent = session.queue.length ? '先說出答案，再翻卡確認。' : '這個任務的卡片都掌握了，寶箱到手！';
+    $('message').textContent = session.queue.length ? '先說出答案，再翻卡確認。' : '這個任務的卡片都記住了，花全開了！';
   }
 
   function ansHTML(c) { return c.a + (c.tip ? '<div class="tip">' + c.tip + '</div>' : ''); }
@@ -519,7 +560,7 @@ body.reduce *, body.reduce *::before, body.reduce *::after { animation: none !im
     if (!c) {
       $('category').textContent = 'MISSION COMPLETE'; $('position').textContent = '100%';
       $('f-tags').innerHTML = ''; $('f-no').textContent = '';
-      $('card').classList.remove('abbr'); $('title').textContent = '寶箱全部打開了！'; $('prompt').textContent = '你已經完成這個任務的所有卡片。按「重新挑戰」可以再練一次。';
+      $('card').classList.remove('abbr'); $('title').textContent = '整座花園都開花了！'; $('prompt').textContent = '你已經完成這個任務的所有卡片。按「重新挑戰」可以再練一次。';
       $('card').setAttribute('aria-label', '任務已完成');
       return;
     }
@@ -564,7 +605,7 @@ body.reduce *, body.reduce *::before, body.reduce *::after { animation: none !im
     if (!ok) addMistake(aid);
     if (ok) {
       drum(session.streak % 10 === 0 ? 8 : session.streak % 5 === 0 ? 5 : session.streak % 3 === 0 ? 3 : 1); hop();
-      $('message').textContent = session.streak >= 3 ? '連續 ' + session.streak + ' 張！金幣叮叮噹噹進寶箱。' : '記住了！又收進一枚金幣。';
+      $('message').textContent = session.streak >= 3 ? '連續 ' + session.streak + ' 張！貓店長幫你澆水，花開滿滿。' : '記住了！又開了一朵花。';
       if (session.streak % 10 === 0) fireworks(60);
     } else {
       var gap = session.queue.indexOf(aid);
@@ -648,7 +689,8 @@ body.reduce *, body.reduce *::before, body.reduce *::after { animation: none !im
   $('card').addEventListener('click', function (e) { if (Math.abs(e.clientX - startX) > 70) e.stopImmediatePropagation(); }, true);
 
   var C = window.ISLAND_CHARS;
-  if (C) { $('cap').innerHTML = C.CAPTAIN; $('fb-cap').innerHTML = C.CAPTAIN; $('f-chest').innerHTML = C.CHEST; $('d-chest').innerHTML = C.CHEST; }
+  var CAT = '<img src="cat.png" alt="">', FLOWER = "<svg viewBox=\"0 0 100 100\"><g class=\"bloom\"><path d=\"M50 96 V58\" stroke=\"#3f9e3a\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M50 80 Q30 74 24 60 Q42 60 50 74Z\" fill=\"#5cc24a\" stroke=\"#2c6e28\" stroke-width=\"2\"/><path d=\"M50 84 Q70 78 76 64 Q58 64 50 78Z\" fill=\"#5cc24a\" stroke=\"#2c6e28\" stroke-width=\"2\"/><ellipse cx=\"50\" cy=\"26\" rx=\"11\" ry=\"18\" transform=\"rotate(0 50 42)\" fill=\"#ff8fb4\" stroke=\"#b33b67\" stroke-width=\"2\"/><ellipse cx=\"50\" cy=\"26\" rx=\"11\" ry=\"18\" transform=\"rotate(45 50 42)\" fill=\"#ff8fb4\" stroke=\"#b33b67\" stroke-width=\"2\"/><ellipse cx=\"50\" cy=\"26\" rx=\"11\" ry=\"18\" transform=\"rotate(90 50 42)\" fill=\"#ff8fb4\" stroke=\"#b33b67\" stroke-width=\"2\"/><ellipse cx=\"50\" cy=\"26\" rx=\"11\" ry=\"18\" transform=\"rotate(135 50 42)\" fill=\"#ff8fb4\" stroke=\"#b33b67\" stroke-width=\"2\"/><ellipse cx=\"50\" cy=\"26\" rx=\"11\" ry=\"18\" transform=\"rotate(180 50 42)\" fill=\"#ff8fb4\" stroke=\"#b33b67\" stroke-width=\"2\"/><ellipse cx=\"50\" cy=\"26\" rx=\"11\" ry=\"18\" transform=\"rotate(225 50 42)\" fill=\"#ff8fb4\" stroke=\"#b33b67\" stroke-width=\"2\"/><ellipse cx=\"50\" cy=\"26\" rx=\"11\" ry=\"18\" transform=\"rotate(270 50 42)\" fill=\"#ff8fb4\" stroke=\"#b33b67\" stroke-width=\"2\"/><ellipse cx=\"50\" cy=\"26\" rx=\"11\" ry=\"18\" transform=\"rotate(315 50 42)\" fill=\"#ff8fb4\" stroke=\"#b33b67\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"42\" r=\"11\" fill=\"#ffc531\" stroke=\"#a86b00\" stroke-width=\"2\"/><circle cx=\"46\" cy=\"39\" r=\"3\" fill=\"#fff4c2\"/></g></svg>";
+  $('cap').innerHTML = CAT; $('fb-cap').innerHTML = CAT; $('f-chest').innerHTML = FLOWER; $('d-chest').innerHTML = FLOWER;
   load();
 })();
 </script>
