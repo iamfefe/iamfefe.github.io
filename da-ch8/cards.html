@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#120f2a">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<title>數應速記卡 第8章</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+TC:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="chars.css?v=1">
+<style>
+/* 外觀和寶箱大冒險同一套（夜空、海浪、金色寶藏）；翻卡流程和第三章重點記憶卡相同。 */
+:root {
+  --bg: #120f2a; --panel: #221f46; --panel-2: #2e2a5c; --line: #3d3873;
+  --ink: #f5f2ff; --muted: #aaa4d8; --gold: #ffc93c; --good: #3ddc97; --bad: #ff5d6c; --sea: #23b8cc;
+  --a1: #ff6b5e; --a2: #1fa9bd; --a3: #f0a01e; --a4: #8b6dff;
+  --f-num: "Fredoka", "Noto Sans TC", system-ui, sans-serif;
+  --f-body: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { min-height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.6; overflow-x: hidden;
+  background-image: radial-gradient(ellipse at 50% 120%, #1d4a6b 0, transparent 55%), radial-gradient(circle at 12% 0%, #2c2466 0, transparent 45%);
+  background-attachment: fixed; }
+button, select { font: inherit; color: inherit; }
+button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+button:disabled { cursor: not-allowed; opacity: .45; }
+button:focus-visible, select:focus-visible, .card:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+b, strong { color: var(--gold); font-weight: 900; }
+kbd { border: 1px solid var(--line); border-bottom-width: 3px; border-radius: 5px; padding: 0 5px; font-family: var(--f-num); background: var(--panel-2); color: var(--ink); font-size: .85em; }
+
+.sky { position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: .55;
+  background-image: radial-gradient(1.5px 1.5px at 10% 12%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 22% 30%, #fff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 38% 8%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 55% 22%, #fff 50%, transparent 51%), radial-gradient(2px 2px at 70% 10%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 84% 28%, #fff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 93% 6%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 63% 40%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 5% 45%, #fff 50%, transparent 51%); }
+.sea { position: fixed; left: 0; right: 0; bottom: -2px; height: 96px; pointer-events: none; z-index: 0; overflow: hidden; }
+.sea .w { position: absolute; left: 0; bottom: 0; width: 200%; display: block; }
+.sea .w1 { height: 96px; animation: sea-left 16s linear infinite; }
+.sea .w2 { height: 66px; animation: sea-left 10s linear infinite; }
+@keyframes sea-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+#sparks { position: fixed; inset: 0; pointer-events: none; z-index: 50; }
+
+/* 頂部 */
+.top-bar { position: relative; z-index: 2; display: flex; align-items: center; gap: 10px; max-width: 1180px; margin: 0 auto; padding: 14px max(16px, env(safe-area-inset-left, 0px)) 0; }
+.brand { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; font-weight: 900; }
+.brand .cap { width: 46px; }
+.brand .cap svg { width: 100%; height: auto; overflow: visible; }
+.brand small { display: block; font-family: var(--f-num); color: var(--muted); font-size: .7rem; letter-spacing: .12em; font-weight: 600; }
+.toggles { margin-left: auto; display: flex; gap: 8px; }
+.toggles button { border: 2px solid var(--line); background: var(--panel-2); border-radius: 999px; padding: 4px 13px; font-weight: 700; font-size: .88rem; }
+.toggles button[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); }
+
+.app { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 18px max(16px, env(safe-area-inset-left, 0px)) 130px; display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 24px; align-items: start; }
+
+/* 左欄 */
+aside { display: grid; gap: 14px; }
+.eyebrow { font-family: var(--f-num); color: var(--sea); font-weight: 700; letter-spacing: .14em; font-size: .78rem; }
+aside h1 { margin: 2px 0 0; font-size: clamp(1.7rem, 4vw, 2.3rem); line-height: 1.2; font-weight: 900; }
+aside h1 span { color: var(--gold); }
+.intro { margin: 0; color: var(--muted); }
+.panel { background: var(--panel); border: 2px solid var(--line); border-radius: 16px; padding: 14px; }
+label.lab { display: block; font-weight: 700; color: var(--muted); font-size: .86rem; margin-bottom: 6px; }
+select { width: 100%; background: var(--panel-2); border: 2px solid var(--line); border-radius: 12px; padding: 9px 10px; font-weight: 700; }
+select option { background: var(--panel); }
+.btn { border: 2px solid var(--line); background: var(--panel-2); border-radius: 12px; padding: 8px 14px; font-weight: 900; transition: transform .12s; }
+.btn:not(:disabled):hover { transform: translateY(-2px); }
+.btn.gold { background: var(--gold); border-color: var(--gold); color: #2a1a00; box-shadow: 0 4px 0 #a87708; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; }
+.row .btn { flex: 1; }
+.panel h3 { margin: 0 0 8px; font-size: 1rem; }
+.panel h3 b { font-family: var(--f-num); font-size: 1.2rem; }
+details.mlist { margin-top: 8px; font-size: .9rem; color: var(--muted); }
+details.mlist summary { cursor: pointer; font-weight: 700; }
+details.mlist ol { margin: 6px 0 0; padding-left: 1.4em; max-height: 220px; overflow: auto; }
+.route p { margin: 4px 0; }
+.route p b { font-family: var(--f-num); margin-right: 6px; }
+.note { font-size: .82rem; color: var(--muted); }
+.note span { display: block; }
+
+/* 右欄 */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.stats > div { background: var(--panel); border: 2px solid var(--line); border-radius: 14px; padding: 8px 12px; }
+.stats span { display: block; font-size: .8rem; color: var(--muted); font-weight: 700; }
+.stats strong { font-family: var(--f-num); font-size: 1.7rem; line-height: 1.2; color: var(--ink); }
+.stats small { font-size: .9rem; color: var(--muted); }
+.stats .coin strong { color: var(--gold); display: flex; align-items: center; gap: 6px; }
+.stats .coin i { width: 20px; height: 20px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff3b0, #ffc93c 45%, #c98a12); box-shadow: 0 0 0 2px #8a5a06 inset; display: inline-block; }
+.progress { height: 12px; border-radius: 999px; background: var(--panel-2); border: 2px solid var(--line); overflow: hidden; margin: 12px 0; }
+.progress > div { height: 100%; width: 0; background: linear-gradient(90deg, var(--good), var(--gold)); transition: width .4s; }
+.stage-head { display: flex; justify-content: space-between; color: var(--muted); font-weight: 700; font-size: .88rem; margin-bottom: 8px; }
+.stage-head #position { font-family: var(--f-num); letter-spacing: .06em; }
+
+.card { perspective: 1500px; cursor: pointer; touch-action: pan-y; user-select: none; }
+.card-inner { display: grid; transform-style: preserve-3d; transition: transform .55s cubic-bezier(.3, 1.3, .5, 1); }
+.card.flipped .card-inner { transform: rotateX(-180deg); }
+.face { grid-area: 1 / 1; min-width: 0; min-height: 330px; border-radius: 22px; padding: 20px 24px; backface-visibility: hidden; -webkit-backface-visibility: hidden; display: flex; flex-direction: column; gap: 10px; border: 3px solid var(--tc, var(--a2)); }
+.front { background: linear-gradient(160deg, var(--panel-2), var(--panel)); box-shadow: 0 10px 0 #0b0920; }
+.back { background: linear-gradient(160deg, #2b2450, #1a1738); transform: rotateX(180deg); box-shadow: 0 10px 0 #0b0920; }
+.card.fly-left { animation: fly-left .32s ease-in forwards; }
+.card.fly-right { animation: fly-right .32s ease-in forwards; }
+@keyframes fly-left { to { transform: translateX(-120%) rotate(-12deg); opacity: 0; } }
+@keyframes fly-right { to { transform: translateX(120%) rotate(12deg); opacity: 0; } }
+.card-top { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.ctag { font-family: var(--f-num); font-weight: 700; letter-spacing: .1em; font-size: .74rem; color: var(--muted); margin-right: 4px; }
+.topic { background: var(--tc); color: #fff; border-radius: 999px; padding: 1px 11px; font-size: .8rem; font-weight: 900; }
+.tag { border: 2px solid var(--gold); color: var(--gold); border-radius: 999px; padding: 0 9px; font-size: .76rem; font-weight: 700; }
+.tag.tb { border-color: #ff9cd0; color: #ffb8dc; }
+.tag.ex { border-color: var(--sea); color: #8fe6f2; }
+.card-top .no { margin-left: auto; font-family: var(--f-num); color: var(--muted); font-size: .9rem; }
+.front .chest { width: 70px; margin: 8px auto 0; }
+.front .chest svg { width: 100%; height: auto; }
+.front h2 { margin: 0; flex: 1; display: grid; place-items: center; text-align: center; font-size: clamp(1.25rem, 3.4vw, 1.7rem); font-weight: 900; line-height: 1.45; }
+.front .prompt { margin: 0; text-align: center; color: var(--muted); }
+.flip-hint, .back-hint { text-align: center; color: var(--muted); font-size: .86rem; margin: 0; }
+.card.abbr .front h2 { font-family: var(--f-num); font-size: clamp(2.4rem, 8vw, 3.6rem); letter-spacing: .02em; }
+.card.abbr .back .a { display: grid; place-items: center; text-align: center; font-size: clamp(1.3rem, 3.6vw, 1.7rem); line-height: 1.6; }
+.back .qs { margin: 0; color: var(--muted); font-size: .92rem; font-weight: 700; }
+.back .a { flex: 1; font-size: clamp(1.02rem, 2.5vw, 1.16rem); line-height: 1.75; overflow-x: auto; }
+.a ul { margin: 0; padding-left: 1.2em; }
+.a li + li { margin-top: 3px; }
+.a .tip { margin-top: 10px; background: rgba(255, 201, 60, .12); border-left: 4px solid var(--gold); border-radius: 6px; padding: 6px 10px; font-size: .95em; }
+.a table { border-collapse: collapse; width: 100%; font-size: .9em; }
+.a th, .a td { border: 1px solid var(--line); padding: 3px 6px; text-align: center; }
+.a th { background: #1f5fd1; color: #fff; }
+
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 22px; }
+.actions button { display: flex; align-items: center; gap: 12px; border-radius: 16px; padding: 10px 16px; font-weight: 900; font-size: 1.05rem; text-align: left; border: 2px solid; transition: transform .12s; }
+.actions button:not(:disabled):hover { transform: translateY(-2px); }
+.actions button > span { font-size: 1.5rem; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; flex: none; }
+.actions small { display: block; font-weight: 700; font-size: .78rem; opacity: .85; }
+#yes { background: var(--good); border-color: var(--good); color: #062b1b; box-shadow: 0 5px 0 #1c8c5c; }
+#yes > span { background: #062b1b; color: var(--good); }
+#no { background: var(--bad); border-color: var(--bad); color: #fff; box-shadow: 0 5px 0 #a83240; }
+#no > span { background: #fff; color: var(--bad); }
+.feedback { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 16px; min-height: 48px; font-weight: 700; }
+.feedback .cap { width: 44px; }
+.feedback .cap svg { width: 100%; height: auto; overflow: visible; }
+.feedback .cap.beat svg { animation: cap-jump .5s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes cap-jump { 40% { transform: translateY(-10px) scale(1.08); } }
+.save { text-align: center; color: var(--muted); font-size: .8rem; margin: 6px 0 0; }
+.keys { text-align: center; color: var(--muted); font-size: .8rem; margin-top: 4px; }
+
+/* 總覽清單 */
+.modes { display: flex; gap: 8px; }
+.modes button { flex: 1; border: 2px solid var(--line); background: var(--panel-2); border-radius: 12px; padding: 7px; font-weight: 900; }
+.modes button[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); background: #3a2f4c; }
+.list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.li { background: var(--panel); border: 2px solid var(--line); border-top: 6px solid var(--tc); border-radius: 14px; padding: 12px 14px; }
+.li .card-top { margin-bottom: 6px; }
+.li h3 { margin: 0 0 6px; font-size: 1.02rem; line-height: 1.45; }
+.li .a { font-size: .94rem; color: #e4e0fb; }
+.li.known { opacity: .62; }
+.li .mk { margin-left: auto; font-size: .8rem; color: var(--good); font-weight: 900; }
+
+/* 對話框 */
+dialog { background: var(--panel); color: var(--ink); border: 3px solid var(--gold); border-radius: 20px; padding: 24px; max-width: min(440px, 92vw); text-align: center; }
+dialog::backdrop { background: rgba(8, 6, 24, .72); }
+dialog h2 { margin: 4px 0 8px; }
+dialog .btn { margin: 6px 4px 0; }
+dialog .chest { width: 140px; margin: 0 auto; }
+dialog .chest svg { width: 100%; height: auto; }
+dialog .chest .lid { transform-box: fill-box; transform-origin: 0% 100%; animation: lid-open .8s .2s cubic-bezier(.3, 1.6, .5, 1) both; }
+@keyframes lid-open { to { transform: rotate(-24deg) translateY(-6px); } }
+.certificate { margin: 12px auto; border: 2px dashed var(--gold); border-radius: 12px; padding: 8px; font-weight: 900; color: var(--gold); font-size: 1.2rem; }
+.certificate small { display: block; font-family: var(--f-num); color: var(--muted); font-size: .72rem; letter-spacing: .12em; }
+
+body.reduce *, body.reduce *::before, body.reduce *::after { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) { .sea .w { animation: none; } }
+@media (max-width: 900px) {
+  /* 手機：任務選單後面直接接卡片，錯題和模式放到卡片下面 */
+  .app { grid-template-columns: 1fr; gap: 14px; }
+  aside { display: contents; }
+  aside .route, aside .note, aside .intro { display: none; }
+  #p-head { order: 1; } #p-topic { order: 2; } #play { order: 3; } #p-mist { order: 4; } #p-mode { order: 5; }
+}
+@media (max-width: 560px) {
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .face { padding: 16px; min-height: 360px; }
+  .actions button { padding: 8px 10px; font-size: .98rem; gap: 8px; }
+  .brand small { display: none; }
+}
+@media print {
+  .sky, .sea, .top-bar, aside, #deck, #sparks { display: none !important; }
+  .app { display: block; padding: 0; }
+  body { background: #fff; color: #000; }
+  #listview .stats, #listview .progress { display: none; }
+  .li { break-inside: avoid; background: #fff; border-color: #999; color: #000; }
+  .li .a, b { color: #000; }
+}
+.cci { width: 1.35em; height: 1.35em; vertical-align: -.3em; margin-right: 1px; }
+.ccw { white-space: nowrap; margin-right: 3px; }
+.ccw.big .cci { width: 1.6em; height: 1.6em; vertical-align: -.4em; margin-right: 6px; }
+</style>
+</head>
+<body>
+<canvas id="sparks" aria-hidden="true"></canvas>
+<div class="sky" aria-hidden="true"></div>
+<div class="sea" aria-hidden="true"><svg class="w w1" viewBox="0 0 1200 96" preserveAspectRatio="none"><path d="M0 34 Q75 10 150 34 T300 34 T450 34 T600 34 T750 34 T900 34 T1050 34 T1200 34 V96 H0Z" fill="#1b7f9a"/></svg><svg class="w w2" viewBox="0 0 1200 66" preserveAspectRatio="none"><path d="M0 22 Q50 6 100 22 T200 22 T300 22 T400 22 T500 22 T600 22 T700 22 T800 22 T900 22 T1000 22 T1100 22 T1200 22 V66 H0Z" fill="#125a78"/><path d="M0 26 Q50 10 100 26 T200 26 T300 26 T400 26 T500 26 T600 26 T700 26 T800 26 T900 26 T1000 26 T1100 26 T1200 26" stroke="#7fd3e3" stroke-width="2" fill="none" opacity=".35"/></svg></div>
+
+<header class="top-bar">
+  <a class="brand" href="./cards.html"><span class="cap" id="cap" aria-hidden="true"></span><span>數應速記卡<small>CH8 · RECALL</small></span></a>
+  <div class="toggles"><button id="sound" aria-pressed="true">音效 開</button><button id="motion" aria-pressed="false">減少動畫</button></div>
+</header>
+
+<main class="app">
+  <aside>
+    <div id="p-head">
+      <span class="eyebrow">數位科技應用 · CHAPTER 8</span>
+      <h1>簡報的多媒體與放映，<br>背成<span>寶藏。</span></h1>
+    </div>
+    <p class="intro">課本畫記重點＋基本考題＋歷年統測必背。<br>翻開一張卡，背對了就收進寶箱；還沒記住的，等一下再練一次。</p>
+    <div class="panel" id="p-topic">
+      <label class="lab" for="topic">選擇你的任務</label>
+      <select id="topic"><option value="all">全部重點</option></select>
+      <div class="row" style="margin-top:10px"><button id="restart" class="btn">重新挑戰</button></div>
+    </div>
+    <div class="panel" id="p-mist">
+      <h3>錯題紀錄 <b id="mistakeCount">0</b> 張</h3>
+      <div class="row"><button id="mistakeBtn" class="btn gold">挑戰錯題</button><button id="clearMistakes" class="btn">清除紀錄</button></div>
+      <details class="mlist" id="mistakeList" hidden><summary>查看錯過的題目</summary><ol></ol></details>
+    </div>
+    <div class="panel" id="p-mode">
+      <div class="modes" role="group" aria-label="模式"><button id="m-deck" aria-pressed="true">翻卡練習</button><button id="m-list" aria-pressed="false">總覽清單</button></div>
+    </div>
+    <div class="panel route">
+      <h3>記憶路線</h3>
+      <p><b>01</b> 看題目，先開口背誦</p>
+      <p><b>02</b> 翻卡，核對完整答案</p>
+      <p><b>03</b> 左邊答對，右邊再練</p>
+    </div>
+    <div class="note">自主複習模式<span>依課本畫記重點、基本考題與歷年統測製作。進度儲存在此瀏覽器，非正式測驗成績。</span></div>
+  </aside>
+
+  <section id="play">
+    <div class="stats">
+      <div><span>已掌握</span><strong><i id="score" style="font-style:normal">0</i><small id="total"> / 48</small></strong></div>
+      <div><span>連續答對</span><strong id="streak">0</strong></div>
+      <div><span>待複習</span><strong id="retry">0</strong></div>
+      <div class="coin"><span>寶箱金幣</span><strong><i></i><em id="coins" style="font-style:normal">0</em></strong></div>
+    </div>
+    <div class="progress"><div id="bar"></div></div>
+
+    <div id="deck">
+      <div class="stage-head"><span id="category">載入任務</span><span id="position">READY</span></div>
+      <div id="card" class="card" role="button" tabindex="0" aria-label="翻開答案">
+        <div class="card-inner">
+          <div class="face front" id="front">
+            <div class="card-top"><span class="ctag">RECALL</span><span id="f-tags"></span><span class="no" id="f-no"></span></div>
+            <div class="chest" id="f-chest" aria-hidden="true"></div>
+            <h2 id="title"></h2>
+            <p class="prompt" id="prompt">先不看答案，說出這題的重點。</p>
+            <p class="flip-hint">點擊或按向下鍵翻卡 <kbd>↓</kbd></p>
+          </div>
+          <div class="face back" id="back">
+            <div class="card-top"><span class="ctag">CHECK</span><span id="b-tags"></span><span class="no">核對答案</span></div>
+            <p class="qs" id="qs"></p>
+            <div class="a" id="answer"></div>
+            <p class="back-hint">背對了嗎？誠實選擇，記憶才會更牢。</p>
+          </div>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="yes" disabled><span>✓</span><div>我答對了<small>往左滑 · 左方向鍵</small></div></button>
+        <button id="no" disabled><span>↻</span><div>再練一次<small>往右滑 · 右方向鍵</small></div></button>
+      </div>
+      <div class="feedback" aria-live="polite"><span class="cap" id="fb-cap" aria-hidden="true"></span><span id="message">準備好了嗎？先背，再翻！</span></div>
+      <p class="keys">快速鍵：<kbd>↓</kbd> 或 <kbd>Enter</kbd> 翻卡　<kbd>←</kbd> 我答對了　<kbd>→</kbd> 再練一次</p>
+      <p class="save">自動儲存進度 · 每張答錯的卡，會在稍後重新出現</p>
+    </div>
+
+    <div id="listview" hidden><div class="list" id="list"></div></div>
+  </section>
+</main>
+
+<dialog id="finish">
+  <div class="chest" id="d-chest" aria-hidden="true"></div>
+  <p class="eyebrow">MISSION COMPLETE</p>
+  <h2>寶箱全部打開了！</h2>
+  <p id="result"></p>
+  <div class="certificate">簡報放映記憶達人<small>數位科技應用 / CHAPTER 8</small></div>
+  <button id="again" class="btn gold">再挑戰一次</button><button id="closeFinish" class="btn">查看完成進度</button>
+  <p style="margin:12px 0 0"><a href="https://iamfefe.kulimi.tw/garden/?ch=8" style="color:var(--sea)">去數應花園練題目 ▶</a></p>
+</dialog>
+<dialog id="confirm"><h2>重新開始這個任務？</h2><p>這個任務的已掌握與錯題進度將會重設。</p><button id="confirmReset" class="btn gold">重新開始</button><button id="cancelReset" class="btn">保留進度</button></dialog>
+<dialog id="confirmClear"><h2>清除錯題紀錄？</h2><p>所有錯過的題目紀錄都會刪除，無法復原。各任務的作答進度不受影響。</p><button id="confirmClearBtn" class="btn gold">清除紀錄</button><button id="cancelClear" class="btn">先保留</button></dialog>
+
+<script src="chars.js?v=1"></script>
+<script>
+(function () {
+  'use strict';
+  var TOPICS = [
+    { id: 's1', name: '轉場與動畫', c: 'var(--a1)' },
+    { id: 's2', name: '影音檔案', c: 'var(--a4)' },
+    { id: 's3', name: '超連結與動作按鈕', c: 'var(--a3)' },
+    { id: 's4', name: '投影片放映', c: '#1f5fd1' },
+    { id: 's5', name: '列印與頁首頁尾', c: '#2a9d8f' },
+    { id: 'ab', name: '放映快速鍵', c: '#c2368a' }
+  ];
+  // 一張卡只背一個重點。g：'tb' = 課本畫記，其他 = 考題出處。ab = 英文縮寫卡：正面出英文，背面考中文。
+  // 自動產生（fefe-stats/learn/build_cards_ch10.py），要改卡片請改那邊再重產。
+  /* CC 標章圖示（和 k-server 第十章教材同一組自己畫的 SVG；2026-12-17） */
+  var CCR = '<circle cx="32" cy="32" r="28.5" fill="none" stroke="currentColor" stroke-width="5"/>';
+  var CCI = {
+    BY: CCR + '<circle cx="32" cy="15.5" r="5.5"/><path d="M23.5 24.5h17a2 2 0 0 1 2 2v13h-4.5v14h-12v-14h-4.5v-13a2 2 0 0 1 2-2z"/>',
+    ND: CCR + '<rect x="17" y="22" width="30" height="7" rx="1"/><rect x="17" y="35" width="30" height="7" rx="1"/>',
+    SA: CCR + '<path transform="rotate(-10 32 32)" d="M23.6 39.1A11 11 0 1 0 23.6 24.9" fill="none" stroke="currentColor" stroke-width="6.5"/><path d="M15 24.5h17l-8.5 9.5z"/>',
+    NC: CCR + '<text x="32" y="44" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="34">$</text><path d="M12.5 12.5l39 39" stroke="currentColor" stroke-width="5"/>'
+  };
+  function ccIcon(k) { return '<svg class="cci" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">' + CCI[k] + '</svg>'; }
+  // 文字裡的 BY、BY-NC-SA 這類代號前面加上圖示（不加說明文字，免得洩漏答案）
+  function ccHTML(s) {
+    return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; })
+      .replace(/(^|[^A-Za-z0-9])((?:BY|NC|ND|SA)(?:-(?:BY|NC|ND|SA))*)(?![A-Za-z0-9])/g, function (m, pre, code) {
+        return pre + '<span class="ccw">' + code.split('-').map(ccIcon).join('') + '</span>' + code;
+      });
+  }
+  // 自動產生（fefe-stats/learn/build_cards_da.py），要改卡片請改那邊再重產。ab = 按鍵／函數卡：正面出英文，背面說用途。
+  var CARDS = [
+    { t: 's1', g: ['tb'], q: '「轉場效果」是什麼？', a: '投影片<b>換頁時</b>的效果' },
+    { t: 's1', g: ['tb'], q: '轉場除了換頁特效，還能設定什麼？', a: '換頁時的<b>聲音</b>、效果的<b>期間</b>（播放時間長度）、換頁方式' },
+    { t: 's1', g: ['tb'], q: '想讓簡報不用按滑鼠、自己換頁？', a: '轉場標籤勾選<b>「每隔」幾秒</b>自動換頁' },
+    { t: 's1', g: ['tb'], q: '轉場效果只設在目前這一張，想套到每一張？', a: '按<b>「全部套用」</b>' },
+    { t: 's1', g: ['tb'], q: '想移除投影片的轉場效果？', a: '轉場樣式選<b>「無」</b>' },
+    { t: 's1', g: ['tb'], q: '想讓投影片上的「某一個物件」動起來？', a: '替那個物件套用<b>（自訂）動畫</b>' },
+    { t: 's1', g: ['tb'], q: '物件旁邊的 1、2、3 小編號代表什麼？', a: '動畫播放的<b>先後順序</b>' },
+    { t: 's1', g: ['tb', '基本考題'], q: '動畫的開始（播放時機）有哪 3 種？', a: '<b>按一下</b>、<b>與前動畫同時</b>、<b>接續前動畫</b>' },
+    { t: 's1', g: ['tb'], q: '「按一下」的動畫什麼時候播？', a: '要等簡報者<b>按滑鼠</b>才播放' },
+    { t: 's1', g: ['tb'], q: '想讓動畫晚幾秒才開始？', a: '設定<b>「延遲」</b>秒數' },
+    { t: 's1', g: ['tb', '110 統測'], q: '動畫可以調整播放快慢嗎？', a: '<b>可以</b>，設定<b>「期間」</b>（播放時間長度）' },
+    { t: 's1', g: ['tb'], q: '整張的動畫要不按滑鼠就依序播完？', a: '第 1 個設<b>與前動畫同時</b>，其他設<b>接續前動畫</b>' },
+    { t: 's1', g: ['tb'], q: '同一個物件想要有兩種以上的動畫？', a: '用<b>「新增動畫」</b>鈕（直接再選樣式會取代原本的）' },
+    { t: 's1', g: ['tb'], q: '條列文字、SmartArt 想「一個接一個」出現？', a: '套用動畫後調整<b>「效果選項」</b>（整體／逐一）' },
+    { t: 's1', g: ['tb'], q: '想讓物件沿著自己畫的路線移動？', a: '<b>移動路徑</b>（可以用內建或手繪路徑）' },
+    { t: 's1', g: ['tb'], q: '移動路徑的綠色、紅色箭頭代表什麼？', a: '<b>綠色＝起點</b>、<b>紅色＝終點</b>' },
+    { t: 's1', g: ['tb'], q: '動畫播放後想讓物件隱藏或變色？', a: '動畫窗格的效果選項設定<b>「動畫之後」</b>' },
+    { t: 's1', g: ['基本考題'], q: '縮圖旁出現小星星圖示，代表什麼？', a: '這張投影片有設定<b>動畫</b>或<b>轉場</b>效果' },
+    { t: 's2', g: ['tb'], q: 'PowerPoint 可以插入的影片格式舉 3 個？', a: '<b>avi</b>、<b>wmv</b>、<b>mpg</b>（還有 mp4 等）' },
+    { t: 's2', g: ['tb'], q: '插入影片、聲音有哪 2 種方式？', a: '<b>內嵌</b>（插入，預設）與<b>連結</b>' },
+    { t: 's2', g: ['tb'], q: '「內嵌」的特點？', a: '影片存進簡報檔，<b>檔案變大</b>；來源改了<b>內容不變</b>' },
+    { t: 's2', g: ['tb'], q: '「連結」的特點？', a: '只記錄位置，<b>省空間</b>；來源內容改了<b>簡報也跟著改</b>' },
+    { t: 's2', g: ['tb', '基本考題'], q: '用連結插入影片後，有什麼不能做？', a: '<b>不能變更</b>影片的<b>儲存位置</b>或<b>檔名</b>，否則無法播放' },
+    { t: 's2', g: ['基本考題'], q: '簡報帶到別台電腦播放，要連影片檔一起帶走，這是哪種插入方式？', a: '<b>連結</b>' },
+    { t: 's2', g: ['tb'], q: '只想播放影片中間的一段？', a: '<b>修剪視訊</b>：綠色、紅色滑桿之間的部分會播放' },
+    { t: 's2', g: ['tb'], q: '視訊工具可以做哪些事？', a: '修剪視訊、調整<b>音量</b>、設定<b>播放時機</b>、<b>全螢幕</b>播放、加入<b>字幕</b>' },
+    { t: 's2', g: ['tb'], q: '插入聲音後，投影片上會出現什麼？', a: '<b>喇叭圖示</b>（刪除它就移除聲音）' },
+    { t: 's2', g: ['tb'], q: '把聲音加進投影片有哪些方式？', a: '插入<b>音訊檔</b>、<b>自己錄音</b>、轉場或動畫的<b>音效</b>' },
+    { t: 's2', g: ['tb', '基本考題'], q: '背景音樂要勾哪 2 個選項？', a: '<b>跨投影片播放</b>＋<b>循環播放，直到停止</b>' },
+    { t: 's2', g: ['基本考題'], q: '沒勾「跨投影片播放」，聲音會在哪裡播？', a: '<b>只在插入的那一張</b>' },
+    { t: 's2', g: ['tb'], q: '放映時不想看到喇叭圖示，但要有聲音？', a: '勾選<b>「放映時隱藏」</b>' },
+    { t: 's2', g: ['tb'], q: '內嵌太多影片、檔案太大？', a: '<b>檔案／資訊</b>的<b>壓縮媒體</b>（可以選品質，也能復原）' },
+    { t: 's3', g: ['tb'], q: '超連結可以連到哪些地方？', a: '<b>檔案</b>、<b>本文件中的某一頁</b>、<b>網址</b>、<b>電子郵件</b>' },
+    { t: 's3', g: ['基本考題'], q: '超連結文字的顏色怎麼改？', a: '<b>設計／變化／色彩／自訂色彩</b>（不是字型色彩鈕）' },
+    { t: 's3', g: ['基本考題'], q: '一個超連結可以同時連到好幾個檔案嗎？', a: '<b>不行</b>，一個超連結只有<b>一個目的地</b>' },
+    { t: 's3', g: ['tb'], q: '想要「按下去會跳頁」的按鈕效果？', a: '<b>動作按鈕</b>（插入／圖案／動作按鈕）' },
+    { t: 's3', g: ['tb'], q: '動作按鈕「移至首頁」預設跳到哪？', a: '<b>第一張</b>投影片' },
+    { t: 's3', g: ['tb'], q: '動作按鈕「移至終點」預設跳到哪？', a: '<b>最後一張</b>投影片' },
+    { t: 's3', g: ['tb'], q: '動作按鈕「返回」的功能？', a: '回到<b>上次檢視</b>的投影片' },
+    { t: 's3', g: ['tb'], q: '動作按鈕「往後或下一項」的功能？', a: '<b>下一頁</b>（往前或上一項＝前一頁）' },
+    { t: 's3', g: ['tb'], q: '動作按鈕「文件」的預設功能？', a: '<b>執行某個程式</b>（開啟文件）' },
+    { t: 's3', g: ['tb'], q: '動作設定交談窗有哪 2 個標籤？', a: '<b>按一下滑鼠</b>、<b>滑鼠移過</b>' },
+    { t: 's3', g: ['tb'], q: '已做好的動作按鈕要改目的地？', a: '按右鍵選<b>「編輯連結」</b>' },
+    { t: 's3', g: ['tb'], q: '想讓觀眾看網站最新資料又不侵權？', a: '加入連到該網站的<b>超連結</b>' },
+    { t: 's4', g: ['tb'], q: 'F5 從哪一張開始放映？', a: '從<b>第一張</b>開始' },
+    { t: 's4', g: ['tb'], q: 'Shift＋F5 從哪一張開始放映？', a: '從<b>目前這一張</b>開始' },
+    { t: 's4', g: ['tb', '基本考題'], q: '放映時換到「下一張」的按鍵？', a: '<b>↓</b>、<b>Page Down</b>、<b>Enter</b>、<b>N</b>、空白鍵、滑鼠左鍵' },
+    { t: 's4', g: ['tb', '基本考題'], q: '放映時回到「上一張」的按鍵？', a: '<b>↑</b>、<b>Page Up</b>、<b>P</b>、<b>Backspace</b>' },
+    { t: 's4', g: ['tb'], q: '放映時直接跳到第 5 張？', a: '按<b>數字 5＋Enter</b>' },
+    { t: 's4', g: ['tb'], q: '這次不放、以後還要用的投影片？', a: '設為<b>隱藏投影片</b>（放映時跳過）' },
+    { t: 's4', g: ['基本考題'], q: '怎麼看出投影片被隱藏？', a: '投影片<b>編號被畫上斜線</b>' },
+    { t: 's4', g: ['tb'], q: '放映時想播被隱藏的投影片？', a: '按右鍵選<b>「查看所有投影片」</b>再點那一張' },
+    { t: 's4', g: ['tb', '113 統測'], q: '排練計時記錄什麼？', a: '<b>每一張投影片放映的時間</b>，之後可以依時間自動換頁' },
+    { t: 's4', g: ['tb', '113 統測'], q: '排練好的時間還能改嗎？', a: '<b>可以</b>，在<b>轉場標籤</b>或投影片瀏覽模式修改' },
+    { t: 's4', g: ['tb'], q: '排練計時時，時間還沒到想強迫換頁？', a: '按<b>滑鼠左鍵</b>（或 → 鍵）' },
+    { t: 's4', g: ['tb', '113 統測'], q: '想挑幾張、照自己的順序放？', a: '<b>自訂投影片放映</b>（原簡報不受影響）' },
+    { t: 's4', g: ['tb'], q: '建好自訂放映後，按 F5 會播什麼？', a: '還是播<b>全部</b>；要從<b>自訂投影片放映</b>選它才會播' },
+    { t: 's4', g: ['tb'], q: '無人看管、要一直重複播放的簡報？', a: '放映方式設為<b>在資訊站瀏覽（全螢幕）</b>，按 Esc 才停' },
+    { t: 's4', g: ['tb'], q: '講者不在場，想把講解錄進簡報？', a: '<b>錄製投影片放映</b>（錄製旁白）' },
+    { t: 's4', g: ['tb'], q: '放映時想在投影片上圈重點？', a: '使用<b>畫筆</b>' },
+    { t: 's5', g: ['tb'], q: '列印模式有哪 4 種？', a: '<b>全頁投影片</b>、<b>備忘稿</b>、<b>大綱</b>、<b>講義</b>' },
+    { t: 's5', g: ['tb'], q: '哪一種列印模式「沒有」投影片畫面？', a: '<b>大綱</b>（只印文字）' },
+    { t: 's5', g: ['tb'], q: '想連同講稿一起印出來當提詞？', a: '<b>備忘稿</b>' },
+    { t: 's5', g: ['tb'], q: '一張紙印好幾張投影片發給聽眾？', a: '<b>講義</b>' },
+    { t: 's5', g: ['基本考題'], q: '講義一頁最多印幾張投影片？', a: '<b>9 張</b>（可選 1、2、3、4、6、9）' },
+    { t: 's5', g: ['tb'], q: '列印範圍「1,3,5」和「1-5」差在哪？', a: '逗號＝<b>只印那幾張</b>（1、3、5）；連字號＝<b>連續範圍</b>（1～5）' },
+    { t: 's5', g: ['基本考題'], q: '印第 2～4 張再加第 8 張，怎麼輸入？', a: '<b>2-4,8</b>' },
+    { t: 's5', g: ['tb'], q: '日期、頁尾文字、投影片編號從哪裡加？', a: '插入標籤的<b>頁首及頁尾</b>' },
+    { t: 's5', g: ['基本考題'], q: '頁尾文字的字型、顏色要到哪裡改？', a: '<b>投影片母片</b>（頁首及頁尾交談窗不能改格式）' },
+    { t: 's5', g: ['tb'], q: '投影片編號的起始值在哪裡設定？', a: '<b>投影片大小</b>交談窗（設計／投影片大小／自訂）' },
+    { t: 's5', g: ['tb', '112 統測'], q: '封面不顯示編號、第 2 張從 1 開始？', a: '起始值設 <b>0</b>＋勾選<b>標題投影片中不顯示</b>' },
+    { t: 's5', g: ['tb'], q: '投影片大小交談窗可以設定什麼？', a: '投影片<b>大小</b>、<b>方向</b>、<b>編號起始值</b>' },
+    { t: 'ab', g: ['tb'], q: 'F5', a: '<span>從<b>第一張</b>開始放映</span>' },
+    { t: 'ab', g: ['tb'], q: 'Shift＋F5', a: '<span>從<b>目前這一張</b>開始放映</span>' },
+    { t: 'ab', g: ['tb'], q: 'Esc', a: '<span><b>結束</b>放映</span>' },
+    { t: 'ab', g: ['tb'], q: 'Home', a: '<span>跳到<b>第一張</b></span>' },
+    { t: 'ab', g: ['tb'], q: 'End', a: '<span>跳到<b>最後一張</b></span>' },
+    { t: 'ab', g: ['tb'], q: 'B', a: '<span>螢幕<b>變黑</b>（再按一次還原）</span>' },
+    { t: 'ab', g: ['tb'], q: 'W', a: '<span>螢幕<b>變白</b>（再按一次還原）</span>' },
+    { t: 'ab', g: ['tb'], q: 'E', a: '<span><b>清除</b>畫筆筆跡</span>' },
+    { t: 'ab', g: ['tb'], q: '數字＋Enter', a: '<span><b>跳到</b>第幾張投影片</span>' },
+    { t: 'ab', g: ['tb'], q: 'Page Down／N', a: '<span><b>下一張</b></span>' },
+    { t: 'ab', g: ['tb'], q: 'Page Up／P', a: '<span><b>上一張</b></span>' }
+  ];
+  // 速記卡：BY／ND／SA／NC 縮寫卡和「4 個標章」卡加上圖示（2026-12-17）
+  CARDS.forEach(function (c) {
+    if (c.t === 'ab' && CCI[c.q]) c.q = '<span class="ccw big">' + ccIcon(c.q) + '</span>' + c.q;
+    if (c.q === 'CC 有哪 4 個標章？') c.a = c.a.replace(/<b>([^<]*?) (BY|ND|SA|NC)<\/b>/g, function (m, zh, k) { return '<span class="ccw">' + ccIcon(k) + '</span><b>' + zh + ' ' + k + '</b>'; });
+  });
+
+  CARDS.forEach(function (c, i) { c.id = 'k' + (i + 1); c.n = i + 1; });
+  var byId = {}; CARDS.forEach(function (c) { byId[c.id] = c; });
+  var TOP = {}; TOPICS.forEach(function (t) { TOP[t.id] = t; });
+  var $ = function (id) { return document.getElementById(id); };
+
+  // 和第三章記憶卡相同：答對收起來，答錯插回 3 張之後再出現
+  function Session(ids, saved) {
+    this.ids = ids.slice(); this.queue = ids.slice(); this.mastered = []; this.wrong = []; this.streak = 0; this.best = 0; this.attempts = 0;
+    if (saved && Array.isArray(saved.queue) && Array.isArray(saved.mastered) && Array.isArray(saved.wrong)) {
+      var all = saved.queue.concat(saved.mastered);
+      var ok = all.length === ids.length && new Set(all).size === ids.length && all.every(function (x) { return ids.indexOf(x) >= 0; }) && saved.wrong.every(function (x) { return saved.queue.indexOf(x) >= 0; });
+      if (ok) { this.queue = saved.queue; this.mastered = saved.mastered; this.wrong = saved.wrong; this.streak = saved.streak || 0; this.best = saved.best || 0; this.attempts = saved.attempts || 0; }
+    }
+  }
+  Session.prototype.answer = function (correct) {
+    if (!this.queue.length) return;
+    var id = this.queue.shift(); this.attempts++;
+    if (correct) { this.mastered.push(id); this.wrong = this.wrong.filter(function (x) { return x !== id; }); this.streak++; this.best = Math.max(this.best, this.streak); }
+    else { this.streak = 0; if (this.wrong.indexOf(id) < 0) this.wrong.push(id); this.queue.splice(Math.min(3, this.queue.length), 0, id); }
+    return id;
+  };
+  Session.prototype.toJSON = function () { return { queue: this.queue, mastered: this.mastered, wrong: this.wrong, streak: this.streak, best: this.best, attempts: this.attempts }; };
+
+  var storage = {
+    get: function (k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { $('message').textContent = '瀏覽器無法儲存；本次仍可繼續練習。'; } }
+  };
+  var session, flipped = false, busy = false, mode = 'deck', audio, startX = 0;
+  var sound = true, reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 任務選單
+  TOPICS.forEach(function (t) {
+    var o = document.createElement('option'); o.value = t.id;
+    o.textContent = t.name + '（' + CARDS.filter(function (c) { return c.t === t.id; }).length + ' 張）';
+    $('topic').appendChild(o);
+  });
+  $('topic').options[0].textContent = '全部重點（' + CARDS.length + ' 張）';
+  var MK = 'da8-cards-v3-mistakes';
+  var mistakes = (storage.get(MK) || []).filter(function (id) { return byId[id]; });
+  var mo = document.createElement('option'); mo.value = 'mistakes'; $('topic').options[0].after(mo);
+  function refreshMistakes() {
+    var n = mistakes.length;
+    mo.textContent = '★ 錯題再挑戰（' + n + ' 張）'; mo.disabled = !n;
+    $('mistakeCount').textContent = n;
+    $('mistakeBtn').disabled = $('clearMistakes').disabled = !n;
+    $('mistakeList').hidden = !n;
+    var ol = $('mistakeList').querySelector('ol'); ol.innerHTML = '';
+    mistakes.forEach(function (id) { var li = document.createElement('li'); li.innerHTML = byId[id].q.replace(/<br>/g, ' '); ol.appendChild(li); });
+  }
+  function addMistake(id) { if (id && mistakes.indexOf(id) < 0) { mistakes.push(id); storage.set(MK, mistakes); refreshMistakes(); } }
+  refreshMistakes();
+
+  var prefs = storage.get('da8-cards-prefs') || {};
+  if (typeof prefs.sound === 'boolean') sound = prefs.sound;
+  if (typeof prefs.reduced === 'boolean') reduced = prefs.reduced;
+  if ([].some.call($('topic').options, function (o) { return o.value === prefs.topic && !o.disabled; })) $('topic').value = prefs.topic;
+  function settings() {
+    document.body.classList.toggle('reduce', reduced);
+    $('sound').textContent = '音效 ' + (sound ? '開' : '關'); $('sound').setAttribute('aria-pressed', String(sound));
+    $('motion').setAttribute('aria-pressed', String(reduced));
+    storage.set('da8-cards-prefs', { sound: sound, reduced: reduced, topic: $('topic').value });
+  }
+  settings();
+
+  function key() { return 'da8-cards-v3-' + $('topic').value; }
+  function save() { storage.set(key(), session); }
+  function topicIds() {
+    var v = $('topic').value;
+    if (v === 'mistakes') return mistakes.slice();
+    return CARDS.filter(function (c) { return v === 'all' || c.t === v; }).map(function (c) { return c.id; });
+  }
+  function load(reset) {
+    if ($('topic').value === 'mistakes' && !mistakes.length) $('topic').value = 'all';
+    session = new Session(topicIds(), reset ? null : storage.get(key()));
+    busy = false; settings(); save(); render();
+    $('message').textContent = session.queue.length ? '先說出答案，再翻卡確認。' : '這個任務的卡片都掌握了，寶箱到手！';
+  }
+
+  function ansHTML(c) { return c.a + (c.tip ? '<div class="tip">' + c.tip + '</div>' : ''); }
+  function tagsHTML(c) {
+    var h = '<span class="topic">' + TOP[c.t].name + '</span> ';
+    c.g.forEach(function (g) { h += g === 'tb' ? '<span class="tag tb">課本畫記</span> ' : '<span class="tag' + (g === '基本考題' ? ' ex' : '') + '">' + g + '</span> '; });
+    return h;
+  }
+  function coins() {
+    var all = {};
+    Object.keys(localStorage).forEach(function (k) {
+      if (k.indexOf('da8-cards-v3-') !== 0) return;
+      var s = storage.get(k); if (s && Array.isArray(s.mastered)) s.mastered.forEach(function (id) { all[id] = 1; });
+    });
+    return Object.keys(all).length * 10;
+  }
+  function renderStats() {
+    $('score').textContent = session.mastered.length;
+    $('total').textContent = ' / ' + session.ids.length;
+    $('streak').textContent = session.streak;
+    $('retry').textContent = session.wrong.length;
+    $('coins').textContent = coins();
+    $('bar').style.width = (session.ids.length ? session.mastered.length / session.ids.length * 100 : 0) + '%';
+  }
+  function render() {
+    flipped = false;
+    $('card').classList.remove('flipped', 'fly-left', 'fly-right');
+    $('yes').disabled = $('no').disabled = true;
+    renderStats();
+    if (mode === 'list') renderList();
+    var c = byId[session.queue[0]];
+    $('front').inert = false; $('back').inert = true;
+    if (!c) {
+      $('category').textContent = 'MISSION COMPLETE'; $('position').textContent = '100%';
+      $('f-tags').innerHTML = ''; $('f-no').textContent = '';
+      $('card').classList.remove('abbr'); $('title').textContent = '寶箱全部打開了！'; $('prompt').textContent = '你已經完成這個任務的所有卡片。按「重新挑戰」可以再練一次。';
+      $('card').setAttribute('aria-label', '任務已完成');
+      return;
+    }
+    var tc = TOP[c.t].c;
+    $('front').style.setProperty('--tc', tc); $('back').style.setProperty('--tc', tc);
+    $('category').textContent = TOP[c.t].name + ' · 第 ' + (session.mastered.length + 1) + ' 張';
+    $('position').textContent = session.wrong.indexOf(c.id) >= 0 ? 'RETRY · 再挑戰' : 'RECALL · 記憶挑戰';
+    $('f-tags').innerHTML = tagsHTML(c); $('b-tags').innerHTML = tagsHTML(c);
+    $('f-no').textContent = '#' + c.n;
+    $('title').innerHTML = c.q; $('prompt').textContent = c.t === 'ab' ? (/<br>/.test(c.a) ? '先不看答案，說出英文全名和中文。' : '先不看答案，說出它的用途。') : '先不看答案，說出這題的重點。';
+    $('qs').innerHTML = c.q.replace(/<br>/g, ' ');
+    $('answer').innerHTML = ansHTML(c);
+    $('card').classList.toggle('abbr', c.t === 'ab');
+    $('card').setAttribute('aria-label', $('qs').textContent + '，點擊翻開答案');
+  }
+  function flip() {
+    if (busy || mode !== 'deck' || !session.queue.length) return;
+    flipped = !flipped;
+    $('card').classList.toggle('flipped', flipped);
+    $('yes').disabled = $('no').disabled = !flipped;
+    $('front').inert = flipped; $('back').inert = !flipped;
+    $('card').setAttribute('aria-label', flipped ? '答案已揭曉，選擇答對或再練一次' : '點擊翻開答案');
+  }
+  function drum(count) {
+    if (!sound) return;
+    try {
+      audio = audio || new (window.AudioContext || window.webkitAudioContext)(); audio.resume();
+      for (var i = 0; i < (count || 1); i++) {
+        var t = audio.currentTime + i * .13, o = audio.createOscillator(), g = audio.createGain();
+        o.type = 'triangle';
+        o.frequency.setValueAtTime(i % 2 ? 1320 : 990, t); o.frequency.exponentialRampToValueAtTime(i % 2 ? 1760 : 1320, t + .08);
+        g.gain.setValueAtTime(.18, t); g.gain.exponentialRampToValueAtTime(.001, t + .22);
+        o.connect(g); g.connect(audio.destination); o.start(t); o.stop(t + .23);
+      }
+    } catch (e) {}
+  }
+  function hop() { var d = $('fb-cap'); d.classList.remove('beat'); void d.offsetWidth; d.classList.add('beat'); }
+  function answer(ok) {
+    if (!flipped || busy || !session.queue.length) return;
+    busy = true; $('yes').disabled = $('no').disabled = true;
+    var aid = session.answer(ok); save();
+    if (!ok) addMistake(aid);
+    if (ok) {
+      drum(session.streak % 10 === 0 ? 8 : session.streak % 5 === 0 ? 5 : session.streak % 3 === 0 ? 3 : 1); hop();
+      $('message').textContent = session.streak >= 3 ? '連續 ' + session.streak + ' 張！金幣叮叮噹噹進寶箱。' : '記住了！又收進一枚金幣。';
+      if (session.streak % 10 === 0) fireworks(60);
+    } else {
+      var gap = session.queue.indexOf(aid);
+      $('message').textContent = gap > 0 ? '沒關係，再隔 ' + gap + ' 張就會重新出現。' : '沒關係，馬上再挑戰一次。';
+    }
+    $('card').classList.add(ok ? 'fly-left' : 'fly-right');
+    setTimeout(function () { busy = false; render(); if (!session.queue.length) finish(); }, reduced ? 0 : 310);
+  }
+  function finish() {
+    $('result').textContent = '掌握 ' + session.ids.length + ' 張卡片 · 最高連勝 ' + session.best + ' 張 · 共練習 ' + session.attempts + ' 次';
+    $('finish').showModal(); drum(10); fireworks(220);
+  }
+  var raf;
+  function fireworks(n) {
+    if (reduced) return;
+    cancelAnimationFrame(raf);
+    var cv = $('sparks'), ctx = cv.getContext('2d'); cv.width = innerWidth; cv.height = innerHeight;
+    var colors = ['#ffc93c', '#3ddc97', '#ff6b5e', '#7fd3e3', '#fff3b0'];
+    var parts = [];
+    for (var i = 0; i < n; i++) { var a = Math.random() * Math.PI * 2, s = Math.random() * 8 + 2; parts.push({ x: innerWidth * (.2 + Math.random() * .6), y: innerHeight * .35, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 3, life: 70 + Math.random() * 50, color: colors[Math.floor(Math.random() * colors.length)] }); }
+    (function frame() {
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      parts = parts.filter(function (p) { return p.life-- > 0; });
+      parts.forEach(function (p) { p.x += p.vx; p.y += p.vy; p.vy += .09; ctx.globalAlpha = Math.min(1, p.life / 35); ctx.fillStyle = p.color; ctx.fillRect(p.x, p.y, 4, 4); });
+      if (parts.length) raf = requestAnimationFrame(frame); else ctx.clearRect(0, 0, cv.width, cv.height);
+    })();
+  }
+
+  function renderList() {
+    var box = $('list'); box.innerHTML = '';
+    var mastered = {}; session.mastered.forEach(function (id) { mastered[id] = 1; });
+    session.ids.forEach(function (id) {
+      var c = byId[id], d = document.createElement('article');
+      d.className = 'li' + (mastered[id] ? ' known' : '');
+      d.style.setProperty('--tc', TOP[c.t].c);
+      d.innerHTML = '<div class="card-top">' + tagsHTML(c) + (mastered[id] ? '<span class="mk">✓ 已掌握</span>' : '') + '</div><h3>' + c.n + '. ' + c.q + '</h3><div class="a">' + ansHTML(c) + '</div>';
+      box.appendChild(d);
+    });
+  }
+  function setMode(m) {
+    mode = m;
+    $('m-deck').setAttribute('aria-pressed', String(m === 'deck'));
+    $('m-list').setAttribute('aria-pressed', String(m === 'list'));
+    $('deck').hidden = m !== 'deck'; $('listview').hidden = m !== 'list';
+    render();
+  }
+
+  $('card').onclick = function () { flip(); };
+  $('yes').onclick = function () { answer(true); };
+  $('no').onclick = function () { answer(false); };
+  $('sound').onclick = function () { sound = !sound; settings(); if (sound) drum(1); };
+  $('motion').onclick = function () { reduced = !reduced; settings(); if (reduced) { cancelAnimationFrame(raf); $('sparks').getContext('2d').clearRect(0, 0, $('sparks').width, $('sparks').height); } };
+  $('topic').onchange = function () { if (!busy) load(); };
+  $('restart').onclick = function () { if (!busy) $('confirm').showModal(); };
+  $('cancelReset').onclick = function () { $('confirm').close(); };
+  $('confirmReset').onclick = function () { $('confirm').close(); load(true); };
+  $('again').onclick = function () { $('finish').close(); load(true); };
+  $('closeFinish').onclick = function () { $('finish').close(); };
+  $('mistakeBtn').onclick = function () { if (busy || !mistakes.length) return; $('topic').value = 'mistakes'; setMode('deck'); load(true); $('message').textContent = '錯題再挑戰開始！這次一定記得住。'; };
+  $('clearMistakes').onclick = function () { $('confirmClear').showModal(); };
+  $('cancelClear').onclick = function () { $('confirmClear').close(); };
+  $('confirmClearBtn').onclick = function () {
+    $('confirmClear').close(); mistakes = []; storage.set(MK, mistakes); refreshMistakes();
+    if ($('topic').value === 'mistakes') { $('topic').value = 'all'; load(); } else settings();
+  };
+  $('m-deck').onclick = function () { setMode('deck'); };
+  $('m-list').onclick = function () { setMode('list'); };
+
+  document.addEventListener('keydown', function (e) {
+    if (document.querySelector('dialog[open]') || (e.target.closest && e.target.closest('select,summary'))) return;
+    if (mode !== 'deck') return;
+    if (e.code === 'ArrowDown') { e.preventDefault(); flip(); }
+    if (e.code === 'Enter') { if (e.target.closest && e.target.closest('button')) return; e.preventDefault(); flip(); }
+    if (e.code === 'ArrowLeft') { e.preventDefault(); answer(true); }
+    if (e.code === 'ArrowRight') { e.preventDefault(); answer(false); }
+  });
+  $('card').addEventListener('keydown', function (e) { if (e.code === 'Space') { e.preventDefault(); flip(); } });
+  $('card').addEventListener('pointerdown', function (e) { startX = e.clientX; });
+  $('card').addEventListener('pointerup', function (e) { var dx = e.clientX - startX; if (Math.abs(dx) > 70 && flipped) answer(dx < 0); });
+  // 滑動時不要同時觸發翻卡
+  $('card').addEventListener('click', function (e) { if (Math.abs(e.clientX - startX) > 70) e.stopImmediatePropagation(); }, true);
+
+  var C = window.ISLAND_CHARS;
+  if (C) { $('cap').innerHTML = C.CAPTAIN; $('fb-cap').innerHTML = C.CAPTAIN; $('f-chest').innerHTML = C.CHEST; $('d-chest').innerHTML = C.CHEST; }
+  load();
+})();
+</script>
+</body>
+</html>
