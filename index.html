@@ -301,6 +301,24 @@ body.viewing .logo:hover{opacity:.7}
 @media (max-width:1700px){.meta{display:none}}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+/* ---------- compact cards (2026-12-19：參考收藏卡的圓角外框，精簡小卡) ---------- */
+.f-grid,.l-grid{grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:16px}
+.card{background:#fff;border:2px solid #eadfcb;border-radius:18px;padding:7px;position:relative;box-shadow:0 4px 0 #e2d4ba}
+.card::before{content:"";position:absolute;top:-2px;left:50%;transform:translateX(-50%);width:36%;height:7px;background:#eadfcb;border-radius:0 0 8px 8px;z-index:1}
+.card .thumb,.l-grid .thumb{height:92px;border:0;border-radius:12px}
+.card .thumb svg,.l-grid .thumb svg{width:50px;height:50px}
+.card .thumb .big,.l-grid .thumb .big{font-size:78px;bottom:-20px}
+.thumb .badge{left:7px;top:7px;font-size:10px;padding:0 6px;border-radius:6px}
+.card .body{padding:8px 4px 2px}
+.card h3{font-size:15px;line-height:1.4;margin:0}
+.card p{display:none}
+.card .ext{font-size:0;border:0;padding:0;margin-left:3px}
+.card .ext::after{content:"↗";font-size:12px;color:var(--muted)}
+.card .foot{margin-top:auto;padding-top:6px;font-size:10.5px;color:var(--muted)}
+.card .foot .d,.card .foot .arrow{display:none}
+.card:hover{box-shadow:0 4px 0 #e2d4ba,0 0 0 3px var(--yellow)}
+.card:active{box-shadow:0 1px 0 #e2d4ba}
+@media (max-width:560px){.f-grid,.l-grid{grid-template-columns:repeat(2,1fr);gap:12px}.card h3{font-size:14px}}
 </style>
 </head>
 <body>
@@ -649,12 +667,12 @@ body.viewing .logo:hover{opacity:.7}
     const emb=canEmbed(p);
     const tgt=emb?'':' target="_blank" rel="noopener"';
     const key=esc(keyOf(p));
-    return `<a class="card" href="${emb?'#view='+encodeURIComponent(p.url):esc(withTok(p.url))}"${tgt} data-key="${key}"${p.login?' data-login="'+esc(p.login)+'"':''}>
+    return `<a class="card" href="${emb?'#view='+encodeURIComponent(p.url):esc(withTok(p.url))}"${tgt} data-key="${key}" title="${esc(p.desc||'')}"${p.login?' data-login="'+esc(p.login)+'"':''}>
       <div class="thumb" style="background:${c.color}">
         <span class="badge">${p.login?'🔒 ':''}${esc(p.tag||c.name)}</span><span class="big">${c.char}</span>${ytId(p.url)?PLAY:ICONS[c.icon]}
       </div>
       <div class="body"><h3>${titleHtml(p.title)}${emb?'':'<span class="ext">新分頁 ↗</span>'}</h3><p>${esc(p.desc||'')}</p>
-      <div class="foot"><span>${c.name} · ${esc(p.date||'')}</span><span class="fr"><span class="views" data-key="${key}" title="點擊次數"></span><span class="arrow">→</span></span></div></div></a>`;
+      <div class="foot"><span>${c.name}<span class="d"> · ${esc(p.date||'')}</span></span><span class="fr"><span class="views" data-key="${key}" title="點擊次數"></span><span class="arrow">→</span></span></div></div></a>`;
   }
 
   // "Most used": top 3 by click count; until there's enough data, fill with featured:true, then newest items
