@@ -225,11 +225,21 @@ dialog::backdrop { background: rgba(74, 43, 22, .45); }
 .brand .cap img, .feedback .cap img { width: 100%; height: auto; display: block; }
 .feedback .cap.beat img { animation: cap-jump .5s cubic-bezier(.3, 1.6, .5, 1); }
 .brand .cap, .feedback .cap { width: 52px; }
-.chest .bloom { transform-origin: 50% 100%; animation: sway 3s ease-in-out infinite; }
-dialog .chest .bloom { animation: bloom-in .8s cubic-bezier(.3, 1.6, .5, 1) both, sway 3s .8s ease-in-out infinite; }
-@keyframes sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
 @keyframes bloom-in { from { transform: scale(.2); } }
-@media (prefers-reduced-motion: reduce) { .sky::before, .sky::after, .chest .bloom { animation: none; } }
+.front .chest { width: 92px; margin: 4px auto 0; text-align: center; }
+.chest .plant { display: block; width: 100%; height: auto; overflow: visible; }
+dialog .chest .plant { animation: bloom-in .8s cubic-bezier(.3, 1.6, .5, 1) both; transform-origin: 50% 100%; }
+.fname { display: inline-block; margin-top: 2px; font-size: .74rem; font-weight: 900; color: var(--ink2); background: #fff; border: 2px solid #e6c48a; border-radius: 999px; padding: 0 8px; white-space: nowrap; }
+.fname.rare { color: #fff; background: linear-gradient(#ff9bbd, #ff6f9f); border-color: #b33b67; }
+.plant .sw { transform-box: view-box; animation: stemSway 3s ease-in-out infinite alternate; }
+.plant .sw.b { animation-duration: 3.6s; animation-delay: -1.2s; }
+.plant .sw.c { animation-duration: 3.3s; animation-delay: -2.1s; }
+@keyframes stemSway { from { transform: rotate(-3.5deg); } to { transform: rotate(3.5deg); } }
+.plant .gl { transform-box: fill-box; transform-origin: center; opacity: 0; animation: glint 2.6s ease-in-out infinite; }
+@keyframes glint { 0%, 100% { opacity: 0; transform: scale(.2) rotate(0deg); } 45% { opacity: 1; transform: scale(1) rotate(45deg); } 60% { opacity: .9; transform: scale(.85) rotate(60deg); } }
+.plant.st4.rare { animation: rareGlow 2.4s ease-in-out infinite; }
+@keyframes rareGlow { 0%, 100% { filter: drop-shadow(0 0 2px rgba(255, 220, 110, .7)); } 50% { filter: drop-shadow(0 0 7px rgba(255, 210, 80, 1)); } }
+@media (prefers-reduced-motion: reduce) { .sky::before, .sky::after, .plant .sw, .plant .gl, .plant.rare, dialog .chest .plant { animation: none; } .plant .gl { opacity: .8; } }
 .feedback #message, .save, .keys { background: rgba(255, 246, 224, .92); border-radius: 999px; padding: 2px 10px; }
 .save, .keys { display: table; margin-left: auto; margin-right: auto; }
 @media print { body { background: #fff; } }
@@ -327,7 +337,19 @@ dialog .chest .bloom { animation: bloom-in .8s cubic-bezier(.3, 1.6, .5, 1) both
 <dialog id="confirm"><h2>重新開始這個任務？</h2><p>這個任務的已掌握與錯題進度將會重設。</p><button id="confirmReset" class="btn gold">重新開始</button><button id="cancelReset" class="btn">保留進度</button></dialog>
 <dialog id="confirmClear"><h2>清除錯題紀錄？</h2><p>所有錯過的題目紀錄都會刪除，無法復原。各任務的作答進度不受影響。</p><button id="confirmClearBtn" class="btn gold">清除紀錄</button><button id="cancelClear" class="btn">先保留</button></dialog>
 
+<script src="art.js?v=1"></script>
 <script src="chars.js?v=1"></script>
+<script>
+/* 隨機花朵：普通花各 6、稀有花各 3、彩虹花 1 */
+function pickFlower(id) {
+  var el = document.getElementById(id), A = window.GArt;
+  if (!el || !A) return;
+  var bag = [];
+  A.ORDER.forEach(function (k) { var r = A.FLOWERS[k].rare, w = r === '普通' ? 6 : r === '稀有' ? 3 : 1; for (var i = 0; i < w; i++) bag.push(k); });
+  var k = bag[Math.floor(Math.random() * bag.length)], F = A.FLOWERS[k];
+  el.innerHTML = A.plant(k, 4) + '<span class="fname' + (F.rare !== '普通' ? ' rare' : '') + '">' + F.name + (F.rare !== '普通' ? '・' + F.rare : '') + '</span>';
+}
+</script>
 <script>
 (function () {
   'use strict';
@@ -567,7 +589,7 @@ dialog .chest .bloom { animation: bloom-in .8s cubic-bezier(.3, 1.6, .5, 1) both
     $('position').textContent = session.wrong.indexOf(c.id) >= 0 ? 'RETRY · 再挑戰' : 'RECALL · 記憶挑戰';
     $('f-tags').innerHTML = tagsHTML(c); $('b-tags').innerHTML = tagsHTML(c);
     $('f-no').textContent = '#' + c.n;
-    $('title').innerHTML = c.q; $('prompt').textContent = c.t === 'ab' ? (/<br>/.test(c.a) ? '先不看答案，說出英文全名和中文。' : '先不看答案，說出它的用途。') : '先不看答案，說出這題的重點。';
+    pickFlower('f-chest'); $('title').innerHTML = c.q; $('prompt').textContent = c.t === 'ab' ? (/<br>/.test(c.a) ? '先不看答案，說出英文全名和中文。' : '先不看答案，說出它的用途。') : '先不看答案，說出這題的重點。';
     $('qs').innerHTML = c.q.replace(/<br>/g, ' ');
     $('answer').innerHTML = ansHTML(c);
     $('card').classList.toggle('abbr', c.t === 'ab');
@@ -686,8 +708,8 @@ dialog .chest .bloom { animation: bloom-in .8s cubic-bezier(.3, 1.6, .5, 1) both
   $('card').addEventListener('click', function (e) { if (Math.abs(e.clientX - startX) > 70) e.stopImmediatePropagation(); }, true);
 
   var C = window.ISLAND_CHARS;
-  var CAT = '<img src="cat.png" alt="">', FLOWER = "<svg viewBox=\"0 0 100 100\"><g class=\"bloom\"><path d=\"M50 96 V58\" stroke=\"#3f9e3a\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M50 80 Q30 74 24 60 Q42 60 50 74Z\" fill=\"#5cc24a\" stroke=\"#2c6e28\" stroke-width=\"2\"/><path d=\"M50 84 Q70 78 76 64 Q58 64 50 78Z\" fill=\"#5cc24a\" stroke=\"#2c6e28\" stroke-width=\"2\"/><ellipse cx=\"50\" cy=\"26\" rx=\"11\" ry=\"18\" transform=\"rotate(0 50 42)\" fill=\"#ff8fb4\" stroke=\"#b33b67\" stroke-width=\"2\"/><ellipse cx=\"50\" cy=\"26\" rx=\"11\" ry=\"18\" transform=\"rotate(45 50 42)\" fill=\"#ff8fb4\" stroke=\"#b33b67\" stroke-width=\"2\"/><ellipse cx=\"50\" cy=\"26\" rx=\"11\" ry=\"18\" transform=\"rotate(90 50 42)\" fill=\"#ff8fb4\" stroke=\"#b33b67\" stroke-width=\"2\"/><ellipse cx=\"50\" cy=\"26\" rx=\"11\" ry=\"18\" transform=\"rotate(135 50 42)\" fill=\"#ff8fb4\" stroke=\"#b33b67\" stroke-width=\"2\"/><ellipse cx=\"50\" cy=\"26\" rx=\"11\" ry=\"18\" transform=\"rotate(180 50 42)\" fill=\"#ff8fb4\" stroke=\"#b33b67\" stroke-width=\"2\"/><ellipse cx=\"50\" cy=\"26\" rx=\"11\" ry=\"18\" transform=\"rotate(225 50 42)\" fill=\"#ff8fb4\" stroke=\"#b33b67\" stroke-width=\"2\"/><ellipse cx=\"50\" cy=\"26\" rx=\"11\" ry=\"18\" transform=\"rotate(270 50 42)\" fill=\"#ff8fb4\" stroke=\"#b33b67\" stroke-width=\"2\"/><ellipse cx=\"50\" cy=\"26\" rx=\"11\" ry=\"18\" transform=\"rotate(315 50 42)\" fill=\"#ff8fb4\" stroke=\"#b33b67\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"42\" r=\"11\" fill=\"#ffc531\" stroke=\"#a86b00\" stroke-width=\"2\"/><circle cx=\"46\" cy=\"39\" r=\"3\" fill=\"#fff4c2\"/></g></svg>";
-  $('cap').innerHTML = CAT; $('fb-cap').innerHTML = CAT; $('f-chest').innerHTML = FLOWER; $('d-chest').innerHTML = FLOWER;
+  var CAT = '<img src="cat.png" alt="">';
+  $('cap').innerHTML = CAT; $('fb-cap').innerHTML = CAT; pickFlower('f-chest'); pickFlower('d-chest');
   load();
 })();
 </script>
