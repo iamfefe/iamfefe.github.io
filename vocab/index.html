@@ -54,6 +54,17 @@ nav button .n.r:not(:empty){display:inline-block}
 .sec{margin-top:12px;font-size:24px}
 .sec b{display:block;color:var(--muted);font-size:21px;letter-spacing:.05em;margin-bottom:2px}
 .sec ul{margin:0;padding-left:18px}
+.pt-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin-top:6px}
+.pt{border-radius:16px;padding:8px 14px;background:var(--blue2);min-width:0;max-width:100%}
+.pt.root{background:#fff0c9}.pt.suf{background:var(--good2)}.pt.word{background:#efe9fb}
+.pt i{display:block;font-style:normal;font-size:19px;color:var(--muted)}
+.pt strong{display:block;font-size:30px;line-height:1.3;color:var(--ink);overflow-wrap:anywhere}
+.pt span{display:block;font-size:22px;color:var(--ink);line-height:1.4}
+.pt a{color:inherit}
+.pt-plus{align-self:center;font-weight:800;color:var(--muted)}
+.pt-sub{margin:12px 0 0;padding-left:14px;border-left:4px solid var(--line)}
+.pt-ex{margin-top:10px;font-size:23px}
+@media (max-width:620px){.pt-row{flex-direction:column;gap:6px}.pt{display:flex;flex-wrap:nowrap;align-items:baseline;column-gap:10px;padding:6px 12px}.pt strong{font-size:27px}.pt i{flex:none}.pt span{flex:1;min-width:0}.pt-plus{display:none}.pt-sub{padding-left:10px}}
 .gram{margin-top:14px;border-radius:14px;padding:12px 16px;font-size:23px}
 .gram.ok{background:var(--good2);color:var(--good)}
 .gram.bad{background:var(--bad2)}
@@ -319,6 +330,7 @@ select{border-radius:999px;border:0;padding:6px 12px}
 </div>
 <div class="toast" id="toast"></div>
 
+<script src="parts.js?v=20261222"></script>
 <script>
 (() => {
 "use strict";
@@ -580,6 +592,11 @@ async function lookup(raw, commit){
   // 邊打邊查只顯示結果；按 Enter 或「查詢」才加入單字卡（使用者 2026-12-16）
   const auto = !!commit;
   renderResult(res, auto);
+  if (!res.typo) {
+    // 查中文時拆答案那個英文字；線上翻成片語就改用內建字表裡意思最合的字
+    const one = w => /^[a-zA-Z]+$/.test(w || "") && w, c = $("#result")._card, b = res.local.find(x => x.score === 3 && one(x.en));
+    loadParts(res, zh ? one(c && c.en) || (b && b.en) : q);
+  }
   // 按查詢存成單字卡後就清空輸入框
   if (auto && $("#result")._card && $("#q").value.trim() === q) { $("#q").value = ""; $("#q").focus(); }
 }
@@ -597,6 +614,40 @@ function cardFromResult(res){
   if (!zh || !isZh(zh)) return null;
   const pos = best ? best.pos : (res.dict && res.dict.defs[0] ? (POSMAP[res.dict.defs[0].pos] || "") : "");
   return { en: res.q.toLowerCase() === res.q ? res.q : (best ? best.en : res.q), zh, pos, ph: res.dict ? res.dict.ph : "" };
+}
+
+/* 單字拆解（parts.js；使用者 2026-12-22） */
+const PKIND = { pre: "字首", suf: "字尾", root: "字根", word: "單字" };
+function partsHTML(res){
+  const p = res.parts;
+  if (p === undefined) return "";
+  const box = x => `<div class="sec"><b>拆開來看${res.zh && p.word ? "：" + esc(p.word) : ""}</b>${x}</div>`;
+  if (p === "wait") return box(`<div class="hint" style="margin:0">拆解中…</div>`);
+  if (p === "err") return box(`<div class="hint" style="margin:0">拆解資料暫時連不上，等一下再查一次。</div>`);
+  const link = w => `<a href="#" data-lookup="${esc(w)}">${esc(w)}</a>`;
+  const zhOf = x => x.zh || (localEn(x.t) || [])[2] || x.en || "";
+  const row = ps => `<div class="pt-row">${ps.map(x => `<div class="pt ${x.kind}"><i>${PKIND[x.kind]}</i><strong>${x.kind === "word" ? link(x.t) : esc(x.t)}</strong><span>${esc(zhOf(x))}</span></div>`).join(`<div class="pt-plus">＋</div>`)}</div>`;
+  const roots = [];
+  const walk = ps => ps.map(x => {
+    if (x.kind === "root" && !roots.some(r => r.t === x.t)) roots.push(x);
+    return x.sub ? `<div class="pt-sub">${esc(x.t)} 還可以再拆：${row(x.sub)}${walk(x.sub)}</div>` : "";
+  }).join("");
+  let h = "";
+  if (p.parts) h = (p.blend ? `<div>由這幾個字各取一部分合成：</div>` : "") + row(p.parts) + walk(p.parts);
+  else if (p.form) h = `<div>${esc(p.word)} 是 ${link(p.form.base)}（${esc((localEn(p.form.base) || [])[2] || "")}）的${esc(p.form.name)}。</div>` + walk([p.formSub]);
+  else return box(`<div class="hint" style="margin:0">找不到可靠的拆法，把它當成一個整體來記就好。</div>`);
+  for (const r of roots) {
+    const ex = (r.ex || []).map(localEn).filter(w => w && k(w[0]) !== k(p.word)).slice(0, 3);
+    if (ex.length) h += `<div class="pt-ex">同樣有字根 <strong>${esc(r.t)}</strong>（${esc(r.zh)}）的字：<ul>${ex.map(w => `<li>${link(w[0])} ${esc(w[2])}</li>`).join("")}</ul></div>`;
+  }
+  return box(h + `<div class="hint">拆法依據：<a href="https://en.wiktionary.org/wiki/${encodeURIComponent(p.word)}" target="_blank" rel="noopener">維基詞典詞源</a></div>`);
+}
+async function loadParts(res, word){
+  if (!window.WordParts || !/^[a-zA-Z]{3,}$/.test(word || "")) return;
+  const paint = () => { const b = $("#result"), el = b._res === res && b.querySelector("#parts"); if (el) el.innerHTML = partsHTML(res); };
+  res.parts = "wait"; paint();
+  try { const p = await WordParts.get(word); res.parts = p.known ? p : undefined; } catch { res.parts = "err"; }
+  paint();
 }
 
 function renderResult(res, autosave){
@@ -620,12 +671,14 @@ function renderResult(res, autosave){
     }
     if (card) h += `<div class="ans">${card.pos ? `<span class="tag">${esc(card.pos)}</span>` : ""}${esc(card.zh)}</div>`;
     if (res.gram !== null) h += gramHTML(res.q, res.gram);
+    h += `<div id="parts">${partsHTML(res)}</div>`;
     const others = [];
     if (!res.typo && res.online && res.online.main && card && cleanZh(res.online.main) !== card.zh) others.push(cleanZh(res.online.main));
     if (res.online && !res.typo) for (const a of res.online.alts) if (isZh(a) && !others.includes(cleanZh(a)) && (!card || cleanZh(a) !== card.zh)) others.push(cleanZh(a));
     if (others.length) h += `<div class="sec"><b>線上翻譯的其他意思（點一下改用這個）</b><div class="alt">${others.slice(0, 5).map(a => `<button data-pick-zh="${esc(a)}">${esc(a)}</button>`).join("")}</div></div>`;
     if (res.dict && res.dict.defs.length) h += `<div class="sec"><b>英文解釋</b><ul>${res.dict.defs.map(d => `<li><i>${esc(d.pos)}</i> ${esc(d.def)}${d.ex ? `<br><span style="color:var(--muted)">例：${esc(d.ex)}</span>` : ""}</li>`).join("")}</ul></div>`;
   }
+  if (res.zh) h += `<div id="parts">${partsHTML(res)}</div>`;
   if (!card && res.online === null && !res.err) h += `<div class="status">查詢中…</div>`;
   else if (!card && !res.typo) h += `<div class="status">${res.err ? "" : "沒有查到結果，換個說法試試。"}</div>`;
   if (card && autosave) {
