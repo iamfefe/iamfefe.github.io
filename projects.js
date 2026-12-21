@@ -48,7 +48,7 @@ window.PROJECTS = [
   { cat: "dt", id: "數概第四章教學網頁", title: "數概第四章：教學網頁", desc: "學生用學號登入闖關：讀完一節、答對 3 題考題、寫下自己的筆記，7 關完成拿結業證書。", url: "https://iamfefe.kulimi.tw/ch4/", frame: false, date: "2026-12-06", tag: "闖關學習" },
   { cat: "dt", id: "寶箱速記卡：數概第五章", title: "數概第五章：速記卡", desc: "課本畫記重點＋基本考題＋歷年統測必背，112 張翻卡，一張一個重點：運作流程、工作排程、資源與檔案管理、保護與網路、平行處理、雲端與微型化、人工智慧，還有看英文說中文的縮寫卡。", url: "bcc-ch5/cards.html?v=20261211-2", date: "2026-12-11", tag: "記憶卡" },
   { cat: "dt", id: "寶箱速記卡：數概第四章", title: "數概第四章：速記卡", desc: "課本畫記重點＋歷年統測必背，124 張翻卡，一張一個重點：軟體分類、作業系統、公用程式、網路、雲端服務，還有看英文說中文的縮寫卡。", url: "bcc-ch4/cards.html?v=20261220-3", date: "2026-12-09", tag: "記憶卡" },
-  { cat: "dt", id: "寶箱大冒險：數概第四章", title: "數概第四章：寶藏島", desc: "資一三、商一三用學號登入（第一次密碼就是學號）：答對第四章 70 題就挖寶、開寶箱，錯的題目變成螃蟹要回來趕走；島嶼每天累積，有補給船、航海考驗、航海日誌、寶物館和船員排行。上課全班分組對抗按「分組對抗」。", url: "https://iamfefe.kulimi.tw/island/", frame: false, btn: { label: "⚔️ 分組對抗", url: "bcc-ch4/game.html?v=20261219" }, date: "2026-12-21", tag: "複習遊戲" },
+  { cat: "dt", id: "寶箱大冒險：數概第四章", title: "數概第四章：寶藏島", desc: "資一三、商一三用學號登入（第一次密碼就是學號）：答對第四章 70 題就挖寶、開寶箱，錯的題目變成螃蟹要回來趕走；島嶼每天累積，有補給船、航海考驗、航海日誌、寶物館和船員排行。上課全班分組對抗，點島上右下角的海盜船「分組對抗」。", url: "https://iamfefe.kulimi.tw/island/", frame: false, date: "2026-12-21", tag: "複習遊戲" },
   { cat: "dt", title: "GoGoBCC 數概複習", desc: "選項亂序、錯題解析與記憶口訣，一路練到全部答對。", url: "https://iamfefe.github.io/GoGoBCC/", date: "2026-10-29", tag: "刷題" },
   { cat: "dt", title: "數概第一章總複習", desc: "影片：第一章重點一次複習。", url: "https://www.youtube.com/watch?v=mnJHcTpqvGc", date: "2026-11-27", tag: "影片" },
   { cat: "dt", title: "數概第二章總複習", desc: "影片：第二章重點一次複習。", url: "https://www.youtube.com/watch?v=IkaaMXUL1mY", date: "2026-11-27", tag: "影片" },
