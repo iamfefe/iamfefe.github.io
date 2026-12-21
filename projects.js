@@ -58,6 +58,7 @@ window.PROJECTS = [
   // ---- 數應 ----
   { cat: "da", title: "旗立速登", desc: "旗立線上測驗與練習，帳號已經幫你填好老師的帳號，按確定就能進入。", url: "fisp.html", frame: false, pin: true, date: "2026-12-11", tag: "線上測驗" },
   { cat: "da", title: "數應作業上傳區（資二一・國二二）", desc: "資二一、國二二的作業交到這個雲端資料夾，進去後點自己班級的資料夾再上傳。", url: "https://drive.google.com/drive/folders/1QQ7yeKVGdbhuNHWDWxdv_MANwkpFg9Jh", frame: false, login: "da", date: "2026-12-09", tag: "上傳" },
+  { cat: "da", title: "班級搶答", desc: "上課搶答用（數應第八、九、十章）：用學號登入，自動進到自己那一組，看大螢幕的題目在這裡作答，時間到一起揭曉；遊戲結束答對一題送 10 花幣到你的數應花園。", url: "https://iamfefe.kulimi.tw/live/", frame: false, date: "2026-12-21", tag: "課堂遊戲" },
   { cat: "da", title: "學習反思與建議箱", desc: "資二一、國二二用學號登入（第一次密碼就是學號）：上課前寫心情和期待、下課前寫 3-2-1，還可以給建議、幫複習系統出題。", url: "https://iamfefe.kulimi.tw/reflect/", frame: false, date: "2026-12-09", tag: "反思回饋" },
   { cat: "da", title: "數應第十章：速記卡", desc: "課本畫記重點＋基本考題＋歷年統測必背，80 張翻卡，一張一個重點：公式與運算符號、相對／絕對／混合參照、統計函數、ROUND／IF／SUMIF、VLOOKUP 與文字日期函數，還有看函數英文說用途的卡。", url: "da-ch10/cards.html?v=20261219d", date: "2026-12-19", tag: "記憶卡" },
   { cat: "da", title: "數應第九章：速記卡", desc: "課本畫記重點＋基本考題＋歷年統測必背，88 張翻卡，一張一個重點：認識試算表、選取與輸入、填滿控點與工作表、欄列與自訂格式、格式化條件與凍結窗格，還有常用快速鍵卡。", url: "da-ch9/cards.html?v=20261219d", date: "2026-12-19", tag: "記憶卡" },
