@@ -59,7 +59,7 @@ const CK = {
   '插入 / 頁首 / 空白（三欄）/ 照題目打，注意中英字型（新細明體、Times New Roman）',
   '插入 / 頁尾 / 空白（三欄）/ 照題目打，一樣注意中英字型，頁碼／目前位置／純數字；打完按「關閉頁首及頁尾」',
   '插入 / 物件 / 文字檔 / 選第一個',
-  '打上缺的字（注意全半形，<code>Shift+空白鍵</code>可切換；很多英文字時先一起打好會比較快）',
+  '打上缺的字（注意全半形，<code>Shift+空白鍵</code>可切換；很多英文字時先一起打好會比較快）<a href="missing-text.html" target="_blank" rel="noopener">👉 看要打的缺字</a>',
   '每一段後面多按一個 <code>Enter</code> 換行',
   '按 <code>Ctrl+H</code> 開「取代」視窗，依序做三次取代：',
   '取代 1：<code>^p</code> → <code>***</code>',

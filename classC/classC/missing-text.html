@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>文書處理｜要打上的缺字</title>
+<style>
+body{margin:0;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;background:#f7f8f7;color:#333;line-height:1.7}
+main{max-width:860px;margin:0 auto;padding:24px 16px 60px}
+h1{color:#0FA3B1;font-size:1.5rem;margin:.2em 0 .4em}
+.tip{background:#fff8e6;border:1px solid #F7A004;border-radius:10px;padding:.7em 1em;margin:0 0 1em}
+.p{background:#fff;border:1px solid #e2e6e4;border-radius:12px;padding:1em 1.2em;margin:.8em 0;font-size:1.25rem;line-height:2;font-family:"新細明體","PMingLiU","Microsoft JhengHei",serif}
+.p h3{margin:0 0 .3em;font:700 1rem "Microsoft JhengHei",sans-serif;color:#A44A3F;display:flex;align-items:center;gap:.6em}
+button{font:inherit;font-size:.9rem;padding:.25em .9em;border-radius:8px;border:0;background:#1f5fd1;color:#fff;cursor:pointer}
+button.ok{background:#17803d}
+a{color:#337AB7}
+</style>
+</head>
+<body>
+<main>
+<h1>📝 文書處理第 6 步：要打上的缺字</h1>
+<div class="tip">照下面的字打進 Word，<b>標點、括號是全形</b>（，、。（）），英文和 <b>Know-how</b> 的「-」是半形（<code>Shift+空白鍵</code>切換全半形）。中文和英文中間<b>不用空格</b>，只有 Time Warner 中間有一個空格。段落開頭不用自己打空白，之後的段落設定會縮排。</div>
+<div class="p"><h3>第 1 段 <button data-p="p1">複製</button></h3><div id="p1">由此可知，Dell經營線上購物成功，是經過有效規劃，善用企業原本的優勢，契合市場機會，而非人云亦云、盲目上網。國內業者企圖經營線上購物業務時，不妨考慮是否也有相類似的條件或是其他利基。</div></div>
+<div class="p"><h3>第 2 段 <button data-p="p2">複製</button></h3><div id="p2">由藍色巨人IBM、媒體巨擘Time Warner集團與軟體霸主Microsoft經營線上購物中心Avenue、DreamShop與線上服務業務MSN的前例來看，僅憑藉大量資金、專業技術便想在線上購物市場大小通吃的作法不切實際，缺乏本業專門領域知識（Know-how）往往遭致失敗命運。</div></div>
+<p><a href="./#step4">← 回 Step 4 文書處理</a></p>
+</main>
+<script>
+document.querySelectorAll('button[data-p]').forEach(function(b){b.onclick=function(){
+  var t=document.getElementById(b.dataset.p).textContent;
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='已複製 ✔';b.className='ok';setTimeout(function(){b.textContent='複製';b.className=''},1500)},function(){var r=document.createRange();r.selectNodeContents(document.getElementById(b.dataset.p));var s=getSelection();s.removeAllRanges();s.addRange(r)})}});
+</script>
+</body>
+</html>
