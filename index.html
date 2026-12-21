@@ -86,6 +86,8 @@ a{color:inherit;text-decoration:none}
 .card h3{font-size:20px;line-height:1.35;margin:0 0 6px;font-weight:800}
 .card p{font-size:13px;color:var(--muted);margin:0 0 14px;flex:1}
 .card .fr{display:flex;align-items:center;gap:10px}
+.card .cbtn{display:inline-block;margin:0 0 12px;align-self:flex-start;padding:5px 12px;border:2px solid var(--ink);border-radius:999px;background:#1f5fd1;color:#fff;font-size:13px;font-weight:800;cursor:pointer;transition:transform .15s}
+.card .cbtn:hover,.card .cbtn:focus-visible{transform:translateY(-2px)}
 .views{color:var(--muted);font-family:var(--tc);font-size:11px;letter-spacing:0;white-space:nowrap}
 .card .foot{display:flex;justify-content:space-between;align-items:center;font-family:var(--en);font-size:11px;font-weight:700;letter-spacing:.05em}
 .arrow{font-family:var(--en);font-size:18px;transition:transform .15s}
@@ -413,7 +415,7 @@ body.viewing .logo:hover{opacity:.7}
 </footer>
 
 <!-- 改了 projects.js 之後，把 v= 後面的日期改掉，瀏覽器就會抓新的教材清單 -->
-<script src="projects.js?v=20261221b"></script>
+<script src="projects.js?v=20261221c"></script>
 <script src="annotate.js"></script>
 <!-- 瀏覽統計：自架在 k-server（iamfefe.kulimi.tw） -->
 <script async src="https://iamfefe.kulimi.tw/t.js"></script>
@@ -677,7 +679,7 @@ body.viewing .logo:hover{opacity:.7}
       <div class="thumb" style="background:${c.color}">
         <span class="badge">${p.login?'🔒 ':''}${esc(p.tag||c.name)}</span><span class="big">${c.char}</span>${ytId(p.url)?PLAY:ICONS[c.icon]}
       </div>
-      <div class="body"><h3>${titleHtml(p.title)}${emb?'':'<span class="ext">新分頁 ↗</span>'}</h3><p>${esc(p.desc||'')}</p>
+      <div class="body"><h3>${titleHtml(p.title)}${emb?'':'<span class="ext">新分頁 ↗</span>'}</h3><p>${esc(p.desc||'')}</p>${p.btn?`<span class="cbtn" role="link" tabindex="0" data-go="${esc(p.btn.url)}">${esc(p.btn.label)}</span>`:''}
       <div class="foot"><span>${c.name}<span class="d"> · ${esc(p.date||'')}</span></span><span class="fr"><span class="views" data-key="${key}" title="點擊次數"></span><span class="arrow">→</span></span></div></div></a>`;
   }
 
@@ -784,7 +786,8 @@ body.viewing .logo:hover{opacity:.7}
     const m=home===true?null:location.hash.match(/^#view=(.+)$/);
     if(m){
       const url=decodeURIComponent(m[1]);
-      const p=items.find(x=>x.url===url)||{title:url,url};
+      const bp=items.find(x=>x.btn&&x.btn.url===url);   // a card's second button (分組對抗): same category, its own title
+      const p=items.find(x=>x.url===url)||(bp?{cat:bp.cat,title:bp.title.split('：')[0]+'：'+bp.btn.label.replace(/^[^\u4e00-\u9fff]+/,''),url}:{title:url,url});
       if(isLocked(p)&&!unlocked(p.cat)&&!goOk(p.url)){   // e.g. a shared #view= link to a locked item
         askPassword(p.cat).then(ok=>{ if(typeof ok==='string'&&ok!==url){ location.hash='#view='+encodeURIComponent(ok); return; } if(ok){ renderFeatured(); render(); route(); } else { try{ history.replaceState(null,'',location.href.split('#')[0]); }catch(_){} route(true); } });
         return;
@@ -803,6 +806,12 @@ body.viewing .logo:hover{opacity:.7}
   }
   addEventListener('hashchange',()=>route());
   addEventListener('popstate',()=>route());
+  // a card's second button (btn in projects.js, e.g. 寶藏島 card → 分組對抗): opens its own url, not the card's
+  const goBtn=b=>{ const u=b.dataset.go;
+    if(canEmbed({url:u})){ history.pushState(null,'','#view='+encodeURIComponent(u)); route(); }
+    else { const w=window.open(withTok(u),'_blank'); if(w){ try{ w.opener=null; }catch(_){} } } };
+  document.addEventListener('click',e=>{ const b=e.target.closest('.cbtn[data-go]'); if(!b) return; e.preventDefault(); e.stopPropagation(); goBtn(b); },true);
+  document.addEventListener('keydown',e=>{ const b=e.target.closest&&e.target.closest('.cbtn[data-go]'); if(!b||(e.key!=='Enter'&&e.key!==' ')) return; e.preventDefault(); e.stopPropagation(); goBtn(b); },true);
   // open embeddable cards in the split view
   document.addEventListener('click',e=>{
     const a=e.target.closest('a[href^="#view="]'); if(!a||e.ctrlKey||e.metaKey||e.shiftKey) return;
