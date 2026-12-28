@@ -4,7 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>單字本：查字・單字卡（含錯題）・每日 10 字</title>
-<link rel="icon" href="../favicon.svg">
+<link rel="icon" href="icon.svg?v=1" type="image/svg+xml">
+<link rel="icon" href="icon-192.png?v=1" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=1">
+<meta name="apple-mobile-web-app-title" content="單字本">
 <style>
 /* 手機上連點「記得」「答對」不要變成點兩下放大（使用者 2026-12-16）；雙指縮放仍可用 */
 *{touch-action:manipulation}
@@ -162,7 +165,7 @@ header{justify-content:space-between;margin:10px 4px 18px}
 header .hi{font-size:24px;font-weight:700}
 header .hd{font-size:20px;color:var(--muted)}
 header h1{font-size:44px;font-weight:800;line-height:1.1;margin-top:6px}
-header .logo{width:64px;height:64px;border-radius:50%;background:var(--orange);color:var(--ink);font-size:34px;border:4px solid #fff;order:2}
+header .logo{width:64px;height:64px;border-radius:50%;background:linear-gradient(#ffdc7d 50%,#c9c4ff 50%);color:var(--ink);font-size:34px;border:4px solid #fff;order:2}
 /* 底部深色膠囊導覽列 */
 nav{position:fixed;top:auto;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(600px,calc(100% - 24px));margin:0;background:var(--ink);border-radius:999px;padding:8px;gap:4px;box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:30}
 nav button{color:rgba(255,255,255,.78);border-radius:999px;padding:12px 6px;font-weight:700}
