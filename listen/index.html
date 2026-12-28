@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>語音重點複習</title>
+<meta name="description" content="數概、數應各章重點，用聽的複習。">
+<link rel="icon" href="icon.svg?v=1" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png?v=1">
+<meta name="apple-mobile-web-app-title" content="語音重點">
+<style>
+*{box-sizing:border-box;touch-action:manipulation}
+:root{--bg:#fbf3e4;--card:#fffaf1;--ink:#1c1c1e;--muted:#5a5550;--line:#e8dcc6;--hi:#ffdc7d;--soft:#fff0c9}
+body.da{--hi:#ffb98f;--soft:#ffe6d6}
+html,body{margin:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif;font-size:20px;line-height:1.65}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:18px 16px calc(250px + env(safe-area-inset-bottom))}
+h1{font-size:30px;margin:4px 0 2px;line-height:1.3}
+.hint{color:var(--muted);font-size:18px;margin:0 0 14px}
+.tabs{display:flex;gap:8px;margin:0 0 12px}
+.tabs button{flex:1;padding:10px;border-radius:999px;background:var(--card);font-weight:700}
+.tabs button[aria-pressed=true]{background:var(--ink);color:#fff}
+.chs{display:grid;gap:10px;margin-bottom:22px}
+.ch{display:flex;align-items:center;gap:14px;text-align:left;width:100%;padding:14px 16px;border-radius:24px;background:var(--card)}
+.ch.on{background:var(--hi)}
+.ch i{flex:none;width:52px;height:52px;border-radius:50%;background:var(--ink);display:grid;place-items:center}
+.ch svg{width:24px;height:24px;fill:#fff}
+.ch b{display:block;font-size:21px;line-height:1.35}
+.ch span{display:block;font-size:17px;color:var(--muted);line-height:1.4}
+.ch.on span{color:var(--ink)}
+.sec{background:var(--card);border-radius:24px;padding:10px 10px 12px;margin-bottom:12px}
+.sec h2{margin:0}
+.sec h2 button{width:100%;text-align:left;font-size:21px;font-weight:800;padding:6px 10px;display:flex;justify-content:space-between;gap:10px}
+.sec h2 small{font-weight:500;font-size:17px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ln{display:block;width:100%;text-align:left;padding:6px 10px;border-radius:14px}
+.ln.q{font-weight:700}
+.ln.on{background:var(--hi)}
+.ln.wait{color:transparent;background:repeating-linear-gradient(135deg,var(--soft) 0 10px,var(--card) 10px 20px);user-select:none}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:#fff;border-radius:28px 28px 0 0;padding:14px 16px calc(14px + env(safe-area-inset-bottom));z-index:5}
+.bar .in{max-width:728px;margin:0 auto}
+.now{display:flex;justify-content:space-between;gap:12px;font-size:17px}
+.now b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.now span{flex:none;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:32px;margin:2px 0;accent-color:var(--hi)}
+.ctl{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;align-items:center;justify-items:center}
+.ctl button{min-width:52px;height:52px;border-radius:999px;color:#fff;font-size:17px;font-weight:700;display:grid;place-items:center}
+.ctl svg{width:28px;height:28px;fill:currentColor}
+.ctl #play{width:72px;height:72px;background:var(--hi);color:var(--ink)}
+.ctl #play svg{width:36px;height:36px}
+.opt{display:flex;gap:8px;margin-top:10px}
+.opt button{flex:1 1 auto;white-space:nowrap;border-radius:999px;background:#3a3a3e;color:#fff;padding:8px 6px;font-size:16px;font-weight:700}
+.opt button[aria-pressed=true]{background:var(--hi);color:var(--ink)}
+.err{margin:6px 0 0;font-size:17px;color:#ffd0c8}
+@media (min-width:700px){.chs{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 id="ttl">語音重點複習</h1>
+  <p class="hint">點一章就開始播。螢幕關掉也能繼續聽，點下面的句子可以跳到那裡。</p>
+  <div class="tabs" id="tabs"><button data-s="dt">數概</button><button data-s="da">數應</button></div>
+  <div class="chs" id="chs"></div>
+  <div id="txt"></div>
+</div>
+<div class="bar" id="bar" hidden><div class="in">
+  <div class="now"><b id="nTitle"></b><span id="nTime"></span></div>
+  <input type="range" id="seek" min="0" max="100" step="0.1" value="0" aria-label="播放位置">
+  <div class="ctl">
+    <button id="prev" aria-label="上一段"><svg viewBox="0 0 24 24"><path d="M6 5h3v14H6zM20 5v14L10 12z"/></svg></button>
+    <button id="back" aria-label="倒退 10 秒">−10</button>
+    <button id="play" aria-label="播放"></button>
+    <button id="fwd" aria-label="前進 10 秒">+10</button>
+    <button id="next" aria-label="下一段"><svg viewBox="0 0 24 24"><path d="M15 5h3v14h-3zM4 5v14l10-7z"/></svg></button>
+  </div>
+  <div class="opt"><button id="rate">速度 1×</button><button id="loop" aria-pressed="false">重複這章</button><button id="cont" aria-pressed="false">連播下一章</button></div>
+  <p class="err" id="err" hidden></p>
+</div></div>
+<audio id="au" preload="metadata"></audio>
+<script src="data.js?v=c2e24acf"></script>
+<script>
+const $ = (i) => document.getElementById(i), au = $('au'), L = window.LISTEN;
+const P = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>', S = '<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
+const st = { get(k, d) { try { const v = localStorage.getItem('fefe-listen-' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+             set(k, v) { try { localStorage.setItem('fefe-listen-' + k, JSON.stringify(v)); } catch (e) {} } };
+const RATES = [1, 1.25, 1.5, 0.8];
+const qs = new URLSearchParams(location.search);
+let cur = null, flat = [], idx = -1, want = null, drag = false;
+let subj = (qs.get('c') || qs.get('s') || st.get('subj', 'dt')).slice(0, 2) === 'da' ? 'da' : 'dt';
+let rate = RATES.includes(st.get('rate', 1)) ? st.get('rate', 1) : 1, loop = st.get('loop', false), cont = st.get('cont', false);
+const mmss = (t) => { t = Math.max(0, Math.round(t)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+
+function list() {
+  document.body.classList.toggle('da', subj === 'da');
+  $('ttl').textContent = (subj === 'da' ? '數應' : '數概') + '語音重點複習'; document.title = $('ttl').textContent;
+  for (const b of $('tabs').children) b.setAttribute('aria-pressed', b.dataset.s === subj);
+  $('chs').replaceChildren(...L.filter((c) => c.id.startsWith(subj)).map((c) => {
+    const b = el('button', 'ch' + (cur === c ? ' on' : '')), i = el('i'), d = el('div');
+    i.innerHTML = cur === c && !au.paused ? S : P;
+    const at = st.get('at-' + c.id, 0);
+    d.append(el('b', '', c.title + '：' + c.sub), el('span', '', '約 ' + Math.round(c.dur / 60) + ' 分鐘' + (at > 15 ? '・上次聽到 ' + mmss(at) : '')));
+    b.append(i, d);
+    b.onclick = () => { if (cur === c) toggle(); else open(c, true); };
+    return b;
+  }));
+}
+function open(c, play) {
+  cur = c; idx = -1; flat = [];
+  const at = st.get('at-' + c.id, 0);
+  want = at > 15 && at < c.dur - 15 ? at : null;
+  au.src = 'audio/' + c.id + '.mp3?v=' + c.v; au.playbackRate = au.defaultPlaybackRate = rate;
+  $('bar').hidden = false; $('seek').max = c.dur; $('err').hidden = true;
+  $('txt').replaceChildren(...c.secs.map((s, si) => {
+    const box = el('section', 'sec'), h = el('h2'), hb = el('button');
+    hb.append(el('span', '', s.t), el('small', '', mmss(s.at))); hb.onclick = () => go(s.at); h.append(hb); box.append(h);
+    let ans = false;
+    for (const l of s.l) {
+      const b = el('button', 'ln' + (l[2] ? ' q' : '') + (ans ? ' wait' : ''), (l[2] ? '❓ ' : '') + l[1]);
+      if (ans) b.setAttribute('aria-label', '答案，點一下看');
+      const o = { at: l[0], b, si, ans }; b.onclick = () => { reveal(o); go(l[0]); };
+      flat.push(o); box.append(b); ans = !!l[2];
+    }
+    return box;
+  }));
+  if (window.MediaMetadata && navigator.mediaSession)
+    navigator.mediaSession.metadata = new MediaMetadata({ title: c.title + '：' + c.sub, artist: 'Fefe 語音重點', artwork: [{ src: new URL('icon-512.png', location).href, sizes: '512x512', type: 'image/png' }] });
+  history.replaceState(null, '', '?c=' + c.id);
+  if (play) start(); list(); tick(want || 0);
+}
+const reveal = (o) => { if (o.ans) { o.b.classList.remove('wait'); o.b.removeAttribute('aria-label'); } };
+function start() { const p = au.play(); if (p) p.catch((e) => { if (e.name === 'NotAllowedError' || e.name === 'AbortError') paint(); else fail(); }); }
+function toggle() { if (au.paused) start(); else au.pause(); }
+function seekTo(t) { t = Math.min(Math.max(0, t), cur.dur - .2); if (au.readyState) au.currentTime = t; else want = t; tick(t); }
+function go(t) { seekTo(t); start(); }
+function fail() { $('err').textContent = '聲音載入失敗，請檢查網路後再按一次播放。'; $('err').hidden = false; }
+const secAt = (t) => { let k = 0; cur.secs.forEach((s, i) => { if (t >= s.at - .05) k = i; }); return k; };
+function tick(t) {
+  if (!cur) return;
+  let k = -1; for (let i = 0; i < flat.length && flat[i].at <= t + .05; i++) k = i;
+  const sec = cur.secs[secAt(t)];
+  $('nTitle').textContent = cur.title + '・' + sec.t; $('nTime').textContent = mmss(t) + ' / ' + mmss(cur.dur);
+  if (!drag) $('seek').value = t;
+  if (k !== idx) {
+    if (flat[idx]) flat[idx].b.classList.remove('on');
+    idx = k;
+    if (flat[k]) {
+      flat[k].b.classList.add('on'); reveal(flat[k]);
+      const r = flat[k].b.getBoundingClientRect(), bot = $('bar').getBoundingClientRect().top;
+      if (!au.paused && Date.now() - touched > 4000 && (r.top < 60 || r.bottom > bot - 40)) scrollTo({ top: scrollY + r.top - bot * .3, behavior: 'smooth' });
+    }
+  }
+}
+let touched = 0;
+for (const e of ['wheel', 'touchmove']) addEventListener(e, () => { touched = Date.now(); }, { passive: true });
+function paint() {
+  const on = !au.paused; $('play').innerHTML = on ? S : P; $('play').setAttribute('aria-label', on ? '暫停' : '播放');
+  $('rate').textContent = '速度 ' + rate + '×'; $('loop').setAttribute('aria-pressed', loop); $('cont').setAttribute('aria-pressed', cont); list();
+}
+function jump(d) { const t = au.currentTime, k = secAt(t); go(d > 0 ? (cur.secs[k + 1] || cur.secs[k]).at : (t - cur.secs[k].at > 4 || !k ? cur.secs[k] : cur.secs[k - 1]).at); }
+$('play').onclick = toggle; $('back').onclick = () => seekTo(au.currentTime - 10); $('fwd').onclick = () => seekTo(au.currentTime + 10);
+$('prev').onclick = () => jump(-1); $('next').onclick = () => jump(1);
+$('rate').onclick = () => { rate = RATES[(RATES.indexOf(rate) + 1) % RATES.length]; au.playbackRate = au.defaultPlaybackRate = rate; st.set('rate', rate); paint(); };
+$('loop').onclick = () => { loop = !loop; if (loop) cont = false; st.set('loop', loop); st.set('cont', cont); paint(); };
+$('cont').onclick = () => { cont = !cont; if (cont) loop = false; st.set('loop', loop); st.set('cont', cont); paint(); };
+$('seek').oninput = () => { drag = true; tick(+$('seek').value); }; $('seek').onchange = () => { drag = false; seekTo(+$('seek').value); };
+for (const b of $('tabs').children) b.onclick = () => { subj = b.dataset.s; st.set('subj', subj); list(); };
+let saved = 0;
+au.onloadedmetadata = () => { au.playbackRate = rate; if (want != null) { au.currentTime = want; want = null; } };
+au.ontimeupdate = () => { if (want != null) return; if (!drag) tick(au.currentTime); if (Math.abs(au.currentTime - saved) > 3) { saved = au.currentTime; st.set('at-' + cur.id, Math.round(saved)); } };
+au.onplay = au.onpause = paint; au.onplaying = () => { $('err').hidden = true; }; au.onerror = () => { if (cur) fail(); };
+au.onended = () => {
+  st.set('at-' + cur.id, 0);
+  if (loop) return go(0);
+  const n = L.filter((c) => c.id.startsWith(cur.id.slice(0, 2))), k = n.indexOf(cur) + 1;
+  if (cont && n[k]) { st.set('at-' + n[k].id, 0); open(n[k], true); } else paint();
+};
+if (navigator.mediaSession) {
+  const on = (a, f) => { try { navigator.mediaSession.setActionHandler(a, f); } catch (e) {} };
+  on('play', start); on('pause', () => au.pause()); on('previoustrack', () => jump(-1)); on('nexttrack', () => jump(1));
+  on('seekbackward', () => seekTo(au.currentTime - 10)); on('seekforward', () => seekTo(au.currentTime + 10)); on('seekto', (d) => seekTo(d.seekTime));
+}
+paint();
+const first = L.find((c) => c.id === qs.get('c')); if (first) open(first, true);
+</script>
+</body>
+</html>
