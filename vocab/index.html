@@ -233,6 +233,9 @@ select{border-radius:999px;border:0;padding:6px 12px}
 .gram{border-radius:24px}
 .alt button{border:0;border-radius:999px;padding:4px 14px}
 .foot{padding:0 6px}
+.cloud{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 6px 14px;color:var(--muted);font-size:19px}
+.cloud[hidden]{display:none}
+.cloud input{font:inherit;color:inherit;padding:10px 16px;border-radius:999px;border:2px solid var(--muted);background:#fff;min-width:0;flex:1;max-width:320px}
 @media (max-width:520px){
   nav button{font-size:22px;padding:10px 2px;display:flex;flex-direction:column;align-items:center;line-height:1.2}
   nav button .ic{margin:0 0 2px;font-size:26px}
@@ -259,6 +262,9 @@ select{border-radius:999px;border:0;padding:6px 12px}
     <button data-tab="cards"><span class="ic">🃏</span>單字卡<span class="n" id="nCards">0</span><span class="n r" id="nWrong" title="要練的錯題"></span></button>
     <button data-tab="daily"><span class="ic">📅</span>每日 10 字<span class="n" id="nDaily">0</span></button>
   </nav>
+
+  <form class="cloud" id="cloudForm" hidden><input id="cloudPw" type="password" placeholder="後台密碼" aria-label="後台密碼" autocomplete="current-password"><button class="btn sm" id="cloudGo">登入</button></form>
+  <div class="cloud"><span id="cloudMsg" role="status"></span><button class="btn ghost sm" id="cloudBtn" type="button" hidden>站長登入</button></div>
 
   <!-- 查詢 -->
   <section class="panel on" id="p-look">
@@ -325,7 +331,7 @@ select{border-radius:999px;border:0;padding:6px 12px}
 
 
   <div class="foot">
-    資料只存在這台裝置的瀏覽器（換電腦或清除瀏覽資料會不見），可以
+    也可以自己
     <a href="#" id="exportBtn">匯出備份</a>・<a href="#" id="importBtn">匯入備份</a><input type="file" id="importFile" accept="application/json" hidden>。<br>
     每日單字：<a href="https://www.newgeneralservicelist.com/" target="_blank" rel="noopener">New General Service List 1.2</a>（Browne, Culligan &amp; Phillips）英語最常用 2800 字，CC BY-SA 4.0；詞性與中文由本站整理。第 2801～20000 字：<a href="https://github.com/skywind3000/ECDICT" target="_blank" rel="noopener">ECDICT</a>（MIT License），依 COCA 詞頻排序，中文由 OpenCC 簡轉繁。<br>
     線上查詢：<a href="https://mymemory.translated.net/" target="_blank" rel="noopener">MyMemory</a> 翻譯、<a href="https://languagetool.org/" target="_blank" rel="noopener">LanguageTool</a> 文法檢查（輸入 3 個字以上的英文句子時）、<a href="https://dictionaryapi.dev/" target="_blank" rel="noopener">Free Dictionary API</a>（音標、英文解釋）；發音用瀏覽器內建語音。
@@ -385,7 +391,11 @@ function srsRight(c){
 normalize();
 const isDue = w => w.stage >= 1 && w.due <= Date.now();
 const toDo = w => !w.stage || isDue(w);   // 現在要練的錯題
-const save = () => { localStorage.setItem(KEY, JSON.stringify(S)); counts(); };
+const save = () => {
+  const j = JSON.stringify(S);
+  if (j !== localStorage.getItem(KEY)) { localStorage.setItem(KEY, j); if (CL.token) { CL.dirty = 1; saveCL(); clearTimeout(pushT); pushT = setTimeout(push, 2500); } }
+  counts();
+};
 const k = en => en.trim().toLowerCase();
 
 let WORDS = [], POOL = [], BY_EN = new Map();
@@ -801,9 +811,10 @@ function learn(w){
 }
 // 舊資料補進度：以前每日的「記得」字補進 S.log，出過的字補進 S.seen
 function migrate(){
+  const logged = new Set(Object.values(S.log).flat().map(k));
   for (const [day, d] of Object.entries(S.daily.days)) {
     for (const w of d.words || []) S.seen[k(w)] = 1;
-    for (const w of Object.keys(d.done || {})) { const L = (S.log[day] = S.log[day] || []); if (!L.some(x => k(x) === k(w))) L.push(w); }
+    for (const w of Object.keys(d.done || {})) { const L = (S.log[day] = S.log[day] || []); if (!logged.has(k(w))) { logged.add(k(w)); L.push(w); } }
   }
   // 以前背過的字補進複習排程：從背的那天起算隔 1 天（只做一次）
   if (!S.srsInit) {
@@ -974,6 +985,97 @@ document.addEventListener("keydown", e => {
   }
 });
 
+/* ---------- 雲端紀錄（使用者 2026-12-29：手機的紀錄不見過，改存進 k-server 資料庫；只有站長登入後才用） ----------
+   CL = { token, rev: 這台上次同步到的版本, dirty: 有還沒送出的改變 }。沒登入時完全不連線，資料照舊只在這台。 */
+const API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? "http://localhost:8790/api/vocab" : "https://iamfefe.kulimi.tw/api/vocab";
+const CKEY = "vocab.cloud";
+let CL; try { CL = JSON.parse(localStorage.getItem(CKEY)) || {}; } catch { CL = {}; }
+let pushT = 0, busy = false, stat = "";
+const saveCL = () => localStorage.setItem(CKEY, JSON.stringify(CL));
+function cloudUI(msg){
+  if (msg !== undefined) stat = msg;
+  $("#cloudMsg").textContent = CL.token ? stat || "☁️ 紀錄存在資料庫" : "紀錄只存在這台裝置，換圖示或清除瀏覽資料會不見。";
+  $("#cloudBtn").hidden = !!CL.token;
+}
+const hm = () => new Date().toTimeString().slice(0, 5);
+async function call(method, body){
+  const r = await fetch(API, { method, headers: Object.assign({ Authorization: "Bearer " + CL.token }, body ? { "Content-Type": "application/json" } : {}), body: body ? JSON.stringify(body) : undefined, signal: AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined });
+  if (r.status === 401) { CL.token = ""; saveCL(); cloudUI(""); throw new Error("401"); }
+  if (!r.ok && r.status !== 409) throw new Error(r.status);
+  return Object.assign(await r.json(), { conflict: r.status === 409 });
+}
+// 把任何來源的資料整理成目前的格式
+function prep(d){ const keep = S; S = Object.assign(blank(), d); normalize(); migrate(); const r = S; S = keep; return r; }
+// 兩份紀錄合併：背過的字、單字卡、錯題都取聯集，同一個字取進度比較新的，不會因為其中一台是空的就少掉
+function merge(a, b){
+  a = prep(a); b = prep(b);
+  const nl = x => Object.keys(x.learned).length, big = nl(a) >= nl(b) ? a : b, sm = big === a ? b : a, o = Object.assign({}, sm, big);
+  const byKey = new Map();
+  for (const c of a.cards.concat(b.cards)) { const p = byKey.get(k(c.en)); if (!p || (c.at || 0) > (p.at || 0)) byKey.set(k(c.en), c); }
+  o.cards = [...byKey.values()].sort((x, y) => (y.at || 0) - (x.at || 0));
+  o.learned = Object.assign({}, a.learned, b.learned); o.seen = Object.assign({}, a.seen, b.seen);
+  o.log = {}; const logged = new Set();   // 同一個字只算在最早背的那天
+  for (const day of [...new Set(Object.keys(a.log).concat(Object.keys(b.log)))].sort())
+    o.log[day] = (a.log[day] || []).concat(b.log[day] || []).filter(w => !logged.has(k(w)) && logged.add(k(w)));
+  o.wrong = Object.assign({}, a.wrong);
+  for (const key in b.wrong) { const x = o.wrong[key], y = b.wrong[key]; if (!x || y.at > x.at || (y.at === x.at && y.stage > x.stage)) o.wrong[key] = y; }
+  o.srs = {};
+  for (const [x, y] of [[a, b], [b, a]]) for (const key in x.srs) {
+    if (o.wrong[key]) continue;
+    const r = x.srs[key], p = o.srs[key];
+    if (!y.srs[key] && y.learned[key] && !y.wrong[key]) continue;   // 另一台已經熟記
+    if (!p || r.stage > p.stage || (r.stage === p.stage && r.due > p.due)) o.srs[key] = r;
+  }
+  o.gone = Math.max(a.gone, b.gone); o.mastered = Math.max(a.mastered, b.mastered);
+  const days = Object.assign({}, a.daily.days);
+  for (const t in b.daily.days) {
+    const x = days[t], y = b.daily.days[t], n = d => Object.keys(d.done || {}).length;
+    days[t] = !x ? y : Object.assign({}, n(y) > n(x) ? y : x, { done: Object.assign({}, x.done, y.done) });
+  }
+  o.daily = Object.assign({}, big.daily, { days });
+  return o;
+}
+function adopt(d){ S = prep(d); localStorage.setItem(KEY, JSON.stringify(S)); counts(); if (!R) render(); }
+async function pull(){   // 拿資料庫的版本；這台有沒送出的改變就合併
+  const r = await call("GET");
+  if (r.data && r.rev !== CL.rev) { if (CL.dirty) adopt(merge(S, r.data)); else adopt(r.data); }
+  if (!r.data) CL.dirty = 1;
+  CL.rev = r.rev; saveCL(); cloudUI("☁️ 已和資料庫同步 " + hm());
+}
+async function push(){
+  clearTimeout(pushT);
+  if (!CL.token || !CL.dirty || busy || !WORDS.length) return;
+  busy = true;
+  try {
+    for (let i = 0; i < 4 && CL.dirty; i++) {
+      CL.dirty = 0;
+      let r; try { r = await call("POST", { rev: CL.rev || 0, data: S }); } catch (e) { CL.dirty = 1; throw e; }
+      if (r.conflict) { CL.dirty = 1; CL.rev = r.rev; if (r.data) adopt(merge(S, r.data)); }
+      else CL.rev = r.rev;
+      saveCL();
+    }
+    cloudUI("☁️ 已存到資料庫 " + hm());
+  } catch (e) { saveCL(); if (e.message !== "401") { cloudUI("⚠️ 還沒存到資料庫（連不上），連上後會自動補存"); pushT = setTimeout(push, 60000); } }
+  busy = false;
+}
+const sync = async () => { if (!CL.token || busy) return; try { await pull(); } catch (e) { if (e.message !== "401") cloudUI("⚠️ 連不上資料庫，先用這台的紀錄"); } push(); };
+document.addEventListener("visibilitychange", () => { if (!WORDS.length) return; document.hidden ? push() : sync(); });
+addEventListener("online", () => WORDS.length && sync());
+$("#cloudBtn").addEventListener("click", () => { $("#cloudForm").hidden = false; $("#cloudBtn").hidden = true; $("#cloudPw").focus(); });
+$("#cloudForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!WORDS.length) return toast("單字表還在載入，請再試一次");
+  $("#cloudGo").disabled = true;
+  try {
+    const r = await fetch(API + "/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ password: $("#cloudPw").value }) }), d = await r.json();
+    if (!r.ok) throw new Error(d.error);
+    CL = { token: d.token, rev: 0, dirty: 1 }; saveCL(); $("#cloudPw").value = ""; $("#cloudForm").hidden = true;
+    await sync(); toast("登入好了，紀錄會存進資料庫");
+  } catch (e) { $("#cloudMsg").textContent = e instanceof TypeError ? "連不上資料庫，請再試一次" : e.message; }
+  $("#cloudGo").disabled = false;
+});
+cloudUI();
+
 /* ---------- 備份 ---------- */
 $("#exportBtn").addEventListener("click", e => {
   e.preventDefault();
@@ -987,8 +1089,8 @@ $("#importFile").addEventListener("change", async e => {
   try {
     const d = JSON.parse(await f.text());
     if (!Array.isArray(d.cards) || typeof d.wrong !== "object") throw 0;
-    if (!confirm(`要用備份取代目前的資料嗎？（備份有 ${d.cards.length} 張單字卡、${Object.keys(d.wrong).length} 個錯題）`)) return;
-    S = Object.assign(blank(), d); normalize(); save(); render(); toast("已匯入備份");
+    if (!confirm(`要把備份合併進目前的紀錄嗎？（備份有 ${d.cards.length} 張單字卡、${Object.keys(d.wrong).length} 個錯題）`)) return;
+    S = merge(S, d); save(); render(); toast("已合併備份");
   } catch { alert("這個檔案不是單字本的備份檔。"); }
   e.target.value = "";
 });
@@ -998,13 +1100,15 @@ function render(){ counts(); renderRecent(); renderCards(); renderWrong(); rende
 /* ---------- 啟動 ---------- */
 { const d = new Date(); $("#hdate").textContent = `${d.getMonth() + 1} 月 ${d.getDate()} 日・星期${"日一二三四五六"[d.getDay()]}`; }
 render();
-fetch("words.json?v=20261215").then(r => r.json()).then(d => {
+fetch("words.json?v=20261215").then(r => r.json()).then(async d => {
   WORDS = d.words;
   WORDS.forEach((w, i) => { w[3] = i + 1; BY_EN.set(k(w[0]), w); });
   POOL = WORDS;   // 目標兩萬字，代名詞、介系詞等也算進去（使用者 2026-12-17）
+  if (CL.token) { try { await pull(); } catch (e) { if (e.message !== "401") cloudUI("⚠️ 連不上資料庫，先用這台的紀錄"); } }   // 先拿資料庫的版本，再排今天的字
   migrate(); save();
   if (!S.daily.pointer && S.daily.start > 1) S.daily.pointer = Math.max(0, POOL.findIndex(x => x[3] >= S.daily.start));
   render();
+  push();
 }).catch(() => { $("#dailyHint").textContent = "內建單字表載入失敗，請重新整理頁面。"; });
 $("#q").focus();
 })();
