@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="多媒體：用 AI 設計自己的 LINE 貼圖。角色設定、提示詞、AI 生圖、Photopea 去背修圖、LINE Creators Market 上架，一步一步完成 8 張貼圖。">
+<meta name="description" content="多媒體：用 AI 設計自己的 LINE 貼圖。蒐集風格、提示詞、ChatGPT 生圖、貼圖工具去背加字、準備上架資料，一步一步完成 8 張貼圖。">
 <title>AI 做 LINE 貼圖｜多媒體</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@900&display=swap">
@@ -30,7 +30,11 @@ a{color:var(--g2)}
 .s-b{width:96px;height:96px;font-size:56px;right:6%;top:2%;transform:rotate(10deg)}
 .s-c{width:104px;height:104px;font-size:58px;left:8%;bottom:4%;transform:rotate(-6deg)}
 .s-d{width:90px;height:90px;font-size:50px;right:10%;bottom:6%;transform:rotate(12deg)}
-.bubble{position:absolute;right:20%;top:18%;background:var(--g);color:#fff;font-weight:900;font-size:20px;padding:6px 16px;border-radius:999px;transform:rotate(6deg);box-shadow:0 6px 12px rgba(0,0,0,.15)}
+.s-main img{height:122px;width:auto}
+.cf{display:block;width:74px;height:54px;margin-top:4px;background:url(cat.png) 50% 0/74px auto no-repeat;position:relative}
+.cf.fl{transform:scaleX(-1)}.cf.bl:after{content:"";position:absolute;left:38.67%;top:27.6px;width:37.33%;height:13.6px;background:url(cat-blink.png) 0 0/100% 100% no-repeat}
+.stk:not(.s-main) b{font-size:14px;margin:0}
+.bubble{position:absolute;left:34%;top:3%;background:var(--g);color:#fff;font-weight:900;font-size:20px;padding:6px 16px;border-radius:999px;transform:rotate(6deg);box-shadow:0 6px 12px rgba(0,0,0,.15)}
 .kicker{color:var(--g2);font-weight:700;letter-spacing:.14em;margin:0;font-size:15px}
 .hero h1{color:var(--nv);font-family:"Noto Serif TC","Source Han Serif TC","PMingLiU",serif;font-weight:900;-webkit-text-stroke:.6px currentColor;font-size:clamp(40px,5.4vw,76px);line-height:1.15;letter-spacing:.02em;margin:8px 0 10px}
 .hero h1 em{font-style:normal;color:var(--g2)}
@@ -39,6 +43,8 @@ a{color:var(--g2)}
 .stat{background:rgba(255,255,255,.75);border-radius:14px;padding:10px 18px;min-width:120px}
 .stat b{display:block;font-size:26px;color:var(--g2);line-height:1.2}
 .stat span{font-size:13.5px;color:#4b5f56}
+.go{display:inline-block;background:var(--g2);color:#fff;font-weight:700;text-decoration:none;border-radius:12px;padding:10px 22px;font-size:18px}.go:hover{background:#096544}.panel .go{background:#fff;color:var(--nv)}.panel .go:hover{background:#e6f3ec}
+details{border:1.5px solid rgba(255,255,255,.55);border-radius:14px;padding:10px 16px;margin:14px 0}summary{cursor:pointer;font-weight:700}
 /* nav */
 nav.tabs{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.6)}
 nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
@@ -112,8 +118,9 @@ footer{background:var(--nv);color:#cfe3d8;font-size:14px;padding:24px 0 40px}
  .wrap{padding-left:22px}
  .hero-in{grid-template-columns:1fr;padding:30px 22px;gap:0}
  .hero-art{height:240px;margin-bottom:6px}.r1{width:190px;height:190px}.r2{width:140px;height:140px}
- .s-main{width:110px;height:110px;font-size:60px}.s-a,.s-b,.s-c,.s-d{width:64px;height:64px;font-size:36px;border-radius:18px}
- .bubble{font-size:15px;right:8%;top:30%}
+ .s-main{width:110px;height:110px;font-size:60px}.s-a,.s-b,.s-c,.s-d{width:70px;height:70px;border-radius:18px}
+ .cf{zoom:.68}.s-main img{height:72px}.stk:not(.s-main) b{font-size:12px}
+ .bubble{font-size:15px;left:38%;top:0}
  .band{padding:40px 0}
  .band-in{grid-template-columns:minmax(0,1fr);padding:0 16px;gap:18px}
  .side{position:static;display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:center}
@@ -132,14 +139,15 @@ footer{background:var(--nv);color:#cfe3d8;font-size:14px;padding:24px 0 40px}
 <header class="hero"><div class="hero-in">
   <div class="hero-art" aria-hidden="true">
     <span class="ring r1"></span><span class="ring r2"></span>
-    <span class="stk s-main">🐻<b>收到！</b></span>
-    <span class="stk s-a">🥹</span><span class="stk s-b">👍</span><span class="stk s-c">😴</span><span class="stk s-d">🙏</span>
+    <span class="stk s-main"><img src="cat.png" alt=""><b>收到！</b></span>
+    <span class="stk s-a"><i class="cf"></i><b>早安</b></span><span class="stk s-b"><i class="cf fl"></i><b>讚啦</b></span><span class="stk s-c"><i class="cf bl"></i><b>晚安</b></span><span class="stk s-d"><i class="cf"></i><b>拜託</b></span>
     <span class="bubble">謝啦～</span>
   </div>
   <div>
     <p class="kicker">資二一 多媒體｜AI × 平面設計</p>
     <h1>AI 做 LINE 貼圖：<br><em>我的第一組貼圖</em></h1>
-    <p class="sub">設計一個角色 → 用 AI 生出 8 種表情 → Photopea 去背、加字 → 照 LINE 規格輸出，走完上架流程。</p>
+    <p class="sub">蒐集風格、設計角色 → 用 ChatGPT 生出 8 種表情 → 貼圖工具去背、加字、打包 → 準備資料，走完上架流程。</p>
+    <p style="margin:0 0 18px"><a class="go btn" href="maker.html">開啟貼圖工具</a></p>
     <div class="stats">
       <div class="stat"><b>8 張</b><span>最少的一組</span></div>
       <div class="stat"><b>370×320</b><span>貼圖尺寸上限（px）</span></div>
@@ -152,10 +160,11 @@ footer{background:var(--nv);color:#cfe3d8;font-size:14px;padding:24px 0 40px}
 
 <nav class="tabs" aria-label="本頁導覽"><div class="wrap">
   <a href="#rule">規格與規定</a>
-  <a href="#p1" class="p1">① 角色與提示詞</a>
+  <a href="#p1" class="p1">① 風格與角色</a>
   <a href="#p2" class="p2">② AI 生圖</a>
-  <a href="#p3" class="p3">③ 去背修圖</a>
+  <a href="#p3" class="p3">③ 去背加字</a>
   <a href="#p4" class="p4">④ 上架流程</a>
+  <a href="#more">延伸：AI 整理資料夾</a>
   <a href="#check">交件檢核</a>
   <a href="#res">資源</a>
 </div></nav>
@@ -182,14 +191,15 @@ footer{background:var(--nv);color:#cfe3d8;font-size:14px;padding:24px 0 40px}
     <div class="card"><b class="t">🚫 整組失衡</b><p>例如全部顏色都太淡、每張都長一樣。</p></div>
   </div>
 
-  <div class="warn"><b>關於 AI：</b>LINE 允許用 AI 輔助製作，但會在販售頁標上「AI 生成」圖示。角色要是你自己設計的，不能叫 AI「畫成某某卡通的樣子」。</div>
+  <div class="warn"><b>關於 AI：</b>LINE 可以用 AI 製作，但上架時「是否使用AI」要照實填，購買頁會告訴買家。不能叫 AI「畫成某某卡通的樣子」，貼圖名稱和說明也不能寫「〇〇風格」。</div>
+  <div class="warn"><b>提示詞要存起來：</b>LINE 可能會請你提供當初用的提示詞，拿不出來會被退件或下架。每次生圖都把提示詞貼到自己的筆記裡。</div>
   <div class="warn"><b>未成年要家長同意：</b>LINE Creators Market 的條款規定，未成年要先取得父母或監護人同意才能使用（含販售、收款）。課堂上我們做到「送審前」為止，要正式上架請先跟家長討論。</div>
   </div>
 </div></section>
 
 <!-- ================= ① 角色與提示詞 ================= -->
 <section id="p1" class="band b1"><div class="band-in">
-  <aside class="side"><p class="eyebrow">STEP 01 · CHARACTER</p><div class="big" aria-hidden="true"><span>✏️</span></div><h2>①<br>角色與提示詞</h2><p class="tagline">先想好角色和 8 句常用語，再請 AI 幫你把提示詞寫好。</p></aside>
+  <aside class="side"><p class="eyebrow">STEP 01 · CHARACTER</p><div class="big" aria-hidden="true"><span>✏️</span></div><h2>①<br>風格與角色</h2><p class="tagline">先蒐集風格、想好角色和 8 句常用語，再請 AI 幫你把提示詞寫好。</p></aside>
   <div class="panel">
   <h3>老師的建議作法</h3>
   <ol class="steps">
@@ -199,6 +209,19 @@ footer{background:var(--nv);color:#cfe3d8;font-size:14px;padding:24px 0 40px}
     <li><b class="t">提示詞工程：先用 AI 修正提示詞</b><p>把你的想法丟給 ChatGPT／Gemini，請它整理成清楚的生圖提示詞（用下面的模板）。</p></li>
   </ol>
 
+  <h3>蒐集風格：要記下哪些資料</h3>
+  <table>
+    <tr><th>看什麼</th><th>記下來的例子</th></tr>
+    <tr><td>線條</td><td>粗黑框、細線、沒有框線、手繪抖抖線</td></tr>
+    <tr><td>顏色</td><td>3～5 個主要顏色，明亮還是柔和，有沒有陰影</td></tr>
+    <tr><td>頭身比例</td><td>頭跟身體 1：1，還是頭特別大</td></tr>
+    <tr><td>眼睛和表情</td><td>豆豆眼、大眼睛；誇張還是冷淡</td></tr>
+    <tr><td>文字</td><td>圓體、粗體、手寫；字放上面還是下面</td></tr>
+    <tr><td>不要什麼</td><td>不要背景圖案、不要文字、不要太多小配件</td></tr>
+  </table>
+  <p class="note">找 3～5 組不同作者的貼圖，用文字寫下特色就好。不要把別人的角色圖丟給 AI 照著畫。</p>
+  <div class="warn"><b>想不到要畫什麼？</b>從身邊找：自己的寵物、常吃的早餐、書包裡的文具、常掛在嘴邊的一句話。選一個，再給它一個小毛病，例如「永遠睡不飽的蛋餅」。也可以用提示詞 A，請 AI 出 3 個點子讓你挑。</div>
+
   <h3>我的角色設定（填好就會自動帶進提示詞）</h3>
   <div class="form">
     <label>角色名字<input id="f-name" placeholder="例：電電熊"></label>
@@ -206,7 +229,8 @@ footer{background:var(--nv);color:#cfe3d8;font-size:14px;padding:24px 0 40px}
     <label>個性<input id="f-mood" placeholder="例：懶洋洋但很講義氣"></label>
     <label>外型特徵、配色<input id="f-look" placeholder="例：戴綠色毛帽、臉頰紅紅、白肚子"></label>
     <label>畫風<input id="f-style" placeholder="例：Q 版、粗黑色外框、扁平上色"></label>
-    <label>8 句常用語（用、分開）<input id="f-words" placeholder="例：早安、謝謝、OK、哈哈哈、拜託、辛苦了、收到、晚安"></label>
+    <label>不要出現的東西<input id="f-avoid" placeholder="例：背景圖案、陰影、太多小配件"></label>
+    <label style="grid-column:1/-1">8 句常用語（用、分開；會自動帶進貼圖工具）<input id="f-words" placeholder="例：早安、謝謝、OK、哈哈哈、拜託、辛苦了、收到、晚安"></label>
   </div>
   <p class="note">常用語靈感：</p>
   <div class="words"><span>早安</span><span>晚安</span><span>謝謝</span><span>OK</span><span>收到</span><span>哈哈哈</span><span>拜託</span><span>辛苦了</span><span>好餓</span><span>等我一下</span><span>對不起</span><span>讚啦</span></div>
@@ -219,31 +243,41 @@ footer{background:var(--nv);color:#cfe3d8;font-size:14px;padding:24px 0 40px}
 <section id="p2" class="band b2"><div class="band-in">
   <aside class="side"><p class="eyebrow">STEP 02 · AI IMAGE</p><div class="big" aria-hidden="true"><span>🤖</span></div><h2>②<br>AI 生圖</h2><p class="tagline">先生一張「定裝照」，之後每張表情都拿它當參考，角色才會長一樣。</p></aside>
   <div class="panel">
-  <h3>可以用的工具</h3>
+  <h3>用 ChatGPT 生圖</h3>
+  <p class="lead"><a href="https://chatgpt.com/" target="_blank" rel="noopener">chatgpt.com</a> 登入後，直接把提示詞貼進對話框就能生圖。Gemini 也可以用同樣的提示詞。</p>
   <div class="grid">
-    <div class="card"><b class="t">ChatGPT</b><p>可以上傳參考圖，改圖、保持角色一致性比較好。</p></div>
-    <div class="card"><b class="t">Gemini</b><p>同樣可以上傳角色圖，叫它「同一個角色換表情」。</p></div>
-    <div class="card"><b class="t">Bing Image Creator</b><p>免費文字生圖，適合先找角色造型。</p></div>
+    <div class="card"><b class="t">誰可以用</b><p>要滿 13 歲；未滿 18 歲要先得到家長同意。</p></div>
+    <div class="card"><b class="t">免費版有次數限制</b><p>一天能生幾張不固定，8 張可能要分幾天做，不要等到交件前一天。</p></div>
+    <div class="card"><b class="t">不要放進去的東西</b><p>自己或同學的照片、姓名、學號，都不要貼給 AI。</p></div>
   </div>
 
   <h3>生圖步驟</h3>
   <ol class="steps">
-    <li><b class="t">生角色定裝照</b><p>用下面的提示詞 B，生出正面、全身、白底的角色。多生幾次，挑一張最喜歡的存下來。</p></li>
+    <li><b class="t">生角色定裝照</b><p>用下面的提示詞 B，生出正面、全身、單色背景的角色。先把文字改清楚再生，次數才不會浪費；挑一張最喜歡的存下來。</p></li>
     <li><b class="t">用定裝照生 8 種表情</b><p>在同一個對話上傳定裝照，用提示詞 C，一次生一個表情（一次生太多張，角色容易走樣）。</p></li>
-    <li><b class="t">指定規格</b><p>提示詞裡寫：純白或純綠背景、粗外框、角色置中、不要文字。背景越單純，等一下越好去背。</p></li>
+    <li><b class="t">指定規格</b><p>提示詞裡寫：單一純色背景、粗外框、角色置中、不要文字。角色有很多白色時，背景改用亮綠色，等一下比較好去背。</p></li>
     <li><b class="t">檢查</b><p>8 張放在一起看：角色有沒有長一樣？手指、耳朵有沒有怪怪的？表情是不是一眼就看懂？</p></li>
   </ol>
-  <div class="warn"><b>不要讓 AI 寫字：</b>AI 生出來的中文字常常是錯字或亂碼。字到第 ③ 步再用 Photopea 自己加。</div>
+  <div class="warn"><b>不要讓 AI 寫字：</b>AI 生出來的中文字常常是錯字或亂碼。字到第 ③ 步再用貼圖工具自己加。</div>
 
   <div class="prompt"><div class="hd">提示詞 B：角色定裝照<button class="copy" data-for="pb" type="button">複製</button></div><pre id="pb"></pre></div>
-  <div class="prompt"><div class="hd">提示詞 C：同一個角色換表情（每次改最後一行）<button class="copy" data-for="pc" type="button">複製</button></div><pre id="pc"></pre></div>
+  <div class="prompt"><div class="hd">提示詞 C：同一個角色換表情（每次改最後的情境）<button class="copy" data-for="pc" type="button">複製</button></div><pre id="pc"></pre></div>
   </div>
 </div></section>
 
 <!-- ================= ③ 去背修圖 ================= -->
 <section id="p3" class="band b3"><div class="band-in">
-  <aside class="side"><p class="eyebrow">STEP 03 · PHOTOPEA</p><div class="big" aria-hidden="true"><span>✂️</span></div><h2>③<br>去背修圖</h2><p class="tagline">用 Photopea 去背、縮到 370×320、加字、描白邊，輸出 PNG。</p></aside>
+  <aside class="side"><p class="eyebrow">STEP 03 · MAKER</p><div class="big" aria-hidden="true"><span>✂️</span></div><h2>③<br>去背加字</h2><p class="tagline">用貼圖工具去背、加字、描白邊，一次輸出 LINE 要的全部檔案。</p></aside>
   <div class="panel">
+  <p><a class="go btn" href="maker.html">開啟貼圖工具</a></p>
+  <ol class="steps">
+    <li><b class="t">放進 8 張圖</b><p>按 <span class="ui">放進圖片</span> 一次選 8 張，或直接拖進去。圖片只在自己的電腦處理，不會上傳。</p></li>
+    <li><b class="t">看背景有沒有去乾淨</b><p>工具會自動去掉單色背景。沒去乾淨，把 <b>去背強度</b> 往右拉；角色被吃掉就往左拉。</p></li>
+    <li><b class="t">打上文字</b><p>第 ① 步填的 8 句會自動帶進來。選字型、顏色和位置，字不要擋到臉。</p></li>
+    <li><b class="t">換預覽底色檢查</b><p>切到 <b>深色模式</b> 看一次，深色背景也要看得清楚。</p></li>
+    <li><b class="t">選封面、下載 ZIP</b><p>裡面有 01～08.png、main.png（240×240）和 tab.png（96×74），尺寸和留白都做好了。</p></li>
+  </ol>
+  <details><summary>想自己動手修：用 Photopea 做</summary>
   <p class="lead"><a href="https://www.photopea.com/" target="_blank" rel="noopener">Photopea（photopea.com）</a>是免費的線上版 Photoshop，在家也能用，快速鍵跟 Photoshop 一樣。</p>
   <ol class="steps">
     <li><b class="t">開新檔 370 × 320、透明背景</b><p><span class="ui">檔案</span> → <span class="ui">新增</span>，寬 370、高 320 像素，背景選 <b>透明</b>。</p></li>
@@ -256,22 +290,68 @@ footer{background:var(--nv);color:#cfe3d8;font-size:14px;padding:24px 0 40px}
     <li><b class="t">做主要圖片與標籤圖片</b><p>挑最有代表性的一張，另存 <b>main.png（240×240）</b> 和 <b>tab.png（96×74）</b>：<span class="ui">影像</span> → <span class="ui">畫布尺寸</span> 改大小後再縮放角色。</p></li>
   </ol>
   <p class="note">也可以用 Canva：上傳 AI 圖 → 用「背景移除工具」→ 自訂尺寸 370×320 → 下載 PNG 時勾 <b>透明背景</b>。加入老師的 Canva 班級才有教育版功能。</p>
+  </details>
   </div>
 </div></section>
 
 <!-- ================= ④ 上架流程 ================= -->
 <section id="p4" class="band b4"><div class="band-in">
-  <aside class="side"><p class="eyebrow">STEP 04 · SUBMIT</p><div class="big" aria-hidden="true"><span>📤</span></div><h2>④<br>上架流程</h2><p class="tagline">LINE Creators Market 線上送審，課堂做到「送審前」。</p></aside>
+  <aside class="side"><p class="eyebrow">STEP 04 · SUBMIT</p><div class="big" aria-hidden="true"><span>📤</span></div><h2>④<br>上架流程</h2><p class="tagline">先把資料準備好，再到 LINE Creators Market 送審，課堂做到「送審前」。</p></aside>
   <div class="panel">
+  <h3>上架前要準備的資料</h3>
+  <table>
+    <tr><th>資料</th><th>要注意</th></tr>
+    <tr><td>貼圖 ZIP</td><td>貼圖工具下載的那一包，不用解壓縮</td></tr>
+    <tr><td>貼圖名稱</td><td>40 字以內，中文一個字算 2，所以中文最多 20 字；不能放表情符號</td></tr>
+    <tr><td>貼圖說明</td><td>160 字以內，中文最多 80 字；寫角色是誰、適合什麼時候用</td></tr>
+    <tr><td>創意人名稱</td><td>50 字以內，用筆名就好，不要放學號</td></tr>
+    <tr><td>版權標記</td><td>50 字以內，只能用英文或數字</td></tr>
+    <tr><td>提示詞紀錄</td><td>用 AI 做的才需要，LINE 來問時要拿得出來</td></tr>
+    <tr><td>家長同意</td><td>未成年一定要有</td></tr>
+    <tr><td>收款帳戶</td><td>正式販售、要領錢時才設定。台灣要用 PayPal 商業類帳戶，由家長處理</td></tr>
+  </table>
+  <div class="prompt"><div class="hd">提示詞 D：請 AI 幫你寫中英文名稱和說明<button class="copy" data-for="pd" type="button">複製</button></div><pre id="pd"></pre></div>
+
+  <h3>一步一步上架</h3>
   <ol class="steps">
-    <li><b class="t">登入 LINE Creators Market</b><p>到 creator.line.me 用 LINE 帳號登入，第一次要註冊創作者資料（未成年請先徵得家長同意）。</p></li>
+    <li><b class="t">登入 LINE Creators Market</b><p>到 <a href="https://creator.line.me/zh-hant/" target="_blank" rel="noopener">creator.line.me</a> 用 LINE 帳號登入。第一次要填創意人資料，再到信箱點確認連結（未成年請先徵得家長同意）。註冊不用錢。</p></li>
     <li><b class="t">新增貼圖</b><p><span class="ui">我的頁面</span> → <span class="ui">新增</span> → 選 <b>貼圖</b>。</p></li>
-    <li><b class="t">填基本資料</b><p>貼圖名稱（40 字內）、說明（160 字內），要填英文和中文；版權標記用英文或數字，例如 ©2026 你的英文名字。</p></li>
-    <li><b class="t">上傳圖片</b><p>選張數（8 張），把 main、tab、01～08 上傳；也可以全部壓成一個 ZIP 一次上傳。上傳後看系統預覽，有錯會顯示紅字。</p></li>
+    <li><b class="t">填基本資料</b><p>把剛才準備的名稱、說明、版權標記貼進去，中英文都準備好。</p></li>
+    <li><b class="t">填「是否使用AI」</b><p>圖是用 ChatGPT 生的，就選 <b>使用AI</b>，再儲存。照實填，買家在購買頁會看到。</p></li>
+    <li><b class="t">上傳圖片</b><p>選張數（8 張），上傳貼圖工具下載的 ZIP。上傳後每一張都看過，有錯會顯示提示。</p></li>
     <li><b class="t">設定販售資訊</b><p>選價格與販售地區，再看一次預覽。</p></li>
-    <li><b class="t">送審（要家長同意後才按）</b><p>送出後等 LINE 審核，結果會寄通知；被退件會寫原因，改好可以再送。</p></li>
+    <li><b class="t">送審（家長同意後才按）</b><p>官方目標大約 10 天，忙的時候會更久，審核中不能修改。被退件會寫原因，改好可以再送。</p></li>
   </ol>
-  <div class="warn"><b>交作業：</b>把 main.png、tab.png、01～08.png 放進一個資料夾，命名「學號姓名_貼圖」，上傳到多媒體作業上傳區。</div>
+  <div class="warn"><b>交作業：</b>把貼圖工具下載的 ZIP 改名成「學號姓名_貼圖」，上傳到<a href="https://drive.google.com/drive/folders/1mrgwcnPYfdYfZ6UWsC-dDYFlIeowmO3a" target="_blank" rel="noopener">多媒體作業上傳區</a>。</div>
+  </div>
+</div></section>
+
+<!-- ================= 延伸 ================= -->
+<section id="more" class="band b0"><div class="band-in">
+  <aside class="side"><p class="eyebrow">MORE · 老師示範</p><div class="big" aria-hidden="true"><span>🗂️</span></div><h2>延伸：<br>AI 整理<br>資料夾</h2><p class="tagline">AI 不只會聊天，還能直接整理電腦裡的檔案。這一段看老師示範。</p></aside>
+  <div class="panel">
+  <div class="warn"><b>要滿 18 歲才能用：</b>下面兩個工具都規定要滿 18 歲，同學先看老師操作就好。</div>
+  <div class="grid">
+    <a class="card" href="https://antigravity.google/" target="_blank" rel="noopener"><b class="t">Google Antigravity</b><small>有免費方案，每週有用量上限。用個人 Gmail 登入，開新專案時按「Add Folder」選資料夾。</small></a>
+    <a class="card" href="https://code.claude.com/docs/en/desktop-quickstart" target="_blank" rel="noopener"><b class="t">Claude Code</b><small>要付費方案。安裝 Claude 桌面版，切到 Code 分頁，按「Open folder…」選資料夾。</small></a>
+  </div>
+  <h3>示範步驟</h3>
+  <ol class="steps">
+    <li><b class="t">先建一個專用資料夾</b><p>例如「我的貼圖」，裡面分成「風格筆記」「原圖」「完成」。只把要處理的圖放進去，原圖另外留一份。</p></li>
+    <li><b class="t">只指定這個資料夾</b><p>不要選整個桌面或 D 槽，AI 才不會動到別的檔案。</p></li>
+    <li><b class="t">把要求講清楚</b><p>貼上提示詞 E：檔案在哪裡、要做成什麼、放到哪裡、哪些不能動。</p></li>
+    <li><b class="t">看完再同意</b><p>先把權限設成「執行前都要問我」，看懂它要做什麼再按同意。做完打開「完成」資料夾一張一張檢查。</p></li>
+  </ol>
+  <div class="prompt"><div class="hd">提示詞 E：請 AI 整理貼圖資料夾<button class="copy" data-for="pe" type="button">複製</button></div><pre id="pe">請只處理這個資料夾，不要動其他地方的檔案。
+
+「原圖」裡有 8 張單色背景的角色圖，請照檔名順序做成 LINE 貼圖，放進「完成」資料夾：
+1. 把背景變透明，角色裡面的白色要保留。
+2. 每張做成 370×320 的 PNG，角色置中，四周留 10px 空白，檔名 01.png 到 08.png。
+3. 用 01 做封面 main.png（240×240）和 tab.png（96×74），都要透明背景。
+4. 檢查每張小於 1MB，再把 10 個檔案壓成 my-stickers.zip。
+
+「原圖」裡的檔案不要修改也不要刪除。
+開始之前先告訴我你打算怎麼做，等我說可以再動手。做完列出每個檔案的尺寸和大小。</pre></div>
   </div>
 </div></section>
 
@@ -293,6 +373,8 @@ footer{background:var(--nv);color:#cfe3d8;font-size:14px;padding:24px 0 40px}
     <a class="card" href="https://creator.line.me/zh-hant/guideline/sticker/" target="_blank" rel="noopener"><b class="t">LINE 貼圖製作準則</b><small>尺寸、張數、檔案格式（官方）</small></a>
     <a class="card" href="https://creator.line.me/zh-hant/review_guideline/" target="_blank" rel="noopener"><b class="t">LINE 貼圖審核準則</b><small>哪些貼圖會被退件（官方）</small></a>
     <a class="card" href="https://creator.line.me/zh-hant/" target="_blank" rel="noopener"><b class="t">LINE Creators Market</b><small>登入、新增貼圖、送審</small></a>
+    <a class="card" href="maker.html"><b class="t">貼圖工具</b><small>去背、加字、打包 ZIP</small></a>
+    <a class="card" href="https://creator-mag-tw.weblog.to/archives/31205370.html" target="_blank" rel="noopener"><b class="t">LINE 對 AI 貼圖的說明</b><small>「是否使用AI」怎麼填（官方）</small></a>
     <a class="card" href="https://www.photopea.com/" target="_blank" rel="noopener"><b class="t">Photopea</b><small>免費線上修圖、去背</small></a>
     <a class="card" href="https://www.canva.com/brand/join?token=CwEOU0WCFmVilKR1Nwvhvg&amp;brandingVariant=edu&amp;referrer=team-invite" target="_blank" rel="noopener"><b class="t">加入老師的 Canva 班級</b><small>教育版素材與背景移除</small></a>
     <a class="card" href="https://drive.google.com/drive/folders/1mrgwcnPYfdYfZ6UWsC-dDYFlIeowmO3a" target="_blank" rel="noopener"><b class="t">多媒體作業上傳區</b><small>資料夾命名：學號姓名_貼圖</small></a>
@@ -306,15 +388,17 @@ footer{background:var(--nv);color:#cfe3d8;font-size:14px;padding:24px 0 40px}
 (function(){
 var $=function(id){return document.getElementById(id)};
 var KEY='lineSticker.v1',st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+if(st.v!==2){st.c={};st.v=2}   // 檢核項目換過，舊的勾選不沿用
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
-var F=['name','what','mood','look','style','words'];
+var F=['name','what','mood','look','style','avoid','words'];
 function v(k,d){var x=(st.f&&st.f[k]||'').trim();return x||d}
 function draw(){
-  var name=v('name','（角色名字）'),what=v('what','（角色是什麼）'),mood=v('mood','（個性）'),look=v('look','（外型特徵、配色）'),style=v('style','Q 版、粗黑色外框、扁平上色'),words=v('words','早安、謝謝、OK、哈哈哈、拜託、辛苦了、收到、晚安');
-  $('pa').textContent='我要設計一組 LINE 貼圖，角色是我自己原創的：\n名字：'+name+'\n角色：'+what+'\n個性：'+mood+'\n外型：'+look+'\n畫風：'+style+'\n8 句常用語：'+words+'\n\n請幫我：\n1. 把角色外型整理成一段清楚的生圖提示詞（中英文各一版）。\n2. 為每一句常用語設計一個誇張、好懂的表情和動作。\n3. 提醒我哪些設計在小尺寸（370×320）會看不清楚。';
-  $('pb').textContent='請畫一個原創角色的定裝照：'+what+'，名字叫'+name+'，個性'+mood+'。\n外型：'+look+'。\n畫風：'+style+'，適合做 LINE 貼圖。\n正面、全身、角色置中，比例 Q 版（頭大身體小），表情開心。\n純白背景，沒有陰影，畫面中不要有任何文字。';
+  var name=v('name','（角色名字）'),what=v('what','（角色是什麼）'),mood=v('mood','（個性）'),look=v('look','（外型特徵、配色）'),style=v('style','Q 版、粗黑色外框、扁平上色'),avoid=v('avoid','背景圖案、陰影、太多小配件'),words=v('words','早安、謝謝、OK、哈哈哈、拜託、辛苦了、收到、晚安');
+  $('pa').textContent='我要設計一組 LINE 貼圖，角色是我自己原創的：\n名字：'+name+'\n角色：'+what+'\n個性：'+mood+'\n外型：'+look+'\n畫風：'+style+'\n不要出現：'+avoid+'\n8 句常用語：'+words+'\n\n請幫我：\n1. 上面有「（）」的地方是我還沒想好的，先給我 3 個點子讓我挑，等我選好再往下做。\n2. 把角色外型整理成一段清楚的生圖提示詞（中英文各一版）。\n3. 為每一句常用語設計一個誇張、好懂的表情和動作。\n4. 提醒我哪些設計在小尺寸（370×320）會看不清楚。';
+  $('pb').textContent='請畫一個原創角色的定裝照：'+what+'，名字叫'+name+'，個性'+mood+'。\n外型：'+look+'。\n畫風：'+style+'，適合做 LINE 貼圖。\n正面、全身、角色置中，比例 Q 版（頭大身體小），表情開心。\n單一純色背景，跟角色的顏色要分得開。\n不要出現：'+avoid+'。畫面中不要有任何文字。';
   var w=words.split(/[、,，\s]+/).filter(Boolean)[0]||'謝謝';
-  $('pc').textContent='這是我的原創角色（附上定裝照），請保持完全相同的外型、配色和畫風，只改表情和動作。\n角色置中、四周留一點空白、粗黑框、純白背景、沒有陰影。\n畫面中不要有任何文字，我會自己加字。\n這一張的情境：「'+w+'」，表情和動作要誇張、一眼就看懂。';
+  $('pc').textContent='這是我的原創角色（附上定裝照），請保持完全相同的外型、配色和畫風，只改表情和動作。\n角色置中、四周留一點空白、畫風不變，單一純色背景。\n不要出現：'+avoid+'。\n畫面中不要有任何文字，我會自己加字。\n這一張的情境：「'+w+'」，表情和動作要誇張、一眼就看懂。';
+  $('pd').textContent='我做了一組 LINE 貼圖，請幫我寫上架資料：\n角色：'+name+'，'+what+'，個性'+mood+'\n8 句文字：'+words+'\n\n1. 中文名稱 3 個（每個 20 字以內）和英文名稱 3 個（每個 40 個字母以內）。\n2. 中文說明（80 字以內）和英文說明（160 個字母以內），寫出角色個性和適合什麼時候用。\n3. 不要用表情符號，不要提到其他作品、名人、品牌，也不要寫「某某風格」。';
 }
 F.forEach(function(k){var el=$('f-'+k);el.value=st.f&&st.f[k]||'';el.addEventListener('input',function(){st.f=st.f||{};st.f[k]=el.value;save();draw()})});
 draw();
@@ -323,7 +407,7 @@ document.querySelectorAll('.copy').forEach(function(b){b.onclick=function(){
   (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(function(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()})
   .then(function(){b.textContent='已複製 ✔';b.classList.add('ok');setTimeout(function(){b.textContent='複製';b.classList.remove('ok')},1500)});
 }});
-var LIST=['角色是自己原創的，沒有用卡通、名人、品牌','8 張角色長得一樣（臉、配色、畫風一致）','每張的表情一眼就看懂，可以用在聊天','文字自己加、沒有錯字','PNG 透明背景，去背邊緣乾淨','貼圖 370×320 以內、寬高是偶數、四周留約 10px','有描白邊，深色背景也看得清楚','main.png 240×240、tab.png 96×74 都做好了','檔名 01～08、main、tab','資料夾「學號姓名_貼圖」上傳到作業上傳區'];
+var LIST=['角色是自己原創的，沒有用卡通、名人、品牌','有寫風格筆記，提示詞也存起來了','未滿 18 歲，用 ChatGPT 前有家長同意','8 張角色長得一樣（臉、配色、畫風一致）','每張的表情一眼就看懂，可以用在聊天','文字自己加、沒有錯字','背景去乾淨，切到深色模式也看得清楚','ZIP 裡有 01～08、main、tab 共 10 個檔案','中英文名稱、說明和版權標記都寫好了','ZIP 命名「學號姓名_貼圖」，上傳到作業上傳區'];
 st.c=st.c||{};var ul=$('check-list');
 ul.innerHTML=LIST.map(function(t,i){return '<li><label><input type="checkbox" data-i="'+i+'"'+(st.c[i]?' checked':'')+'><span>'+t+'</span></label></li>'}).join('');
 function prog(){var n=ul.querySelectorAll('input:checked').length;$('check-progress').textContent='已完成 '+n+' / '+LIST.length+(n===LIST.length?'　全部完成 ✔':'')}

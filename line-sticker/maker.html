@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="LINE 貼圖工具：放進自己的圖，去背、加字、描白邊，照 LINE 規格輸出 370×320、main、tab，一次下載 ZIP。圖片只在自己的電腦處理，不會上傳。">
+<title>貼圖工具｜AI 做 LINE 貼圖</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=LXGW+WenKai+TC:wght@700&family=Noto+Sans+TC:wght@900&display=swap">
+<style>
+:root{--nv:#0f2e24;--dk:#24302b;--gr:#55635c;--line:#cfdcd5;--g:#0b7d52;--r:#c2412a}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#edf3ef;color:var(--dk);font:17px/1.65 "Microsoft JhengHei","Noto Sans TC","PingFang TC",sans-serif}
+header{background:var(--g);color:#fff;padding:14px 20px}
+header div{max-width:1240px;margin:auto;display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap}
+h1{font-size:24px;margin:0;flex:1 1 auto}header a{color:#fff;font-weight:700}
+main{max-width:1240px;margin:auto;padding:18px 20px 60px}
+h2{font-size:19px;margin:0 0 8px}
+button,.file{font:inherit;font-weight:700;border:2px solid var(--g);background:#fff;color:var(--g);border-radius:10px;padding:8px 16px;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.pri{background:var(--g);color:#fff}button:disabled{opacity:.45;cursor:default}
+button:focus-visible,.file:focus-within,input:focus-visible,select:focus-visible{outline:3px solid #ffb300;outline-offset:2px}
+.file input{position:absolute;opacity:0;width:1px;height:1px}
+.box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+.bar{display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap}
+.note{font-size:15px;color:var(--gr);margin:8px 0 0}
+.cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(330px,.85fr);gap:16px;align-items:start}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.it{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;padding:6px;border:2px solid var(--line);color:var(--dk);font-size:15px;min-height:0;width:100%}
+.it[aria-pressed=true]{border-color:var(--g);box-shadow:0 0 0 2px var(--g)}
+.it canvas{display:block;width:100%;height:auto;border-radius:6px}
+.it span{display:block;margin-top:4px}
+.bg0 canvas,#big.bg0{background:#8cabd8}.bg1 canvas,#big.bg1{background:#1d2430}.bg2 canvas,#big.bg2{background:#fff}
+.bg3 canvas,#big.bg3{background:repeating-conic-gradient(#d5dcd8 0 25%,#fff 0 50%) 0 0/20px 20px}
+#big{display:block;width:100%;height:auto;border-radius:10px;touch-action:none;cursor:grab}
+.edit{position:sticky;top:12px}
+.f{display:grid;grid-template-columns:92px minmax(0,1fr);gap:8px 10px;align-items:center;margin-top:12px}
+.f label{font-weight:700;font-size:16px}
+.f input[type=text],select{font:inherit;width:100%;border:1.5px solid #9db0a6;border-radius:8px;padding:7px 10px;background:#fff;color:var(--dk);min-height:42px}
+input[type=range]{width:100%;accent-color:var(--g);min-height:32px}
+.sw{display:flex;gap:7px;flex-wrap:wrap}.sw button{width:36px;height:36px;min-height:0;padding:0;border-radius:50%;border:2px solid #7d8d85}.sw button[aria-pressed=true]{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--g)}
+.rep{list-style:none;margin:10px 0 0;padding:0}.rep li{padding:3px 0 3px 28px;position:relative}.rep li:before{position:absolute;left:0;content:"✔";color:var(--g);font-weight:700}.rep li.bad:before{content:"✖";color:var(--r)}.rep li.bad{color:var(--r);font-weight:700}
+#msg{font-weight:700;color:var(--g);min-height:1.65em;margin:8px 0 0}#msg.bad{color:var(--r)}
+.drag .box:first-child{outline:4px dashed var(--g)}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}.edit{position:static;order:-1}.list{grid-template-columns:repeat(2,minmax(0,1fr))}main{padding:14px 12px 50px}}
+</style>
+</head>
+<body>
+<header><div><h1>貼圖工具</h1><a href="index.html#p3">回到教學步驟</a></div></header>
+<main>
+  <section class="box">
+    <div class="bar">
+      <label class="file pri">放進圖片<input type="file" id="files" accept="image/png,image/jpeg,image/webp" multiple></label>
+      <label>張數 <select id="count" style="width:auto"><option>8</option><option>16</option><option>24</option><option>32</option><option>40</option></select></label>
+      <label>預覽底色 <select id="bg" style="width:auto"><option value="0">聊天室藍</option><option value="1">深色模式</option><option value="2">白色</option><option value="3">透明格</option></select></label>
+      <button type="button" id="reset">全部清空</button>
+    </div>
+    <p class="note">一次可以選很多張，也可以直接把圖片拖進來。圖片只在你的電腦裡處理，不會上傳；下次用同一台電腦、同一個瀏覽器打開還會在。用學校電腦的話，做完請按「全部清空」。還沒放圖的格子會先用貓咪當範例，不會放進 ZIP。</p>
+    <p id="msg" role="status"></p>
+  </section>
+  <div class="cols">
+    <section class="box"><h2>我的貼圖</h2><div class="list" id="list"></div></section>
+    <section class="box edit"><h2 id="eh">第 1 張</h2>
+      <canvas id="big" width="370" height="320" role="img" aria-label="目前這一張貼圖的預覽，可以拖曳移動圖案"></canvas>
+      <div class="bar" style="margin-top:10px"><label class="file">換這張圖<input type="file" id="one" accept="image/png,image/jpeg,image/webp"></label><button type="button" id="del">移除圖片</button></div>
+      <div class="f">
+        <label for="tx">文字</label><input type="text" id="tx" maxlength="16" autocomplete="off">
+        <label for="pos">文字位置</label><select id="pos"><option value="b">下面</option><option value="t">上面</option><option value="n">不要文字</option></select>
+        <label for="ts">文字大小</label><input type="range" id="ts" min="28" max="92">
+        <span style="font-weight:700;font-size:16px" id="cl">文字顏色</span><div class="sw" id="sw" role="group" aria-labelledby="cl"></div>
+        <label for="zm">圖案大小</label><input type="range" id="zm" min="50" max="160">
+        <label for="cut">去背強度</label><input type="range" id="cut" min="0" max="120">
+      </div>
+      <p class="note">「去背強度」會把連到邊緣的單色背景變透明。背景沒去乾淨就往右拉，角色被吃掉就往左拉；拉到最左邊是不去背。圖案可以用手指或滑鼠拖曳。</p>
+    </section>
+  </div>
+  <section class="box"><h2>整組設定</h2>
+    <div class="f" style="max-width:640px">
+      <label for="font">字型</label><select id="font"><option value="Huninn">粉圓體（圓圓的）</option><option value="Noto Sans TC">思源黑體（粗粗的）</option><option value="LXGW WenKai TC">霞鶩文楷（手寫感）</option></select>
+      <label for="ol">白邊粗細</label><input type="range" id="ol" min="0" max="10">
+      <label for="cover">封面用</label><select id="cover"></select>
+    </div>
+    <p class="note">封面（main.png）和聊天室標籤（tab.png）會自動用你選的那一張，不放文字，小圖才看得清楚。</p>
+  </section>
+  <section class="box"><h2>檢查與下載</h2>
+    <ul class="rep" id="rep"></ul>
+    <div class="bar" style="margin-top:12px"><button type="button" class="pri" id="zip">下載 ZIP</button></div>
+    <p class="note">ZIP 裡面有 01.png 開始的貼圖、main.png（240×240）和 tab.png（96×74）。還沒做完也可以先下載來看。</p>
+  </section>
+</main>
+<script src="maker.js?v=2"></script>
+</body>
+</html>
