@@ -314,6 +314,8 @@ body.viewing .logo:hover{opacity:.7}
 .card .thumb svg,.l-grid .thumb svg{width:50px;height:50px}
 .card .thumb .big,.l-grid .thumb .big{font-size:78px;bottom:-20px}
 .thumb .badge{left:7px;top:7px;font-size:10px;padding:0 6px;border-radius:6px}
+.thumb .new{position:absolute;right:7px;top:7px;z-index:1;background:#fff;color:#d9141e;font-family:var(--en);font-size:13px;font-weight:700;letter-spacing:.06em;line-height:1.5;padding:0 7px;border-radius:6px;transform-origin:100% 0;animation:newpop 2.4s ease-in-out infinite}
+@keyframes newpop{0%,70%,100%{transform:none}78%{transform:scale(1.18) rotate(4deg)}86%{transform:scale(1) rotate(-3deg)}}
 .card .body{padding:8px 4px 2px}
 .card h3{font-size:20px;line-height:1.35;margin:0}
 .card p{display:block;flex:0 0 auto;margin:4px 0 0;font-size:12px;line-height:1.5;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -740,6 +742,8 @@ body.viewing .logo:hover{opacity:.7}
   });
   document.addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.isComposing&&e.target.matches('.board .brow input')){ e.preventDefault(); e.target.parentNode.querySelector('[data-breply]')?.click(); } });
 
+  // 新上線的圖卡：從 projects.js 的 date 算起 7 天內標紅字 NEW，之後自動消失
+  const isNew=p=>!!p.date&&Date.now()-new Date(p.date+'T00:00:00+08:00')<7*864e5;
   function card(p){
     const c=byId[p.cat]||cats[cats.length-1];
     const emb=canEmbed(p);
@@ -747,7 +751,7 @@ body.viewing .logo:hover{opacity:.7}
     const key=esc(keyOf(p));
     return `<a class="card" href="${emb?'#view='+encodeURIComponent(p.url):esc(withTok(p.url))}"${tgt} data-key="${key}" title="${esc(p.desc||'')}"${p.login?' data-login="'+esc(p.login)+'"':''}>
       <div class="thumb" style="background:${c.color}">
-        <span class="badge">${p.login?'🔒 ':''}${esc(p.tag||c.name)}</span><span class="big">${c.char}</span>${ytId(p.url)?PLAY:ICONS[c.icon]}
+        <span class="badge">${p.login?'🔒 ':''}${esc(p.tag||c.name)}</span>${isNew(p)?'<span class="new">NEW</span>':''}<span class="big">${c.char}</span>${ytId(p.url)?PLAY:ICONS[c.icon]}
       </div>
       <div class="body"><h3>${titleHtml(p.title)}${emb?'':'<span class="ext">新分頁 ↗</span>'}</h3><p>${esc(p.desc||'')}</p>${p.btn?`<span class="cbtn" role="link" tabindex="0" data-go="${esc(p.btn.url)}">${esc(p.btn.label)}</span>`:''}
       <div class="foot"><span>${c.name}<span class="d"> · ${esc(p.date||'')}</span></span><span class="fr"><span class="views" data-key="${key}" title="點擊次數"></span><span class="arrow">→</span></span></div></div></a>`;
