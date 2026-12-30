@@ -559,6 +559,32 @@ body.viewing .logo:hover{opacity:.7}
   // the dashboard on our own server gets the login handed over, so it doesn't ask again
   const withTok=u=>(u.startsWith(STATS)&&lockToken())?u.split('#')[0]+'#t='+lockToken():u;
   let lockEl=null;
+  // 密碼還是學號的學生：第一次建議換密碼，選了繼續用學號之後每次只鼓勵一下，按一下就進去（使用者 2026-12-30）
+  function pwTip(form,j,body){
+    const first=j.pw_tip==='first', why=['同學都知道你的學號，換一組自己的密碼，帳號才真的是你的。','你的金幣、造型和成績都在這個帳號裡，用自己的密碼鎖好它。','好密碼的條件：長一點、別人猜不到、自己記得住。','資訊安全從自己的帳號開始，花 10 秒就能換好。'];
+    const send=async x=>{ const r=await fetch(STATS+'/api/unlock',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({...body,...x})}); const k=await r.json().catch(()=>({})); if(!r.ok) throw new Error(k.error||'沒有成功，請再試一次'); };
+    lockEl.onclick=null;   // 這一步要按按鈕，點旁邊不會關掉
+    form.innerHTML=`<h3 id="lockTitle">${first?'建議你換一組自己的密碼':'要不要換一組更安全的密碼？'}</h3>
+      <p>${esc(j.name?j.name+'，你好！':'')}${first?'你現在的密碼就是學號，知道你學號的人都能登入你的帳號。換一組只有你知道的密碼會更安全。':why[Math.floor(Math.random()*why.length)]}</p>
+      <div data-f${first?'':' hidden'}><input name="np" type="password" maxlength="100" autocomplete="new-password" placeholder="新密碼（至少 6 個字）" aria-label="新密碼，至少 6 個字" style="margin-bottom:8px">
+      <input name="np2" type="password" maxlength="100" autocomplete="new-password" placeholder="再輸入一次新密碼" aria-label="再輸入一次新密碼" style="margin-bottom:8px"><p>選一組自己一定記得的。萬一忘記了，可以請老師重設。</p></div>
+      <div class="err" aria-live="polite"></div>
+      <div class="row" style="flex-wrap:wrap"><button type="button" data-keep>${first?'我還是想用學號當密碼':'這次先不換，直接進入'}</button><button type="submit">${first?'換成新密碼':'現在就換'}</button></div>`;
+    const box=form.querySelector('[data-f]'), err=form.querySelector('.err'), keep=form.querySelector('[data-keep]'), go=form.querySelector('[type=submit]'), a=form.elements.np, b=form.elements.np2;
+    (first?a:go).focus();
+    return new Promise(ok=>{
+      keep.onclick=()=>{ keep.disabled=go.disabled=true; send({keep_pw:true}).catch(()=>{}).then(ok); };
+      form.onsubmit=async e=>{
+        e.preventDefault(); err.textContent='';
+        if(box.hidden){ box.hidden=false; go.textContent='換成新密碼'; a.focus(); return; }
+        if(a.value===body.id){ err.textContent='新密碼要和學號不一樣。想繼續用學號，請按另一個按鈕。'; a.focus(); return; }
+        if(a.value.length<6){ err.textContent='新密碼至少要 6 個字'; a.focus(); return; }
+        if(a.value!==b.value){ err.textContent='兩次輸入的新密碼不一樣'; b.focus(); return; }
+        keep.disabled=go.disabled=true;
+        try{ await send({new_password:a.value}); ok(); }catch(x){ err.textContent=x.message; keep.disabled=go.disabled=false; }
+      };
+    });
+  }
   function askPassword(cat){
     if(!lockEl){
       lockEl=document.createElement('div');
@@ -598,6 +624,7 @@ body.viewing .logo:hover{opacity:.7}
           if(j.need_change&&npBox.hidden){ npBox.hidden=false; np.required=np2.required=true; err.textContent=(j.name?j.name+'，':'')+'請先設定新密碼再按「進入」'; np.focus(); return; }
           if(!r.ok){ err.textContent=j.error||'無法驗證，請稍後再試'; (j.need_change?np:inp).select(); return; }
           if(j.stoken){ try{ sessionStorage.setItem(STU_KEY,JSON.stringify({token:j.stoken,name:j.name||'',expires:j.expires})); }catch(_){} }
+          if(j.pw_tip) await pwTip(form,j,body);   // 密碼還是學號：已經登入了，只是提醒換密碼（同 k-server 的 pwtip.js）
           if(j.go){ try{ sessionStorage.setItem(LOCK_KEY+'-go',JSON.stringify({url:j.go,expires:j.expires})); }catch(_){} done(j.go); return; }
           try{ if(j.token) sessionStorage.setItem(LOCK_KEY,JSON.stringify({token:j.token,expires:j.expires})); else sessionStorage.setItem(LOCK_KEY+'-'+(j.cat||cat),JSON.stringify({expires:j.expires})); }catch(_){}
           done(true);
