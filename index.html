@@ -338,11 +338,11 @@ body.viewing .logo:hover{opacity:.7}
 .stars ul{list-style:none;margin:0;padding:0;display:flex;gap:18px}
 .stars li{width:96px;text-align:center;animation:rise .7s var(--spring) both}
 .stars li:nth-child(2){animation-delay:.1s}.stars li:nth-child(3){animation-delay:.2s}
-.stars .face{display:block;width:88px;height:88px;margin:0 auto;border-radius:50%;border:2px solid var(--ink);overflow:hidden;background:#d9efc4;transition:transform .35s var(--spring)}
-.stars .is .face{background:#bfe6f7}
+.stars .face{display:block;width:94px;height:94px;margin:0 auto;padding:5px;border-radius:50%;border:2px solid #eadfcb;background:#fff;box-shadow:0 4px 0 #e2d4ba;transition:transform .35s var(--spring)}
 .stars li:hover .face{transform:scale(1.1) rotate(-4deg)}
-.stars .face svg{display:block;width:100%;height:100%}
-.stars b{display:block;margin-top:5px;font-size:15px;line-height:1.3}
+.stars .face svg{display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;background:#d9efc4}
+.stars .is .face svg{background:#bfe6f7}
+.stars b{display:block;margin-top:9px;font-size:15px;line-height:1.3}
 .stars small{display:inline-block;margin-top:3px;padding:1px 9px;border-radius:999px;background:#2f6b2a;color:#fff;font-size:12px;font-weight:700;line-height:1.6;white-space:nowrap}
 .stars .is small{background:#1f5fd1}
 @media (max-width:860px){.note-row{max-width:none}}
