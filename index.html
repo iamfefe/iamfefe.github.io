@@ -314,8 +314,9 @@ body.viewing .logo:hover{opacity:.7}
 .card .thumb svg,.l-grid .thumb svg{width:50px;height:50px}
 .card .thumb .big,.l-grid .thumb .big{font-size:78px;bottom:-20px}
 .thumb .badge{left:7px;top:7px;font-size:10px;padding:0 6px;border-radius:6px}
-.thumb .new{position:absolute;right:7px;top:7px;z-index:1;background:#fff;color:#d9141e;font-family:var(--en);font-size:13px;font-weight:700;letter-spacing:.06em;line-height:1.5;padding:0 7px;border-radius:6px;transform-origin:100% 0;animation:newpop 2.4s ease-in-out infinite}
-@keyframes newpop{0%,70%,100%{transform:none}78%{transform:scale(1.18) rotate(4deg)}86%{transform:scale(1) rotate(-3deg)}}
+.thumb .new{position:absolute;right:7px;top:7px;z-index:1;color:#c40d18;font-family:var(--en);font-size:13px;font-weight:700;letter-spacing:.06em;line-height:1.5;padding:0 7px;border-radius:6px;
+  background:linear-gradient(105deg,transparent 41%,rgba(255,255,255,.95) 48%,#fff 50%,rgba(255,255,255,.95) 52%,transparent 59%) 130% 0/300% 100% no-repeat,linear-gradient(180deg,#fff3c4,#ffd966);box-shadow:0 0 0 1.5px #dc9f0a,0 0 11px 3px rgba(255,240,170,.95);animation:newgold 3.2s ease-in-out infinite}
+@keyframes newgold{0%{background-position:130% 0,0 0}55%,100%{background-position:-30% 0,0 0}}
 .card .body{padding:8px 4px 2px}
 .card h3{font-size:20px;line-height:1.35;margin:0}
 .card p{display:block;flex:0 0 auto;margin:4px 0 0;font-size:12px;line-height:1.5;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
