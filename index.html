@@ -299,6 +299,9 @@ body.viewing .logo:hover{opacity:.7}
 /* ---------- top bar: always one line ---------- */
 .top .wrap{flex-wrap:nowrap;gap:20px}
 .logo,.meta,.top nav,.top .pill,.crumb{white-space:nowrap}
+#logoutBtn{background:var(--ink);color:var(--paper)}
+#logoutBtn:hover{background:var(--yellow);color:var(--ink)}
+.out-msg{position:fixed;left:50%;top:80px;transform:translateX(-50%);z-index:101;background:var(--ink);color:var(--paper);font-weight:700;padding:10px 20px;border-radius:999px;max-width:calc(100% - 32px)}
 .logo,.top nav,.top .pill{flex:none}
 @media (max-width:1700px){.meta{display:none}}
 
@@ -342,6 +345,7 @@ body.viewing .logo:hover{opacity:.7}
       <a class="pill" href="#cats">分類</a>
       <a class="pill" href="#all">全部教材</a>
       <a class="pill" href="#about">關於</a>
+      <button type="button" class="pill" id="logoutBtn" title="登出這台電腦上的教學網站（老師和學生的登入都會清掉）">登出</button>
     </nav>
     <nav class="nav-view">
       <a class="pill" id="openNew" href="#" target="_blank" rel="noopener" title="在新分頁開啟這份教材">新分頁 ↗</a>
@@ -826,6 +830,23 @@ body.viewing .logo:hover{opacity:.7}
     route(true); if(!homeScroll) scrollTo(0,0);
   }));
   route();
+
+  // ---- 登出（使用者 2026-12-30）----
+  // 1. this browser's homepage logins  2. the same tokens on the server  3. /logout there clears its own cookies and comes back
+  function forget(){ try{ Object.keys(sessionStorage).forEach(k=>{ if(k.startsWith(LOCK_KEY)||k===STU_KEY) sessionStorage.removeItem(k); }); }catch(_){} }
+  function outMsg(t){ const d=document.createElement('div'); d.className='out-msg'; d.setAttribute('role','status'); d.textContent=t; document.body.appendChild(d); setTimeout(()=>d.remove(),6000); }
+  document.getElementById('logoutBtn').addEventListener('click',async e=>{
+    const b=e.currentTarget, body=JSON.stringify({token:lockToken(),stoken:stuToken()});
+    b.disabled=true; b.textContent='登出中…';
+    forget(); try{ localStorage.setItem('fefe-out',Date.now()); }catch(_){}   // other open homepage tabs log out too
+    try{
+      const r=await fetch(STATS+'/api/logout',{method:'POST',headers:{'Content-Type':'text/plain'},body,signal:AbortSignal.timeout?AbortSignal.timeout(8000):undefined});
+      if(!r.ok) throw 0;
+      location.replace(STATS+'/logout');
+    }catch(_){ b.disabled=false; b.textContent='登出'; renderFeatured(); render(); outMsg('連不上伺服器，沒有完全登出，請再按一次'); }
+  });
+  addEventListener('storage',e=>{ if(e.key==='fefe-out'){ forget(); location.reload(); } });
+  if(/[?&]out=1/.test(location.search)){ try{ history.replaceState(null,'',location.pathname); }catch(_){} outMsg('已登出'); }
 
   // ---- playful extras ----
   const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
