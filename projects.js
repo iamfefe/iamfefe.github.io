@@ -131,6 +131,7 @@ window.PROJECTS = [
   { cat: "misc", id: "第八章校園尋寶：老師答案版", title: "數應第八章實作：校園尋寶（老師答案版）", sub: "數應", desc: "數應第八章 PowerPoint 闖關簡報的完整答案檔（含隱藏的任務頁與三組自訂放映），需密碼才能下載。", url: "https://iamfefe.kulimi.tw/ch8-teacher/", frame: false, date: "2026-12-07", tag: "教師解答" },
   { cat: "misc", title: "學生密碼重設", id: "二年級學生密碼重設", sub: "班級經營", desc: "我上的每個班級（資二1、國二2、資一3、商一3、多一1、網頁組）分班列出，學生忘記密碼時按「重設」改回學號，學生再登入設新密碼。", url: "https://iamfefe.kulimi.tw/learn-admin/pw", date: "2026-12-15", tag: "帳號" },
   { cat: "misc", title: "課程討論區", sub: "班級經營", desc: "替每個課程分類、每個班開橫向話題的討論區；可以開放留言、只能看或隱藏，也能看誰還沒留言。", url: "https://iamfefe.kulimi.tw/forum-admin/", date: "2026-12-31", tag: "討論區" },
+  { cat: "misc", title: "白板牆", sub: "班級經營", desc: "替每個課程分類、每個班開多場景的共用白板：畫筆、便條紙、形狀、連線、圖片、貼圖和 17 種範本，大家同時編輯；也能看誰還沒動手。", url: "https://iamfefe.kulimi.tw/wall-admin/", date: "2027-01-01", tag: "討論區" },
   { cat: "misc", title: "網頁選手名單", sub: "班級經營", desc: "用學號加入或移除可以進「網頁選手集訓」的同學，輸入學號會先顯示是哪一位，移除後馬上不能再進去。", url: "https://iamfefe.kulimi.tw/webteam-admin/", date: "2026-12-30", tag: "帳號" },
   { cat: "misc", title: "網站瀏覽統計", sub: "班級經營", desc: "後端儀表板：每日瀏覽、教材點擊、訪客從哪裡來、什麼時候在看。", url: "https://iamfefe.kulimi.tw/", date: "2026-12-06", tag: "儀表板" },
   { cat: "misc", title: "數概闖關進度", sub: "數概", desc: "老師儀表板（第 4、5 章可切換）：即時看每位學生闖到第幾關、答題狀況和筆記，可退回重寫、重設密碼。", url: "https://iamfefe.kulimi.tw/learn-admin/", date: "2026-12-06", tag: "儀表板" },

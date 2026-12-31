@@ -511,7 +511,7 @@ body.dragging,body.dragging *{cursor:grabbing!important}
 </footer>
 
 <!-- 改了 projects.js 之後，把 v= 後面的日期改掉，瀏覽器就會抓新的教材清單 -->
-<script src="projects.js?v=20261231g"></script>
+<script src="projects.js?v=20270101a"></script>
 <script src="annotate.js"></script>
 <!-- 瀏覽統計：自架在 k-server（iamfefe.kulimi.tw） -->
 <script async src="https://iamfefe.kulimi.tw/t.js"></script>
@@ -894,18 +894,26 @@ body.dragging,body.dragging *{cursor:grabbing!important}
       <div class="body"><h3>${esc(f.name||'課程討論區')}<span class="ext">新分頁 ↗</span></h3><p>${f.cls?esc(f.cls.join('、'))+'的討論區，':''}可以留言、回覆、按愛心，也能放圖片、錄音和檔案。</p>
       <div class="foot"><span>${esc(c.name)}<span class="d">${d?' · '+d:''}</span></span><span class="arrow">→</span></div></div></a>`;
   }
+  // 白板牆的圖卡，規則和討論區一樣（使用者 2026-12-31）
+  function wallCard(cat,f){
+    const c=byId[cat], l=lockToken(), s=stuToken(), st={read:'只能看',hide:'隱藏中'}[f.state], d=f.ts?new Date(f.ts*1000+288e5).toISOString().slice(0,10):'';
+    return `<a class="card forum" href="${STATS}/wall/?${f.id?'w='+f.id:'cat='+encodeURIComponent(cat)}${l?'#t='+l:s?'#s='+s:''}" target="_blank" rel="noopener">
+      <div class="thumb" style="background:${c.color}"><span class="badge">白板牆${st?'・'+st:''}</span>${isNew({date:d})?'<span class="new">NEW</span>':''}<svg viewBox="0 0 88 88" aria-hidden="true" stroke="#2b2b2b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M28 70l-7 13M60 70l7 13"/><rect x="6" y="10" width="76" height="60" rx="7" fill="#fff"/><path d="M17 22h20v20H17z" fill="#ffd84d"/><path d="M45 22h20v13H45z" fill="#9fd3ff"/><path d="M20 58c8-13 13 5 21-5s11-3 14 0" fill="none" stroke="#d32f2f"/><path d="M59 57l14-17 6 5-14 17-8 3z" fill="#7bd389"/></svg></div>
+      <div class="body"><h3>${esc(f.name||'白板牆')}<span class="ext">新分頁 ↗</span></h3><p>${f.cls?esc(f.cls.join('、'))+'的白板，':''}大家一起畫圖、貼便條紙、放圖片，馬上看到彼此的想法。</p>
+      <div class="foot"><span>${esc(c.name)}<span class="d">${d?' · '+d:''}</span></span><span class="arrow">→</span></div></div></a>`;
+  }
   function paintForums(cat){
     lEl.querySelectorAll('.card.forum').forEach(x=>x.remove());
     const fs=forumsOf[cat]||[], at=lEl.querySelector('.sort-hint')||lEl.querySelector('.board'); if(!fs.length||!at) return;
     lEl.querySelector('.empty')?.remove();
-    at.insertAdjacentHTML('afterend',fs.map(f=>forumCard(cat,f)).join(''));
+    at.insertAdjacentHTML('afterend',fs.map(f=>f.wall?wallCard(cat,f):forumCard(cat,f)).join(''));
   }
   async function loadBoard(cat){
     const el=document.getElementById('board'); if(!el||el.dataset.cat!==cat) return;
     let j; try{ j=await boardApi('/api/board?cat='+encodeURIComponent(cat)); }
     catch(e){ el.innerHTML=`<h3>📌 課堂提醒與作業 <small>${esc(e.message)}（老師：學號空白，輸入主密碼）</small> <button type="button" data-blogin>登入</button></h3>`; return; }
     if(el!==document.getElementById('board')) return;
-    board=j; if(JSON.stringify(j.forums||[])!==JSON.stringify(forumsOf[cat]||[])){ forumsOf[cat]=j.forums||[]; if(!sorting) paintForums(cat); }
+    board=j; const fw=[...(j.forums||[]),...(j.walls||[]).map(w=>({...w,wall:1}))]; if(JSON.stringify(fw)!==JSON.stringify(forumsOf[cat]||[])){ forumsOf[cat]=fw; if(!sorting) paintForums(cat); }
     const me=j.teacher?'老師':j.me?esc(j.me.cls+' '+j.me.name):'';
     let h=`<h3>📌 課堂提醒與作業 <small>${me?'已登入：'+me:'登入後可以回覆'}</small>${!j.teacher&&!j.can_reply?' <button type="button" data-blogin>學號登入</button>':''}${j.teacher&&j.cal&&!j.cal.on?' <button type="button" data-con>📅 加入課程行事曆</button>':''}</h3>`;
     if(j.teacher) h+=`<div class="bnew"><textarea placeholder="寫給學生的課堂提醒或作業，可以用 Markdown，例如 **粗體**、- 清單（網址會自動變成連結）" maxlength="1000"></textarea><div class="bprev" hidden></div>
