@@ -131,6 +131,21 @@ a{color:inherit;text-decoration:none}
 .board .bcls{background:#1f5fd1;color:#fff;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:700}
 .board .bbody{white-space:pre-wrap;word-break:break-word;font-size:16px;margin:4px 0 2px}
 .board .bbody.blist{display:block;white-space:normal}
+.board .blist>.bt{white-space:pre-wrap;word-break:break-word}
+.board .mgap{height:8px}
+.board .bbody a,.board .brep a,.board .cdet a{color:#1f5fd1;text-decoration:underline;text-underline-offset:3px}
+.board .bbody strong{font-weight:800}
+.board .mh{font-weight:800;line-height:1.35;margin:6px 0 2px;font-size:17px}.board .mh1{font-size:22px}.board .mh2{font-size:19px}
+.board .mq{border-left:4px solid #1f5fd1;padding:1px 0 1px 10px;color:var(--muted)}
+.board .bbody hr{border:0;border-top:2px solid var(--line);margin:8px 0}
+.board .bbody code,.board .bbody pre{font-family:Consolas,monospace;background:#efe8da;border-radius:5px}
+.board .bbody code{padding:1px 5px;font-size:.93em}
+.board .bbody pre{margin:4px 0;padding:8px 10px;font-size:14px;overflow-x:auto}
+.board .bbody img{max-width:100%;max-height:320px;border-radius:8px;display:block;margin:4px 0}
+.board .mt{overflow-x:auto;margin:4px 0}.board .mt table{border-collapse:collapse;font-size:15px}
+.board .mt th,.board .mt td{border:1px solid #d6cbb5;padding:4px 10px;text-align:left}.board .mt th{background:#1f5fd1;color:#fff}
+.board .bprev{margin-top:6px;padding:6px 10px 8px;border:2px dashed #1f5fd1;border-radius:10px;background:#fff;color:#222}
+.board .bprev small{color:#1f5fd1;font-weight:700}
 .board .bli{display:flex;gap:8px;align-items:flex-start;margin:4px 0}
 .board .bli .bn{flex:none;min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:#1f5fd1;color:#fff;font-size:14px;font-weight:700;line-height:24px;text-align:center;margin-top:1px}
 .board .bli .bn.dot{min-width:10px;width:10px;height:10px;padding:0;margin:8px 7px 0}
@@ -725,22 +740,50 @@ body.dragging,body.dragging *{cursor:grabbing!important}
   function stuToken(){ try{ const s=JSON.parse(sessionStorage.getItem(STU_KEY)||'null'); if(s&&s.expires*1000>Date.now()) return s.token; }catch(_){} return null; }
   const authTok=()=>lockToken()||stuToken();
   const linkify=t=>esc(t).replace(/https?:\/\/[^\s<]+/g,u=>`<a href="${u}" target="_blank" rel="noopener">${u}</a>`);
-  // 公告裡有列點（1. 1、 (1) ① 或 - • ）就把項目符號變成深底白字的圈，文字對齊；沒有列點就照原樣
-  const LI_RE=/^\s*(?:(\d{1,2})\s*[.．、)）]|[(（](\d{1,2})[)）]|([①-⑳])|([-*•・●]))\s*(.*)$/;
+  // 公告可以寫 Markdown（使用者 2026-12-31）：# 標題、**粗體**、*斜體*、~~刪除~~、`程式`、[文字](網址)、![說明](圖片網址)、
+  // 清單（1. 1、 (1) ① - • ，項目符號是深底白字的圈）、- [ ] 待辦、> 引用、--- 分隔線、| 表格 |、``` 程式區塊。內容都先 esc 過才加標籤
+  const LI_RE=/^(\s*)(?:(\d{1,2})\s*[.．、)）](?!\d)|[(（](\d{1,2})[)）]|([①-⑳])|(-(?!-)|\*(?=\s)|\+(?=\s)|[•・●]))\s*(.*)$/;
+  function mdInline(t){
+    const keep=[], hold=h=>'\u0001'+(keep.push(h)-1)+'\u0001', A=u=>`<a href="${u}" target="_blank" rel="noopener">`;
+    return esc(String(t).replace(/\u0001/g,''))
+      .replace(/`([^`]+)`/g,(_,c)=>hold('<code>'+c+'</code>'))
+      .replace(/(!?)\[([^\]]*)\]\((https?:\/\/[^\s)\u0001]+)\)/g,(_,im,x,u)=>im?hold(`<img src="${u}" alt="${x.replace(/\u0001\d+\u0001/g,'')}" loading="lazy">`):hold(A(u))+(x||u.replace(/^https?:\/\//,''))+hold('</a>'))
+      .replace(/https?:\/\/[^\s<\u0001]+/g,u=>hold(A(u)+u+'</a>'))
+      .replace(/\*\*(?=\S)(.+?)\*\*/g,'<strong>$1</strong>')
+      .replace(/~~(?=\S)(.+?)~~/g,'<del>$1</del>')
+      .replace(/(^|[^*\w])\*([^*\s](?:[^*]*[^*\s])?)\*(?![*\w])/g,'$1<em>$2</em>')
+      .replace(/\u0001(\d+)\u0001/g,(_,i)=>keep[i]);
+  }
   function postBody(t){
-    const lines=String(t).split('\n'), m=lines.map(l=>l.match(LI_RE));
-    if(!m.some(x=>x&&x[5]!=='')) return `<div class="bbody">${linkify(t)}</div>`;
+    const L=String(t).split(/\r?\n/), cells=l=>l.trim().replace(/^\||\|$/g,'').split('|').map(x=>mdInline(x.trim()));
     let out='';
-    lines.forEach((l,i)=>{
-      const x=m[i];
-      if(x&&x[5]!==''){
-        const n=x[1]||x[2]||(x[3]?String(x[3].charCodeAt(0)-9311):'');
-        out+=`<div class="bli"><span class="bn${n?'':' dot'}">${esc(n)}</span><span class="bt">${linkify(x[5])}</span></div>`;
-      }else if(l.trim()===''){ out+='<div style="height:6px"></div>'; }
-      else{ out+=`<div class="bt">${linkify(l)}</div>`; }
-    });
+    for(let i=0;i<L.length;i++){
+      const l=L[i]; let x;
+      if(/^\s*```/.test(l)){ const c=[]; while(++i<L.length&&!/^\s*```/.test(L[i])) c.push(L[i]); out+=`<pre>${esc(c.join('\n'))}</pre>`; }
+      else if(!l.trim()) out+='<div class="mgap"></div>';
+      else if(/^\s*([-*_])(\s*\1){2,}\s*$/.test(l)) out+='<hr>';
+      else if(x=l.match(/^\s*(#{1,6})\s+(.*?)\s*#*$/)) out+=`<div class="mh mh${Math.min(x[1].length,3)}" role="heading" aria-level="${Math.min(x[1].length+3,6)}">${mdInline(x[2])}</div>`;
+      else if(x=l.match(/^\s*>\s?(.*)$/)) out+=`<div class="mq">${mdInline(x[1])||'&nbsp;'}</div>`;
+      else if(l.includes('|')&&/^[\s|:-]+$/.test(L[i+1]||'')&&/-/.test(L[i+1])&&L[i+1].includes('|')){
+        out+=`<div class="mt"><table><tr>${cells(l).map(c=>`<th>${c}</th>`).join('')}</tr>`; i++;
+        while(i+1<L.length&&L[i+1].includes('|')) out+=`<tr>${cells(L[++i]).map(c=>`<td>${c}</td>`).join('')}</tr>`;
+        out+='</table></div>';
+      }
+      else if((x=l.match(LI_RE))&&x[6]!==''){
+        const n=x[2]||x[3]||(x[4]?String(x[4].charCodeAt(0)-9311):''), lv=Math.min(3,Math.floor(x[1].replace(/\t/g,'  ').length/2)), box=n?null:x[6].match(/^\[([ xX])\]\s+(.*)$/);
+        out+=`<div class="bli"${lv?` style="margin-left:${lv*24}px"`:''}><span class="${box?'':'bn'}${n||box?'':' dot'}">${box?(box[1]===' '?'☐':'☑'):esc(n)}</span><span class="bt">${mdInline(box?box[2]:x[6])}</span></div>`;
+      }
+      else out+=`<div class="bt">${mdInline(l)}</div>`;
+    }
     return `<div class="bbody blist">${out}</div>`;
   }
+  // 老師打字時，下面直接顯示學生會看到的樣子
+  document.addEventListener('input',e=>{
+    if(!e.target.matches('#board .bnew>textarea')) return;
+    const v=e.target.value, x=e.target.parentNode.querySelector('.bprev');
+    e.target.style.height='auto'; e.target.style.height=Math.min(260,e.target.scrollHeight+4)+'px';
+    x.hidden=!v.trim(); x.innerHTML=v.trim()?'<small>預覽（學生看到的樣子）</small>'+postBody(v):'';
+  });
   async function boardApi(path,body){
     const h={}; const t=authTok(); if(t) h.Authorization='Bearer '+t;
     if(body) h['Content-Type']='application/json';
@@ -788,7 +831,7 @@ body.dragging,body.dragging *{cursor:grabbing!important}
       b.disabled=true; if(!on) await saveCal();
       await boardApi('/api/board/cal',{cat:c,on});
       const v=document.querySelector('#board .bnew textarea')?.value; await loadBoard(c);
-      const n=document.querySelector('#board .bnew textarea'); if(n&&v) n.value=v;   // 左邊寫到一半的公告留著
+      const n=document.querySelector('#board .bnew textarea'); if(n&&v){ n.value=v; n.dispatchEvent(new Event('input',{bubbles:true})); }   // 左邊寫到一半的公告留著
       return;
     }
     const say=t=>{ const x=document.querySelector('#board .cdet .berr'); if(x) x.textContent=t; };
@@ -815,7 +858,7 @@ body.dragging,body.dragging *{cursor:grabbing!important}
     if(el!==document.getElementById('board')) return;
     const me=j.teacher?'老師':j.me?esc(j.me.cls+' '+j.me.name):'';
     let h=`<h3>📌 課堂提醒與作業 <small>${me?'已登入：'+me:'登入後可以回覆'}</small>${!j.teacher&&!j.can_reply?' <button type="button" data-blogin>學號登入</button>':''}${j.teacher&&j.cal&&!j.cal.on?' <button type="button" data-con>📅 加入課程行事曆</button>':''}</h3>`;
-    if(j.teacher) h+=`<div class="bnew"><textarea placeholder="寫給學生的課堂提醒或作業（網址會自動變成連結）" maxlength="1000"></textarea>
+    if(j.teacher) h+=`<div class="bnew"><textarea placeholder="寫給學生的課堂提醒或作業，可以用 Markdown，例如 **粗體**、- 清單（網址會自動變成連結）" maxlength="1000"></textarea><div class="bprev" hidden></div>
       <div class="brow"><select aria-label="給哪個班"><option value="">${esc(byId[cat].name)}的學生（${esc(j.classes.join('、'))}）</option>${j.classes.map(c=>`<option>${esc(c)}</option>`).join('')}</select><button type="button" class="pri" data-bpost>發布</button><span class="berr"></span></div></div>`;
     h+=j.posts.length?j.posts.map(p=>`<div class="bpost${boardOpen.has(p.id)?' open':''}" data-id="${p.id}">
       <div class="bline"><div><div class="bmeta"><span class="bcls">${esc(p.cls||(byId[cat].name+'全部'))}</span><span>${esc(p.ts)}</span>${j.teacher?`<button type="button" class="x" data-bdel="post" data-id="${p.id}">刪除</button>`:''}</div>
