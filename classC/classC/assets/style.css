@@ -101,3 +101,11 @@ footer a{color:#ffd27a}
 /* Step 4 標題下的口訣 */
 .motto{display:inline-block;background:#fff6e0;border:2px solid #f0b429;border-radius:999px;padding:.35em 1.1em;margin:.2em 0 .8em;font-size:1.1em;color:#5a3d00}
 .motto b{color:var(--rust)}
+/* Step 4 Word 工具列小圖示 */
+.wi{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;margin:0 3px;background:#fff;border:1px solid #cfd4d2;border-radius:6px;vertical-align:middle;font-size:18px;line-height:1;color:#333}
+.wi i{font:16px/18px "Segoe UI",Arial,sans-serif;width:20px;text-align:center}
+.wi-b{font-family:"Segoe UI",Arial,sans-serif;font-weight:700}
+.wi-i{font-family:Georgia,"Times New Roman",serif;font-style:italic}
+.wi-u{font-family:"Segoe UI",Arial,sans-serif;text-decoration:underline;text-underline-offset:3px}
+.wi-f i{border:1.5px solid #333}
+.wi-s i{background:#bdbdbd;line-height:21px}
