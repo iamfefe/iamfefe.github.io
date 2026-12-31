@@ -125,6 +125,8 @@ a{color:inherit;text-decoration:none}
 .board{grid-column:1/-1;background:var(--paper);border:2px solid var(--ink);border-radius:16px;padding:16px 18px;box-shadow:4px 4px 0 var(--ink)}
 .board h3{margin:0 0 8px;font-size:20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .board h3 small{font-size:13px;font-weight:400;color:var(--muted)}
+.board a.bforum{font-size:15px;font-weight:700;background:#1f5fd1;color:#fff;border-radius:999px;padding:5px 16px;text-decoration:none}
+.board a.bforum:hover{background:#174aa6}
 .board .bpost{border-top:1px dashed var(--line);padding:6px 0}
 .board .bpost:first-of-type{border-top:0}
 .board .bmeta{font-size:13px;color:var(--muted);display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap;margin-right:8px}
@@ -510,7 +512,7 @@ body.dragging,body.dragging *{cursor:grabbing!important}
 </footer>
 
 <!-- 改了 projects.js 之後，把 v= 後面的日期改掉，瀏覽器就會抓新的教材清單 -->
-<script src="projects.js?v=20261231d"></script>
+<script src="projects.js?v=20261231g"></script>
 <script src="annotate.js"></script>
 <!-- 瀏覽統計：自架在 k-server（iamfefe.kulimi.tw） -->
 <script async src="https://iamfefe.kulimi.tw/t.js"></script>
@@ -883,6 +885,8 @@ body.dragging,body.dragging *{cursor:grabbing!important}
     const v=e.target.value;
     try{ await saveCal(); cal.cls=v; paintCal(); }catch(x){ e.target.value=cal.cls; e.target.closest('.brow').querySelector('.berr').textContent=x.message; }
   });
+  // 老師在後台替這個分類開了討論區才會出現；登入過的帶過去，不用再登入一次
+  const forumLink=cat=>{ const l=lockToken(), s=stuToken(); return ` <a class="bforum" target="_blank" rel="noopener" href="${STATS}/forum/?cat=${encodeURIComponent(cat)}${l?'#t='+l:s?'#s='+s:''}">💬 討論區</a>`; };
   async function loadBoard(cat){
     const el=document.getElementById('board'); if(!el||el.dataset.cat!==cat) return;
     let j; try{ j=await boardApi('/api/board?cat='+encodeURIComponent(cat)); }
@@ -890,7 +894,7 @@ body.dragging,body.dragging *{cursor:grabbing!important}
     if(el!==document.getElementById('board')) return;
     board=j;
     const me=j.teacher?'老師':j.me?esc(j.me.cls+' '+j.me.name):'';
-    let h=`<h3>📌 課堂提醒與作業 <small>${me?'已登入：'+me:'登入後可以回覆'}</small>${!j.teacher&&!j.can_reply?' <button type="button" data-blogin>學號登入</button>':''}${j.teacher&&j.cal&&!j.cal.on?' <button type="button" data-con>📅 加入課程行事曆</button>':''}</h3>`;
+    let h=`<h3>📌 課堂提醒與作業 <small>${me?'已登入：'+me:'登入後可以回覆'}</small>${!j.teacher&&!j.can_reply?' <button type="button" data-blogin>學號登入</button>':''}${j.teacher&&j.cal&&!j.cal.on?' <button type="button" data-con>📅 加入課程行事曆</button>':''}${j.forum?forumLink(cat):''}</h3>`;
     if(j.teacher) h+=`<div class="bnew"><textarea placeholder="寫給學生的課堂提醒或作業，可以用 Markdown，例如 **粗體**、- 清單（網址會自動變成連結）" maxlength="1000"></textarea><div class="bprev" hidden></div>
       <div class="brow"><select aria-label="給哪個班"><option value="">${esc(byId[cat].name)}的學生（${esc(j.classes.join('、'))}）</option>${j.classes.map(c=>`<option>${esc(c)}</option>`).join('')}</select><button type="button" class="pri" data-bpost>發布</button><span class="berr"></span></div></div>`;
     h+=j.posts.length?j.posts.map(p=>`<div class="bpost${boardOpen.has(p.id)?' open':''}" data-id="${p.id}">
