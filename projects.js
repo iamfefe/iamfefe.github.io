@@ -86,7 +86,7 @@ window.PROJECTS = [
 
   // ---- 網頁 ----
   { cat: "web", title: "常用網頁基礎語法", desc: "網頁課講義：HTML 標籤、路徑、CSS 三種寫法與常用屬性、手機版 RWD、選擇器、圖示、Bootstrap、F12 除錯，附學習單（填空、名片實作、除錯題，答案可點開），每段程式可複製，還有練習區即時看結果，也能直接列印。", url: "webbasics.html", date: "2026-12-16", tag: "講義" },
-  { cat: "web", title: "期末上機模擬考", desc: "網頁課期末上機模擬考「紙飛機書局」：點一下就下載壓縮檔，解壓縮後有題目說明、規定說明圖、圖片素材，還有小島咖啡的完整程式檔可以參考。考試時間兩節課，可以帶一張紙本參考資料。", url: "tools/web-mock-exam.zip?v=20261231b", frame: false, date: "2026-12-30", tag: "模擬考" },
+  { cat: "web", title: "期末上機模擬考", desc: "網頁課期末上機模擬考「紙飛機書局」：點一下就下載壓縮檔，解壓縮後有題目說明、規定說明圖、圖片素材，還有小島咖啡的完整程式檔可以參考。考試時間兩節課，可以帶一張紙本參考資料。", url: "tools/web-mock-exam.zip?v=20261231c", frame: false, date: "2026-12-30", tag: "模擬考" },
   { cat: "web", title: "網頁選手集訓", desc: "技藝競賽網頁設計選手專用：職種介紹、訓練時程、116 集訓公告與記錄、常用語法和 CSS 新功能。學號登入，只開放給有意成為選手的種子群。", url: "https://iamfefe.kulimi.tw/webteam/", frame: false, date: "2026-12-16", tag: "選手集訓" },
   { cat: "web", title: "Modern UI Team Card", desc: "網頁課範例：做一張有音樂、影片的團隊名片。", url: "sample.html", date: "2026-03-01", tag: "範例" },
   { cat: "web", title: "可愛留言板", desc: "網頁範例：輸入名字和留言的小留言板。", url: "https://iamfefe.github.io/board/", date: "2026-09-29", tag: "範例" },
