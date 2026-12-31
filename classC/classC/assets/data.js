@@ -63,7 +63,7 @@ const CK = {
   '每一段後面多按一個 <code>Enter</code> 換行',
   '按 <code>Ctrl+H</code> 開「取代」視窗，依序做三次取代：',
   '取代 1：<code>^p</code> → <code>***</code>',
-  '取代 2：<code>******</code> → <code>^p</code>',
+  '取代 2：<code>******</code> → <code>^p^p</code>',
   '取代 3：<code>***</code> → （空白，什麼都不打）',
   '（如果這題有中英文、括號或逗號需要取代，可以順便做）',
   '全選（<code>Ctrl+A</code>）/ 常用 / 字型區右下角小箭頭 / 中文字型：新細明體、英文字型：Arial、12 點',
