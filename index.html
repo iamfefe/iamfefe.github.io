@@ -125,8 +125,6 @@ a{color:inherit;text-decoration:none}
 .board{grid-column:1/-1;background:var(--paper);border:2px solid var(--ink);border-radius:16px;padding:16px 18px;box-shadow:4px 4px 0 var(--ink)}
 .board h3{margin:0 0 8px;font-size:20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .board h3 small{font-size:13px;font-weight:400;color:var(--muted)}
-.board a.bforum{font-size:15px;font-weight:700;background:#1f5fd1;color:#fff;border-radius:999px;padding:5px 16px;text-decoration:none}
-.board a.bforum:hover{background:#174aa6}
 .board .bpost{border-top:1px dashed var(--line);padding:6px 0}
 .board .bpost:first-of-type{border-top:0}
 .board .bmeta{font-size:13px;color:var(--muted);display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap;margin-right:8px}
@@ -389,6 +387,7 @@ body.viewing .logo:hover{opacity:.7}
 .l-grid.sorting .card:nth-child(2n){animation-duration:.34s;animation-delay:-.2s!important;animation-direction:alternate-reverse}
 .l-grid.sorting .card:nth-child(3n){animation-duration:.27s;animation-delay:-.12s!important}
 @keyframes sortwiggle{from{rotate:-1deg}to{rotate:1deg}}
+.l-grid.sorting .card.forum{animation:none;outline:0;opacity:.45;cursor:default}
 .l-grid.sorting .card.held{opacity:.25;animation:none}
 .sort-ghost.card{position:fixed;left:0;top:0;z-index:90;margin:0;pointer-events:none;transition:none;scale:1.06;box-shadow:0 14px 28px rgba(30,24,20,.35)}
 body.dragging,body.dragging *{cursor:grabbing!important}
@@ -885,16 +884,30 @@ body.dragging,body.dragging *{cursor:grabbing!important}
     const v=e.target.value;
     try{ await saveCal(); cal.cls=v; paintCal(); }catch(x){ e.target.value=cal.cls; e.target.closest('.brow').querySelector('.berr').textContent=x.message; }
   });
-  // 老師在後台替這個分類開了討論區才會出現；登入過的帶過去，不用再登入一次
-  const forumLink=cat=>{ const l=lockToken(), s=stuToken(); return ` <a class="bforum" target="_blank" rel="noopener" href="${STATS}/forum/?cat=${encodeURIComponent(cat)}${l?'#t='+l:s?'#s='+s:''}">💬 討論區</a>`; };
+  // 討論區圖卡：老師在後台替這個分類開了討論區，分類最前面就自動多一張，關掉就不見（使用者 2026-12-31）。不是 projects.js 的卡，不能拖曳或在首頁編輯
+  let forumsOf={};
+  function forumCard(cat,f){
+    const c=byId[cat], l=lockToken(), s=stuToken(), st={read:'只能看',hide:'隱藏中'}[f.state], d=f.ts?new Date(f.ts*1000+288e5).toISOString().slice(0,10):'';
+    const pic=f.bg?`url('${STATS}/forum/bg/${encodeURIComponent(f.bg)}-s.webp?v=1') center/cover,`:'';
+    return `<a class="card forum" href="${STATS}/forum/?${f.id?'f='+f.id:'cat='+encodeURIComponent(cat)}${l?'#t='+l:s?'#s='+s:''}" target="_blank" rel="noopener">
+      <div class="thumb" style="background:${pic}${c.color}"><span class="badge">討論區${st?'・'+st:''}</span>${isNew({date:d})?'<span class="new">NEW</span>':''}<svg viewBox="0 0 88 88" aria-hidden="true" stroke="#2b2b2b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M34 30h38a8 8 0 0 1 8 8v22a8 8 0 0 1-8 8h-3v11L57 68H34a8 8 0 0 1-8-8V38a8 8 0 0 1 8-8z" fill="#ffd84d"/><path d="M16 10h40a8 8 0 0 1 8 8v22a8 8 0 0 1-8 8H31L18 60V48h-2a8 8 0 0 1-8-8V18a8 8 0 0 1 8-8z" fill="#fff"/><path d="M23 29h.1M36 29h.1M49 29h.1" stroke-width="7"/></svg></div>
+      <div class="body"><h3>${esc(f.name||'課程討論區')}<span class="ext">新分頁 ↗</span></h3><p>${f.cls?esc(f.cls.join('、'))+'的討論區，':''}可以留言、回覆、按愛心，也能放圖片、錄音和檔案。</p>
+      <div class="foot"><span>${esc(c.name)}<span class="d">${d?' · '+d:''}</span></span><span class="arrow">→</span></div></div></a>`;
+  }
+  function paintForums(cat){
+    lEl.querySelectorAll('.card.forum').forEach(x=>x.remove());
+    const fs=forumsOf[cat]||[], at=lEl.querySelector('.sort-hint')||lEl.querySelector('.board'); if(!fs.length||!at) return;
+    lEl.querySelector('.empty')?.remove();
+    at.insertAdjacentHTML('afterend',fs.map(f=>forumCard(cat,f)).join(''));
+  }
   async function loadBoard(cat){
     const el=document.getElementById('board'); if(!el||el.dataset.cat!==cat) return;
     let j; try{ j=await boardApi('/api/board?cat='+encodeURIComponent(cat)); }
     catch(e){ el.innerHTML=`<h3>📌 課堂提醒與作業 <small>${esc(e.message)}（老師：學號空白，輸入主密碼）</small> <button type="button" data-blogin>登入</button></h3>`; return; }
     if(el!==document.getElementById('board')) return;
-    board=j;
+    board=j; if(JSON.stringify(j.forums||[])!==JSON.stringify(forumsOf[cat]||[])){ forumsOf[cat]=j.forums||[]; if(!sorting) paintForums(cat); }
     const me=j.teacher?'老師':j.me?esc(j.me.cls+' '+j.me.name):'';
-    let h=`<h3>📌 課堂提醒與作業 <small>${me?'已登入：'+me:'登入後可以回覆'}</small>${!j.teacher&&!j.can_reply?' <button type="button" data-blogin>學號登入</button>':''}${j.teacher&&j.cal&&!j.cal.on?' <button type="button" data-con>📅 加入課程行事曆</button>':''}${j.forum?forumLink(cat):''}</h3>`;
+    let h=`<h3>📌 課堂提醒與作業 <small>${me?'已登入：'+me:'登入後可以回覆'}</small>${!j.teacher&&!j.can_reply?' <button type="button" data-blogin>學號登入</button>':''}${j.teacher&&j.cal&&!j.cal.on?' <button type="button" data-con>📅 加入課程行事曆</button>':''}</h3>`;
     if(j.teacher) h+=`<div class="bnew"><textarea placeholder="寫給學生的課堂提醒或作業，可以用 Markdown，例如 **粗體**、- 清單（網址會自動變成連結）" maxlength="1000"></textarea><div class="bprev" hidden></div>
       <div class="brow"><select aria-label="給哪個班"><option value="">${esc(byId[cat].name)}的學生（${esc(j.classes.join('、'))}）</option>${j.classes.map(c=>`<option>${esc(c)}</option>`).join('')}</select><button type="button" class="pri" data-bpost>發布</button><span class="berr"></span></div></div>`;
     h+=j.posts.length?j.posts.map(p=>`<div class="bpost${boardOpen.has(p.id)?' open':''}" data-id="${p.id}">
@@ -1030,7 +1043,7 @@ body.dragging,body.dragging *{cursor:grabbing!important}
     if(teach) html='<p class="sort-hint">'+(canSort?'按住圖卡不放，可以換順序、編輯或刪除。':'')+'<button type="button" data-ed="manage">類別管理與資源回收桶</button></p>'+html+(cur==='all'?'':'<button type="button" class="add-card" data-ed="add"><b>＋</b>新增圖卡</button>');
     const hasBoard=cur!=='all'&&cur!=='misc'&&!kw;   // 課堂提醒與作業留言板
     lEl.innerHTML=(hasBoard?`<section class="board" id="board" data-cat="${cur}"><h3>📌 課堂提醒與作業 <small>讀取中…</small></h3></section>`:'')+(rows.length||teach?html:`<div class="empty">${kw?'找不到符合「'+esc(q)+'」的教材。':'這個分類還在準備中，敬請期待 ✻'}</div>`);
-    if(hasBoard) loadBoard(cur);
+    if(hasBoard){ paintForums(cur); loadBoard(cur); }
     lEl.classList.toggle('can-sort',canSort);
     fEl.querySelectorAll('.pill').forEach(b=>b.classList.toggle('on',b.dataset.cat===cur));
     tilesEl.querySelectorAll('.tile').forEach(b=>b.classList.toggle('on',b.dataset.cat===cur));
@@ -1092,7 +1105,7 @@ body.dragging,body.dragging *{cursor:grabbing!important}
   async function loadOrder(){ try{ cardOrder=(await orderApi()).order||{}; }catch(_){} }   // 連不上就照預設順序
   const ordReady=Promise.all([loadOrder(),loadSite()]);
   let bar=null, press=null, drag=null, sortReset=false;
-  const cardsIn=()=>[...lEl.querySelectorAll('.card')];
+  const cardsIn=()=>[...lEl.querySelectorAll('.card:not(.forum)')];
   function startSort(){
     sorting=true;
     lEl.classList.add('sorting');
@@ -1144,7 +1157,7 @@ body.dragging,body.dragging *{cursor:grabbing!important}
   }
   function dropCard(){ if(press){ clearTimeout(press.t); press=null; } if(!drag) return; drag.c.classList.remove('held'); drag.gh.remove(); document.body.classList.remove('dragging'); drag=null; }
   lEl.addEventListener('pointerdown',e=>{
-    const c=e.target.closest('.card'); if(!c||e.button||e.target.closest('.c-del,.c-edit')||!e.isPrimary||!lEl.classList.contains('can-sort')) return;
+    const c=e.target.closest('.card:not(.forum)'); if(!c||e.button||e.target.closest('.c-del,.c-edit')||!e.isPrimary||!lEl.classList.contains('can-sort')) return;
     if(press) clearTimeout(press.t);
     const touch=e.pointerType!=='mouse';
     press={c,x:e.clientX,y:e.clientY,touch,id:e.pointerId};
@@ -1236,7 +1249,7 @@ body.dragging,body.dragging *{cursor:grabbing!important}
 
   // ---- 登出（使用者 2026-12-30）----
   // 1. this browser's homepage logins  2. the same tokens on the server  3. /logout there clears its own cookies and comes back
-  function forget(){ try{ Object.keys(sessionStorage).forEach(k=>{ if(k.startsWith(LOCK_KEY)||k===STU_KEY) sessionStorage.removeItem(k); }); }catch(_){} }
+  function forget(){ forumsOf={}; try{ Object.keys(sessionStorage).forEach(k=>{ if(k.startsWith(LOCK_KEY)||k===STU_KEY) sessionStorage.removeItem(k); }); }catch(_){} }
   function outMsg(t){ const d=document.createElement('div'); d.className='out-msg'; d.setAttribute('role','status'); d.textContent=t; document.body.appendChild(d); setTimeout(()=>d.remove(),6000); }
   document.getElementById('logoutBtn').addEventListener('click',async e=>{
     const b=e.currentTarget, body=JSON.stringify({token:lockToken(),stoken:stuToken()});
