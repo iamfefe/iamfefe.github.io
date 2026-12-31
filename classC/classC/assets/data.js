@@ -133,6 +133,8 @@ const VIDS = {
   ['🎬 題組4、9、14 主文件未完整顯示解決方式','ey-DRGRw3hs'],
  ],
  wordtips: [
+  ['🎬 1-01 版面設定','QEUoMw9sDks'],
+  ['🎬 1-02 文字處理','yIBIu6GFNFk'],
   ['🎬 公分＆尺規設定','oxybjTs9X9M'],
   ['🎬 圖片設定','c9Ed0F_ZS9Y'],
   ['🎬 表格設定','9y80Nro81Bk'],
