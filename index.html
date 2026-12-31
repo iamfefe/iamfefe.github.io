@@ -784,6 +784,14 @@ body.dragging,body.dragging *{cursor:grabbing!important}
     e.target.style.height='auto'; e.target.style.height=Math.min(260,e.target.scrollHeight+4)+'px';
     x.hidden=!v.trim(); x.innerHTML=v.trim()?'<small>預覽（學生看到的樣子）</small>'+postBody(v):'';
   });
+  let board=null;   // 最近一次讀到的留言板，編輯時拿原文
+  function editPost(id){
+    const p=board.posts.find(x=>x.id===id), box=document.querySelector(`#board .bpost[data-id="${id}"]`); if(!p||!box) return;
+    const cls=[...new Set([...board.classes,p.cls].filter(Boolean))];
+    box.innerHTML=`<div class="bnew"><textarea maxlength="1000" aria-label="編輯公告"></textarea><div class="bprev" hidden></div>
+      <div class="brow"><select aria-label="給哪個班"><option value="">${esc(byId[board.cat].name)}的學生（${esc(board.classes.join('、'))}）</option>${cls.map(c=>`<option${c===p.cls?' selected':''}>${esc(c)}</option>`).join('')}</select><button type="button" class="pri" data-bsave="${id}">儲存修改</button><button type="button" data-bcancel>取消</button><span class="berr"></span></div></div>`;
+    const t=box.querySelector('textarea'); t.value=p.body; t.dispatchEvent(new Event('input',{bubbles:true})); t.focus({preventScroll:true}); t.setSelectionRange(t.value.length,t.value.length);
+  }
   async function boardApi(path,body){
     const h={}; const t=authTok(); if(t) h.Authorization='Bearer '+t;
     if(body) h['Content-Type']='application/json';
@@ -856,12 +864,13 @@ body.dragging,body.dragging *{cursor:grabbing!important}
     let j; try{ j=await boardApi('/api/board?cat='+encodeURIComponent(cat)); }
     catch(e){ el.innerHTML=`<h3>📌 課堂提醒與作業 <small>${esc(e.message)}（老師：學號空白，輸入主密碼）</small> <button type="button" data-blogin>登入</button></h3>`; return; }
     if(el!==document.getElementById('board')) return;
+    board=j;
     const me=j.teacher?'老師':j.me?esc(j.me.cls+' '+j.me.name):'';
     let h=`<h3>📌 課堂提醒與作業 <small>${me?'已登入：'+me:'登入後可以回覆'}</small>${!j.teacher&&!j.can_reply?' <button type="button" data-blogin>學號登入</button>':''}${j.teacher&&j.cal&&!j.cal.on?' <button type="button" data-con>📅 加入課程行事曆</button>':''}</h3>`;
     if(j.teacher) h+=`<div class="bnew"><textarea placeholder="寫給學生的課堂提醒或作業，可以用 Markdown，例如 **粗體**、- 清單（網址會自動變成連結）" maxlength="1000"></textarea><div class="bprev" hidden></div>
       <div class="brow"><select aria-label="給哪個班"><option value="">${esc(byId[cat].name)}的學生（${esc(j.classes.join('、'))}）</option>${j.classes.map(c=>`<option>${esc(c)}</option>`).join('')}</select><button type="button" class="pri" data-bpost>發布</button><span class="berr"></span></div></div>`;
     h+=j.posts.length?j.posts.map(p=>`<div class="bpost${boardOpen.has(p.id)?' open':''}" data-id="${p.id}">
-      <div class="bline"><div><div class="bmeta"><span class="bcls">${esc(p.cls||(byId[cat].name+'全部'))}</span><span>${esc(p.ts)}</span>${j.teacher?`<button type="button" class="x" data-bdel="post" data-id="${p.id}">刪除</button>`:''}</div>
+      <div class="bline"><div><div class="bmeta"><span class="bcls">${esc(p.cls||(byId[cat].name+'全部'))}</span><span>${esc(p.ts)}</span>${j.teacher?`<button type="button" class="x" data-bedit="${p.id}">編輯</button><button type="button" class="x" data-bdel="post" data-id="${p.id}">刪除</button>`:''}</div>
       ${postBody(p.body)}</div>${j.can_reply||p.replies.length?`<button type="button" class="bopen" data-bopen="${p.id}">💬 ${p.replies.length?'回覆 '+p.replies.length:'回覆'}</button>`:''}</div>
       <div class="breps">${p.replies.map(r=>`<div class="brep${r.teacher?' t':''}"><b>${esc(r.who)}</b>${linkify(r.body)} <span class="bmeta" style="display:inline">${esc(r.ts)}</span>${j.teacher||r.mine?` <button type="button" class="x" data-bdel="reply" data-id="${r.id}">刪除</button>`:''}</div>`).join('')}
       ${j.can_reply?`<div class="brow"><input maxlength="300" placeholder="回覆…" aria-label="回覆"><button type="button" data-breply="${p.id}">送出</button><span class="berr"></span></div>`:''}</div></div>`).join('')
@@ -880,6 +889,18 @@ body.dragging,body.dragging *{cursor:grabbing!important}
       if(b.hasAttribute('data-bpost')){
         const box=b.closest('.bnew'), body=box.querySelector('textarea').value.trim(); if(!body) return;
         b.disabled=true; await boardApi('/api/board/post',{cat,cls:box.querySelector('select').value,body}); loadBoard(cat); return;
+      }
+      if(b.dataset.bedit){ editPost(+b.dataset.bedit); return; }
+      if(b.hasAttribute('data-bcancel')||b.dataset.bsave){
+        const box=b.closest('.bnew');
+        if(b.dataset.bsave){
+          const body=box.querySelector('textarea').value.trim(); if(!body){ errOf(b).textContent='內容是空的。不要這則公告的話，請按取消後再按刪除'; return; }
+          b.disabled=true; await boardApi('/api/board/edit',{id:+b.dataset.bsave,cls:box.querySelector('select').value,body});
+        }
+        const v=document.querySelector('#board .bnew textarea'), draft=v&&!v.closest('.bpost')?v.value:'';
+        await loadBoard(cat);
+        const n=document.querySelector('#board .bnew textarea'); if(n&&draft){ n.value=draft; n.dispatchEvent(new Event('input',{bubbles:true})); }
+        return;
       }
       if(b.dataset.breply){
         const inp=b.closest('.brow').querySelector('input'), body=inp.value.trim(); if(!body) return;
