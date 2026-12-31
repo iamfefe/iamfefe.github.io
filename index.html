@@ -94,7 +94,7 @@ a{color:inherit;text-decoration:none}
 .card:hover .arrow,.tile:hover .arrow{transform:translateX(4px)}
 
 /* ---------- category tiles ---------- */
-.tiles{display:grid;grid-template-columns:repeat(9,1fr);border-bottom:1px solid var(--line)}
+.tiles{display:grid;grid-template-columns:repeat(var(--n,9),1fr);border-bottom:1px solid var(--line)}
 .tile{position:relative;padding:18px 16px 16px;min-height:300px;display:flex;flex-direction:column;border-right:1px solid var(--line);cursor:pointer;text-align:left;font:inherit;color:inherit;border-top:0;border-bottom:0;border-left:0;transition:filter .15s}
 .tile:last-child{border-right:0}
 .tile:hover{filter:brightness(1.05) saturate(1.1)}
@@ -371,12 +371,22 @@ body.viewing .logo:hover{opacity:.7}
 /* 老師登入後長按圖卡換順序（使用者 2026-12-31） */
 .can-sort{position:relative}
 .can-sort .card{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
-.sort-hint{grid-column:1/-1;margin:0;font-size:13px;color:var(--muted)}
+.sort-hint{grid-column:1/-1;margin:0;font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.sort-hint button{font:inherit;font-weight:700;padding:4px 12px;border:1px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);cursor:pointer}
 .sorting .sort-hint{visibility:hidden}
-.l-grid.sorting .card{cursor:grab;transform:none;animation:wiggle .3s ease-in-out infinite alternate;animation-delay:-.05s!important;outline:2px dashed #1f5fd1;outline-offset:2px}
+/* 圖卡編輯（使用者 2026-12-31）：＋ 新增圖卡、抖動時的刪除和編輯鈕；畫面在 card-edit.js，老師按了才載入 */
+.add-card{min-height:170px;border:2px dashed #1f5fd1;border-radius:18px;background:transparent;color:#1f5fd1;font:inherit;font-weight:800;font-size:16px;cursor:pointer}
+.add-card b{display:block;font-size:34px;line-height:1.1}
+.add-card:hover{background:#1f5fd1;color:#fff}
+.sorting .add-card{visibility:hidden}
+.card .c-del,.card .c-edit{position:absolute;z-index:3;cursor:pointer;color:#fff;font-weight:800}
+.card .c-del{left:-9px;top:-9px;width:30px;height:30px;border-radius:50%;background:#d03b3b;border:2px solid #fff;display:grid;place-items:center;font-size:15px;line-height:1;box-shadow:0 2px 5px rgba(0,0,0,.3)}
+.card .c-edit{left:50%;top:66px;transform:translateX(-50%);padding:5px 16px;border-radius:999px;background:#1f5fd1;border:2px solid #fff;font-size:14px;white-space:nowrap;box-shadow:0 2px 5px rgba(0,0,0,.3)}
+.sort-ghost .c-del,.sort-ghost .c-edit{display:none}
+.l-grid.sorting .card{cursor:grab;transform:none;animation:sortwiggle .3s ease-in-out infinite alternate;animation-delay:-.05s!important;outline:2px dashed #1f5fd1;outline-offset:2px}
 .l-grid.sorting .card:nth-child(2n){animation-duration:.34s;animation-delay:-.2s!important;animation-direction:alternate-reverse}
 .l-grid.sorting .card:nth-child(3n){animation-duration:.27s;animation-delay:-.12s!important}
-@keyframes wiggle{from{rotate:-1deg}to{rotate:1deg}}
+@keyframes sortwiggle{from{rotate:-1deg}to{rotate:1deg}}
 .l-grid.sorting .card.held{opacity:.25;animation:none}
 .sort-ghost.card{position:fixed;left:0;top:0;z-index:90;margin:0;pointer-events:none;transition:none;scale:1.06;box-shadow:0 14px 28px rgba(30,24,20,.35)}
 body.dragging,body.dragging *{cursor:grabbing!important}
@@ -581,8 +591,24 @@ body.dragging,body.dragging *{cursor:grabbing!important}
   const mascot=dEl.querySelector('.mascot');
   mascot.addEventListener('click',()=>{mascot.classList.remove('wave');void mascot.offsetWidth;mascot.classList.add('wave')});
 
-  const cats=window.CATEGORIES, items=window.PROJECTS;
-  const byId=Object.fromEntries(cats.map(c=>[c.id,c]));
+  // 圖卡和類別＝projects.js ＋ 老師在首頁改過的部分（k-server /api/site，使用者 2026-12-31）。這三個一直是同一個物件，內容由 applySite 重填
+  const BASE_CATS=window.CATEGORIES, BASE_ITEMS=window.PROJECTS, cats=[], items=[], byId={};
+  const keyOf=p=>'click-'+(p.id||p.title);
+  let site={cards:{},cats:{}};
+  function applySite(s){
+    site={cards:s&&s.cards||{},cats:s&&s.cats||{}};
+    const cl=BASE_CATS.map((c,i)=>({...c,pos:i,...site.cats[c.id],id:c.id,lock:c.lock}));
+    Object.entries(site.cats).forEach(([id,d])=>{ if(d.new&&!BASE_CATS.some(c=>c.id===id)) cl.push({pos:98,...d,id,lock:false}); });
+    cats.splice(0,cats.length,...cl.filter(c=>!c.deleted).sort((a,b)=>a.pos-b.pos));
+    Object.keys(byId).forEach(k=>delete byId[k]); cats.forEach(c=>byId[c.id]=c);
+    const known=new Set(BASE_ITEMS.map(keyOf));
+    const all=[...Object.entries(site.cards).filter(([k,d])=>d.new&&!known.has(k)).map(([k,d])=>({...d,id:k.slice(6)})),
+      ...BASE_ITEMS.map(p=>{ const d=site.cards[keyOf(p)]; return d?{...p,...d,id:p.id||p.title}:p; })];
+    items.splice(0,items.length,...all.filter(p=>!p.deleted).map(p=>byId[p.cat]?p:{...p,cat:'misc'}));   // 類別不見了的圖卡放到「其他」
+  }
+  const SITE_KEY='fefe-site';   // 上次看到的公開版本，先用它畫，畫面才不會跳
+  let siteSeen=''; try{ siteSeen=localStorage.getItem(SITE_KEY)||''; }catch(_){}
+  try{ applySite(JSON.parse(siteSeen||'{}')); }catch(_){ applySite({}); }
   const isExt=u=>/^https?:\/\//.test(u);
   // Can this material open in the split view (iframe) under the top bar?
   // frame:false in projects.js = site refuses to be embedded (e.g. Canva) -> new tab.
@@ -596,7 +622,6 @@ body.dragging,body.dragging *{cursor:grabbing!important}
   // 卡片標題裡「數概／數應第Ｘ章」的Ｘ標紅色；章後面的任務類（實作、複習…；章後直接接冒號時就是冒號後的教學網頁、寶箱大冒險…）也標紅色
   const titleHtml=t=>esc(t).replace(/((?:數概|數應)第)([一二三四五六七八九十0-9]+)(章)(?:([^：:（(]+)|([：:])([^（(]+))?/g,
     (m,a,n,c,kind,colon,after)=>a+'<span class="chn">'+n+'</span>'+c+(kind?'<span class="chn">'+kind+'</span>':colon?colon+'<span class="chn">'+after+'</span>':''));
-  document.getElementById('countMeta').textContent=items.length+' Items';
   document.getElementById('yr').textContent=new Date().getFullYear();
 
   // ---- view counts (self-hosted on k-server: https://iamfefe.kulimi.tw) ----
@@ -604,21 +629,20 @@ body.dragging,body.dragging *{cursor:grabbing!important}
   // (set id:"..." on a project in projects.js to keep its count if you rename it).
   // Old GoatCounter numbers were carried over on 2026-12-06, so nothing restarted from 0.
   const STATS='https://iamfefe.kulimi.tw';
-  const keyOf=p=>'click-'+(p.id||p.title);
-  const counts={};
+  const counts={}; let lastCounts=null;
   function paintViews(){
     document.querySelectorAll('.views[data-key]').forEach(el=>{
       const n=counts[el.dataset.key];
       el.textContent=n==null?'':'👀 '+n.toLocaleString();
     });
   }
+  const fillCounts=()=>{ if(lastCounts) items.forEach(p=>{ const k=keyOf(p); if(counts[k]==null) counts[k]=lastCounts[k]||0; }); };
   async function loadCounts(){
     let all=null;
     try{ const r=await fetch(STATS+'/api/counts',{cache:'no-store'}); if(r.ok) all=await r.json(); }catch(_){}  // offline / blocked
     if(!all) return;
     document.getElementById('siteViews').textContent='本站瀏覽 '+(all.TOTAL||0).toLocaleString()+' 次';
-    items.forEach(p=>{ const k=keyOf(p); counts[k]=all[k]||0; });
-    paintViews();
+    lastCounts=all; fillCounts(); paintViews();
     renderFeatured();
   }
   // count a click on any material card (split view or new tab); sendBeacon still sends while the page is leaving
@@ -923,10 +947,10 @@ body.dragging,body.dragging *{cursor:grabbing!important}
     const key=esc(keyOf(p));
     return `<a class="card" href="${emb?'#view='+encodeURIComponent(p.url):esc(withTok(p.url))}"${tgt} data-key="${key}" title="${esc(p.desc||'')}"${p.login?' data-login="'+esc(p.login)+'"':''}>
       <div class="thumb" style="background:${c.color}">
-        <span class="badge">${p.login?'🔒 ':''}${esc(p.tag||c.name)}</span>${isNew(p)?'<span class="new">NEW</span>':''}<span class="big">${c.char}</span>${ytId(p.url)?PLAY:ICONS[c.icon]}
+        <span class="badge">${p.login?'🔒 ':''}${esc(p.tag||c.name)}</span>${isNew(p)?'<span class="new">NEW</span>':''}<span class="big">${esc(c.char)}</span>${ytId(p.url)?PLAY:ICONS[c.icon]||ICONS.dice}
       </div>
       <div class="body"><h3>${titleHtml(p.title)}${emb?'':'<span class="ext">新分頁 ↗</span>'}</h3><p>${esc(p.desc||'')}</p>${p.btn?`<span class="cbtn" role="link" tabindex="0" data-go="${esc(p.btn.url)}">${esc(p.btn.label)}</span>`:''}
-      <div class="foot"><span>${c.name}<span class="d"> · ${esc(p.date||'')}</span></span><span class="fr"><span class="views" data-key="${key}" title="點擊次數"></span><span class="arrow">→</span></span></div></div></a>`;
+      <div class="foot"><span>${esc(c.name)}<span class="d"> · ${esc(p.date||'')}</span></span><span class="fr"><span class="views" data-key="${key}" title="點擊次數"></span><span class="arrow">→</span></span></div></div></a>`;
   }
 
   // "Most used": top 3 by click count; until there's enough data, fill with featured:true, then newest items
@@ -948,19 +972,25 @@ body.dragging,body.dragging *{cursor:grabbing!important}
 
   // tiles
   const tilesEl=document.getElementById('cats');
+  function paintTiles(){
+  document.getElementById('countMeta').textContent=items.length+' Items';
+  tilesEl.style.setProperty('--n',cats.length>11?Math.ceil(cats.length/2):cats.length);
   tilesEl.innerHTML=cats.map(c=>{
     const n=items.filter(p=>p.cat===c.id).length;
     return `<button class="tile" data-cat="${c.id}" style="background:${c.color}">
-      <span class="char">${c.char}</span><span class="lab">${c.en}</span>
-      <span class="nm">${c.name}</span><span class="ds">${c.desc}</span>
-      <span class="ic">${ICONS[c.icon]}</span>
+      <span class="char">${esc(c.char)}</span><span class="lab">${esc(c.en||'')}</span>
+      <span class="nm">${esc(c.name)}</span><span class="ds">${esc(c.desc||'')}</span>
+      <span class="ic">${ICONS[c.icon]||ICONS.dice}</span>
       <span class="bt"><span>${c.lock?(c.id==='mm'?'🔒 資二一登入':c.id==='proj'?'🔒 學號登入':'🔒 需要密碼'):n?n+' ITEMS':'COMING SOON'}</span><span class="arrow">→</span></span></button>`;
   }).join('');
+  }
+  paintTiles();
 
   // list + filters
   let cur='all', q='', cardOrder={}, sorting=false, sortDirty=false;
   const fEl=document.getElementById('filters'), lEl=document.getElementById('list'), tEl=document.getElementById('listTitle');
-  fEl.innerHTML=`<button class="pill on" data-cat="all">全部</button>`+cats.map(c=>`<button class="pill" data-cat="${c.id}"><i style="background:${c.color}"></i>${c.name}${c.lock?' 🔒':''}</button>`).join('');
+  const paintPills=()=>{ fEl.innerHTML=`<button class="pill on" data-cat="all">全部</button>`+cats.map(c=>`<button class="pill" data-cat="${c.id}"><i style="background:${c.color}"></i>${esc(c.name)}${c.lock?' 🔒':''}</button>`).join(''); };
+  paintPills();
   // 數概、數應分類照標題小到大：「第三章」「第十章」「二段」這些中文數字當成數字比（三 < 五 < 十）
   const TITLE_SORT=new Set(['dt','da']);
   const ZH={〇:0,零:0,一:1,二:2,兩:2,三:3,四:4,五:5,六:6,七:7,八:8,九:9};
@@ -992,10 +1022,10 @@ body.dragging,body.dragging *{cursor:grabbing!important}
       const groups=[...new Set(rows.map(gi))].sort((a,b)=>a-b);
       html=groups.map(g=>'<div class="old-sep sub-sep" role="heading" aria-level="3">'+esc(gn(g))+'</div>'+rows.filter(p=>gi(p)===g).sort((x,y)=>(ordPos(gn(g),x)-ordPos(gn(g),y))||((+x.subFirst||99)-(+y.subFirst||99))||titleCmp(x,y)).map(cardIn(gn(g))).join('')).join('');
     }
-    const canSort=cur!=='all'&&!kw&&rows.length>0&&!!lockToken();   // 「全部」照日期排，不能自己排
-    if(canSort) html='<p class="sort-hint">按住圖卡不放，就可以拖曳換順序。'+(cur==='misc'?'':'存好後，學生看到的也是這個順序。')+'</p>'+html;
+    const teach=!kw&&!!lockToken(), canSort=cur!=='all'&&rows.length>0&&teach;   // 「全部」照日期排，不能自己排
+    if(teach) html='<p class="sort-hint">'+(canSort?'按住圖卡不放，可以換順序、編輯或刪除。':'')+'<button type="button" data-ed="manage">類別管理與資源回收桶</button></p>'+html+(cur==='all'?'':'<button type="button" class="add-card" data-ed="add"><b>＋</b>新增圖卡</button>');
     const hasBoard=cur!=='all'&&cur!=='misc'&&!kw;   // 課堂提醒與作業留言板
-    lEl.innerHTML=(hasBoard?`<section class="board" id="board" data-cat="${cur}"><h3>📌 課堂提醒與作業 <small>讀取中…</small></h3></section>`:'')+(rows.length?html:`<div class="empty">${kw?'找不到符合「'+esc(q)+'」的教材。':'這個分類還在準備中，敬請期待 ✻'}</div>`);
+    lEl.innerHTML=(hasBoard?`<section class="board" id="board" data-cat="${cur}"><h3>📌 課堂提醒與作業 <small>讀取中…</small></h3></section>`:'')+(rows.length||teach?html:`<div class="empty">${kw?'找不到符合「'+esc(q)+'」的教材。':'這個分類還在準備中，敬請期待 ✻'}</div>`);
     if(hasBoard) loadBoard(cur);
     lEl.classList.toggle('can-sort',canSort);
     fEl.querySelectorAll('.pill').forEach(b=>b.classList.toggle('on',b.dataset.cat===cur));
@@ -1007,6 +1037,8 @@ body.dragging,body.dragging *{cursor:grabbing!important}
       const ok=await askPassword(cat);
       if(!ok) return false;
       if(typeof ok==='string'){ location.hash='#view='+encodeURIComponent(ok); return false; }
+      if(lockToken()) await Promise.race([loadSite(),new Promise(r=>setTimeout(r,2000))]);   // 老師：連「其他」和回收桶一起拿
+      if(!byId[cat]) cat='all';
       renderFeatured();
     }
     if(cat!=='all') await Promise.race([ordReady,new Promise(r=>setTimeout(r,1500))]);
@@ -1018,21 +1050,57 @@ body.dragging,body.dragging *{cursor:grabbing!important}
     const j=await r.json().catch(()=>({})); if(!r.ok) throw new Error(j.error||'沒有存成功，請再按一次');
     return j;
   }
+  // ---- 圖卡編輯系統（使用者 2026-12-31）：資料在 k-server /api/site（site_edit.py），編輯畫面在 card-edit.js ----
+  function useSite(s){   // 套用新的資料，整頁重畫
+    applySite(s); fillCounts(); paintTiles(); paintPills(); featKeys=''; renderFeatured();
+    if(cur!=='all'&&!byId[cur]) cur='all';
+    if(!sorting) render();
+  }
+  async function loadSite(){
+    const tok=lockToken();
+    try{
+      const r=await fetch(STATS+'/api/site',{cache:'no-store',headers:tok?{Authorization:'Bearer '+tok}:{}}); if(!r.ok) return;
+      const t=await r.text(), s=JSON.parse(t);
+      if(!tok){ if(t===siteSeen) return; siteSeen=t; try{ localStorage.setItem(SITE_KEY,t); }catch(_){} }
+      useSite(s);
+    }catch(_){}   // 連不上：維持 projects.js 和上次看到的樣子
+  }
+  async function saveSite(patch){
+    const r=await fetch(STATS+'/api/site',{method:'POST',headers:{Authorization:'Bearer '+lockToken()},body:JSON.stringify(patch)});
+    const j=await r.json().catch(()=>({})); if(!r.ok) throw new Error(j.error||'沒有存成功，請再試一次');
+    useSite(j);
+  }
+  let edP=null;
+  const cardEdit=()=>edP=edP||new Promise((ok,no)=>{
+    window.fefeSite={cats,items,byId,BASE_CATS,BASE_ITEMS,ICONS,keyOf,esc,card,canEmbed,isExt,ytId,save:saveSite,msg:outMsg,site:()=>site,cur:()=>cur,go:choose};
+    const s=document.createElement('script'); s.src='card-edit.js?v=20261231a'; s.onload=()=>ok(window.fefeCardEdit); s.onerror=()=>{ edP=null; s.remove(); no(); }; document.head.appendChild(s);
+  });
+  // act: add | edit | del | manage。抖動時按編輯或刪除：還沒存的順序先存起來
+  async function edit(act,key){
+    try{
+      const again=sorting&&act==='del';   // 刪完一張，繼續抖動，可以再刪下一張
+      if(sorting){ if(sortDirty) await saveSort(); else cancelSort(); if(sorting) return; }
+      await (await cardEdit())[act](key);
+      if(again&&lEl.classList.contains('can-sort')){ sortDirty=sortReset=false; startSort(); }
+    }catch(_){ outMsg('編輯畫面載入失敗，請檢查網路再試一次'); }
+  }
+  document.addEventListener('click',e=>{ const b=e.target.closest('[data-ed]'); if(b&&lEl.contains(b)) edit(b.dataset.ed); });
   async function loadOrder(){ try{ cardOrder=(await orderApi()).order||{}; }catch(_){} }   // 連不上就照預設順序
-  const ordReady=loadOrder();
+  const ordReady=Promise.all([loadOrder(),loadSite()]);
   let bar=null, press=null, drag=null, sortReset=false;
   const cardsIn=()=>[...lEl.querySelectorAll('.card')];
   function startSort(){
     sorting=true;
     lEl.classList.add('sorting');
+    cardsIn().forEach(c=>{ if(!c.querySelector('.c-del')) c.insertAdjacentHTML('beforeend','<span class="c-del" role="button" aria-label="刪除" title="刪除">✕</span><span class="c-edit" role="button">編輯</span>'); });
     if(bar) return;
     bar=document.createElement('div'); bar.className='sort-bar'; bar.setAttribute('role','toolbar'); bar.setAttribute('aria-label','調整圖卡順序');
-    bar.innerHTML='<b>拖曳圖卡換順序</b><button type="button" data-s="save">儲存順序</button><button type="button" data-s="cancel">取消</button><button type="button" data-s="reset">恢復預設</button>';
+    bar.innerHTML='<b>拖曳換順序，或按 ✕ 刪除、編輯</b><button type="button" data-s="save">儲存順序</button><button type="button" data-s="cancel">取消</button><button type="button" data-s="reset">恢復預設</button>';
     bar.style.top=Math.max(0,document.querySelector('.top').getBoundingClientRect().bottom)+8+'px';
     document.body.appendChild(bar);
     bar.addEventListener('click',e=>{ const b=e.target.closest('[data-s]'); if(b) ({save:saveSort,cancel:cancelSort,reset:resetSort})[b.dataset.s](); });
   }
-  function endSort(){ dropCard(); sorting=false; lEl.classList.remove('sorting'); if(bar){ bar.remove(); bar=null; } }
+  function endSort(){ dropCard(); sorting=false; lEl.classList.remove('sorting'); lEl.querySelectorAll('.c-del,.c-edit').forEach(x=>x.remove()); if(bar){ bar.remove(); bar=null; } }
   function cancelSort(){ endSort(); sortDirty=sortReset=false; render(); }
   function resetSort(){
     const keep=cardOrder; endSort(); cardOrder={}; render(); cardOrder=keep;
@@ -1072,7 +1140,7 @@ body.dragging,body.dragging *{cursor:grabbing!important}
   }
   function dropCard(){ if(press){ clearTimeout(press.t); press=null; } if(!drag) return; drag.c.classList.remove('held'); drag.gh.remove(); document.body.classList.remove('dragging'); drag=null; }
   lEl.addEventListener('pointerdown',e=>{
-    const c=e.target.closest('.card'); if(!c||e.button||!e.isPrimary||!lEl.classList.contains('can-sort')) return;
+    const c=e.target.closest('.card'); if(!c||e.button||e.target.closest('.c-del,.c-edit')||!e.isPrimary||!lEl.classList.contains('can-sort')) return;
     if(press) clearTimeout(press.t);
     const touch=e.pointerType!=='mouse';
     press={c,x:e.clientX,y:e.clientY,touch,id:e.pointerId};
@@ -1090,7 +1158,7 @@ body.dragging,body.dragging *{cursor:grabbing!important}
   document.addEventListener('touchmove',e=>{ if(drag&&e.cancelable) e.preventDefault(); },{passive:false});   // 拿起圖卡時畫面不要跟著捲
   lEl.addEventListener('contextmenu',e=>{ if(sorting||(press&&press.touch)) e.preventDefault(); });
   lEl.addEventListener('dragstart',e=>{ if(lEl.classList.contains('can-sort')) e.preventDefault(); });
-  addEventListener('click',e=>{ if(sorting&&e.target.closest&&e.target.closest('#list .card')){ e.preventDefault(); e.stopImmediatePropagation(); } },true);   // 抖動時不會打開網頁
+  addEventListener('click',e=>{ if(sorting&&e.target.closest&&e.target.closest('#list .card')){ e.preventDefault(); e.stopImmediatePropagation(); const b=e.target.closest('.c-del,.c-edit'); if(b) edit(b.classList.contains('c-del')?'del':'edit',b.closest('.card').dataset.key); } },true);   // 抖動時不會打開網頁
   addEventListener('keydown',e=>{ if(e.key==='Escape'&&sorting) cancelSort(); });
   // a single material with login:"da" (數應作業上傳區) asks for the 學號 login before it opens
   document.addEventListener('click',async e=>{
