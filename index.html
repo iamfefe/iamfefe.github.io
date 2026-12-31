@@ -330,7 +330,7 @@ body.viewing .logo:hover{opacity:.7}
 .card:hover{box-shadow:0 4px 0 #e2d4ba,0 0 0 3px var(--yellow)}
 .card:active{box-shadow:0 1px 0 #e2d4ba}
 @media (max-width:560px){.f-grid,.l-grid{grid-template-columns:repeat(2,1fr);gap:12px}.card h3{font-size:17px}}
-/* 「其他」長按圖卡換順序（使用者 2026-12-31） */
+/* 老師登入後長按圖卡換順序（使用者 2026-12-31） */
 .can-sort{position:relative}
 .can-sort .card{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .sort-hint{grid-column:1/-1;margin:0;font-size:13px;color:var(--muted)}
@@ -830,20 +830,24 @@ body.dragging,body.dragging *{cursor:grabbing!important}
     tEl.textContent=cur==='all'?'全部教材':byId[cur].name;
     // 分類裡：2026/11/27（含）以前建的放後半段，中間一條水平線（使用者 2026-12-14）
     const OLD='2026-11-27', isOld=p=>cur!=='all'&&!p.pin&&p.date&&p.date<=OLD;
-    const fresh=rows.filter(p=>!isOld(p)), old=rows.filter(isOld);
-    let html=fresh.map(card).join('')+(fresh.length&&old.length?'<div class="old-sep" role="separator">二段以前</div>':'')+old.map(card).join('');
+    // 老師排的順序；還沒排過的（新圖卡）是 -1，放該組最前面。g＝組名，只能在同一組裡移動
+    const ordPos=(g,p)=>(cardOrder[g]||[]).indexOf(keyOf(p)), byOrd=(a,g)=>cur==='all'?a:a.sort((x,y)=>ordPos(g,x)-ordPos(g,y));
+    const cardIn=g=>p=>card(p).replace('<a class="card"','<a class="card" data-g="'+esc(g)+'"');
+    const fresh=byOrd(rows.filter(p=>!isOld(p)),cur), old=byOrd(rows.filter(isOld),cur+'/old');
+    let html=fresh.map(cardIn(cur)).join('')+(fresh.length&&old.length?'<div class="old-sep" role="separator">二段以前</div>':'')+old.map(cardIn(cur+'/old')).join('');
     // 「其他」按科目分組，每組一條標題線（使用者 2026-12-14）
     if(cur==='misc'){
       const SUBS=['數概＋數應','數概','數應','多媒體','打字','班級經營','個人'], gi=p=>{const i=SUBS.indexOf(p.sub);return i<0?SUBS.length:i};
-      const ordPos=(g,p)=>(cardOrder[SUBS[g]||'未分類']||[]).indexOf(keyOf(p));   // 自己排的順序；還沒排過的（新圖卡）是 -1，放最前面
+      const gn=g=>SUBS[g]||'未分類';
       const groups=[...new Set(rows.map(gi))].sort((a,b)=>a-b);
-      html=groups.map(g=>'<div class="old-sep sub-sep" role="heading" aria-level="3">'+esc(SUBS[g]||'未分類')+'</div>'+rows.filter(p=>gi(p)===g).sort((x,y)=>(ordPos(g,x)-ordPos(g,y))||((+x.subFirst||99)-(+y.subFirst||99))||titleCmp(x,y)).map(card).join('')).join('');
+      html=groups.map(g=>'<div class="old-sep sub-sep" role="heading" aria-level="3">'+esc(gn(g))+'</div>'+rows.filter(p=>gi(p)===g).sort((x,y)=>(ordPos(gn(g),x)-ordPos(gn(g),y))||((+x.subFirst||99)-(+y.subFirst||99))||titleCmp(x,y)).map(cardIn(gn(g))).join('')).join('');
     }
+    const canSort=cur!=='all'&&!kw&&rows.length>0&&!!lockToken();   // 「全部」照日期排，不能自己排
+    if(canSort) html='<p class="sort-hint">按住圖卡不放，就可以拖曳換順序。'+(cur==='misc'?'':'存好後，學生看到的也是這個順序。')+'</p>'+html;
     const hasBoard=cur!=='all'&&cur!=='misc'&&!kw;   // 課堂提醒與作業留言板
     lEl.innerHTML=(hasBoard?`<section class="board" id="board" data-cat="${cur}"><h3>📌 課堂提醒與作業 <small>讀取中…</small></h3></section>`:'')+(rows.length?html:`<div class="empty">${kw?'找不到符合「'+esc(q)+'」的教材。':'這個分類還在準備中，敬請期待 ✻'}</div>`);
     if(hasBoard) loadBoard(cur);
-    lEl.classList.toggle('can-sort',cur==='misc'&&!kw);
-    if(cur==='misc'&&!kw&&rows.length) lEl.insertAdjacentHTML('afterbegin','<p class="sort-hint">按住圖卡不放，就可以拖曳換順序。</p>');
+    lEl.classList.toggle('can-sort',canSort);
     fEl.querySelectorAll('.pill').forEach(b=>b.classList.toggle('on',b.dataset.cat===cur));
     tilesEl.querySelectorAll('.tile').forEach(b=>b.classList.toggle('on',b.dataset.cat===cur));
   }
@@ -855,22 +859,21 @@ body.dragging,body.dragging *{cursor:grabbing!important}
       if(typeof ok==='string'){ location.hash='#view='+encodeURIComponent(ok); return false; }
       renderFeatured();
     }
-    if(cat==='misc') await Promise.race([loadOrder(),new Promise(r=>setTimeout(r,2000))]);
+    if(cat!=='all') await Promise.race([ordReady,new Promise(r=>setTimeout(r,1500))]);
     cur=cat; render(); return true;
   }
-  // ---- 「其他」長按圖卡換順序，順序存在 k-server /api/card-order（使用者 2026-12-31）----
+  // ---- 老師登入後長按圖卡換順序（「全部」以外的類別），存在 k-server /api/card-order，大家看到同一個順序（使用者 2026-12-31）----
   async function orderApi(opt){
-    const r=await fetch(STATS+'/api/card-order',{cache:'no-store',...opt,headers:{Authorization:'Bearer '+lockToken()}});
+    const r=await fetch(STATS+'/api/card-order',{cache:'no-store',...opt,headers:opt?{Authorization:'Bearer '+lockToken()}:{}});
     const j=await r.json().catch(()=>({})); if(!r.ok) throw new Error(j.error||'沒有存成功，請再按一次');
     return j;
   }
   async function loadOrder(){ try{ cardOrder=(await orderApi()).order||{}; }catch(_){} }   // 連不上就照預設順序
+  const ordReady=loadOrder();
   let bar=null, press=null, drag=null, sortReset=false;
   const cardsIn=()=>[...lEl.querySelectorAll('.card')];
-  // 每張圖卡記住自己的分組標題，只能在同一組裡移動
   function startSort(){
-    sorting=true; let g='';
-    [...lEl.children].forEach(x=>{ if(x.classList.contains('sub-sep')) g=x.textContent; else if(x.classList.contains('card')) x._g=g; });
+    sorting=true;
     lEl.classList.add('sorting');
     if(bar) return;
     bar=document.createElement('div'); bar.className='sort-bar'; bar.setAttribute('role','toolbar'); bar.setAttribute('aria-label','調整圖卡順序');
@@ -886,11 +889,10 @@ body.dragging,body.dragging *{cursor:grabbing!important}
     sortReset=sortDirty=true; startSort();
   }
   async function saveSort(){
-    const o={}; if(!sortReset) cardsIn().forEach(c=>(o[c._g]=o[c._g]||[]).push(c.dataset.key));
+    const o={}; cardsIn().forEach(c=>{ const k=o[c.dataset.g]=o[c.dataset.g]||[]; if(!sortReset) k.push(c.dataset.key); });   // 空的＝恢復預設
     const bs=bar.querySelectorAll('button'); bs.forEach(b=>b.disabled=true);
     try{
-      await orderApi({method:'POST',body:JSON.stringify({order:o})});
-      cardOrder=o; cancelSort(); outMsg('已儲存新的順序');
+      cardOrder=(await orderApi({method:'POST',body:JSON.stringify({order:o})})).order; cancelSort(); outMsg('已儲存新的順序');
     }catch(e){ bs.forEach(b=>b.disabled=false); outMsg(e.message==='Failed to fetch'?'連不上伺服器，順序還沒有儲存':e.message); }
   }
   function pickUp(c,x,y){
@@ -903,11 +905,11 @@ body.dragging,body.dragging *{cursor:grabbing!important}
     drag.x=x; drag.y=y; drag.gh.style.translate=`${x-drag.dx}px ${y-drag.dy}px`;
     // offsetLeft/Top ignore the running animations, so cards that are still sliding do not flip back and forth
     const l=lEl.getBoundingClientRect(), px=x-l.left, py=y-l.top, c=drag.c;
-    const t=cardsIn().find(k=>k!==c&&k._g===c._g&&px>=k.offsetLeft&&px<=k.offsetLeft+k.offsetWidth&&py>=k.offsetTop&&py<=k.offsetTop+k.offsetHeight);
+    const t=cardsIn().find(k=>k!==c&&k.dataset.g===c.dataset.g&&px>=k.offsetLeft&&px<=k.offsetLeft+k.offsetWidth&&py>=k.offsetTop&&py<=k.offsetTop+k.offsetHeight);
     if(!t){ drag.last=null; return; }
     if(t===drag.last) return;   // rows can have different heights: one swap per card entered
     drag.last=t;
-    const same=cardsIn().filter(k=>k._g===c._g), was=new Map(same.map(k=>[k,[k.offsetLeft,k.offsetTop]]));
+    const same=cardsIn().filter(k=>k.dataset.g===c.dataset.g), was=new Map(same.map(k=>[k,[k.offsetLeft,k.offsetTop]]));
     if(same.indexOf(c)<same.indexOf(t)) t.after(c); else t.before(c);
     sortDirty=true; sortReset=false;
     if(!matchMedia('(prefers-reduced-motion: reduce)').matches) same.forEach(k=>{ const [a,b]=was.get(k), u=a-k.offsetLeft, v=b-k.offsetTop; if(k!==c&&(u||v)) k.animate([{translate:`${u}px ${v}px`},{translate:'0px 0px'}],{duration:220,easing:'ease-out'}); });
