@@ -72,7 +72,7 @@ const CK = {
  ]],
  step4o2: ['考驗你的觀察力！！', [
   '照答案改：注意粗體<span class="wi wi-b" role="img" aria-label="粗體圖示" title="粗體">B</span>、斜體<span class="wi wi-i" role="img" aria-label="斜體圖示" title="斜體">I</span>、底線<span class="wi wi-u" role="img" aria-label="底線圖示" title="底線">U</span>、框線<span class="wi wi-f" role="img" aria-label="字元框線圖示" title="字元框線"><i>A</i></span>及網底<span class="wi wi-s" role="img" aria-label="字元網底圖示" title="字元網底"><i>A</i></span>，是套用在文字還是段落、字的大小；大部分在「常用」可以找到',
-  '段落框線：常用 / 段落區的「框線」圖示<span class="wi wi-g" role="img" aria-label="框線圖示" title="框線"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#444" stroke-width="1.6" stroke-dasharray="1.6 1.6"><path d="M3 3h18v18H3zM12 3v18M3 12h18"/></svg></span> / 框線及網底 / 套用至「段落」',
+  '<b>段落框線（整段加框）：</b><ol class="sub"><li>游標點在要加框的段落裡（好幾段就全部選取）</li><li>常用 / 段落區的「框線」圖示<span class="wi wi-g wi-dd" role="img" aria-label="框線圖示" title="框線"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#444" stroke-width="1.6" stroke-dasharray="1.6 1.6"><path d="M3 3h18v18H3zM12 3v18M3 12h18"/></svg><small>▾</small></span>，<b>按右邊的小箭頭 ▾</b>，不要直接按圖示</li><li>選單拉到<b>最下面</b>，點<span class="wi" role="img" aria-label="框線及網底圖示" title="框線及網底"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#444" stroke-width="1.6"><path d="M5 2h9l5 5v14H5z"/><path d="M14 2v5h5"/><path d="M3 11h11v10H3z" fill="#f7a004" stroke="#b86e00"/></svg></span>「<b>框線及網底(O)…</b>」</li><li>「框線」分頁：照題目選框線的樣式、色彩、寬度；有網底再到「網底」分頁選顏色</li><li>右下角「<b>套用至</b>」選「<b>段落</b>」（選成「文字」會變成每一行各自加框）/ 確定</li></ol>',
   '分欄：版面配置 / 欄 / 其他欄 / 三 / 勾「分隔線」/ 間距 1 公分（看題目）',
   '表格內容可以先插入再移動比較近，記得改字型！',
   '表格類 / 右鍵 / 表格內容 / 選項 / 左右間距 0',
