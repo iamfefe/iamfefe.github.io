@@ -24,7 +24,7 @@ window.CATEGORIES = [
   { id: "type",  char: "打", en: "TYPING",    name: "打字",   desc: "中英文輸入練習與測驗系統。",       color: "#8b6cf0", icon: "keyboard" },
   { id: "path",  char: "升", en: "FUTURE",    name: "升學",   desc: "設計群升學地圖、統測選採與指引。", color: "#e8453c", icon: "cap" },
   { id: "proj",  char: "專", en: "PROJECT",   name: "專題",   desc: "專題實作、研究方法與觀察練習。",   color: "#20b2aa", icon: "bulb", lock: true },
-  { id: "misc",  char: "他", en: "OTHERS",    name: "其他",   desc: "小工具、手記，還有各種實驗。",     color: "#d9d2c5", icon: "dice", lock: true }   // misc 卡片要加 pic（card-pics.js 裡的彩色圖示，新工具畫新的）和 sub: 數概｜數應｜數概＋數應｜多媒體｜打字｜班級經營｜個人（首頁依此分組）
+  { id: "misc",  char: "他", en: "OTHERS",    name: "其他",   desc: "小工具、手記，還有各種實驗。",     color: "#d9d2c5", icon: "dice", lock: true }   // misc 卡片要加 pic（card-pics.js 裡的彩色圖示，新工具畫新的；連到別的網站而且它有圖示，就用 pic:"site" 加 icon:"圖檔"）和 sub: 數概｜數應｜數概＋數應｜多媒體｜打字｜班級經營｜個人（首頁依此分組）
 ];
 
 window.PROJECTS = [
@@ -117,7 +117,7 @@ window.PROJECTS = [
   { cat: "misc", pic: "keydt", title: "數概第4-5-10章學習單（講解版）", sub: "數概", subFirst: 1, desc: "上課投影講解用：紅字答案先遮住，按一下打開、再按一下遮回去；也可以按空白鍵一個一個打開，或整個大題一起打開。", url: "https://iamfefe.kulimi.tw/review-key/dt.html", frame: false, date: "2026-12-31", tag: "講解" },
   { cat: "misc", pic: "keyda", title: "數應第8-9-10章總複習（講解版）", sub: "數應", subFirst: 1, desc: "上課投影講解用：學習單和 50 題模擬考卷，答案先遮住，按一下打開；選擇題按一下會同時出現答案和解析，也可以按空白鍵一個一個打開。", url: "https://iamfefe.kulimi.tw/review-key/da.html", frame: false, date: "2026-12-31", tag: "講解" },
   { cat: "misc", pic: "seats", title: "各組座位表", sub: "班級經營", desc: "資一3、商一3、資二1、國二2 依段考成績分組的座位表：講桌在下方、組長在最後面、第 1 組靠右；可單班列印，或四班一起印（每班一張 A4）。", url: "https://iamfefe.kulimi.tw/learn-admin/seating", date: "2026-12-14", tag: "座位表" },
-  { cat: "misc", pic: "flag", title: "旗立速登（老師版）", sub: "數概＋數應", subFirst: 2, desc: "旗立教學快易雲（QE）老師登入：帳號密碼自動代入，按登入就能進去管理線上考試、看學生成績、找教學資源。", url: "https://iamfefe.kulimi.tw/fisp-teacher/", frame: false, date: "2026-12-15", tag: "線上測驗" },
+  { cat: "misc", pic: "site", icon: "pics/fisp.png", title: "旗立速登（老師版）", sub: "數概＋數應", subFirst: 2, desc: "旗立教學快易雲（QE）老師登入：帳號密碼自動代入，按登入就能進去管理線上考試、看學生成績、找教學資源。", url: "https://iamfefe.kulimi.tw/fisp-teacher/", frame: false, date: "2026-12-15", tag: "線上測驗" },
   { cat: "misc", pic: "buzzer", title: "班級搶答（老師大螢幕）", sub: "數概＋數應", desc: "像 Kahoot 的分組搶答：選班級、章節、題數開房間，學生在自己電腦作答，大螢幕只顯示各組作答進度，時間到一起揭曉；全組答對率換金幣、全對開寶箱、有道具商店，結束存進寶箱金庫並列出個人成績。", url: "https://iamfefe.kulimi.tw/learn-admin/live", frame: false, date: "2026-12-14", tag: "課堂遊戲" },
   { cat: "misc", pic: "trophy", title: "寶箱金庫排行", sub: "數概＋數應", desc: "寶箱大冒險分組對抗的各組累積金幣（資一3、商一3、資二1、國二2），每場比賽的紀錄可以刪除復原，也能手動加減（兌換獎勵、表現加分）。", url: "https://iamfefe.kulimi.tw/learn-admin/vault", date: "2026-12-14", tag: "儀表板" },
   { cat: "misc", pic: "abcd", title: "寶箱大冒險舉牌 ABCD", sub: "數概＋數應", desc: "寶箱大冒險各組答題用的舉牌：第 1～5 組，每組 A、B、C、D 各一張，共 20 張 A4，大字、顏色和遊戲答案按鈕一樣。", url: "https://iamfefe.kulimi.tw/teach-files/", frame: false, date: "2026-12-14", tag: "上課用品" },
@@ -138,8 +138,8 @@ window.PROJECTS = [
   { cat: "misc", pic: "clapper", title: "分鏡表總覽（資二一）", sub: "多媒體", desc: "每位資二一同學的節電影片分鏡表：作品名稱、鏡數、總秒數、最後儲存時間，點開看正式版並下載。", url: "https://iamfefe.kulimi.tw/storyboard-admin/", date: "2026-12-14", tag: "儀表板" },
   { cat: "misc", pic: "timer", title: "課堂反思摘要（最近 30 分鐘）", sub: "班級經營", desc: "上課當下看最近 30 分鐘（可切 1 小時、今天）學生填的課前期待和課後 3-2-1：心情、想得到什麼、常出現的詞、每個人的句子和問題；建議箱照時間流水全部列出，30 秒自動更新。", url: "https://iamfefe.kulimi.tw/reflect-admin/now/", date: "2026-12-14", tag: "儀表板" },
   { cat: "misc", pic: "heart", title: "學習反思儀表板", sub: "班級經營", desc: "學生最期待的課程排行（可依期待程度、類型、達成率排序）、今天誰沒填、3-2-1、學生問題、建議箱與學生出的題目，可下載 Excel。", url: "https://iamfefe.kulimi.tw/reflect-admin/", date: "2026-12-09", tag: "儀表板" },
-  { cat: "misc", pic: "vocab", title: "單字本：查字・單字卡・每日 10 字", sub: "個人", desc: "輸入中文自動查英文、輸入英文查中文（英文句子會順便檢查文法、拼字並給修正建議），按「查詢」的字存成單字卡可以翻卡複習；以背完 20,000 字為目標，有總進度條、每天背了幾個字的進度紀錄與預計完成日；每天出 10 個沒出過的新字，背過的字隔 1 天、3 天、1 週、1 個月各再複習一次，都答對才算熟記；選擇題隨機考英翻中或中翻英，答錯的字另外記在單字卡的錯題區，答對一次後一星期、一個月各再考一次，兩次都對才移除。資料存在自己的瀏覽器。", url: "vocab/", date: "2026-12-14", tag: "小工具" },
-  { cat: "misc", pic: "calendar", title: "快記行事曆", sub: "個人", desc: "打一句「12/5 15:00 看牙醫」就記好行程，資料存在自己的瀏覽器。", url: "https://iamfefe.github.io/ccalendar/", date: "2026-11-25", tag: "小工具" },
+  { cat: "misc", pic: "site", icon: "vocab/icon-192.png?v=1", title: "單字本：查字・單字卡・每日 10 字", sub: "個人", desc: "輸入中文自動查英文、輸入英文查中文（英文句子會順便檢查文法、拼字並給修正建議），按「查詢」的字存成單字卡可以翻卡複習；以背完 20,000 字為目標，有總進度條、每天背了幾個字的進度紀錄與預計完成日；每天出 10 個沒出過的新字，背過的字隔 1 天、3 天、1 週、1 個月各再複習一次，都答對才算熟記；選擇題隨機考英翻中或中翻英，答錯的字另外記在單字卡的錯題區，答對一次後一星期、一個月各再考一次，兩次都對才移除。資料存在自己的瀏覽器。", url: "vocab/", date: "2026-12-14", tag: "小工具" },
+  { cat: "misc", pic: "site", icon: "https://iamfefe.github.io/ccalendar/icon-192.png?v=1", title: "快記行事曆", sub: "個人", desc: "打一句「12/5 15:00 看牙醫」就記好行程，資料存在自己的瀏覽器。", url: "https://iamfefe.github.io/ccalendar/", date: "2026-11-25", tag: "小工具" },
   { cat: "misc", pic: "note", title: "教學網站開發記錄", sub: "個人", desc: "教學網站和 k-server 後端每次的重點製作與修改歷程，依日期排、可搜尋。原稿在本機「教學網站開發記錄」資料夾。", url: "https://iamfefe.kulimi.tw/devlog/", frame: false, date: "2026-12-16", tag: "記錄" },
   { cat: "misc", pic: "cactus", title: "德州日光 · 2026 旅行手記", sub: "個人", desc: "從奧斯汀到休士頓，德州旅行與進修生活的互動影像手記。", url: "https://iamfefe.kulimi.tw/texas/", frame: false, date: "2026-10-24", tag: "手記" }
 ];

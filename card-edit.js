@@ -34,7 +34,7 @@
 .ed-pick{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
 .ed-box .ed-pick button{width:42px;height:42px;padding:3px;border:2px solid transparent;border-radius:10px;display:grid;place-items:center}
 .ed-box .ed-pick button.on{border-color:#222;box-shadow:0 0 0 2px #1f5fd1}
-.ed-pick svg{width:30px;height:30px}
+.ed-pick svg,.ed-pick img{width:30px;height:30px}.ed-pick img{border-radius:7px}
 @media (max-width:640px){.ed-box{padding:16px}.ed-cols{grid-template-columns:1fr}.ed-pv .card{max-width:190px}.ed-pv .tile{max-width:190px}.ed-two{grid-template-columns:1fr;gap:0}}
 </style>`);
 
@@ -68,6 +68,22 @@
   const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
   const embeds = p => p.frame !== false;
 
+  // 網站的圖示大小不一，統一做成 128px：方形的大圖裁圓角，其他的放在白底圓角方塊上
+  const tile = src => src ? new Promise(ok => {
+    const im = new Image(); im.onerror = () => ok(''); im.onload = () => {
+      try {
+        const w = im.naturalWidth || 128, h = im.naturalHeight || 128, c = document.createElement('canvas'), x = c.getContext('2d', { willReadFrequently: true });
+        c.width = c.height = 128; if (Math.max(w, h) < 8) return ok('');
+        const put = m => { const k = m / Math.max(w, h); x.drawImage(im, 64 - w * k / 2, 64 - h * k / 2, w * k, h * k); };
+        x.imageSmoothingQuality = 'high'; put(128);
+        const d = x.getImageData(0, 0, 128, 128).data, a = (i, j) => d[(j * 128 + i) * 4 + 3]; let any = 0; for (let i = 3; i < d.length; i += 4) any += d[i] > 20;
+        if (!any) return ok('');
+        const full = w >= 64 && a(64, 1) > 200 && a(1, 64) > 200 && a(126, 64) > 200 && a(64, 126) > 200;
+        x.clearRect(0, 0, 128, 128); x.beginPath(); x.moveTo(28, 0); for (const [p, q, r, s] of [[128, 0, 128, 128], [128, 128, 0, 128], [0, 128, 0, 0], [0, 0, 128, 0]]) x.arcTo(p, q, r, s, 28); x.closePath(); x.clip();
+        x.fillStyle = '#fff'; x.fillRect(0, 0, 128, 128); put(full ? 128 : w < 24 ? 72 : 96); ok(c.toDataURL('image/png'));
+      } catch (_) { ok(''); }
+    }; im.src = src;
+  }) : '';
   const freePic = () => {   // 新圖卡先挑一個還沒有人用的圖示
     const P = window.CARD_PICS, used = new Set(S.items.filter(p => p.cat === 'misc').map(p => p.pic || P.auto(S.keyOf(p)))), all = Object.keys(P.names);
     return all.find(k => !used.has(k)) || all[0];
@@ -76,7 +92,7 @@
     const old = key ? fullCard(key) : null;
     if (key && !old) return S.msg('找不到這張圖卡，請重新整理');
     const p = old || { cat: S.cur() === 'all' ? cats[0].id : S.cur(), frame: false, title: '', url: '', desc: '', tag: '' };
-    const PICS = window.CARD_PICS; let pic = PICS.names[p.pic] ? p.pic : key ? PICS.auto(key) : freePic();
+    const PICS = window.CARD_PICS; let icon = p.icon || '', newIcon = false, pic = PICS.names[p.pic] || p.pic === 'site' && icon ? p.pic : key ? PICS.auto(key) : freePic();
     let picked = !!old;   // 老師自己選過打開方式之後，就不再自動猜
     return open(`<h3>${old ? '編輯圖卡' : '新增圖卡'}</h3><form class="ed-cols" novalidate><div>
       <div class="ed-two"><label>類別<select name="cat">${cats.map(c => `<option value="${c.id}"${c.id === p.cat ? ' selected' : ''}>${esc(c.name)}${c.lock ? '（要登入）' : ''}</option>`).join('')}</select></label>
@@ -88,7 +104,7 @@
       <div class="fl" role="radiogroup" aria-label="怎麼打開">怎麼打開
         <label class="opt"><input type="radio" name="how" value="new"${embeds(p) ? '' : ' checked'}><span>開新分頁</span></label>
         <label class="opt"><input type="radio" name="how" value="in"${embeds(p) ? ' checked' : ''}><span>在首頁裡打開 <small>有些網站不允許，例如 Canva、Google</small></span></label></div>
-      <div class="fl" data-pics>圖示 <small>後台的圖卡用，讓您一眼認得出來</small><div class="ed-pick" role="radiogroup" aria-label="圖示">${Object.entries(PICS.names).map(([k, n]) => `<button type="button" role="radio" data-pic="${k}" title="${n}" aria-label="${n}">${PICS.svg(k)}</button>`).join('')}</div></div>
+      <div class="fl" data-pics>圖示 <small data-pn aria-live="polite">後台的圖卡用；連到的網站有圖示的話，會自動用它的</small><div class="ed-pick" role="radiogroup" aria-label="圖示"><button type="button" role="radio" data-pic="site" title="網站自己的圖示" aria-label="網站自己的圖示" hidden><img alt=""></button>${Object.entries(PICS.names).map(([k, n]) => `<button type="button" role="radio" data-pic="${k}" title="${n}" aria-label="${n}">${PICS.svg(k)}</button>`).join('')}</div></div>
       <div class="ed-row"><button type="submit" class="pri">${old ? '儲存' : '新增'}</button><button type="button" data-x>取消</button><span class="ed-err" aria-live="polite"></span></div></div>
       <div class="ed-pv" aria-hidden="true"><small>預覽</small><div></div></div></form>`, box => {
       const f = box.querySelector('form'), E = f.elements, err = box.querySelector('.ed-err'), pv = box.querySelector('.ed-pv>div');
@@ -97,7 +113,7 @@
         if (url && url !== p.url && !/^[a-z][a-z0-9+.-]*:/i.test(url) && /^[\w-]+(\.[\w-]+)+([/?#]|$)/.test(url) && !/\.html?([?#]|$)/i.test(url)) url = 'https://' + url;
         const v = { cat: E.cat.value, title: E.title.value.trim(), url, desc: E.desc.value.trim(), tag: E.tag.value.trim(), frame: E.how.value === 'in' };
         const g = S.groupsOf(v.cat)[+E.sub.value]; if (v.cat === 'misc' && g && SUBS.includes(g.n)) v.sub = g.n;
-        if (v.cat === 'misc') v.pic = pic;
+        if (v.cat === 'misc') { v.pic = pic; if (newIcon) v.icon = icon; }
         return v;
       };
       let was = '';   // 圖卡原本在第幾組；選單是那個類別現在有的組別
@@ -107,11 +123,23 @@
         box.querySelector('[data-sub]').hidden = L.length < 2;
       };
       E.cat.addEventListener('change', fillGroups); fillGroups();
-      box.querySelector('[data-pics]').addEventListener('click', e => { const b = e.target.closest('[data-pic]'); if (b) { pic = b.dataset.pic; paint(); } });
+      box.querySelector('[data-pics]').addEventListener('click', e => { const b = e.target.closest('[data-pic]'); if (b) { pic = b.dataset.pic; byHand = true; paint(); } });
+      let byHand = !!old, asked = old ? p.url : '', timer = 0, own = pic;
+      const findIcon = async () => {   // 網站有圖示就直接用它的；老師自己選過圖示的不換
+        const url = read().url, note = box.querySelector('[data-pn]'); if (E.cat.value !== 'misc' || url === asked || !/^https?:\/\/[^\s/]+\.[^\s/]+/i.test(url)) return;
+        asked = url; note.textContent = '正在找這個網站的圖示…';
+        let got = ''; try { got = await tile((await S.icon(url)).icon); } catch (_) {}
+        if (asked !== url || !box.isConnected) return;
+        icon = got; newIcon = true; if (got && !byHand) pic = 'site'; else if (!got && pic === 'site') pic = own === 'site' ? freePic() : own;
+        note.textContent = got ? '第一個是這個網站自己的圖示' : '這個網站沒有可以用的圖示，請選一個'; paint();
+      };
+      E.url.addEventListener('change', findIcon); E.cat.addEventListener('change', findIcon);
+      E.url.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(findIcon, 700); });
       const paint = () => {
         box.querySelector('[data-pics]').hidden = E.cat.value !== 'misc';
+        const sb = box.querySelector('[data-pic=site]'); sb.hidden = !icon; if (icon) sb.firstChild.src = icon;
         box.querySelectorAll('[data-pic]').forEach(b => { const on = b.dataset.pic === pic; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); });
-        const v = read(); pv.innerHTML = S.card({ ...p, ...v, date: p.date || today(), title: v.title || '標題', desc: v.desc || '大概的內容' });
+        const v = read(); pv.innerHTML = S.card({ ...p, ...v, icon, date: p.date || today(), title: v.title || '標題', desc: v.desc || '大概的內容' });
         pv.querySelector('a').tabIndex = -1;
       };
       f.addEventListener('input', e => {

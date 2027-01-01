@@ -51,7 +51,9 @@
     gear: ['齒輪', [0, 45, 90, 135].map(a => R(25, 3, 14, 58, 4, '#607d8b').replace('/>', ` transform="rotate(${a} 32 32)"/>`)).join('') + O(32, 32, 21, '#607d8b') + O(32, 32, 10, '#ffd54f')],
   };
   const spare = ['gift', 'rocket', 'palette', 'music', 'globe', 'puzzle', 'folder', 'gear'];
+  const esc = s => String(s).replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';');
   window.CARD_PICS = {
+    of: (p, key) => p.pic === 'site' && p.icon ? `<img class="cpic" src="${esc(p.icon)}" alt="">` : CARD_PICS.svg(p.pic) || CARD_PICS.svg(CARD_PICS.auto(key)),   // 連到的網站有圖示就直接用（使用者 2027-01-01）
     names: Object.fromEntries(Object.entries(all).map(([k, v]) => [k, v[0]])),
     svg: k => Object.hasOwn(all, k) ? `<svg class="cpic" viewBox="0 0 64 64" aria-hidden="true">${all[k][1]}</svg>` : '',
     auto: key => spare[[...String(key)].reduce((a, c) => (a * 31 + c.codePointAt(0)) >>> 0, 7) % spare.length]   // 沒有選的：固定配一個備用圖示

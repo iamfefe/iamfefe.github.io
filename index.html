@@ -367,6 +367,7 @@ body.viewing .logo:hover{opacity:.7}
 .card .thumb,.l-grid .thumb{height:92px;border:0;border-radius:12px}
 .card .thumb svg,.l-grid .thumb svg{width:50px;height:50px}
 .card .thumb .big,.l-grid .thumb .big{font-size:78px;bottom:-20px}
+.card .thumb img.cpic{width:54px;height:54px;margin-top:12px;border-radius:12px;object-fit:contain;filter:drop-shadow(0 2px 1px rgba(60,45,20,.28));transition:transform .45s var(--spring)}.card:hover .thumb img.cpic{transform:scale(1.18) rotate(-8deg)}
 .card .thumb svg.cpic,.l-grid .thumb svg.cpic{width:62px;height:62px;margin-top:12px;filter:drop-shadow(0 2px 1px rgba(60,45,20,.28))}
 .thumb .badge{left:7px;top:7px;font-size:10px;padding:0 6px;border-radius:6px}
 .thumb .new{position:absolute;right:8px;top:8px;z-index:1;background:#fff;color:#d9141e;font-family:var(--en);font-size:13px;font-weight:700;letter-spacing:.06em;line-height:1.5;padding:0 7px;border-radius:6px}
@@ -527,8 +528,8 @@ body.dragging,body.dragging *{cursor:grabbing!important}
 </footer>
 
 <!-- 改了 projects.js 之後，把 v= 後面的日期改掉，瀏覽器就會抓新的教材清單 -->
-<script src="projects.js?v=20270101b"></script>
-<script src="card-pics.js?v=20270101b"></script>
+<script src="projects.js?v=20270101c"></script>
+<script src="card-pics.js?v=20270101c"></script>
 <script src="annotate.js"></script>
 <!-- 瀏覽統計：自架在 k-server（iamfefe.kulimi.tw） -->
 <script async src="https://iamfefe.kulimi.tw/t.js"></script>
@@ -1000,7 +1001,7 @@ body.dragging,body.dragging *{cursor:grabbing!important}
     const emb=canEmbed(p);
     const tgt=emb?'':' target="_blank" rel="noopener"';
     const key=esc(keyOf(p));
-    const P=window.CARD_PICS, pic=p.cat==='misc'&&P?P.svg(p.pic)||P.svg(P.auto(keyOf(p))):'';   // 後台的工具：灰底加自己的彩色圖示（使用者 2027-01-01）
+    const P=window.CARD_PICS, pic=p.cat==='misc'&&P?P.of(p,keyOf(p)):'';   // 後台的工具：灰底加自己的彩色圖示（使用者 2027-01-01）
     return `<a class="card" href="${emb?'#view='+encodeURIComponent(p.url):esc(withTok(p.url))}"${tgt} data-key="${key}" title="${esc(p.desc||'')}"${p.login?' data-login="'+esc(p.login)+'"':''}>
       <div class="thumb" style="background:${c.color}">
         <span class="badge">${p.login?'🔒 ':''}${esc(p.tag||c.name)}</span>${isNew(p)?'<span class="new">NEW</span>':''}${pic||`<span class="big">${esc(c.char)}</span>`+(ytId(p.url)?PLAY:ICONS[c.icon]||ICONS.dice)}
@@ -1128,6 +1129,9 @@ body.dragging,body.dragging *{cursor:grabbing!important}
     if(cur!=='all'&&!byId[cur]) cur='all';
     if(!sorting) render();
   }
+  async function siteIcon(url){   // 這個網址的網站圖示，由 k-server 去抓
+    const r=await fetch(STATS+'/api/site/icon',{method:'POST',headers:{Authorization:'Bearer '+lockToken()},body:JSON.stringify({url})}); return r.ok?r.json():{};
+  }
   async function loadSite(){
     const tok=lockToken();
     try{
@@ -1144,8 +1148,8 @@ body.dragging,body.dragging *{cursor:grabbing!important}
   }
   let edP=null;
   const cardEdit=()=>edP=edP||new Promise((ok,no)=>{
-    window.fefeSite={cats,items,byId,BASE_CATS,BASE_ITEMS,ICONS,keyOf,esc,card,canEmbed,isExt,ytId,save:saveSite,groupsOf:cat=>layout(cat,rowsOf(cat)).map(g=>({n:g.n,keys:g.c.map(cardKey)})),toGroup,msg:outMsg,site:()=>site,cur:()=>cur,go:choose};
-    const s=document.createElement('script'); s.src='card-edit.js?v=20270101b'; s.onload=()=>ok(window.fefeCardEdit); s.onerror=()=>{ edP=null; s.remove(); no(); }; document.head.appendChild(s);
+    window.fefeSite={cats,items,byId,BASE_CATS,BASE_ITEMS,ICONS,keyOf,esc,card,canEmbed,isExt,ytId,save:saveSite,icon:siteIcon,groupsOf:cat=>layout(cat,rowsOf(cat)).map(g=>({n:g.n,keys:g.c.map(cardKey)})),toGroup,msg:outMsg,site:()=>site,cur:()=>cur,go:choose};
+    const s=document.createElement('script'); s.src='card-edit.js?v=20270101c'; s.onload=()=>ok(window.fefeCardEdit); s.onerror=()=>{ edP=null; s.remove(); no(); }; document.head.appendChild(s);
   });
   // act: add | edit | del | manage。抖動時按編輯或刪除：還沒存的順序先存起來
   async function edit(act,key){
