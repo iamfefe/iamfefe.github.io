@@ -35,7 +35,7 @@ window.PROJECTS = [
   // ---- 數概 ----
   { cat: "dt", title: "數概語音重點複習", desc: "在手機上直接用聽的：一章約 6 分鐘，把第四、五、十章的重點講一遍，每段最後有一題考考你，停 4 秒再公布答案；鎖螢幕也能繼續聽，可以調速度、重複播、點句子跳著聽。", url: "listen/index.html?s=dt", frame: false, date: "2026-12-28", tag: "用聽的" },
   { cat: "dt", title: "班級搶答", desc: "上課搶答用：用闖關系統的學號登入，自動進到自己那一組，看大螢幕的題目在這裡作答，時間到一起揭曉。", url: "https://iamfefe.kulimi.tw/live/", frame: false, date: "2026-12-14", tag: "課堂遊戲" },
-  { cat: "dt", title: "旗立速登", desc: "旗立線上測驗與練習，帳號已經幫你填好老師的帳號，按確定就能進入。", url: "fisp.html", frame: false, pin: true, date: "2026-12-11", tag: "線上測驗" },
+  { cat: "dt", pic: "site", icon: "pics/fisp.png", title: "旗立速登", desc: "旗立線上測驗與練習，帳號已經幫你填好老師的帳號，按確定就能進入。", url: "fisp.html", frame: false, pin: true, date: "2026-12-11", tag: "線上測驗" },
   { cat: "dt", title: "數概第三章複習站", desc: "第三章重點整理與每日複習挑戰。", url: "bcc_ch3_adv.html", date: "2026-03-01", tag: "複習" },
   { cat: "dt", title: "數概第三章進階複習系統", desc: "第三章進階題目，一題一題練到熟。", url: "https://iamfefe.github.io/bcc-ch3-review/", date: "2026-11-27", tag: "複習系統" },
   { cat: "dt", title: "數概第三章必背重點", desc: "Canva 重點整理，考前快速看一遍。", url: "https://canva.link/gropzbjvyvybc24", frame: false, date: "2026-11-27", tag: "重點" },
@@ -57,7 +57,7 @@ window.PROJECTS = [
   { cat: "dt", title: "時脈頻率", desc: "影片：時脈與頻率的觀念說明。", url: "https://youtu.be/hz6nymgWgBU", date: "2026-11-27", tag: "影片" },
 
   // ---- 數應 ----
-  { cat: "da", title: "旗立速登", desc: "旗立線上測驗與練習，帳號已經幫你填好老師的帳號，按確定就能進入。", url: "fisp.html", frame: false, pin: true, date: "2026-12-11", tag: "線上測驗" },
+  { cat: "da", pic: "site", icon: "pics/fisp.png", title: "旗立速登", desc: "旗立線上測驗與練習，帳號已經幫你填好老師的帳號，按確定就能進入。", url: "fisp.html", frame: false, pin: true, date: "2026-12-11", tag: "線上測驗" },
   { cat: "da", title: "數應作業上傳區（資二一・國二二）", desc: "資二一、國二二的作業交到這個雲端資料夾，進去後點自己班級的資料夾再上傳。", url: "https://drive.google.com/drive/folders/1QQ7yeKVGdbhuNHWDWxdv_MANwkpFg9Jh", frame: false, login: "da", date: "2026-12-09", tag: "上傳" },
   { cat: "da", title: "數應語音重點複習", desc: "在手機上直接用聽的：一章約 6 分鐘，把第八、九、十章的重點講一遍，每段最後有一題考考你，停 4 秒再公布答案；鎖螢幕也能繼續聽，可以調速度、重複播、點句子跳著聽。", url: "listen/index.html?s=da", frame: false, date: "2026-12-28", tag: "用聽的" },
   { cat: "da", title: "班級搶答", desc: "上課搶答用（數應第八、九、十章）：用學號登入，自動進到自己那一組，看大螢幕的題目在這裡作答，時間到一起揭曉；遊戲結束答對一題送 10 花幣到你的數應花園。", url: "https://iamfefe.kulimi.tw/live/", frame: false, date: "2026-12-21", tag: "課堂遊戲" },

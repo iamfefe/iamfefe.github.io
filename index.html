@@ -528,7 +528,7 @@ body.dragging,body.dragging *{cursor:grabbing!important}
 </footer>
 
 <!-- 改了 projects.js 之後，把 v= 後面的日期改掉，瀏覽器就會抓新的教材清單 -->
-<script src="projects.js?v=20270101c"></script>
+<script src="projects.js?v=20270101d"></script>
 <script src="card-pics.js?v=20270101c"></script>
 <script src="annotate.js"></script>
 <!-- 瀏覽統計：自架在 k-server（iamfefe.kulimi.tw） -->
@@ -1001,10 +1001,10 @@ body.dragging,body.dragging *{cursor:grabbing!important}
     const emb=canEmbed(p);
     const tgt=emb?'':' target="_blank" rel="noopener"';
     const key=esc(keyOf(p));
-    const P=window.CARD_PICS, pic=p.cat==='misc'&&P?P.of(p,keyOf(p)):'';   // 後台的工具：灰底加自己的彩色圖示（使用者 2027-01-01）
+    const P=window.CARD_PICS, pic=P&&(p.cat==='misc'||p.pic==='site'&&p.icon)?P.of(p,keyOf(p)):'';   // 後台的工具：灰底加自己的彩色圖示（使用者 2027-01-01）
     return `<a class="card" href="${emb?'#view='+encodeURIComponent(p.url):esc(withTok(p.url))}"${tgt} data-key="${key}" title="${esc(p.desc||'')}"${p.login?' data-login="'+esc(p.login)+'"':''}>
       <div class="thumb" style="background:${c.color}">
-        <span class="badge">${p.login?'🔒 ':''}${esc(p.tag||c.name)}</span>${isNew(p)?'<span class="new">NEW</span>':''}${pic||`<span class="big">${esc(c.char)}</span>`+(ytId(p.url)?PLAY:ICONS[c.icon]||ICONS.dice)}
+        <span class="badge">${p.login?'🔒 ':''}${esc(p.tag||c.name)}</span>${isNew(p)?'<span class="new">NEW</span>':''}${p.cat==='misc'&&pic?'':`<span class="big">${esc(c.char)}</span>`}${pic||(ytId(p.url)?PLAY:ICONS[c.icon]||ICONS.dice)}
       </div>
       <div class="body"><h3>${titleHtml(p.title)}${emb?'':'<span class="ext">新分頁 ↗</span>'}</h3><p>${esc(p.desc||'')}</p>${p.btn?`<span class="cbtn" role="link" tabindex="0" data-go="${esc(p.btn.url)}">${esc(p.btn.label)}</span>`:''}
       <div class="foot"><span>${esc(c.name)}<span class="d"> · ${esc(p.date||'')}</span></span><span class="fr"><span class="views" data-key="${key}" title="點擊次數"></span><span class="arrow">→</span></span></div></div></a>`;
