@@ -68,10 +68,15 @@
   const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
   const embeds = p => p.frame !== false;
 
+  const freePic = () => {   // 新圖卡先挑一個還沒有人用的圖示
+    const P = window.CARD_PICS, used = new Set(S.items.filter(p => p.cat === 'misc').map(p => p.pic || P.auto(S.keyOf(p)))), all = Object.keys(P.names);
+    return all.find(k => !used.has(k)) || all[0];
+  };
   function cardForm(key, back) {
     const old = key ? fullCard(key) : null;
     if (key && !old) return S.msg('找不到這張圖卡，請重新整理');
     const p = old || { cat: S.cur() === 'all' ? cats[0].id : S.cur(), frame: false, title: '', url: '', desc: '', tag: '' };
+    const PICS = window.CARD_PICS; let pic = PICS.names[p.pic] ? p.pic : key ? PICS.auto(key) : freePic();
     let picked = !!old;   // 老師自己選過打開方式之後，就不再自動猜
     return open(`<h3>${old ? '編輯圖卡' : '新增圖卡'}</h3><form class="ed-cols" novalidate><div>
       <div class="ed-two"><label>類別<select name="cat">${cats.map(c => `<option value="${c.id}"${c.id === p.cat ? ' selected' : ''}>${esc(c.name)}${c.lock ? '（要登入）' : ''}</option>`).join('')}</select></label>
@@ -83,6 +88,7 @@
       <div class="fl" role="radiogroup" aria-label="怎麼打開">怎麼打開
         <label class="opt"><input type="radio" name="how" value="new"${embeds(p) ? '' : ' checked'}><span>開新分頁</span></label>
         <label class="opt"><input type="radio" name="how" value="in"${embeds(p) ? ' checked' : ''}><span>在首頁裡打開 <small>有些網站不允許，例如 Canva、Google</small></span></label></div>
+      <div class="fl" data-pics>圖示 <small>後台的圖卡用，讓您一眼認得出來</small><div class="ed-pick" role="radiogroup" aria-label="圖示">${Object.entries(PICS.names).map(([k, n]) => `<button type="button" role="radio" data-pic="${k}" title="${n}" aria-label="${n}">${PICS.svg(k)}</button>`).join('')}</div></div>
       <div class="ed-row"><button type="submit" class="pri">${old ? '儲存' : '新增'}</button><button type="button" data-x>取消</button><span class="ed-err" aria-live="polite"></span></div></div>
       <div class="ed-pv" aria-hidden="true"><small>預覽</small><div></div></div></form>`, box => {
       const f = box.querySelector('form'), E = f.elements, err = box.querySelector('.ed-err'), pv = box.querySelector('.ed-pv>div');
@@ -91,6 +97,7 @@
         if (url && url !== p.url && !/^[a-z][a-z0-9+.-]*:/i.test(url) && /^[\w-]+(\.[\w-]+)+([/?#]|$)/.test(url) && !/\.html?([?#]|$)/i.test(url)) url = 'https://' + url;
         const v = { cat: E.cat.value, title: E.title.value.trim(), url, desc: E.desc.value.trim(), tag: E.tag.value.trim(), frame: E.how.value === 'in' };
         const g = S.groupsOf(v.cat)[+E.sub.value]; if (v.cat === 'misc' && g && SUBS.includes(g.n)) v.sub = g.n;
+        if (v.cat === 'misc') v.pic = pic;
         return v;
       };
       let was = '';   // 圖卡原本在第幾組；選單是那個類別現在有的組別
@@ -100,7 +107,10 @@
         box.querySelector('[data-sub]').hidden = L.length < 2;
       };
       E.cat.addEventListener('change', fillGroups); fillGroups();
+      box.querySelector('[data-pics]').addEventListener('click', e => { const b = e.target.closest('[data-pic]'); if (b) { pic = b.dataset.pic; paint(); } });
       const paint = () => {
+        box.querySelector('[data-pics]').hidden = E.cat.value !== 'misc';
+        box.querySelectorAll('[data-pic]').forEach(b => { const on = b.dataset.pic === pic; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); });
         const v = read(); pv.innerHTML = S.card({ ...p, ...v, date: p.date || today(), title: v.title || '標題', desc: v.desc || '大概的內容' });
         pv.querySelector('a').tabIndex = -1;
       };
