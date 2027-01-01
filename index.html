@@ -403,7 +403,6 @@ body.viewing .logo:hover{opacity:.7}
 .l-grid.sorting .card:nth-child(2n){animation-duration:.34s;animation-delay:-.2s!important;animation-direction:alternate-reverse}
 .l-grid.sorting .card:nth-child(3n){animation-duration:.27s;animation-delay:-.12s!important}
 @keyframes sortwiggle{from{rotate:-1deg}to{rotate:1deg}}
-.l-grid.sorting .card.forum{animation:none;outline:0;opacity:.45;cursor:default}
 .l-grid.sorting .card.held{opacity:.25;animation:none}
 .sort-ghost.card{position:fixed;left:0;top:0;z-index:90;margin:0;pointer-events:none;transition:none;scale:1.06;box-shadow:0 14px 28px rgba(30,24,20,.35)}
 body.dragging,body.dragging *{cursor:grabbing!important}
@@ -919,12 +918,15 @@ body.dragging,body.dragging *{cursor:grabbing!important}
       <div class="body"><h3>${esc(f.name||'白板牆')}<span class="ext">新分頁 ↗</span></h3><p>${f.cls?esc(f.cls.join('、'))+'的白板，':''}大家一起畫圖、貼便條紙、放圖片，馬上看到彼此的想法。</p>
       <div class="foot"><span>${esc(c.name)}<span class="d">${d?' · '+d:''}</span></span><span class="arrow">→</span></div></div></a>`;
   }
+  // 白板、討論區的圖卡和一般圖卡排在一起，也能放進組別（使用者 2027-01-01）；資料比較晚到，到了只重畫圖卡，不動留言板
+  const fwOf=cat=>(forumsOf[cat]||[]).map(f=>({fw:f,cat,key:(f.wall?'wall-':'forum-')+f.id}));
   function paintForums(cat){
-    lEl.querySelectorAll('.card.forum,.wall-sep').forEach(x=>x.remove());
-    const fs=forumsOf[cat]||[], at=lEl.querySelector('.sort-hint')||lEl.querySelector('.board'); if(!fs.length||!at) return;
-    lEl.querySelector('.empty')?.remove();
-    at.insertAdjacentHTML('afterend',(cat==='misc'?'<div class="old-sep sub-sep wall-sep" role="heading" aria-level="3">我開的白板和討論區</div>':'')+fs.map(f=>f.wall?wallCard(cat,f):forumCard(cat,f)).join(''));
+    if(cur!==cat||q.trim()) return;
+    lEl.querySelectorAll('.grp-sep,.card,.empty').forEach(x=>x.remove());
+    const at=lEl.querySelector('.sort-hint')||lEl.querySelector('.board'), h=cardsHtml(cat,rowsOf(cat),!!lockToken())||(lockToken()?'':EMPTY_CAT);
+    if(at) at.insertAdjacentHTML('afterend',h); else lEl.insertAdjacentHTML('afterbegin',h);
   }
+  const EMPTY_CAT='<div class="empty">這個分類還在準備中，敬請期待 ✻</div>';
   function takeForums(cat,j){ const fw=[...(j.forums||[]),...(j.walls||[]).map(w=>({...w,wall:1}))]; if(JSON.stringify(fw)!==JSON.stringify(forumsOf[cat]||[])){ forumsOf[cat]=fw; if(!sorting) paintForums(cat); } }
   // 在後台開了新的討論區或白板，切回首頁就看得到圖卡，不用重新整理（使用者 2027-01-01）
   let forumT=0;
@@ -1054,23 +1056,27 @@ body.dragging,body.dragging *{cursor:grabbing!important}
   const KIND=[/實作/,/速記/,/複習/], kindRank=t=>{const i=KIND.findIndex(r=>r.test(t));return i<0?9:i};
   function titleCmp(a,b){return (hasCh(b.title)-hasCh(a.title))||(a.cat==='da'&&b.cat==='da'&&hasCh(a.title)&&hasCh(b.title)&&((chNo(a.title)-chNo(b.title))||(kindRank(a.title)-kindRank(b.title))))||coll.compare(titleKey(a.title),titleKey(b.title))}
   // 一個類別分成幾組 [{n:組名, c:圖卡, i:存檔裡的第幾組, old}]；第一組是最上面、沒有名稱的。老師排過就照老師的，沒排過用原本的分法
-  const SUBS=['數概＋數應','數概','數應','多媒體','打字','班級經營','個人'];
+  const SUBS=['數概＋數應','數概','數應','多媒體','打字','班級經營','個人'], FWN='我開的白板和討論區';
+  const cardKey=p=>p.fw?p.key:keyOf(p), cardHtml=p=>p.fw?(p.fw.wall?wallCard:forumCard)(p.cat,p.fw).replace('<a ','<a data-key="'+p.key+'" '):card(p);
   function layout(cat,rows){
-    const pre=(a,g)=>{ const o=cardOrder[g]||[]; return a.sort((x,y)=>o.indexOf(keyOf(x))-o.indexOf(keyOf(y))); };   // 舊的排法：還沒排過的是 -1，放最前面
+    const pre=(a,g)=>{ const o=cardOrder[g]||[]; return a.sort((x,y)=>o.indexOf(cardKey(x))-o.indexOf(cardKey(y))); };   // 舊的排法：還沒排過的是 -1，放最前面
     if(groups[cat]){
       const L=groups[cat].map((g,i)=>({n:g.n,c:[],i})), at=new Map(), loose=new Map();
       groups[cat].forEach((g,i)=>g.k.forEach((k,j)=>at.set(k,[i,j])));
-      rows.forEach(p=>{ const a=at.get(keyOf(p)); if(a) return L[a[0]].c.push(p);
-        const s=cat==='misc'&&p.sub?L.findIndex((g,i)=>i&&g.n===p.sub):0, n=s>0?s:0; loose.set(n,[...(loose.get(n)||[]),p]); });   // 新圖卡放最上面；「其他」的照小標題找同名的組
-      L.forEach((g,i)=>{ g.c.sort((x,y)=>at.get(keyOf(x))[1]-at.get(keyOf(y))[1]); g.c.unshift(...(loose.get(i)||[])); });
+      if(cat==='misc'&&rows.some(p=>p.fw)&&![...at.keys()].some(k=>/^(wall|forum)-/.test(k))&&!L.some(g=>g.n===FWN)){ const g={n:FWN,c:rows.filter(p=>p.fw)}; rows=rows.filter(p=>!p.fw); L.extra=g; }
+      rows.forEach(p=>{ const a=at.get(cardKey(p)); if(a) return L[a[0]].c.push(p);
+        const t=p.fw?FWN:p.sub, s=cat==='misc'&&t?L.findIndex((g,i)=>i&&g.n===t):0, n=s>0?s:0; loose.set(n,[...(loose.get(n)||[]),p]); });   // 新圖卡放最上面；「其他」的照小標題找同名的組
+      L.forEach((g,i)=>{ g.c.sort((x,y)=>at.get(cardKey(x))[1]-at.get(cardKey(y))[1]); g.c.unshift(...(loose.get(i)||[])); });
+      if(L.extra) L.splice(1,0,L.extra);   // 排過組別、但還沒有放過白板和討論區：先自己一組
       return L;
     }
     // 「其他」按科目分組，每組一條標題線（使用者 2026-12-14）
-    if(cat==='misc') return [{n:'',c:[]},...[...SUBS,'未分類'].map(n=>({n,c:pre(rows.filter(p=>(SUBS.includes(p.sub)?p.sub:'未分類')===n).sort((x,y)=>((+x.subFirst||99)-(+y.subFirst||99))||titleCmp(x,y)),n)})).filter(g=>g.c.length)];
+    if(cat==='misc') return [{n:'',c:[]},{n:FWN,c:rows.filter(p=>p.fw)},...[...SUBS,'未分類'].map(n=>({n,c:pre(rows.filter(p=>!p.fw&&(SUBS.includes(p.sub)?p.sub:'未分類')===n).sort((x,y)=>((+x.subFirst||99)-(+y.subFirst||99))||titleCmp(x,y)),n)}))].filter((g,i)=>!i||g.c.length);
     // 2026/11/27（含）以前建的放後半段，中間一條水平線（使用者 2026-12-14）
     const isOld=p=>!p.pin&&p.date&&p.date<='2026-11-27', fresh=pre(rows.filter(p=>!isOld(p)),cat), old=pre(rows.filter(isOld),cat+'/old');
-    return fresh.length&&old.length?[{n:'',c:fresh},{n:'二段以前',c:old,old:1}]:[{n:'',c:[...fresh,...old]}];
+    return fresh.some(p=>!p.fw)&&old.length?[{n:'',c:fresh},{n:'二段以前',c:old,old:1}]:[{n:'',c:[...fresh,...old]}];
   }
+  const cardsHtml=(cat,rows,teach,kw)=>layout(cat,rows).map((g,i)=>(g.c.length||!kw?sepHtml(g,i,teach):'')+g.c.map(cardHtml).join('')).join('');
   function sepHtml(g,i,teach){
     if(!i) return teach?'<div class="old-sep sub-sep grp-sep top-sep'+(g.c.length?'':' mt')+'" data-i="0"><span class="gn">最上面（沒有分組）</span><span class="gh">目前是空的</span></div>':'';
     if(!g.c.length&&!teach) return '';   // 空的組別只有老師看得到
@@ -1082,13 +1088,13 @@ body.dragging,body.dragging *{cursor:grabbing!important}
     const rows=items.filter(p=>shown(p)&&(cur==='all'||p.cat===cur)&&(!kw||[p.title,p.desc,p.tag,byId[p.cat]?.name].join(' ').toLowerCase().includes(kw)))
       .sort((a,b)=>(cur!=='all'&&(!!b.pin-!!a.pin))||(cur!=='all'?titleCmp(a,b):(b.date||'').localeCompare(a.date||'')));   // pin:true stays first inside its category; 數概、數應 by title small→large (使用者 2026-12-14); others newest first; same date keeps the order in projects.js
     tEl.textContent=cur==='all'?'全部教材':byId[cur].name;
-    const teach=!kw&&!!lockToken(), canSort=cur!=='all'&&rows.length>0&&teach;   // 「全部」照日期排，不能自己排
-    let html=cur==='all'?rows.map(card).join(''):layout(cur,rows).map((g,i)=>(g.c.length||!kw?sepHtml(g,i,teach):'')+g.c.map(card).join('')).join('');
+    const teach=!kw&&!!lockToken(), canSort=cur!=='all'&&teach;   // 「全部」照日期排，不能自己排
+    let html=cur==='all'?rows.map(card).join(''):cardsHtml(cur,kw?rows:[...fwOf(cur),...rows],teach,kw);
     if(teach) html='<p class="sort-hint">'+(canSort?'按住圖卡不放，可以換順序、編輯或刪除。<button type="button" data-grp>排組別</button>':'')+'<button type="button" data-ed="manage">類別管理與資源回收桶</button></p>'+html+(cur==='all'?'':'<button type="button" class="add-card" data-ed="add"><b>＋</b>新增圖卡</button>');
     const hasBoard=cur!=='all'&&cur!=='misc'&&!kw;   // 課堂提醒與作業留言板
-    lEl.innerHTML=(hasBoard?`<section class="board" id="board" data-cat="${cur}"><h3>📌 課堂提醒與作業 <small>讀取中…</small></h3></section>`:'')+(rows.length||teach?html:`<div class="empty">${kw?'找不到符合「'+esc(q)+'」的教材。':'這個分類還在準備中，敬請期待 ✻'}</div>`);
-    if(hasBoard){ paintForums(cur); loadBoard(cur); }
-    else if(forumCat()==='misc'){ paintForums('misc'); loadForums('misc'); }
+    lEl.innerHTML=(hasBoard?`<section class="board" id="board" data-cat="${cur}"><h3>📌 課堂提醒與作業 <small>讀取中…</small></h3></section>`:'')+(html||(kw?`<div class="empty">找不到符合「${esc(q)}」的教材。</div>`:EMPTY_CAT));
+    if(hasBoard) loadBoard(cur);
+    else if(forumCat()==='misc') loadForums('misc');
     lEl.classList.toggle('can-sort',canSort);
     fEl.querySelectorAll('.pill').forEach(b=>b.classList.toggle('on',b.dataset.cat===cur));
     tilesEl.querySelectorAll('.tile').forEach(b=>b.classList.toggle('on',b.dataset.cat===cur));
@@ -1135,7 +1141,7 @@ body.dragging,body.dragging *{cursor:grabbing!important}
   }
   let edP=null;
   const cardEdit=()=>edP=edP||new Promise((ok,no)=>{
-    window.fefeSite={cats,items,byId,BASE_CATS,BASE_ITEMS,ICONS,keyOf,esc,card,canEmbed,isExt,ytId,save:saveSite,groupsOf:cat=>layout(cat,rowsOf(cat)).map(g=>({n:g.n,keys:g.c.map(keyOf)})),toGroup,msg:outMsg,site:()=>site,cur:()=>cur,go:choose};
+    window.fefeSite={cats,items,byId,BASE_CATS,BASE_ITEMS,ICONS,keyOf,esc,card,canEmbed,isExt,ytId,save:saveSite,groupsOf:cat=>layout(cat,rowsOf(cat)).map(g=>({n:g.n,keys:g.c.map(cardKey)})),toGroup,msg:outMsg,site:()=>site,cur:()=>cur,go:choose};
     const s=document.createElement('script'); s.src='card-edit.js?v=20270101a'; s.onload=()=>ok(window.fefeCardEdit); s.onerror=()=>{ edP=null; s.remove(); no(); }; document.head.appendChild(s);
   });
   // act: add | edit | del | manage。抖動時按編輯或刪除：還沒存的順序先存起來
@@ -1151,11 +1157,11 @@ body.dragging,body.dragging *{cursor:grabbing!important}
   async function loadOrder(){ try{ await orderApi(); }catch(_){} }   // 連不上就照預設順序
   const ordReady=Promise.all([loadOrder(),loadSite()]);
   let bar=null, press=null, drag=null, sortReset=false;
-  const cardsIn=()=>[...lEl.querySelectorAll('.card:not(.forum)')];
+  const cardsIn=()=>[...lEl.querySelectorAll('.card')];
   function startSort(){
     sorting=true;
     lEl.classList.add('sorting');
-    cardsIn().forEach(c=>{ if(!c.querySelector('.c-del')) c.insertAdjacentHTML('beforeend','<span class="c-del" role="button" aria-label="刪除" title="刪除">✕</span><span class="c-edit" role="button">編輯</span><span class="c-move" role="button" title="換到別的組別">換組</span>'); });
+    cardsIn().forEach(c=>{ if(!c.querySelector('.c-move')) c.insertAdjacentHTML('beforeend',(c.classList.contains('forum')?'':'<span class="c-del" role="button" aria-label="刪除" title="刪除">✕</span><span class="c-edit" role="button">編輯</span>')+'<span class="c-move" role="button" title="換到別的組別">換組</span>'); });
     seps().forEach(dressSep); markSeps();
     if(bar) return;
     bar=document.createElement('div'); bar.className='sort-bar'; bar.setAttribute('role','toolbar'); bar.setAttribute('aria-label','調整圖卡順序');
@@ -1173,8 +1179,8 @@ body.dragging,body.dragging *{cursor:grabbing!important}
   // ---- 組別（使用者 2027-01-01）：標題和圖卡排在同一層，圖卡屬於它上面最近的標題 ----
   const seps=()=>[...lEl.querySelectorAll('.grp-sep')];
   const sepOf=c=>{ let x=c.previousElementSibling; while(x&&!x.classList.contains('grp-sep')) x=x.previousElementSibling; return x; };
-  const blockOf=h=>{ const a=[]; for(let x=h.nextElementSibling;x&&x.matches('.card:not(.forum)');x=x.nextElementSibling) a.push(x); return a; };
-  const rowsOf=cat=>items.filter(p=>shown(p)&&p.cat===cat).sort((a,b)=>(!!b.pin-!!a.pin)||titleCmp(a,b));
+  const blockOf=h=>{ const a=[]; for(let x=h.nextElementSibling;x&&x.matches('.card');x=x.nextElementSibling) a.push(x); return a; };
+  const rowsOf=cat=>[...fwOf(cat),...items.filter(p=>shown(p)&&p.cat===cat).sort((a,b)=>(!!b.pin-!!a.pin)||titleCmp(a,b))];
   const edited=()=>{ sortDirty=true; sortReset=false; };
   function dressSep(h){
     h.classList.add('sub-sep'); if(h.classList.contains('top-sep')||h.querySelector('input')) return;
@@ -1224,15 +1230,14 @@ body.dragging,body.dragging *{cursor:grabbing!important}
   }
   addEventListener('pointerdown',e=>{ if(menu&&!menu.contains(e.target)) closeMenu(); },true);
   addEventListener('scroll',closeMenu,{passive:true});
-  // L=[{n,k,i}]；回收桶裡和搬走的圖卡留在原本那一組，救回來時位置還在
+  // L=[{n,k,i}]；回收桶裡、搬走的、還沒讀到的圖卡留在原本那一組，救回來時位置還在
   function groupPost(cat,L){
-    const had=new Set(rowsOf(cat).map(keyOf));
-    (groups[cat]||[]).forEach((g,i)=>{ const rest=g.k.filter(k=>!had.has(k)&&!L.some(x=>x.k.includes(k))); (L.find(x=>x.i===i)||L[0]).k.push(...rest); });
-    return orderApi({method:'POST',body:JSON.stringify({groups:{[cat]:L.map(({n,k})=>({n,k}))}})});
+    (groups[cat]||[]).forEach((g,i)=>{ const rest=g.k.filter(k=>!L.some(x=>x.k.includes(k))); (L.find(x=>x.i===i)||L[0]).k.push(...rest); });
+    return orderApi({method:'POST',body:JSON.stringify({groups:{[cat]:L.map(({n,k})=>({n,k:k.slice(0,400)}))}})});
   }
   async function toGroup(key,cat,i,name){   // 編輯圖卡的畫面選了組別
     if(!ordOk) await orderApi();
-    const L=layout(cat,rowsOf(cat)).map(g=>({n:g.n,i:g.i,k:g.c.map(keyOf).filter(k=>k!==key)})); if(!L[i]||L[i].n!==name) i=Math.max(0,L.findIndex(g=>g.n===name));   // 存圖卡之後組別的順序可能變了
+    const L=layout(cat,rowsOf(cat)).map(g=>({n:g.n,i:g.i,k:g.c.map(cardKey).filter(k=>k!==key)})); if(!L[i]||L[i].n!==name) i=Math.max(0,L.findIndex(g=>g.n===name));   // 存圖卡之後組別的順序可能變了
     L[i].k.unshift(key);
     await groupPost(cat,L); render();
   }
@@ -1281,7 +1286,7 @@ body.dragging,body.dragging *{cursor:grabbing!important}
   }
   function dropCard(){ if(press){ clearTimeout(press.t); press=null; } if(!drag) return; drag.c.classList.remove('held'); seps().forEach(h=>h.classList.remove('over')); drag.gh.remove(); document.body.classList.remove('dragging'); drag=null; }
   lEl.addEventListener('pointerdown',e=>{
-    const c=e.target.closest('.card:not(.forum)'); if(!c||e.button||e.target.closest('.c-del,.c-edit,.c-move')||!e.isPrimary||!lEl.classList.contains('can-sort')) return;
+    const c=e.target.closest('.card'); if(!c||e.button||e.target.closest('.c-del,.c-edit,.c-move')||!e.isPrimary||!lEl.classList.contains('can-sort')) return;
     if(press) clearTimeout(press.t);
     const touch=e.pointerType!=='mouse';
     press={c,x:e.clientX,y:e.clientY,touch,id:e.pointerId};
