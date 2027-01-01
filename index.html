@@ -907,7 +907,7 @@ body.dragging,body.dragging *{cursor:grabbing!important}
     lEl.querySelectorAll('.card.forum,.wall-sep').forEach(x=>x.remove());
     const fs=forumsOf[cat]||[], at=lEl.querySelector('.sort-hint')||lEl.querySelector('.board'); if(!fs.length||!at) return;
     lEl.querySelector('.empty')?.remove();
-    at.insertAdjacentHTML('afterend',(cat==='misc'?'<div class="old-sep sub-sep wall-sep" role="heading" aria-level="3">我開的白板</div>':'')+fs.map(f=>f.wall?wallCard(cat,f):forumCard(cat,f)).join(''));
+    at.insertAdjacentHTML('afterend',(cat==='misc'?'<div class="old-sep sub-sep wall-sep" role="heading" aria-level="3">我開的白板和討論區</div>':'')+fs.map(f=>f.wall?wallCard(cat,f):forumCard(cat,f)).join(''));
   }
   function takeForums(cat,j){ const fw=[...(j.forums||[]),...(j.walls||[]).map(w=>({...w,wall:1}))]; if(JSON.stringify(fw)!==JSON.stringify(forumsOf[cat]||[])){ forumsOf[cat]=fw; if(!sorting) paintForums(cat); } }
   // 在後台開了新的討論區或白板，切回首頁就看得到圖卡，不用重新整理（使用者 2027-01-01）
