@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="多媒體：和 AI 一起設計雷雕作品。從手機架到旋轉小花吊飾，看老師怎麼把想法說清楚、一次一次修改，還有雷雕檔要注意的事。">
+<title>把台灣刻進木頭裡｜和 AI 一起做雷雕設計</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@900&display=swap">
+<style>
+:root{--ink:#3a2012;--teal:#1f5a58;--teal2:#2c6f6b;--red:#b8432a;--wood:#f2cf9b;--wood2:#dca871;--paper:#fbf7ef;--soft:#efe5d3;--mut:#6b5647;--line:#dccbb0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.8 "Microsoft JhengHei","Noto Sans TC","PingFang TC",sans-serif}
+img{max-width:100%;height:auto;display:block}
+h1,h2{font-family:"Noto Serif TC","Source Han Serif TC","PMingLiU",serif;font-weight:900;line-height:1.25;text-wrap:balance}
+h2{font-size:clamp(30px,3.6vw,46px);margin:0 0 10px}
+h3{font-size:24px;line-height:1.4;margin:0 0 8px;text-wrap:balance}
+p{margin:0 0 14px}
+.w{max-width:1240px;margin:0 auto;padding:0 28px}
+.lead{max-width:44em;color:var(--mut);margin-bottom:34px}
+section{padding:78px 0}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+/* hero */
+.hero{background:var(--teal);color:#fff;padding:0;overflow:hidden}
+.hero .w{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;min-height:580px;padding-top:44px;padding-bottom:44px}
+.hero h1{font-size:clamp(42px,5.6vw,78px);margin:0 0 16px}
+.hero p{font-size:20px;max-width:30em;color:#e4f0ee}
+.hero .verse{width:min(380px,76%);margin:0 0 26px}
+.go{display:inline-block;background:var(--wood);color:var(--ink);font-weight:700;text-decoration:none;border:0;border-radius:10px;padding:11px 24px}
+.go:hover{background:#ffe0b2}
+.hang{display:flex;justify-content:center;gap:34px;position:relative}
+.hang .st{width:min(285px,60%);transform-origin:50% 0;animation:sw 5s ease-in-out infinite}
+@keyframes sw{0%,100%{transform:rotate(2.2deg)}50%{transform:rotate(-2.2deg)}}
+.hang:before{content:"";position:absolute;left:0;right:0;top:-400px;height:0}
+.hang .st:before{content:"";position:absolute;left:50%;bottom:calc(100% - 8px);width:2px;height:400px;background:rgba(255,255,255,.55)}
+/* 疊起來的三層 */
+.st{position:relative}
+.st>img{width:100%;filter:drop-shadow(1px 3px 2px rgba(40,18,6,.38))}
+.st>img:not(:first-child){position:absolute;left:0;top:0}
+.st>.fl{width:auto!important}
+.st.A{aspect-ratio:52/100}.st.B{aspect-ratio:100/48}
+.st.A>.fl{left:47.9%!important;top:11.55%!important;width:38.46%!important}
+.st.B>.fl{left:12.15%!important;top:9.7%!important;width:20%!important}
+.fl{transform:rotate(var(--day,0deg))}
+/* nav */
+nav{position:sticky;top:0;z-index:9;background:var(--ink)}
+nav .w{display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;color:#fff;text-decoration:none;padding:12px 16px;font-weight:700;font-size:17px}
+nav a:hover{background:var(--red)}
+/* viewer */
+.view{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.65fr);gap:36px;align-items:center}
+.stage{background:var(--soft);border-radius:18px;height:600px;display:grid;place-items:center;perspective:1500px;overflow:hidden}
+.stage .st{transform-style:preserve-3d;transform:translateY(calc(var(--e)*var(--ty))) scale(calc(1 - var(--e)*var(--sc))) rotateX(calc(var(--e)*56deg)) rotateZ(calc(var(--e)*-30deg))}
+.stage .st.A{width:270px;--sc:.36;--ty:110px;--g:220px}.stage .st.B{width:min(540px,88%);--sc:.24;--ty:110px;--g:175px}
+.stage .st>img{transform:translateZ(calc(var(--e)*var(--z)*var(--g)))}
+.stage .st>.fl{transform:translateZ(calc(var(--e)*1.5*var(--g))) rotate(var(--day,0deg));transition:transform .5s;cursor:pointer}
+.seg{display:flex;border:2px solid var(--ink);border-radius:10px;overflow:hidden;margin-bottom:12px}
+.seg button{flex:1;border:0;background:transparent;color:var(--ink);padding:8px 10px;font-weight:700}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.rng{display:block;font-weight:700;margin:18px 0 6px}
+input[type=range]{width:100%;accent-color:var(--red);height:30px}
+.ly{list-style:none;padding:0;margin:16px 0 20px;border-top:1px solid var(--line)}
+.ly li{padding:10px 0;border-bottom:1px solid var(--line);line-height:1.6}
+.stand{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;margin-top:64px}
+.stand img{border-radius:18px}
+/* 過程 */
+.story{background:#fff}
+.ep{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:44px;align-items:center;padding:46px 0;border-top:1px solid var(--line)}
+.ep:first-of-type{border-top:0;padding-top:10px}
+.ep.flip>.pic{order:-1}.ep.flip{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
+.say{background:var(--teal);color:#fff;border-radius:16px 16px 16px 3px;padding:13px 18px;margin:0 0 16px;font-size:18px;line-height:1.7}
+.say small{display:block;color:#cfe5e1;font-size:15px}
+.got{background:var(--wood);border-radius:10px;padding:11px 16px;margin:0;font-weight:700;line-height:1.65}
+.pic figcaption,.cap{font-size:16px;color:var(--mut);margin-top:8px}
+figure{margin:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.two img,.fr{border:1px solid var(--line);border-radius:12px;background:#fff}
+.cmp{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.cmp img{width:100%}
+.cmp .b{position:absolute;inset:0;height:100%;clip-path:inset(0 0 0 var(--x,50%))}
+.cmp:after{content:"";position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;margin-left:-1.5px;background:var(--red)}
+.cmp+label{display:flex;gap:14px;align-items:center;font-weight:700;font-size:16px;white-space:nowrap}
+.rounds{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px}
+.rounds li{background:var(--teal);color:#fff;border-radius:14px 14px 14px 3px;padding:7px 16px;width:fit-content;line-height:1.6}
+.hand{display:grid;grid-template-columns:.62fr 1.38fr;gap:16px;align-items:center}
+.hand img{border-radius:12px}
+.hand .pk{border:1px solid var(--line)}
+.pair{display:grid;grid-template-columns:.6fr 1.15fr;gap:22px;align-items:center;background:var(--soft);border-radius:14px;padding:22px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:17px;margin:0 0 16px}
+th,td{text-align:left;vertical-align:top;padding:11px 14px;border-bottom:1px solid var(--line)}
+/* 說法 */
+.talk{background:var(--teal);color:#fff}
+.talk .lead{color:#dcebe8}
+.talk table{font-size:18px;min-width:620px}
+.talk th{background:rgba(0,0,0,.22);border:0}
+.talk td{border-color:rgba(255,255,255,.28)}
+.talk td:first-child{color:#cfe0dd}
+.talk td:nth-child(2){font-weight:700}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:36px}
+.rules h3{font-size:21px;color:var(--wood)}
+.rules p{margin:0}
+/* 雷雕 */
+.cut{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:start}
+.key{list-style:none;padding:0;margin:0 0 26px}
+.key li{display:grid;grid-template-columns:54px 1fr;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);align-items:start}
+.key i{height:0;border-top:5px solid var(--c);margin-top:15px}
+.key i.f{height:26px;border:0;background:#000;margin-top:4px;border-radius:4px}
+.find{margin-top:56px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:30px}
+.find .two{margin:16px 0}
+.spot{position:relative}
+.spot b{position:absolute;border:4px solid var(--red);border-radius:50%;opacity:0;transform:scale(1.5);transition:.35s}
+.find.on .spot b{opacity:1;transform:none}
+.find .ans,.find .ok{display:none}.find.on .ans{display:block}.find.on .ok{display:block}
+.btn{background:var(--ink);color:#fff;border:0;border-radius:10px;padding:10px 22px;font-weight:700}
+.btn:hover{background:var(--red)}
+.flipit{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:44px;align-items:center;margin-top:60px}
+.flipit img{border-radius:16px}
+ol.st5{padding-left:1.5em;margin:0}.st5 li{padding:5px 0 5px 6px}.st5 li::marker{font-weight:700;color:var(--red)}
+.warn{background:var(--red);color:#fff;border-radius:12px;padding:14px 20px;margin:40px 0 0}
+/* 換你 */
+.you{background:var(--soft)}
+.youg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:44px;align-items:start}
+.pr{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.pr div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 18px;background:var(--ink);color:#fff;font-weight:700}
+.pr button{background:var(--wood);color:var(--ink);border:0;border-radius:8px;padding:5px 16px;font-weight:700}
+.pr pre{margin:0;padding:18px;white-space:pre-wrap;font:17px/1.8 "Microsoft JhengHei","Noto Sans TC",sans-serif}
+.ck{list-style:none;padding:0;margin:0}
+.ck label{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer;line-height:1.6}
+.ck input{width:22px;height:22px;flex:none;margin-top:4px;accent-color:var(--red)}
+footer{background:var(--ink);color:#eadbc8;padding:26px 0;font-size:16px}footer p{margin:0}
+@media (max-width:900px){
+ body{font-size:17px}.w{padding:0 18px}section{padding:52px 0}
+ .hero .w,.view,.stand,.ep,.ep.flip,.cut,.flipit,.youg{grid-template-columns:minmax(0,1fr);gap:26px}
+ .hero .w{padding-top:36px;padding-bottom:40px}
+ .hang{order:-1}.hang .st{width:150px}
+ .ep.flip>.pic{order:0}.rules{grid-template-columns:1fr;gap:18px}
+ .stage{height:470px}.stage .st.A{width:205px}
+ .stand{margin-top:44px}.find{padding:20px}
+}
+@media (max-width:560px){.hand{grid-template-columns:1fr}.hand img:first-child{max-height:300px;width:auto;margin:auto}.find .two{grid-template-columns:1fr}.pair{padding:14px;gap:12px}}
+@media (prefers-reduced-motion:reduce){.hang .st{animation:none}html{scroll-behavior:auto}.stage .st>.fl{transition:none}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="w">
+  <div>
+    <img class="verse" src="img/verse.webp" alt="老師的毛筆字：海內存知己，天涯若比鄰">
+    <h1>把台灣<br>刻進木頭裡</h1>
+    <p>老師用說的，和 AI 一起改一個雷雕手機架，再變出一對旋轉小花吊飾。這一頁記錄每一次修改，也教你怎麼把想法說清楚。</p>
+    <a class="go" href="#work">拆開作品看看</a>
+  </div>
+  <div class="hang" aria-hidden="true">
+    <div class="st A"><img src="img/A3-c.webp" alt=""><img src="img/A2-c.webp" alt=""><img src="img/A1-c.webp" alt=""><img class="fl" src="img/fl-c.webp" alt=""></div>
+  </div>
+</div></header>
+<nav aria-label="章節"><div class="w"><a href="#work">作品</a><a href="#story">修改過程</a><a href="#talk">怎麼跟 AI 說</a><a href="#cut">雷雕檔重點</a><a href="#you">換你做</a></div></nav>
+<main>
+
+<section id="work"><div class="w">
+  <h2>三片木板，疊出前後</h2>
+  <p class="lead">吊飾由三層木板和一朵小花組成。拉動滑桿把它拆開，看每一層刻了什麼。點小花會轉一天，箭頭指的就是星期幾。</p>
+  <div class="view">
+    <div class="stage" id="stage" style="--e:0"></div>
+    <div>
+      <div class="seg" id="sK" role="group" aria-label="款式"><button type="button" data-v="A" aria-pressed="true">直式 101</button><button type="button" data-v="B" aria-pressed="false">橫式火車</button></div>
+      <div class="seg" id="sC" role="group" aria-label="顏色"><button type="button" data-v="c" aria-pressed="true">上色版</button><button type="button" data-v="w" aria-pressed="false">原木版</button></div>
+      <label class="rng" for="ex">拆開木板</label><input type="range" id="ex" min="0" max="100" value="0">
+      <ul class="ly" id="ly"></ul>
+      <button class="btn" id="today" type="button">小花轉到今天</button>
+    </div>
+  </div>
+  <div class="stand">
+    <figure><img src="img/stand.webp" width="1400" height="1379" loading="lazy" alt="雷雕手機架預覽：台北 101、天燈、火車、日月潭、老街和老師的毛筆字"></figure>
+    <div>
+      <h3>一開始，是這個手機架</h3>
+      <p>老師先自己畫好外框和底座，再請 AI 幫忙改中間的花和後面的台灣風景。左上角露出來的花可以轉，七片花瓣是星期一到星期日。</p>
+      <p>上面的字是老師自己寫的毛筆字「海內存知己，天涯若比鄰」，唐朝王勃的詩。意思是世上有知心好友，就算離得再遠也像住在隔壁。</p>
+      <p class="cap">這一頁的成品圖都是電腦畫的預覽圖。</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="story" class="story"><div class="w">
+  <h2>七次重要的修改</h2>
+  <p class="lead">綠色框是老師當時說的話。沒有人一次就做對，好作品是一句一句改出來的。</p>
+
+  <article class="ep">
+    <div>
+      <h3>畫太細，木頭刻不出來</h3>
+      <p class="say">底那層的台灣圖太細了，不好看，改成線條粗一點，像剪紙花紋那樣的。</p>
+      <p>原本的風景像照片，細線很多，刻在木頭上會糊成一片。改成剪紙風以後，只留大塊的黑和白，每個景點都一眼認得。</p>
+      <p class="got">先想材料做得到什麼，再決定要畫多細。</p>
+    </div>
+    <figure class="pic">
+      <div class="cmp" id="cmp"><img src="img/scene-before.webp" loading="lazy" alt="修改前：線條很細的台灣風景"><img class="b" src="img/scene-after.webp" loading="lazy" alt="修改後：剪紙風的台灣風景和毛筆字"></div>
+      <label>修改前<input type="range" id="cx" min="0" max="100" value="50" aria-label="拉動比較修改前後">修改後</label>
+    </figure>
+  </article>
+
+  <article class="ep flip">
+    <div>
+      <h3>會被擋住的地方，不用畫太多</h3>
+      <p class="say">花朵的形狀太複雜，因為會被前面擋住，所以不用太複雜。每個英文字留三個字母的縮寫就好。</p>
+      <p>AI 第一次做的花瓣花紋很多，還寫上完整的英文。可是裝好以後，花有一大部分藏在外框後面，所以改成簡單的圓花瓣，只寫 MON、TUE。</p>
+      <p class="got">設計要看「裝好以後的樣子」，不能只看單一零件。</p>
+    </div>
+    <figure class="pic two"><div><img src="img/flower-before.webp" loading="lazy" alt="原稿：六片花瓣，沒有字"><p class="cap">老師的原稿</p></div><div><img src="img/flower-after.webp" loading="lazy" alt="完成：七片花瓣，寫上星期縮寫"><p class="cap">最後的版本</p></div></figure>
+  </article>
+
+  <article class="ep">
+    <div>
+      <h3>同一句寫三遍，挑最好的字</h3>
+      <p class="say">你幫我挑比較好看的字組合在一起。<small>看過以後再補一句：「存」我要用第三遍的。</small></p>
+      <p>老師把兩句詩寫了三遍，用手機拍照。AI 把 30 個字一個一個切開，再從三遍裡各挑一個。紅框是最後選中的字。</p>
+      <p class="got">AI 可以先挑，最後由你決定。</p>
+    </div>
+    <figure class="pic hand"><img src="img/photo.webp" loading="lazy" alt="老師在紙上寫了三遍的毛筆字照片"><img class="pk" src="img/pick.webp" loading="lazy" alt="三遍毛筆字排成表格，每個字選中的那一個加上紅框"></figure>
+  </article>
+
+  <article class="ep flip">
+    <div>
+      <h3>排版靠一次一次微調</h3>
+      <ul class="rounds"><li>「鄰」字要大一點</li><li>第一句可以往前排，第二句往後排</li><li>天燈大一點，花紋明顯一點</li><li>兩行字再靠近一點</li><li>整體圖再低一點，毛筆字上下空間再大一點</li><li>雲拿掉好了</li></ul>
+      <p>雲換過大小和形狀，還是不滿意，最後整個拿掉，畫面反而更好看。</p>
+      <p class="got">留白也是設計。加不好的東西，就拿掉。</p>
+    </div>
+    <figure class="pic"><img class="fr" src="img/scene-after.webp" loading="lazy" alt="最後的排版：毛筆字在右上方，四周留白，風景在下方"></figure>
+  </article>
+
+  <article class="ep">
+    <div>
+      <h3>縮小，不是只有按比例縮</h3>
+      <p class="say">我想要吊飾版的改編一下，也加入我手寫的毛筆字。</p>
+      <p>吊飾只有 9 公分長，放不下那麼多圖案。為了讓字看得清楚，拿掉鏤空花窗、天燈和雲，101 搬到小花下面，火車後面的山也改簡單。</p>
+      <p class="got">空間變小，就要選出最重要的主角。</p>
+    </div>
+    <figure class="pic">
+      <img class="fr" src="img/charm-before.webp" loading="lazy" alt="改編前的吊飾：有鏤空花窗、天燈和雲，沒有毛筆字"><p class="cap">改編前：還沒有毛筆字</p>
+      <div class="pair" aria-label="改編後的兩款吊飾" role="img"><div class="st A"><img src="img/A3-c.webp" loading="lazy" alt=""><img src="img/A2-c.webp" loading="lazy" alt=""><img src="img/A1-c.webp" loading="lazy" alt=""><img class="fl" src="img/fl-c.webp" loading="lazy" alt=""></div><div class="st B"><img src="img/B3-c.webp" loading="lazy" alt=""><img src="img/B2-c.webp" loading="lazy" alt=""><img src="img/B1-c.webp" loading="lazy" alt=""><img class="fl" src="img/fl-c.webp" loading="lazy" alt=""></div></div><p class="cap">改編後：字變成主角</p>
+    </figure>
+  </article>
+
+  <article class="ep flip">
+    <div>
+      <h3>兩種翻譯，選哪一個？</h3>
+      <p class="say">背面英譯與大的手機架版不同，哪種翻譯比較好？</p>
+      <div class="tw"><table><tr><th>結尾</th><th>感覺</th></tr><tr><td style="white-space:nowrap">feel next door</td><td>貼近「比鄰」的意思，比較口語</td></tr><tr><td><b>feel close</b></td><td>英文比較順，close 又有「親近」的意思</td></tr></table></div>
+      <p class="got">請 AI 比較優缺點，比直接問答案更有用。</p>
+    </div>
+    <figure class="pic"><img class="fr" src="img/back.webp" loading="lazy" alt="兩款吊飾的背面：刻上英文翻譯、小花和愛心"></figure>
+  </article>
+
+  <article class="ep">
+    <div>
+      <h3>AI 沒想到的事，人想到了</h3>
+      <p class="say">三層環太厚了，一般鐵環會扣不進去吧，留一層中間的？</p>
+      <p>電腦上看起來很漂亮，實際卻扣不上鐵環。後來只有中間那層留吊環，還往外移 1.5 公釐，讓鐵環有空間轉。</p>
+      <p class="got">AI 沒拿過真的鑰匙圈。你的生活經驗很重要。</p>
+    </div>
+    <figure class="pic two"><div><img src="img/A1-w.webp" loading="lazy" alt="最前面一層，上方切平"><p class="cap">前層：切平</p></div><div><img src="img/A2-w.webp" loading="lazy" alt="中間一層，上方留著吊環"><p class="cap">中層：留吊環</p></div></figure>
+  </article>
+</div></section>
+
+<section id="talk" class="talk"><div class="w">
+  <h2>把想法說清楚，AI 才改得對</h2>
+  <p class="lead">不用背專有名詞。說出「哪裡」、「怎麼改」、「為什麼」，就夠了。</p>
+  <div class="tw"><table>
+    <tr><th>說得太模糊</th><th>這樣說比較好</th><th>好在哪裡</th></tr>
+    <tr><td>改漂亮一點</td><td>線條粗一點，像剪紙那樣</td><td>有方向，也有參考的風格</td></tr>
+    <tr><td>花不好看</td><td>花會被前面擋住，所以不用太複雜</td><td>說出原因，AI 會自己判斷其他地方</td></tr>
+    <tr><td>字怪怪的</td><td>「鄰」字要大一點</td><td>指出是哪一個字、要怎麼改</td></tr>
+    <tr><td>重新排一次</td><td>字放下來一點，山高一點，太陽左邊一點</td><td>只改三個地方，其他不動</td></tr>
+  </table></div>
+  <div class="rules">
+    <div><h3>一次只改幾個地方</h3><p>改完先看圖，再說下一句。一次講太多，會不知道是哪一步出問題。</p></div>
+    <div><h3>給它看真的東西</h3><p>老師給了自己畫的檔案和手寫字的照片，做出來才有自己的味道。</p></div>
+    <div><h3>不滿意就再說</h3><p>雲換過一次還是不對，最後拿掉。改很多次很正常，不是你不會用。</p></div>
+  </div>
+</div></section>
+
+<section id="cut"><div class="w">
+  <h2>雷雕檔，顏色就是指令</h2>
+  <p class="lead">雷雕機看的是線條和顏色。這份檔案用三種顏色分工，照順序一種一種做。</p>
+  <div class="cut">
+    <figure><img class="fr" src="img/sheet.webp" loading="lazy" alt="吊飾的雷雕檔：一張 A4 排好兩款吊飾各三層、小花、蓋片和小柱"><figcaption class="cap">一張 A4 排好全部零件</figcaption></figure>
+    <div>
+      <ul class="key">
+        <li><i class="f"></i><span><b>黑色填滿：先雕刻</b><br>字和圖案，只燒表面，不會切斷。</span></li>
+        <li style="--c:#0000ff"><i></i><span><b>藍線：再切裡面的洞</b><br>窗口、軸孔、吊環的孔。</span></li>
+        <li style="--c:#ff0000"><i></i><span><b>紅線：最後切外框</b><br>外框先切的話木片會鬆動，裡面的洞就切歪了。</span></li>
+      </ul>
+      <h3>切之前看四件事</h3>
+      <ol class="st5"><li><b>筆畫夠不夠粗：</b>細到不行的線，刻出來會不見。</li><li><b>有沒有連在一起：</b>只靠一點點連著的地方，一碰就斷。</li><li><b>洞合不合：</b>小柱做了 2.5、2.7、2.9 公釐三種，先試哪一種剛好。</li><li><b>先用邊料試：</b>每塊木板都不一樣，先刻一小塊看深淺。</li></ol>
+      <p class="cap" style="margin-top:14px">每台雷雕機的顏色設定可能不同，操作前先問老師。</p>
+    </div>
+  </div>
+
+  <div class="find" id="find">
+    <h3>找找看：這個吊環的切割線哪裡有問題？</h3>
+    <p>這是做的時候真的發生過的錯。預覽圖幾乎看不出來，放大切割線才發現。</p>
+    <div class="two"><div><div class="spot"><img src="img/loop-bad.webp" loading="lazy" alt="有問題的吊環切割線"><b style="left:57%;top:24%;width:24%;height:24%"></b></div></div><div class="ok"><img src="img/loop-good.webp" loading="lazy" alt="修好以後的吊環切割線"><p class="cap">修好以後</p></div></div>
+    <p class="ans">吊環旁邊多了一條細長的廢線。雷射會照著切下去，木板就多一道傷口。所以檔案做完，一定要<b>放大看切割線</b>，不能只看漂亮的預覽圖。</p>
+    <button class="btn" type="button" id="show">看答案</button>
+  </div>
+
+  <div class="flipit">
+    <figure><img src="img/back.webp" loading="lazy" alt="吊飾背面的英文翻譯"></figure>
+    <div>
+      <h3>背面也要刻，怎麼對準？</h3>
+      <ol class="st5"><li>先把正面刻好、切好。</li><li>放一張紙板，只切「翻面後的外形」。</li><li>紙板不要動，拿掉切下來的那一塊。</li><li>木片左右翻面，放進紙板的洞裡。</li><li>重新對焦，再刻背面的字。</li></ol>
+      <p style="margin-top:14px">紙板就像一個模子，木片放進去，位置自然就對了。</p>
+    </div>
+  </div>
+  <p class="warn"><b>安全：</b>雷雕機一定要有老師在旁邊才能開，切割時人不能離開，要打開排煙。PVC 塑膠會產生有毒氣體，絕對不能放進去。</p>
+</div></section>
+
+<section id="you" class="you"><div class="w">
+  <h2>換你設計一個吊飾</h2>
+  <p class="lead">選一個你熟悉的地方，加上自己寫的字，做成三層吊飾的設計圖。</p>
+  <div class="youg">
+    <div>
+      <div class="pr"><div>給 AI 的第一段話<button type="button" id="cp">複製</button></div><pre id="pt">我想設計一個三層的木頭雷雕吊飾。
+主題：（你的學校、家鄉或喜歡的地方）
+一定要有的圖案：（選 2 到 3 個）
+要放的字：（我自己手寫的一句話）
+大小：大約 4 × 9 公分
+風格：像剪紙，線條粗，大塊的黑和白
+
+請先不要畫圖，先告訴我：
+1. 前、中、後三層各放什麼比較好？
+2. 哪些圖案太細，木頭可能刻不出來？
+3. 字放在哪裡最清楚？
+我選好以後，再一步一步做。</pre></div>
+      <p class="cap">（ ）裡面換成你自己的內容。老師示範用的 Claude Code 要滿 18 歲才能用；同學用 ChatGPT 要滿 13 歲，未成年先問過家長。</p>
+    </div>
+    <div>
+      <h3>完成檢查</h3>
+      <ul class="ck" id="ck"></ul>
+      <p class="cap" id="pg" aria-live="polite"></p>
+    </div>
+  </div>
+</div></section>
+</main>
+<footer><div class="w"><p>多媒體製作與應用｜把台灣刻進木頭裡。設計與毛筆字：Fefe 老師，和 Claude 一起完成。</p></div></footer>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},k='A',c='c',day=new Date().getDay();
+var TX={A:['前層：外框、台北 101','小花：星期日到星期六','中層：太陽、山、吊環','後層：毛筆字'],B:['前層：外框、火車、神木','小花：星期日到星期六','中層：連綿的山、吊環','後層：毛筆字']};
+function spin(){document.documentElement.style.setProperty('--day',(-day*360/7)+'deg')}
+function draw(){
+  $('stage').innerHTML='<div class="st '+k+'">'+[3,2,1].map(function(n){return '<img style="--z:'+(3-n)+'" src="img/'+k+n+'-'+c+'.webp" alt="'+TX[k][n===1?0:n]+'">'}).join('')+'<img class="fl" src="img/fl-'+c+'.webp" alt="可以轉的星期小花"></div>';
+  $('ly').innerHTML=TX[k].map(function(t){var p=t.split('：');return '<li><b>'+p[0]+'</b>　'+p[1]+'</li>'}).join('');
+}
+$('stage').addEventListener('click',function(e){if(e.target.classList.contains('fl')){day++;spin()}});
+[['sK',function(v){k=v}],['sC',function(v){c=v}]].forEach(function(a){$(a[0]).addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;a[1](b.dataset.v);this.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});draw()})});
+$('ex').addEventListener('input',function(){$('stage').style.setProperty('--e',this.value/100)});
+$('today').onclick=function(){var t=new Date().getDay();day+=((t-day)%7+7)%7;spin()};
+$('cx').addEventListener('input',function(){$('cmp').style.setProperty('--x',(100-this.value)+'%')});
+$('show').onclick=function(){$('find').classList.add('on');this.remove()};
+$('cp').onclick=function(){var b=this,t=$('pt').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(function(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}).then(function(){b.textContent='已複製';setTimeout(function(){b.textContent='複製'},1500)})};
+var L=['三層放的東西有前有後','圖案不超過 3 個，一眼就認得','線條夠粗，沒有細碎的小點','字是自己寫的，沒有被擋住','吊環只有一層，鐵環扣得進去','放大看過切割線，沒有多餘的線','存下和 AI 的對話，說得出改了哪些地方'],K='laserTaiwan.v1',st={};
+try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+$('ck').innerHTML=L.map(function(t,i){return '<li><label><input type="checkbox" data-i="'+i+'"'+(st[i]?' checked':'')+'><span>'+t+'</span></label></li>'}).join('');
+function pg(){var n=$('ck').querySelectorAll(':checked').length;$('pg').textContent='已完成 '+n+' / '+L.length+(n===L.length?'，可以交給老師看了！':'')}
+$('ck').addEventListener('change',function(e){st[e.target.dataset.i]=e.target.checked;try{localStorage.setItem(K,JSON.stringify(st))}catch(x){}pg()});
+pg();spin();draw();
+})();
+</script>
+</body>
+</html>
