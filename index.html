@@ -367,8 +367,12 @@ body.viewing .logo:hover{opacity:.7}
 .card .thumb,.l-grid .thumb{height:92px;border:0;border-radius:12px}
 .card .thumb svg,.l-grid .thumb svg{width:50px;height:50px}
 .card .thumb .big,.l-grid .thumb .big{font-size:78px;bottom:-20px}
-.card .thumb img.cpic{width:54px;height:54px;margin-top:12px;border-radius:12px;object-fit:contain;filter:drop-shadow(0 2px 1px rgba(60,45,20,.28));transition:transform .45s var(--spring)}.card:hover .thumb img.cpic{transform:scale(1.18) rotate(-8deg)}
-.card .thumb svg.cpic,.l-grid .thumb svg.cpic{width:62px;height:62px;margin-top:12px;filter:drop-shadow(0 2px 1px rgba(60,45,20,.28))}
+.thumb .pw{position:relative;display:block;margin-top:12px;line-height:0}
+.thumb .pw b{position:absolute;right:-13px;bottom:-5px;min-width:24px;height:24px;box-sizing:border-box;padding:0 5px;border-radius:99px;border:2px solid #fff;background:#1f5fd1;color:#fff;font:800 14px/20px var(--en);text-align:center}
+.thumb .pw b.ch5,.thumb .pw b.ch9,.thumb .pw b.ch2{background:#c2185b}.thumb .pw b.ch10,.thumb .pw b.ch3{background:#14784a}
+.card .thumb .wt svg.cpic,.l-grid .thumb .wt svg.cpic{width:56px;height:56px;box-sizing:border-box;padding:6px;background:#fff;border-radius:13px}
+.card .thumb img.cpic{width:54px;height:54px;border-radius:12px;object-fit:contain;filter:drop-shadow(0 2px 1px rgba(60,45,20,.28));transition:transform .45s var(--spring)}.card:hover .thumb img.cpic{transform:scale(1.18) rotate(-8deg)}
+.card .thumb svg.cpic,.l-grid .thumb svg.cpic{width:62px;height:62px;filter:drop-shadow(0 2px 1px rgba(60,45,20,.28))}
 .thumb .badge{left:7px;top:7px;font-size:10px;padding:0 6px;border-radius:6px}
 .thumb .new{position:absolute;right:8px;top:8px;z-index:1;background:#fff;color:#d9141e;font-family:var(--en);font-size:13px;font-weight:700;letter-spacing:.06em;line-height:1.5;padding:0 7px;border-radius:6px}
 /* 菱形金光：兩顆輪流閃，牌子不動 */
@@ -528,8 +532,8 @@ body.dragging,body.dragging *{cursor:grabbing!important}
 </footer>
 
 <!-- 改了 projects.js 之後，把 v= 後面的日期改掉，瀏覽器就會抓新的教材清單 -->
-<script src="projects.js?v=20270101d"></script>
-<script src="card-pics.js?v=20270101c"></script>
+<script src="projects.js?v=20270101e"></script>
+<script src="card-pics.js?v=20270101d"></script>
 <script src="annotate.js"></script>
 <!-- 瀏覽統計：自架在 k-server（iamfefe.kulimi.tw） -->
 <script async src="https://iamfefe.kulimi.tw/t.js"></script>
@@ -996,15 +1000,17 @@ body.dragging,body.dragging *{cursor:grabbing!important}
 
   // 新上線的圖卡：從 projects.js 的 date 算起 7 天內標紅字 NEW，之後自動消失
   const isNew=p=>!!p.date&&Date.now()-new Date(p.date+'T00:00:00+08:00')<7*864e5;
+  const CH=['一','二','三','四','五','六','七','八','九','十','十一','十二'];
   function card(p){
     const c=byId[p.cat]||cats[cats.length-1];
     const emb=canEmbed(p);
     const tgt=emb?'':' target="_blank" rel="noopener"';
     const key=esc(keyOf(p));
-    const P=window.CARD_PICS, pic=P&&(p.cat==='misc'||p.pic==='site'&&p.icon)?P.of(p,keyOf(p)):'';   // 後台的工具：灰底加自己的彩色圖示（使用者 2027-01-01）
+    const P=window.CARD_PICS, pic=P&&(p.cat==='misc'||P.svg(p.pic)||p.pic==='site'&&p.icon)?P.of(p,keyOf(p)):'';
+    const n=pic&&/第([一二三四五六七八九十]+)章/.exec(p.title), ch=n?CH.indexOf(n[1])+1:0;   // 同一種教材圖示一樣，用章數分辨   // 後台的工具：灰底加自己的彩色圖示（使用者 2027-01-01）
     return `<a class="card" href="${emb?'#view='+encodeURIComponent(p.url):esc(withTok(p.url))}"${tgt} data-key="${key}" title="${esc(p.desc||'')}"${p.login?' data-login="'+esc(p.login)+'"':''}>
       <div class="thumb" style="background:${c.color}">
-        <span class="badge">${p.login?'🔒 ':''}${esc(p.tag||c.name)}</span>${isNew(p)?'<span class="new">NEW</span>':''}${p.cat==='misc'&&pic?'':`<span class="big">${esc(c.char)}</span>`}${pic||(ytId(p.url)?PLAY:ICONS[c.icon]||ICONS.dice)}
+        <span class="badge">${p.login?'🔒 ':''}${esc(p.tag||c.name)}</span>${isNew(p)?'<span class="new">NEW</span>':''}${p.cat==='misc'&&pic?'':`<span class="big">${esc(c.char)}</span>`}${pic?`<span class="pw${p.cat==='misc'?'':' wt'}">${pic}${ch?`<b class="ch${ch}">${ch}</b>`:''}</span>`:ytId(p.url)?PLAY:ICONS[c.icon]||ICONS.dice}
       </div>
       <div class="body"><h3>${titleHtml(p.title)}${emb?'':'<span class="ext">新分頁 ↗</span>'}</h3><p>${esc(p.desc||'')}</p>${p.btn?`<span class="cbtn" role="link" tabindex="0" data-go="${esc(p.btn.url)}">${esc(p.btn.label)}</span>`:''}
       <div class="foot"><span>${esc(c.name)}<span class="d"> · ${esc(p.date||'')}</span></span><span class="fr"><span class="views" data-key="${key}" title="點擊次數"></span><span class="arrow">→</span></span></div></div></a>`;
@@ -1149,7 +1155,7 @@ body.dragging,body.dragging *{cursor:grabbing!important}
   let edP=null;
   const cardEdit=()=>edP=edP||new Promise((ok,no)=>{
     window.fefeSite={cats,items,byId,BASE_CATS,BASE_ITEMS,ICONS,keyOf,esc,card,canEmbed,isExt,ytId,save:saveSite,icon:siteIcon,groupsOf:cat=>layout(cat,rowsOf(cat)).map(g=>({n:g.n,keys:g.c.map(cardKey)})),toGroup,msg:outMsg,site:()=>site,cur:()=>cur,go:choose};
-    const s=document.createElement('script'); s.src='card-edit.js?v=20270101c'; s.onload=()=>ok(window.fefeCardEdit); s.onerror=()=>{ edP=null; s.remove(); no(); }; document.head.appendChild(s);
+    const s=document.createElement('script'); s.src='card-edit.js?v=20270101d'; s.onload=()=>ok(window.fefeCardEdit); s.onerror=()=>{ edP=null; s.remove(); no(); }; document.head.appendChild(s);
   });
   // act: add | edit | del | manage。抖動時按編輯或刪除：還沒存的順序先存起來
   async function edit(act,key){
