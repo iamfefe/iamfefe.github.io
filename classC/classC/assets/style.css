@@ -101,6 +101,16 @@ footer a{color:#ffd27a}
 /* Step 4 標題下的口訣 */
 .motto{display:inline-block;background:#fff6e0;border:2px solid #f0b429;border-radius:999px;padding:.35em 1.1em;margin:.2em 0 .8em;font-size:1.1em;color:#5a3d00}
 .motto b{color:var(--rust)}
+/* Step 4 右上角：一鍵下載素材包（手機自動換到口訣下面） */
+#step4{scroll-margin-top:150px} /* 直接開 #step4 時標題和下載鈕不被頁首蓋住 */
+.stephead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 1.5em}
+.dlpack{display:inline-flex;align-items:center;gap:.7em;background:#1f5fd1;color:#fff;text-decoration:none;border-radius:14px;padding:.6em 1.3em;margin:.2em 0 .8em;line-height:1.35;box-shadow:0 2px 6px rgba(31,95,209,.3)}
+.dlpack:hover,.dlpack:focus-visible{background:#174ba8;color:#fff}
+.dlpack:focus-visible{outline:3px solid #f0b429;outline-offset:2px}
+.dlpack b{display:block;font-size:1.1rem}
+.dlpack small{display:block;font-size:.85rem}
+.dlicon{font-size:1.5rem;line-height:1}
+@media(max-width:600px){.dlpack{width:100%;justify-content:center}}
 /* Step 4 Word 工具列小圖示 */
 .wi{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;margin:0 3px;background:#fff;border:1px solid #cfd4d2;border-radius:6px;vertical-align:middle;font-size:18px;line-height:1;color:#333}
 .wi i{font:16px/18px "Segoe UI",Arial,sans-serif;width:20px;text-align:center}
