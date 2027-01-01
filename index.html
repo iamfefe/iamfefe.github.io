@@ -595,7 +595,7 @@ body.dragging,body.dragging *{cursor:grabbing!important}
   (function(){
     const box=document.getElementById('stars'), API='https://iamfefe.kulimi.tw'; let last='';
     const SRC={gd:['🌱 數應花園','gd'],is:['🏝️ 寶藏島','is']};
-    const lib=()=>window.AVATAR?Promise.resolve():new Promise((ok,no)=>{ const s=document.createElement('script'); s.src=API+'/avatar/avatar.js?v=18'; s.onload=ok; s.onerror=no; document.head.appendChild(s); });
+    const lib=()=>window.AVATAR?Promise.resolve():new Promise((ok,no)=>{ const s=document.createElement('script'); s.src=API+'/avatar/avatar.js?v=19'; s.onload=ok; s.onerror=no; document.head.appendChild(s); });
     async function load(){
       try{
         const r=await fetch(API+'/api/av/stars',{cache:'no-store'}); if(!r.ok) throw 0;
