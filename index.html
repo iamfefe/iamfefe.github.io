@@ -904,17 +904,18 @@ body.dragging,body.dragging *{cursor:grabbing!important}
       <div class="foot"><span>${esc(c.name)}<span class="d">${d?' · '+d:''}</span></span><span class="arrow">→</span></div></div></a>`;
   }
   function paintForums(cat){
-    lEl.querySelectorAll('.card.forum').forEach(x=>x.remove());
+    lEl.querySelectorAll('.card.forum,.wall-sep').forEach(x=>x.remove());
     const fs=forumsOf[cat]||[], at=lEl.querySelector('.sort-hint')||lEl.querySelector('.board'); if(!fs.length||!at) return;
     lEl.querySelector('.empty')?.remove();
-    at.insertAdjacentHTML('afterend',fs.map(f=>f.wall?wallCard(cat,f):forumCard(cat,f)).join(''));
+    at.insertAdjacentHTML('afterend',(cat==='misc'?'<div class="old-sep sub-sep wall-sep" role="heading" aria-level="3">我開的白板</div>':'')+fs.map(f=>f.wall?wallCard(cat,f):forumCard(cat,f)).join(''));
   }
   function takeForums(cat,j){ const fw=[...(j.forums||[]),...(j.walls||[]).map(w=>({...w,wall:1}))]; if(JSON.stringify(fw)!==JSON.stringify(forumsOf[cat]||[])){ forumsOf[cat]=fw; if(!sorting) paintForums(cat); } }
   // 在後台開了新的討論區或白板，切回首頁就看得到圖卡，不用重新整理（使用者 2027-01-01）
   let forumT=0;
+  const forumCat=()=>document.getElementById('board')?.dataset.cat||(cur==='misc'&&!q.trim()&&lockToken()?'misc':'');   // 後台沒有留言板，但有開在那裡的白板（使用者 2027-01-01）
+  function loadForums(cat){ boardApi('/api/board?cat='+encodeURIComponent(cat)).then(j=>{ if(forumCat()===cat) takeForums(cat,j); }).catch(()=>{}); }
   function freshForums(){
-    const cat=document.getElementById('board')?.dataset.cat; if(document.hidden||!cat||Date.now()-forumT<3000) return; forumT=Date.now();
-    boardApi('/api/board?cat='+encodeURIComponent(cat)).then(j=>{ if(document.getElementById('board')?.dataset.cat===cat) takeForums(cat,j); }).catch(()=>{});
+    const cat=forumCat(); if(document.hidden||!cat||Date.now()-forumT<3000) return; forumT=Date.now(); loadForums(cat);
   }
   document.addEventListener('visibilitychange',freshForums); window.addEventListener('focus',freshForums);
   async function loadBoard(cat){
@@ -1061,6 +1062,7 @@ body.dragging,body.dragging *{cursor:grabbing!important}
     const hasBoard=cur!=='all'&&cur!=='misc'&&!kw;   // 課堂提醒與作業留言板
     lEl.innerHTML=(hasBoard?`<section class="board" id="board" data-cat="${cur}"><h3>📌 課堂提醒與作業 <small>讀取中…</small></h3></section>`:'')+(rows.length||teach?html:`<div class="empty">${kw?'找不到符合「'+esc(q)+'」的教材。':'這個分類還在準備中，敬請期待 ✻'}</div>`);
     if(hasBoard){ paintForums(cur); loadBoard(cur); }
+    else if(forumCat()==='misc'){ paintForums('misc'); loadForums('misc'); }
     lEl.classList.toggle('can-sort',canSort);
     fEl.querySelectorAll('.pill').forEach(b=>b.classList.toggle('on',b.dataset.cat===cur));
     tilesEl.querySelectorAll('.tile').forEach(b=>b.classList.toggle('on',b.dataset.cat===cur));
