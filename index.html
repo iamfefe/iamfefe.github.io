@@ -193,6 +193,22 @@ a{color:inherit;text-decoration:none}
 .old-sep{grid-column:1/-1;display:flex;align-items:center;gap:12px;margin:10px 0;color:var(--muted);font-size:14px;font-weight:800}
 .old-sep::before,.old-sep::after{content:"";flex:1;border-top:2px solid currentColor;opacity:.45}
 .sub-sep{color:var(--ink);font-size:16px}.sub-sep::before{flex:0 0 18px}
+/* 組別（使用者 2027-01-01）：名稱加一條水平線；移動模式裡可以改名、上下移、刪除 */
+.grp-sep.top-sep{display:none}.sorting .grp-sep.top-sep{display:flex}
+.grp-sep .gh{font-size:13px;font-weight:400;color:var(--muted);display:none}.grp-sep.mt .gh{display:inline}
+.grp-sep.bare::before{display:none}
+.sorting .grp-sep{flex-wrap:wrap;gap:8px;padding:8px 10px;border:2px dashed #1f5fd1;border-radius:12px;background:#fff}
+.sorting .grp-sep::before,.sorting .grp-sep::after{display:none}
+.sorting .grp-sep.over{background:#1f5fd1;color:#fff}.sorting .grp-sep.over .gh{color:#fff}
+.grp-sep input{flex:1 1 130px;min-width:0;max-width:340px;font:inherit;padding:6px 10px;border:2px solid #1f5fd1;border-radius:10px;background:#fff;color:#222;-webkit-user-select:text;user-select:text}
+.grp-sep button{font:inherit;font-size:14px;min-width:38px;height:38px;padding:0 10px;border:2px solid #1f5fd1;border-radius:10px;background:#1f5fd1;color:#fff;cursor:pointer}
+.grp-sep button:disabled{opacity:.35;cursor:default}.grp-sep button[data-g=del]{background:#fff;border-color:#d03b3b;color:#d03b3b}
+.card .c-move{position:absolute;z-index:3;right:13px;top:70px;padding:4px 10px;border-radius:999px;background:#1f5fd1;border:2px solid #fff;color:#fff;font-size:13px;font-weight:800;white-space:nowrap;cursor:pointer;box-shadow:0 2px 5px rgba(0,0,0,.3)}
+.sort-ghost .c-move{display:none}
+body:has(.sort-bar) .out-msg{top:auto;bottom:24px}   /* 不要蓋住上面的按鈕 */
+.mv-menu{position:fixed;z-index:96;display:grid;gap:4px;max-height:60vh;overflow:auto;padding:10px;background:#fff;border:2px solid var(--ink);border-radius:14px;box-shadow:0 6px 18px rgba(30,24,20,.3)}
+.mv-menu b{font-size:14px}.mv-menu button{font:inherit;font-weight:700;text-align:left;padding:8px 14px;border:0;border-radius:9px;background:#eef3fc;color:#1d2433;cursor:pointer}
+.mv-menu button:hover,.mv-menu button:focus{background:#1f5fd1;color:#fff}.mv-menu button:disabled{opacity:.45}
 .empty{border:1.5px dashed var(--line);padding:30px;text-align:center;color:var(--muted);grid-column:1/-1;background:var(--paper)}
 .ext{font-size:10px;border:1px solid var(--line);padding:0 5px;margin-left:6px;vertical-align:2px;font-family:var(--en)}
 
@@ -381,7 +397,7 @@ body.viewing .logo:hover{opacity:.7}
 .sorting .add-card{visibility:hidden}
 .card .c-del,.card .c-edit{position:absolute;z-index:3;cursor:pointer;color:#fff;font-weight:800}
 .card .c-del{left:-9px;top:-9px;width:30px;height:30px;border-radius:50%;background:#d03b3b;border:2px solid #fff;display:grid;place-items:center;font-size:15px;line-height:1;box-shadow:0 2px 5px rgba(0,0,0,.3)}
-.card .c-edit{left:50%;top:66px;transform:translateX(-50%);padding:5px 16px;border-radius:999px;background:#1f5fd1;border:2px solid #fff;font-size:14px;white-space:nowrap;box-shadow:0 2px 5px rgba(0,0,0,.3)}
+.card .c-edit{left:13px;top:70px;padding:4px 11px;border-radius:999px;background:#1f5fd1;border:2px solid #fff;font-size:13px;white-space:nowrap;box-shadow:0 2px 5px rgba(0,0,0,.3)}
 .sort-ghost .c-del,.sort-ghost .c-edit{display:none}
 .l-grid.sorting .card{cursor:grab;transform:none;animation:sortwiggle .3s ease-in-out infinite alternate;animation-delay:-.05s!important;outline:2px dashed #1f5fd1;outline-offset:2px}
 .l-grid.sorting .card:nth-child(2n){animation-duration:.34s;animation-delay:-.2s!important;animation-direction:alternate-reverse}
@@ -1022,7 +1038,7 @@ body.dragging,body.dragging *{cursor:grabbing!important}
   paintTiles();
 
   // list + filters
-  let cur='all', q='', cardOrder={}, sorting=false, sortDirty=false;
+  let cur='all', q='', cardOrder={}, groups={}, ordOk=false, sorting=false, sortDirty=false;
   const fEl=document.getElementById('filters'), lEl=document.getElementById('list'), tEl=document.getElementById('listTitle');
   const paintPills=()=>{ fEl.innerHTML=`<button class="pill on" data-cat="all">全部</button>`+cats.map(c=>`<button class="pill" data-cat="${c.id}"><i style="background:${c.color}"></i>${esc(c.name)}${c.lock?' 🔒':''}</button>`).join(''); };
   paintPills();
@@ -1037,28 +1053,38 @@ body.dragging,body.dragging *{cursor:grabbing!important}
   const chNo=t=>{const m=t.match(/第([〇零一二兩三四五六七八九十\d]+)章/);return m?(/\d/.test(m[1])?+m[1]:zhNum(m[1])):0};
   const KIND=[/實作/,/速記/,/複習/], kindRank=t=>{const i=KIND.findIndex(r=>r.test(t));return i<0?9:i};
   function titleCmp(a,b){return (hasCh(b.title)-hasCh(a.title))||(a.cat==='da'&&b.cat==='da'&&hasCh(a.title)&&hasCh(b.title)&&((chNo(a.title)-chNo(b.title))||(kindRank(a.title)-kindRank(b.title))))||coll.compare(titleKey(a.title),titleKey(b.title))}
+  // 一個類別分成幾組 [{n:組名, c:圖卡, i:存檔裡的第幾組, old}]；第一組是最上面、沒有名稱的。老師排過就照老師的，沒排過用原本的分法
+  const SUBS=['數概＋數應','數概','數應','多媒體','打字','班級經營','個人'];
+  function layout(cat,rows){
+    const pre=(a,g)=>{ const o=cardOrder[g]||[]; return a.sort((x,y)=>o.indexOf(keyOf(x))-o.indexOf(keyOf(y))); };   // 舊的排法：還沒排過的是 -1，放最前面
+    if(groups[cat]){
+      const L=groups[cat].map((g,i)=>({n:g.n,c:[],i})), at=new Map(), loose=new Map();
+      groups[cat].forEach((g,i)=>g.k.forEach((k,j)=>at.set(k,[i,j])));
+      rows.forEach(p=>{ const a=at.get(keyOf(p)); if(a) return L[a[0]].c.push(p);
+        const s=cat==='misc'&&p.sub?L.findIndex((g,i)=>i&&g.n===p.sub):0, n=s>0?s:0; loose.set(n,[...(loose.get(n)||[]),p]); });   // 新圖卡放最上面；「其他」的照小標題找同名的組
+      L.forEach((g,i)=>{ g.c.sort((x,y)=>at.get(keyOf(x))[1]-at.get(keyOf(y))[1]); g.c.unshift(...(loose.get(i)||[])); });
+      return L;
+    }
+    // 「其他」按科目分組，每組一條標題線（使用者 2026-12-14）
+    if(cat==='misc') return [{n:'',c:[]},...[...SUBS,'未分類'].map(n=>({n,c:pre(rows.filter(p=>(SUBS.includes(p.sub)?p.sub:'未分類')===n).sort((x,y)=>((+x.subFirst||99)-(+y.subFirst||99))||titleCmp(x,y)),n)})).filter(g=>g.c.length)];
+    // 2026/11/27（含）以前建的放後半段，中間一條水平線（使用者 2026-12-14）
+    const isOld=p=>!p.pin&&p.date&&p.date<='2026-11-27', fresh=pre(rows.filter(p=>!isOld(p)),cat), old=pre(rows.filter(isOld),cat+'/old');
+    return fresh.length&&old.length?[{n:'',c:fresh},{n:'二段以前',c:old,old:1}]:[{n:'',c:[...fresh,...old]}];
+  }
+  function sepHtml(g,i,teach){
+    if(!i) return teach?'<div class="old-sep sub-sep grp-sep top-sep'+(g.c.length?'':' mt')+'" data-i="0"><span class="gn">最上面（沒有分組）</span><span class="gh">目前是空的</span></div>':'';
+    if(!g.c.length&&!teach) return '';   // 空的組別只有老師看得到
+    return '<div class="old-sep grp-sep'+(g.old?'':' sub-sep')+(g.n?'':' bare')+(g.c.length?'':' mt')+'" role="'+(g.n?'heading" aria-level="3':'separator')+'"'+(g.i?' data-i="'+g.i+'"':'')+'>'+(g.n?'<span class="gn">'+esc(g.n)+'</span>':'')+'<span class="gh">還沒有圖卡，學生看不到這一組</span></div>';
+  }
   function render(){
     if(sorting){ endSort(); if(sortDirty) outMsg('圖卡順序沒有儲存'); }
     const kw=q.trim().toLowerCase();
     const rows=items.filter(p=>shown(p)&&(cur==='all'||p.cat===cur)&&(!kw||[p.title,p.desc,p.tag,byId[p.cat]?.name].join(' ').toLowerCase().includes(kw)))
       .sort((a,b)=>(cur!=='all'&&(!!b.pin-!!a.pin))||(cur!=='all'?titleCmp(a,b):(b.date||'').localeCompare(a.date||'')));   // pin:true stays first inside its category; 數概、數應 by title small→large (使用者 2026-12-14); others newest first; same date keeps the order in projects.js
     tEl.textContent=cur==='all'?'全部教材':byId[cur].name;
-    // 分類裡：2026/11/27（含）以前建的放後半段，中間一條水平線（使用者 2026-12-14）
-    const OLD='2026-11-27', isOld=p=>cur!=='all'&&!p.pin&&p.date&&p.date<=OLD;
-    // 老師排的順序；還沒排過的（新圖卡）是 -1，放該組最前面。g＝組名，只能在同一組裡移動
-    const ordPos=(g,p)=>(cardOrder[g]||[]).indexOf(keyOf(p)), byOrd=(a,g)=>cur==='all'?a:a.sort((x,y)=>ordPos(g,x)-ordPos(g,y));
-    const cardIn=g=>p=>card(p).replace('<a class="card"','<a class="card" data-g="'+esc(g)+'"');
-    const fresh=byOrd(rows.filter(p=>!isOld(p)),cur), old=byOrd(rows.filter(isOld),cur+'/old');
-    let html=fresh.map(cardIn(cur)).join('')+(fresh.length&&old.length?'<div class="old-sep" role="separator">二段以前</div>':'')+old.map(cardIn(cur+'/old')).join('');
-    // 「其他」按科目分組，每組一條標題線（使用者 2026-12-14）
-    if(cur==='misc'){
-      const SUBS=['數概＋數應','數概','數應','多媒體','打字','班級經營','個人'], gi=p=>{const i=SUBS.indexOf(p.sub);return i<0?SUBS.length:i};
-      const gn=g=>SUBS[g]||'未分類';
-      const groups=[...new Set(rows.map(gi))].sort((a,b)=>a-b);
-      html=groups.map(g=>'<div class="old-sep sub-sep" role="heading" aria-level="3">'+esc(gn(g))+'</div>'+rows.filter(p=>gi(p)===g).sort((x,y)=>(ordPos(gn(g),x)-ordPos(gn(g),y))||((+x.subFirst||99)-(+y.subFirst||99))||titleCmp(x,y)).map(cardIn(gn(g))).join('')).join('');
-    }
     const teach=!kw&&!!lockToken(), canSort=cur!=='all'&&rows.length>0&&teach;   // 「全部」照日期排，不能自己排
-    if(teach) html='<p class="sort-hint">'+(canSort?'按住圖卡不放，可以換順序、編輯或刪除。':'')+'<button type="button" data-ed="manage">類別管理與資源回收桶</button></p>'+html+(cur==='all'?'':'<button type="button" class="add-card" data-ed="add"><b>＋</b>新增圖卡</button>');
+    let html=cur==='all'?rows.map(card).join(''):layout(cur,rows).map((g,i)=>(g.c.length||!kw?sepHtml(g,i,teach):'')+g.c.map(card).join('')).join('');
+    if(teach) html='<p class="sort-hint">'+(canSort?'按住圖卡不放，可以換順序、編輯或刪除。<button type="button" data-grp>排組別</button>':'')+'<button type="button" data-ed="manage">類別管理與資源回收桶</button></p>'+html+(cur==='all'?'':'<button type="button" class="add-card" data-ed="add"><b>＋</b>新增圖卡</button>');
     const hasBoard=cur!=='all'&&cur!=='misc'&&!kw;   // 課堂提醒與作業留言板
     lEl.innerHTML=(hasBoard?`<section class="board" id="board" data-cat="${cur}"><h3>📌 課堂提醒與作業 <small>讀取中…</small></h3></section>`:'')+(rows.length||teach?html:`<div class="empty">${kw?'找不到符合「'+esc(q)+'」的教材。':'這個分類還在準備中，敬請期待 ✻'}</div>`);
     if(hasBoard){ paintForums(cur); loadBoard(cur); }
@@ -1073,7 +1099,7 @@ body.dragging,body.dragging *{cursor:grabbing!important}
       const ok=await askPassword(cat);
       if(!ok) return false;
       if(typeof ok==='string'){ location.hash='#view='+encodeURIComponent(ok); return false; }
-      if(lockToken()) await Promise.race([loadSite(),new Promise(r=>setTimeout(r,2000))]);   // 老師：連「其他」和回收桶一起拿
+      if(lockToken()) await Promise.race([Promise.all([loadSite(),loadOrder()]),new Promise(r=>setTimeout(r,2000))]);   // 老師：連「其他」和回收桶一起拿
       if(!byId[cat]) cat='all';
       renderFeatured();
     }
@@ -1082,8 +1108,9 @@ body.dragging,body.dragging *{cursor:grabbing!important}
   }
   // ---- 老師登入後長按圖卡換順序（「全部」以外的類別），存在 k-server /api/card-order，大家看到同一個順序（使用者 2026-12-31）----
   async function orderApi(opt){
-    const r=await fetch(STATS+'/api/card-order',{cache:'no-store',...opt,headers:opt?{Authorization:'Bearer '+lockToken()}:{}});
+    const r=await fetch(STATS+'/api/card-order',{cache:'no-store',...opt,headers:lockToken()?{Authorization:'Bearer '+lockToken()}:{}});
     const j=await r.json().catch(()=>({})); if(!r.ok) throw new Error(j.error||'沒有存成功，請再按一次');
+    cardOrder=j.order||{}; groups=j.groups||{}; ordOk=!!j.teacher;
     return j;
   }
   // ---- 圖卡編輯系統（使用者 2026-12-31）：資料在 k-server /api/site（site_edit.py），編輯畫面在 card-edit.js ----
@@ -1108,8 +1135,8 @@ body.dragging,body.dragging *{cursor:grabbing!important}
   }
   let edP=null;
   const cardEdit=()=>edP=edP||new Promise((ok,no)=>{
-    window.fefeSite={cats,items,byId,BASE_CATS,BASE_ITEMS,ICONS,keyOf,esc,card,canEmbed,isExt,ytId,save:saveSite,msg:outMsg,site:()=>site,cur:()=>cur,go:choose};
-    const s=document.createElement('script'); s.src='card-edit.js?v=20261231a'; s.onload=()=>ok(window.fefeCardEdit); s.onerror=()=>{ edP=null; s.remove(); no(); }; document.head.appendChild(s);
+    window.fefeSite={cats,items,byId,BASE_CATS,BASE_ITEMS,ICONS,keyOf,esc,card,canEmbed,isExt,ytId,save:saveSite,groupsOf:cat=>layout(cat,rowsOf(cat)).map(g=>({n:g.n,keys:g.c.map(keyOf)})),toGroup,msg:outMsg,site:()=>site,cur:()=>cur,go:choose};
+    const s=document.createElement('script'); s.src='card-edit.js?v=20270101a'; s.onload=()=>ok(window.fefeCardEdit); s.onerror=()=>{ edP=null; s.remove(); no(); }; document.head.appendChild(s);
   });
   // act: add | edit | del | manage。抖動時按編輯或刪除：還沒存的順序先存起來
   async function edit(act,key){
@@ -1121,33 +1148,102 @@ body.dragging,body.dragging *{cursor:grabbing!important}
     }catch(_){ outMsg('編輯畫面載入失敗，請檢查網路再試一次'); }
   }
   document.addEventListener('click',e=>{ const b=e.target.closest('[data-ed]'); if(b&&lEl.contains(b)) edit(b.dataset.ed); });
-  async function loadOrder(){ try{ cardOrder=(await orderApi()).order||{}; }catch(_){} }   // 連不上就照預設順序
+  async function loadOrder(){ try{ await orderApi(); }catch(_){} }   // 連不上就照預設順序
   const ordReady=Promise.all([loadOrder(),loadSite()]);
   let bar=null, press=null, drag=null, sortReset=false;
   const cardsIn=()=>[...lEl.querySelectorAll('.card:not(.forum)')];
   function startSort(){
     sorting=true;
     lEl.classList.add('sorting');
-    cardsIn().forEach(c=>{ if(!c.querySelector('.c-del')) c.insertAdjacentHTML('beforeend','<span class="c-del" role="button" aria-label="刪除" title="刪除">✕</span><span class="c-edit" role="button">編輯</span>'); });
+    cardsIn().forEach(c=>{ if(!c.querySelector('.c-del')) c.insertAdjacentHTML('beforeend','<span class="c-del" role="button" aria-label="刪除" title="刪除">✕</span><span class="c-edit" role="button">編輯</span><span class="c-move" role="button" title="換到別的組別">換組</span>'); });
+    seps().forEach(dressSep); markSeps();
     if(bar) return;
     bar=document.createElement('div'); bar.className='sort-bar'; bar.setAttribute('role','toolbar'); bar.setAttribute('aria-label','調整圖卡順序');
-    bar.innerHTML='<b>拖曳換順序，或按 ✕ 刪除、編輯</b><button type="button" data-s="save">儲存順序</button><button type="button" data-s="cancel">取消</button><button type="button" data-s="reset">恢復預設</button>';
+    bar.innerHTML='<b>拖曳圖卡可以換順序、換組別</b><button type="button" data-s="save">儲存</button><button type="button" data-s="add">＋ 新增組別</button><button type="button" data-s="cancel">取消</button><button type="button" data-s="reset">恢復預設</button>';
     bar.style.top=Math.max(0,document.querySelector('.top').getBoundingClientRect().bottom)+8+'px';
     document.body.appendChild(bar);
-    bar.addEventListener('click',e=>{ const b=e.target.closest('[data-s]'); if(b) ({save:saveSort,cancel:cancelSort,reset:resetSort})[b.dataset.s](); });
+    bar.addEventListener('click',e=>{ const b=e.target.closest('[data-s]'); if(b) ({save:saveSort,cancel:cancelSort,reset:resetSort,add:addGroup})[b.dataset.s](); });
   }
-  function endSort(){ dropCard(); sorting=false; lEl.classList.remove('sorting'); lEl.querySelectorAll('.c-del,.c-edit').forEach(x=>x.remove()); if(bar){ bar.remove(); bar=null; } }
+  function endSort(){ dropCard(); sorting=false; lEl.classList.remove('sorting'); closeMenu(); lEl.querySelectorAll('.c-del,.c-edit,.c-move').forEach(x=>x.remove()); if(bar){ bar.remove(); bar=null; } }
   function cancelSort(){ endSort(); sortDirty=sortReset=false; render(); }
   function resetSort(){
-    const keep=cardOrder; endSort(); cardOrder={}; render(); cardOrder=keep;
+    const a=cardOrder, b=groups; endSort(); sortDirty=false; cardOrder={}; groups={}; render(); cardOrder=a; groups=b;
     sortReset=sortDirty=true; startSort();
   }
+  // ---- 組別（使用者 2027-01-01）：標題和圖卡排在同一層，圖卡屬於它上面最近的標題 ----
+  const seps=()=>[...lEl.querySelectorAll('.grp-sep')];
+  const sepOf=c=>{ let x=c.previousElementSibling; while(x&&!x.classList.contains('grp-sep')) x=x.previousElementSibling; return x; };
+  const blockOf=h=>{ const a=[]; for(let x=h.nextElementSibling;x&&x.matches('.card:not(.forum)');x=x.nextElementSibling) a.push(x); return a; };
+  const rowsOf=cat=>items.filter(p=>shown(p)&&p.cat===cat).sort((a,b)=>(!!b.pin-!!a.pin)||titleCmp(a,b));
+  const edited=()=>{ sortDirty=true; sortReset=false; };
+  function dressSep(h){
+    h.classList.add('sub-sep'); if(h.classList.contains('top-sep')||h.querySelector('input')) return;
+    const n=h.querySelector('.gn'), t=n?n.textContent:''; if(n) n.remove();
+    h.insertAdjacentHTML('afterbegin','<input type="text" maxlength="20" aria-label="組別名稱" placeholder="組別名稱（空白就只有一條線）">');
+    h.insertAdjacentHTML('beforeend','<button type="button" data-g="up" aria-label="這一組往上移" title="往上移">↑</button><button type="button" data-g="down" aria-label="這一組往下移" title="往下移">↓</button><button type="button" data-g="del">刪除組別</button>');
+    h.querySelector('input').value=t;
+  }
+  function markSeps(){
+    const a=seps(); a.forEach((h,i)=>{ h.classList.toggle('mt',!blockOf(h).length);
+      const g=h.querySelector('.gh'); g.textContent=i?'把圖卡拖到這裡':'目前是空的';
+      const u=h.querySelector('[data-g=up]'); if(u){ u.disabled=i<2; h.querySelector('[data-g=down]').disabled=i===a.length-1; } });
+  }
+  let lastGrp=null;
+  function addGroup(){   // 加在現在看到的那一組下面
+    const a=seps(), mid=innerHeight/2, seen=x=>{ const y=x.getBoundingClientRect().top; return y>0&&y<innerHeight; }, h=a.find(x=>x===lastGrp&&seen(x))||a.filter(x=>x.getBoundingClientRect().top<mid).pop()||a[0];   // 連續新增就照順序往下排 if(a.length>40){ outMsg('最多 40 組'); return; }
+    const n=document.createElement('div'); n.className='old-sep sub-sep grp-sep mt'; n.innerHTML='<span class="gh"></span>';
+    (blockOf(h).pop()||h).after(n); lastGrp=n; dressSep(n); markSeps(); edited();
+    n.scrollIntoView({block:'center',behavior:'instant'}); n.querySelector('input').focus({preventScroll:true});
+  }
+  function sepAct(h,act){
+    const a=seps(), i=a.indexOf(h), mine=[h,...blockOf(h)];
+    if(act==='up'&&i>1) a[i-1].before(...mine);
+    else if(act==='down'&&i<a.length-1) (blockOf(a[i+1]).pop()||a[i+1]).after(...mine);
+    else if(act==='del'){ const c=mine.slice(1); (blockOf(a[0]).pop()||a[0]).after(...c); h.remove(); if(c.length) outMsg('組別刪掉了，'+c.length+' 張圖卡移到最上面'); }
+    else return;
+    edited(); markSeps();
+    if(act!=='del'){ h.scrollIntoView({block:'center',behavior:'smooth'}); const b=h.querySelector('[data-g='+act+']'); (b.disabled?h.querySelector('input'):b).focus({preventScroll:true}); }
+  }
+  lEl.addEventListener('click',e=>{
+    if(e.target.closest('[data-grp]')){ sortDirty=sortReset=false; startSort(); return; }
+    const b=sorting&&e.target.closest('.grp-sep [data-g]'); if(b) sepAct(b.closest('.grp-sep'),b.dataset.g);
+  });
+  lEl.addEventListener('input',e=>{ if(e.target.closest('.grp-sep')) edited(); });
+  lEl.addEventListener('keydown',e=>{ if(e.target.matches('.grp-sep input')&&(e.key==='Enter'||e.key==='Escape')&&!e.isComposing){ e.stopPropagation(); e.target.blur(); } });
+  // 「換組別」：不用拖很遠，直接選要放到哪一組
+  let menu=null;
+  function closeMenu(){ if(menu){ menu.remove(); menu=null; } }
+  function moveMenu(c){
+    closeMenu(); const a=seps(), now=sepOf(c); menu=document.createElement('div'); menu.className='mv-menu'; menu.setAttribute('role','menu');
+    menu.innerHTML='<b>放到哪一組？</b>'+a.map((h,i)=>'<button type="button" role="menuitem"'+(h===now?' disabled':'')+'>'+esc(i?h.querySelector('input').value.trim()||'（沒有名稱的線）':'最上面（沒有分組）')+'</button>').join('');
+    document.body.appendChild(menu);
+    const r=c.getBoundingClientRect(), m=menu.getBoundingClientRect();
+    menu.style.left=Math.max(8,Math.min(innerWidth-m.width-8,r.left))+'px'; menu.style.top=Math.max(8,Math.min(innerHeight-m.height-8,r.top+60))+'px';
+    menu.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{ (blockOf(a[i]).pop()||a[i]).after(c); edited(); markSeps(); closeMenu(); outMsg('已放到「'+b.textContent+'」的最後面'); });
+    (menu.querySelector('button:not(:disabled)')||menu).focus?.();
+  }
+  addEventListener('pointerdown',e=>{ if(menu&&!menu.contains(e.target)) closeMenu(); },true);
+  addEventListener('scroll',closeMenu,{passive:true});
+  // L=[{n,k,i}]；回收桶裡和搬走的圖卡留在原本那一組，救回來時位置還在
+  function groupPost(cat,L){
+    const had=new Set(rowsOf(cat).map(keyOf));
+    (groups[cat]||[]).forEach((g,i)=>{ const rest=g.k.filter(k=>!had.has(k)&&!L.some(x=>x.k.includes(k))); (L.find(x=>x.i===i)||L[0]).k.push(...rest); });
+    return orderApi({method:'POST',body:JSON.stringify({groups:{[cat]:L.map(({n,k})=>({n,k}))}})});
+  }
+  async function toGroup(key,cat,i,name){   // 編輯圖卡的畫面選了組別
+    if(!ordOk) await orderApi();
+    const L=layout(cat,rowsOf(cat)).map(g=>({n:g.n,i:g.i,k:g.c.map(keyOf).filter(k=>k!==key)})); if(!L[i]||L[i].n!==name) i=Math.max(0,L.findIndex(g=>g.n===name));   // 存圖卡之後組別的順序可能變了
+    L[i].k.unshift(key);
+    await groupPost(cat,L); render();
+  }
   async function saveSort(){
-    const o={}; cardsIn().forEach(c=>{ const k=o[c.dataset.g]=o[c.dataset.g]||[]; if(!sortReset) k.push(c.dataset.key); });   // 空的＝恢復預設
     const bs=bar.querySelectorAll('button'); bs.forEach(b=>b.disabled=true);
     try{
-      cardOrder=(await orderApi({method:'POST',body:JSON.stringify({order:o})})).order; cancelSort(); outMsg('已儲存新的順序');
-    }catch(e){ bs.forEach(b=>b.disabled=false); outMsg(e.message==='Failed to fetch'?'連不上伺服器，順序還沒有儲存':e.message); }
+      if(!ordOk) throw new Error('還沒有讀到原本的組別，請按「取消」再重新整理');   // 免得用預設的蓋掉
+      if(sortReset) await orderApi({method:'POST',body:JSON.stringify({groups:{[cur]:[]},order:Object.fromEntries((cur==='misc'?[...SUBS,'未分類']:[cur,cur+'/old']).map(g=>[g,[]]))})});
+      else if(sortDirty) await groupPost(cur,seps().map((h,i)=>({n:i?h.querySelector('input').value.trim():'',i:h.dataset.i?+h.dataset.i:undefined,k:blockOf(h).map(c=>c.dataset.key)})));
+      const any=sortDirty; cancelSort(); if(any) outMsg('已儲存');
+    }catch(e){ bs.forEach(b=>b.disabled=false); outMsg(e.message==='Failed to fetch'?'連不上伺服器，還沒有儲存':e.message); }
   }
   function pickUp(c,x,y){
     const r=c.getBoundingClientRect(), gh=c.cloneNode(true);
@@ -1159,13 +1255,22 @@ body.dragging,body.dragging *{cursor:grabbing!important}
     drag.x=x; drag.y=y; drag.gh.style.translate=`${x-drag.dx}px ${y-drag.dy}px`;
     // offsetLeft/Top ignore the running animations, so cards that are still sliding do not flip back and forth
     const l=lEl.getBoundingClientRect(), px=x-l.left, py=y-l.top, c=drag.c;
-    const t=cardsIn().find(k=>k!==c&&k.dataset.g===c.dataset.g&&px>=k.offsetLeft&&px<=k.offsetLeft+k.offsetWidth&&py>=k.offsetTop&&py<=k.offsetTop+k.offsetHeight);
-    if(!t){ drag.last=null; return; }
-    if(t===drag.last) return;   // rows can have different heights: one swap per card entered
-    drag.last=t;
-    const same=cardsIn().filter(k=>k.dataset.g===c.dataset.g), was=new Map(same.map(k=>[k,[k.offsetLeft,k.offsetTop]]));
-    if(same.indexOf(c)<same.indexOf(t)) t.after(c); else t.before(c);
-    sortDirty=true; sortReset=false;
+    const hit=k=>px>=k.offsetLeft&&px<=k.offsetLeft+k.offsetWidth&&py>=k.offsetTop&&py<=k.offsetTop+k.offsetHeight, all=seps();
+    const t=cardsIn().find(k=>k!==c&&hit(k))||all.find(hit);
+    let go=null, h=null;
+    if(t){
+      if(t===drag.last) return;   // rows can have different heights: one swap per card entered
+      drag.last=t;
+      if(t.classList.contains('grp-sep')){ h=t; if(sepOf(c)!==t) go=()=>t.after(c); }   // 拖到標題上＝放進那一組的最前面
+      else { const a=cardsIn(); go=a.indexOf(c)<a.indexOf(t)&&sepOf(c)===sepOf(t)?()=>t.after(c):()=>t.before(c); }
+    }else{   // 空白的地方：放到那一組的最後面
+      drag.last=null; h=all.filter(k=>k.offsetTop<=py).pop(); const e=h&&blockOf(h).pop();
+      if(h&&py<=lEl.offsetHeight&&(h!==sepOf(c)||(e!==c&&(py>e.offsetTop+e.offsetHeight||py>=e.offsetTop&&px>e.offsetLeft+e.offsetWidth)))) go=()=>(e||h).after(c);
+    }
+    all.forEach(k=>k.classList.toggle('over',k===h&&t===h));
+    if(!go) return;
+    const same=[...lEl.children], was=new Map(same.map(k=>[k,[k.offsetLeft,k.offsetTop]]));
+    go(); edited(); markSeps();
     if(!matchMedia('(prefers-reduced-motion: reduce)').matches) same.forEach(k=>{ const [a,b]=was.get(k), u=a-k.offsetLeft, v=b-k.offsetTop; if(k!==c&&(u||v)) k.animate([{translate:`${u}px ${v}px`},{translate:'0px 0px'}],{duration:220,easing:'ease-out'}); });
   }
   function edgeScroll(){
@@ -1174,9 +1279,9 @@ body.dragging,body.dragging *{cursor:grabbing!important}
     if(d){ scrollBy({top:d,behavior:'instant'}); moveCard(drag.x,drag.y); }
     requestAnimationFrame(edgeScroll);
   }
-  function dropCard(){ if(press){ clearTimeout(press.t); press=null; } if(!drag) return; drag.c.classList.remove('held'); drag.gh.remove(); document.body.classList.remove('dragging'); drag=null; }
+  function dropCard(){ if(press){ clearTimeout(press.t); press=null; } if(!drag) return; drag.c.classList.remove('held'); seps().forEach(h=>h.classList.remove('over')); drag.gh.remove(); document.body.classList.remove('dragging'); drag=null; }
   lEl.addEventListener('pointerdown',e=>{
-    const c=e.target.closest('.card:not(.forum)'); if(!c||e.button||e.target.closest('.c-del,.c-edit')||!e.isPrimary||!lEl.classList.contains('can-sort')) return;
+    const c=e.target.closest('.card:not(.forum)'); if(!c||e.button||e.target.closest('.c-del,.c-edit,.c-move')||!e.isPrimary||!lEl.classList.contains('can-sort')) return;
     if(press) clearTimeout(press.t);
     const touch=e.pointerType!=='mouse';
     press={c,x:e.clientX,y:e.clientY,touch,id:e.pointerId};
@@ -1194,8 +1299,8 @@ body.dragging,body.dragging *{cursor:grabbing!important}
   document.addEventListener('touchmove',e=>{ if(drag&&e.cancelable) e.preventDefault(); },{passive:false});   // 拿起圖卡時畫面不要跟著捲
   lEl.addEventListener('contextmenu',e=>{ if(sorting||(press&&press.touch)) e.preventDefault(); });
   lEl.addEventListener('dragstart',e=>{ if(lEl.classList.contains('can-sort')) e.preventDefault(); });
-  addEventListener('click',e=>{ if(sorting&&e.target.closest&&e.target.closest('#list .card')){ e.preventDefault(); e.stopImmediatePropagation(); const b=e.target.closest('.c-del,.c-edit'); if(b) edit(b.classList.contains('c-del')?'del':'edit',b.closest('.card').dataset.key); } },true);   // 抖動時不會打開網頁
-  addEventListener('keydown',e=>{ if(e.key==='Escape'&&sorting) cancelSort(); });
+  addEventListener('click',e=>{ if(sorting&&e.target.closest&&e.target.closest('#list .card')){ e.preventDefault(); e.stopImmediatePropagation(); const b=e.target.closest('.c-del,.c-edit,.c-move'); if(b&&b.classList.contains('c-move')) moveMenu(b.closest('.card')); else if(b) edit(b.classList.contains('c-del')?'del':'edit',b.closest('.card').dataset.key); } },true);   // 抖動時不會打開網頁
+  addEventListener('keydown',e=>{ if(e.key==='Escape'&&menu) closeMenu(); else if(e.key==='Escape'&&sorting) cancelSort(); });
   // a single material with login:"da" (數應作業上傳區) asks for the 學號 login before it opens
   document.addEventListener('click',async e=>{
     const a=e.target.closest('a.card[data-login]'); if(!a||unlocked(a.dataset.login)) return;
@@ -1269,7 +1374,7 @@ body.dragging,body.dragging *{cursor:grabbing!important}
   // ---- 登出（使用者 2026-12-30）----
   // 1. this browser's homepage logins  2. the same tokens on the server  3. /logout there clears its own cookies and comes back
   function forget(){ forumsOf={}; try{ Object.keys(sessionStorage).forEach(k=>{ if(k.startsWith(LOCK_KEY)||k===STU_KEY) sessionStorage.removeItem(k); }); }catch(_){} }
-  function outMsg(t){ const d=document.createElement('div'); d.className='out-msg'; d.setAttribute('role','status'); d.textContent=t; document.body.appendChild(d); setTimeout(()=>d.remove(),6000); }
+  function outMsg(t){ document.querySelectorAll('.out-msg').forEach(x=>x.remove()); const d=document.createElement('div'); d.className='out-msg'; d.setAttribute('role','status'); d.textContent=t; document.body.appendChild(d); setTimeout(()=>d.remove(),6000); }
   document.getElementById('logoutBtn').addEventListener('click',async e=>{
     const b=e.currentTarget, body=JSON.stringify({token:lockToken(),stoken:stuToken()});
     b.disabled=true; b.textContent='登出中…';

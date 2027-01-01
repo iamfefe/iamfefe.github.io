@@ -75,7 +75,7 @@
     let picked = !!old;   // 老師自己選過打開方式之後，就不再自動猜
     return open(`<h3>${old ? '編輯圖卡' : '新增圖卡'}</h3><form class="ed-cols" novalidate><div>
       <div class="ed-two"><label>類別<select name="cat">${cats.map(c => `<option value="${c.id}"${c.id === p.cat ? ' selected' : ''}>${esc(c.name)}${c.lock ? '（要登入）' : ''}</option>`).join('')}</select></label>
-      <label data-sub>小標題<select name="sub">${[...new Set([...SUBS, p.sub || ''])].map(s => `<option value="${esc(s)}"${s === (p.sub || '') ? ' selected' : ''}>${esc(s || '未分類')}</option>`).join('')}</select></label></div>
+      <label data-sub>組別<select name="sub"></select></label></div>
       <label>標題<input type="text" name="title" maxlength="80" value="${esc(p.title || '')}"></label>
       <label>超連結 <small>貼上網址</small><input type="text" inputmode="url" name="url" maxlength="1500" value="${esc(p.url || '')}" placeholder="https://"></label>
       <label>大概的內容 <small>圖卡上的一行小字，也搜尋得到</small><textarea name="desc" maxlength="200">${esc(p.desc || '')}</textarea></label>
@@ -90,11 +90,17 @@
         let url = E.url.value.trim();
         if (url && url !== p.url && !/^[a-z][a-z0-9+.-]*:/i.test(url) && /^[\w-]+(\.[\w-]+)+([/?#]|$)/.test(url) && !/\.html?([?#]|$)/i.test(url)) url = 'https://' + url;
         const v = { cat: E.cat.value, title: E.title.value.trim(), url, desc: E.desc.value.trim(), tag: E.tag.value.trim(), frame: E.how.value === 'in' };
-        if (v.cat === 'misc') v.sub = E.sub.value;
+        const g = S.groupsOf(v.cat)[+E.sub.value]; if (v.cat === 'misc' && g && SUBS.includes(g.n)) v.sub = g.n;
         return v;
       };
+      let was = '';   // 圖卡原本在第幾組；選單是那個類別現在有的組別
+      const fillGroups = () => {
+        const L = S.groupsOf(E.cat.value), i = L.findIndex(g => g.keys.includes(key)); was = String(Math.max(0, i));
+        E.sub.innerHTML = L.map((g, n) => `<option value="${n}">${esc(n ? g.n || '（沒有名稱的線）' : '最上面（沒有分組）')}</option>`).join(''); E.sub.value = was;
+        box.querySelector('[data-sub]').hidden = L.length < 2;
+      };
+      E.cat.addEventListener('change', fillGroups); fillGroups();
       const paint = () => {
-        box.querySelector('[data-sub]').hidden = E.cat.value !== 'misc';
         const v = read(); pv.innerHTML = S.card({ ...p, ...v, date: p.date || today(), title: v.title || '標題', desc: v.desc || '大概的內容' });
         pv.querySelector('a').tabIndex = -1;
       };
@@ -114,7 +120,10 @@
           v.new = 1; v.date = today();
         }
         v.deleted = 0;
-        save(f.querySelector('[type=submit]'), err, { cards: { [k]: v } }, () => { S.msg(old ? '圖卡已儲存' : '圖卡已新增'); if (back) back(); else { close(); if (S.cur() !== v.cat) S.go(v.cat); } });
+        const to = E.sub.value, name = (S.groupsOf(v.cat)[+to] || {}).n, moved = to !== was || (!old || old.cat !== v.cat) && (to !== '0' || v.cat === 'misc');
+        save(f.querySelector('[type=submit]'), err, { cards: { [k]: v } }, async () => {
+          if (moved) try { await S.toGroup(k, v.cat, +to, name); } catch (e) { S.msg('圖卡存好了，但組別沒有存成功，請再排一次'); }
+          S.msg(old ? '圖卡已儲存' : '圖卡已新增'); if (back) back(); else { close(); if (S.cur() !== v.cat) S.go(v.cat); } });
       });
       box.querySelector('[data-x]').onclick = back || close;
       paint(); (old ? E.title : E.title).focus();
