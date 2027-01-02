@@ -723,6 +723,11 @@ body.dragging,body.dragging *{cursor:grabbing!important}
   const shown=p=>!isLocked(p)||unlocked(p.cat);
   // the dashboard on our own server gets the login handed over, so it doesn't ask again
   const withTok=u=>(u.startsWith(STATS)&&lockToken())?u.split('#')[0]+'#t='+lockToken():u;
+  // 打字系統、星際打字戰隊：按的時候才帶登入（學生 #s=、老師 #t=），進去不用再登入一次（使用者 2027-01-02）
+  const carry=e=>{ const a=e.target.closest&&e.target.closest('a[href^="'+STATS+'/typing/"]'); if(!a) return;
+    const old=a.getAttribute('href'), l=lockToken(), s=stuToken(); if(!l&&!s) return;
+    a.href=old.split('#')[0]+(l?'#t='+l:'#s='+s); setTimeout(()=>a.setAttribute('href',old),0); };
+  document.addEventListener('click',carry,true); document.addEventListener('auxclick',carry,true);
   let lockEl=null;
   // 密碼還是學號的學生：第一次建議換密碼，選了繼續用學號之後每次只鼓勵一下，按一下就進去（使用者 2026-12-30）
   function pwTip(form,j,body){
