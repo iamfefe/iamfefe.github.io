@@ -1119,7 +1119,7 @@ fetch("words.json?v=20261215").then(r => r.json()).then(async d => {
   render();
   push();
 }).catch(() => { $("#dailyHint").textContent = "內建單字表載入失敗，請重新整理頁面。"; });
-if (document.documentElement.classList.contains("embed")) show("daily"); else $("#q").focus();
+if (document.documentElement.classList.contains("embed")) $("#q").placeholder = "中文或英文"; else $("#q").focus();   // 放在行事曆裡時不要搶游標
 })();
 </script>
 </body>
