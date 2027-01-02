@@ -290,7 +290,7 @@ select{border-radius:999px;border:0;padding:6px 12px}
 .embed .gbar i,.embed .dlog .db i{background:#ffd23f}
 .embed .opts button{color:var(--ink)}.embed .opts button.no{background:#b83246;border-color:#b83246;color:#fff}
 .embed .row h2{flex:1 0 auto;max-width:100%}
-.embed .cloud input{background:#25252d}.embed .toast{color:#141414}
+.embed .cloud input{background:#25252d}.embed .toast{color:#141414;width:max-content;max-width:92%;text-align:center;font-size:21px}
 .embed nav button{font-size:20px;letter-spacing:0}
 /* 複習時整張卡和按鈕排進一頁，不用往下捲（使用者 2027-01-02） */
 .embed.rv,.embed.rv body{height:100%;min-height:0;overflow:hidden}
@@ -299,17 +299,20 @@ select{border-radius:999px;border:0;padding:6px 12px}
 .embed.rv .cloud{display:none}
 .embed.rv .panel.on,.embed.rv .review.on{flex:1;min-height:0;display:flex;flex-direction:column}
 .embed.rv .review.on{margin:0;padding:12px 14px;overflow-y:auto;overscroll-behavior:none}
-.embed.rv .review > *{flex:none}
-.embed.rv .review > .row:first-child{flex-wrap:nowrap}.embed.rv .review > .row > .hint{white-space:nowrap}
-.embed.rv .prog{height:8px;margin:8px 0 10px}
-.embed.rv .review > .flash{flex:1 1 150px;min-height:150px;height:auto;max-height:380px;position:relative;margin-bottom:10px}
-.embed.rv .flash .in{position:absolute;inset:0;height:auto}
-.embed.rv .flash ~ .hint{margin:8px 0 0;font-size:20px}
-.embed.rv .review > .quiz{flex:1 0 auto;display:flex;flex-direction:column}
-.embed.rv .quiz .qword{margin:0;line-height:1.25}.embed.rv .quiz .qsub{margin-bottom:8px;font-size:19px}
-.embed.rv .opts{flex:1 0 auto;max-height:340px;gap:8px}
-.embed.rv .opts button{min-height:46px;padding:4px 10px;font-size:21px;line-height:1.25}
-.embed.rv #after{margin-top:8px !important}.embed.rv #after .btn{padding:6px 16px}
+.embed:is(.rv,.rvd) .review > *{flex:none}
+.embed:is(.rv,.rvd) .review > .row:first-child{flex-wrap:nowrap}.embed:is(.rv,.rvd) .review > .row > .hint{white-space:nowrap}
+.embed:is(.rv,.rvd) .prog{height:8px;margin:8px 0 10px}
+.embed:is(.rv,.rvd) .review > .flash{flex:1 1 150px;min-height:150px;height:auto;max-height:380px;position:relative;margin-bottom:10px}
+.embed:is(.rv,.rvd) .flash .in{position:absolute;inset:0;height:auto}
+.embed:is(.rv,.rvd) .flash ~ .hint{margin:8px 0 0;font-size:20px}
+.embed:is(.rv,.rvd) .review > .quiz{flex:1 0 auto;display:flex;flex-direction:column}
+.embed:is(.rv,.rvd) .quiz .qword{margin:0;line-height:1.25}.embed:is(.rv,.rvd) .quiz .qsub{margin-bottom:8px;font-size:19px}
+.embed:is(.rv,.rvd) .opts{flex:1 0 auto;max-height:340px;gap:8px}
+.embed:is(.rv,.rvd) .opts button{min-height:46px;padding:4px 10px;font-size:21px;line-height:1.25}
+.embed:is(.rv,.rvd) #after{margin-top:8px !important}.embed:is(.rv,.rvd) #after .btn{padding:6px 16px}
+.embed.rvd .wrap{display:flex;flex-direction:column;padding-top:8px}.embed.rvd .wrap > *{flex:none}
+.embed.rvd nav{margin-bottom:8px}.embed.rvd .cloud{order:9;margin-top:4px}
+.embed.rvd .review.on{display:flex;flex-direction:column;min-height:calc(100vh - 124px);padding:12px 14px;margin-bottom:12px}
 </style>
 <script>if (/[?&]embed=1/.test(location.search) && self !== top) document.documentElement.classList.add("embed");</script>
 </head>
@@ -372,12 +375,10 @@ select{border-radius:999px;border:0;padding:6px 12px}
 
   <!-- 每日 10 字 -->
   <section class="panel" id="p-daily">
+    <div class="box review" id="rv-daily"></div>
     <div class="box goal" id="goalBox"></div>
     <div class="box" id="dailyHome">
-      <div class="row">
-        <button class="btn" data-start="daily" data-mode="flip">翻卡複習</button>
-        <button class="btn ghost" data-start="daily" data-mode="quiz">選擇題</button>
-      </div>
+      <h2>還沒背的字</h2>
       <p class="hint" id="dailyHint" style="margin-bottom:0"></p>
       <ul class="list" id="dailyList" style="margin-top:8px"></ul>
       <div class="row" style="margin-top:12px">
@@ -386,10 +387,8 @@ select{border-radius:999px;border:0;padding:6px 12px}
             <option value="1">1</option><option value="300">300</option><option value="600">600</option>
             <option value="1000">1000</option><option value="1500">1500</option><option value="2000">2000</option><option value="2500">2500</option><option value="3000">3000</option><option value="4000">4000</option><option value="5000">5000</option><option value="6000">6000</option><option value="8000">8000</option><option value="10000">10000</option><option value="12000">12000</option><option value="15000">15000</option><option value="18000">18000</option>
           </select> 個字開始（共 <span id="poolN"></span> 字，已學 <span id="learnedN">0</span>）</span>
-        <button class="btn ghost sm" id="moreDaily">再來 10 個</button>
       </div>
     </div>
-    <div class="box review" id="rv-daily"></div>
   </section>
 
 
@@ -480,6 +479,7 @@ function show(tab){
   document.querySelectorAll(".panel").forEach(p => p.classList.toggle("on", p.id === "p-" + tab));
   stopReview();
   render();
+  if (tab === "daily") startDaily();
   if (tab === "look") $("#q").focus();
 }
 $("#tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) show(b.dataset.tab); });
@@ -490,7 +490,7 @@ function counts(){
   const nw = Object.values(S.wrong).filter(toDo).length;
   $("#nWrong").textContent = nw ? nw : "";
   const d = S.daily.days[today()];
-  $("#nDaily").textContent = d ? d.words.filter(w => !d.done[w]).length : 10;
+  $("#nDaily").textContent = d ? d.words.filter(w => !d.done[w] && !(d.extra || {})[w]).length : 10;
 }
 
 /* ---------- 發音 ---------- */
@@ -925,7 +925,7 @@ function renderDaily(){
   const d = todaySet();
   const n = d.words.filter(w => d.done[w]).length;
   // 清單只列還沒背的字；背過的在上面「今天」進度裡看（使用者 2026-12-17）
-  $("#dailyHint").textContent = n >= d.words.length ? `今天背了 ${n} 個！按「翻卡複習」會出新的 10 個。` : n ? `今天已背 ${n} 個，下面是還沒背的：` : "";
+  $("#dailyHint").textContent = n >= d.words.length ? `今天背了 ${n} 個！` : n ? `今天已背 ${n} 個，下面是還沒背的：` : "";
   $("#dailyList").innerHTML = d.words.filter(w => !d.done[w]).map(w => item(dailyCard(w), `<span class="meta">${d.re && d.re[w] ? (String(d.re[w])[0] === "s" ? `<span class="tag">複習・${SRS_LABEL[+String(d.re[w]).slice(1)]}</span>` : `<span class="tag r">錯題・${d.re[w] === 2 ? "一個月複習" : "一週複習"}</span>`) : ""}${d.carry && d.carry.includes(w) ? `<span class="tag">補昨天</span>` : ""}${d.done[w] ? `<span class="tag g">✓ 記得</span>` : ""}</span>`)).join("");
   $("#startRank").value = String(S.daily.start);
   $("#poolN").textContent = POOL.length;
@@ -936,10 +936,7 @@ $("#startRank").addEventListener("change", e => {
   S.daily.start = +e.target.value;
   S.daily.pointer = POOL.findIndex(x => x[3] >= S.daily.start); if (S.daily.pointer < 0) S.daily.pointer = 0;
   delete S.daily.days[today()];
-  save(); renderDaily(); toast(`今天的 10 字改從第 ${S.daily.start} 個常用字開始`);
-});
-$("#moreDaily").addEventListener("click", () => {
-  const d = todaySet(); d.words = d.words.concat(nextBatch()); save(); renderDaily(); toast("多加了 10 個字");
+  save(); startDaily(); toast(`今天的 10 字改從第 ${S.daily.start} 個常用字開始`);
 });
 
 /* ---------- 複習（翻卡／選擇題）---------- */
@@ -949,8 +946,22 @@ function deckOf(src){
   if (src === "wrong") return shuffle(Object.values(S.wrong).filter(toDo).map(c => ({ en: c.en, zh: c.zh, pos: c.pos })));   // 只出還沒答對的和今天到期的
   // 只出還沒背起來的字；今天的都背完了就自動加新的 10 個，不再把背過的重出一次（修正 2026-12-17）
   const d = todaySet(); let left = d.words.filter(w => !d.done[w]);
-  if (!left.length) { left = nextBatch(); d.words = d.words.concat(left); save(); }
+  if (!left.length) left = addMore(10);
   return shuffle(left.map(dailyCard));
+}
+// 今天的字背完後多背的字：記在 extra，不算進「今天還沒背」的數字
+function addMore(n){
+  const d = todaySet(), more = nextBatch(n); d.extra = d.extra || {};
+  more.forEach(w => d.extra[w] = 1); d.words = d.words.concat(more); save();
+  return more;
+}
+// 每日 10 字：一點就翻卡，背完自動接下一批（上一批不記得的＋新的，湊滿 10 個），不用按「再來 10 個」（使用者 2027-01-02）
+function startDaily(mode = "flip"){ if (POOL.length) startReview("daily", mode); }
+function nextDaily(){
+  const d = todaySet(), left = d.words.filter(w => !d.done[w]);
+  if (!left.some(w => !(d.extra || {})[w]) && !d.cheer) { d.cheer = 1; save(); toast("今天的字都背完了！"); }
+  if (left.length < 10) addMore(10 - left.length);
+  startReview("daily", R.mode);
 }
 function startReview(src, mode){
   const deck = deckOf(src);
@@ -958,12 +969,12 @@ function startReview(src, mode){
     if (src === "wrong") { const n = Object.values(S.wrong).map(w => w.due).filter(Boolean).sort((a, b) => a - b)[0]; return toast(n ? `今天沒有要練的錯題，下次複習：${fmtDate(n)}` : "沒有錯題"); }
     return toast("沒有可以複習的字");
   }
-  const panel = src === "wrong" ? "cards" : src;   // 錯題併在單字卡分頁（使用者 2026-12-18）
-  R = { src, panel, mode, deck, i: 0, right: 0, wrongs: [], dir: "en", answered: false };
-  document.querySelectorAll(`#p-${panel} .box:not(.review)`).forEach(b => b.style.display = "none");   // 複習時藏起清單和進度框（修正 2026-12-17）
+  const daily = src === "daily", panel = src === "wrong" ? "cards" : src;   // 錯題併在單字卡分頁（使用者 2026-12-18）
+  R = { src, panel, mode, deck, i: 0, right: 0, wrongs: [], dir: "en", answered: false, day: today() };
+  if (!daily) document.querySelectorAll(`#p-${panel} .box:not(.review)`).forEach(b => b.style.display = "none");   // 複習時藏起清單和進度框（修正 2026-12-17）
   window.scrollTo(0, 0);
   $(`#rv-${src}`).classList.add("on");
-  document.documentElement.classList.add("rv");
+  document.documentElement.classList.add(daily ? "rvd" : "rv");
   drawReview();
 }
 function stopReview(){
@@ -971,14 +982,14 @@ function stopReview(){
   const src = R.src, panel = R.panel; R = null;
   document.querySelectorAll(`#p-${panel} .box:not(.review)`).forEach(b => b.style.display = "");
   $(`#rv-${src}`).classList.remove("on");
-  document.documentElement.classList.remove("rv");
+  document.documentElement.classList.remove("rv", "rvd");
   render();
 }
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-start]"); if (b) startReview(b.dataset.start, b.dataset.mode);
   if (e.target.closest("[data-stop]")) stopReview();
   if (e.target.closest("[data-again]")) { const { src, mode } = R; stopReview(); startReview(src, mode); }
-  if (e.target.closest("[data-more10]")) { const { mode } = R; const d = todaySet(); d.words = d.words.concat(nextBatch()); save(); stopReview(); startReview("daily", mode); }   // 每日翻卡結束：再背新的 10 個（使用者 2026-12-15）
+  if (e.target.closest("[data-other]")) startReview("daily", R.mode === "flip" ? "quiz" : "flip");
   if (e.target.closest("[data-redo]")) { const w = R.wrongs.map(c => ({ en: c.en, zh: c.zh, pos: c.pos })); R.deck = shuffle(w); R.i = 0; R.right = 0; R.wrongs = []; drawReview(); }
 });
 function distractors(c){
@@ -1022,18 +1033,21 @@ function fit(){
   });
 }
 addEventListener("resize", () => R && fit());
-function drawReview(){ paintReview(); fit(); }
+function drawReview(){
+  if (R.src === "daily") { if (R.i >= R.deck.length) return nextDaily(); counts(); renderDaily(); }   // 下面的進度跟著更新
+  paintReview(); fit();
+}
 function paintReview(){
   const box = $(`#rv-${R.src}`);
-  const title = { cards: "我的單字卡", daily: "今日 10 字", wrong: "錯題" }[R.src] + (R.mode === "quiz" ? "・選擇題" : "・翻卡");
+  const title = { cards: "我的單字卡", daily: "", wrong: "錯題" }[R.src] + (R.src === "daily" ? `今天已背 ${Object.keys(todaySet().done).length} 字` : R.mode === "quiz" ? "・選擇題" : "・翻卡");
   if (R.i >= R.deck.length) {
     box.innerHTML = `<div class="done"><div class="hint">${esc(title)}</div><div class="big">${R.right} / ${R.deck.length}</div>
       <p>${R.wrongs.length ? `答錯的 ${R.wrongs.length} 個字已記進錯題。` : "全部答對，太厲害了！"}</p>
-      <div class="row" style="justify-content:center">${R.wrongs.length ? `<button class="btn bad" data-redo>只練錯的 ${R.wrongs.length} 個</button>` : ""}${R.src === "daily" ? `<button class="btn good" data-more10>再背新的 10 個</button>` : `<button class="btn ghost" data-again>再一輪</button>`}<button class="btn" data-stop>回列表</button></div></div>`;
+      <div class="row" style="justify-content:center">${R.wrongs.length ? `<button class="btn bad" data-redo>只練錯的 ${R.wrongs.length} 個</button>` : ""}<button class="btn ghost" data-again>再一輪</button><button class="btn" data-stop>回列表</button></div></div>`;
     return;
   }
   const c = R.deck[R.i];
-  const head = `<div class="row"><b class="grow">${esc(title)}</b><span class="hint" style="margin:0">${R.i + 1} / ${R.deck.length}</span><button class="btn ghost sm" data-stop>結束</button></div><div class="prog"><i style="width:${R.i / R.deck.length * 100}%"></i></div>`;
+  const head = `<div class="row"><b class="grow">${esc(title)}</b><span class="hint" style="margin:0">${R.i + 1} / ${R.deck.length}</span>${R.src === "daily" ? `<button class="btn ghost sm" data-other>${R.mode === "flip" ? "選擇題" : "翻卡"}</button>` : `<button class="btn ghost sm" data-stop>結束</button>`}</div><div class="prog"><i style="width:${R.i / R.deck.length * 100}%"></i></div>`;
   if (R.mode === "flip") {
     const front = R.dir === "en" ? c.en : c.zh, back = R.dir === "en" ? c.zh : c.en;
     box.innerHTML = head + `
@@ -1204,21 +1218,23 @@ fetch("words.json?v=20261215").then(r => r.json()).then(async d => {
   migrate(); save();
   if (!S.daily.pointer && S.daily.start > 1) S.daily.pointer = Math.max(0, POOL.findIndex(x => x[3] >= S.daily.start));
   render();
+  const back = sessionStorage.getItem("vocab.tab"); sessionStorage.removeItem("vocab.tab");   // 換新版前在哪一頁
+  if (back) show(back); else if ($("#p-daily").classList.contains("on")) startDaily();
   push();
 }).catch(() => { $("#dailyHint").textContent = "內建單字表載入失敗，請重新整理頁面。"; });
 if (!EMBED) $("#q").focus();
 // 打開或切回來時看有沒有新版：還沒開始用就直接換，正在複習就等下次切回來再換
 let stale = false, newAt = 0;
 function swap(){
-  const k = "vocab.swap"; if (R || $("#q").value || Date.now() - (+sessionStorage.getItem(k) || 0) < 60000) return;
-  sessionStorage.setItem(k, Date.now()); location.reload();
+  const k = "vocab.swap"; if (R && R.src !== "daily" || $("#q").value || Date.now() - (+sessionStorage.getItem(k) || 0) < 60000) return;
+  sessionStorage.setItem(k, Date.now()); sessionStorage.setItem("vocab.tab", $("#tabs .on").dataset.tab); location.reload();
 }
 async function renew(){
   if (stale) return swap();
   const t0 = Date.now(); if (t0 - newAt < 20000) return; newAt = t0;
   if (await isNew()) { stale = true; if (touched < t0) swap(); }
 }
-document.addEventListener("visibilitychange", () => { if (!document.hidden) renew(); });
+document.addEventListener("visibilitychange", () => { if (document.hidden) return; renew(); if (R && R.src === "daily" && R.day !== today()) startDaily(R.mode); });
 setTimeout(renew, 1500);
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});   // 沒網路也能翻單字卡
 })();
