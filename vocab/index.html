@@ -291,6 +291,25 @@ select{border-radius:999px;border:0;padding:6px 12px}
 .embed .opts button{color:var(--ink)}.embed .opts button.no{background:#b83246;border-color:#b83246;color:#fff}
 .embed .row h2{flex:1 0 auto;max-width:100%}
 .embed .cloud input{background:#25252d}.embed .toast{color:#141414}
+.embed nav button{font-size:20px;letter-spacing:0}
+/* 複習時整張卡和按鈕排進一頁，不用往下捲（使用者 2027-01-02） */
+.embed.rv,.embed.rv body{height:100%;min-height:0;overflow:hidden}
+.embed.rv .wrap{height:100%;display:flex;flex-direction:column;padding:8px 16px 10px}
+.embed.rv nav{flex:none;top:0;margin-bottom:8px}
+.embed.rv .cloud{display:none}
+.embed.rv .panel.on,.embed.rv .review.on{flex:1;min-height:0;display:flex;flex-direction:column}
+.embed.rv .review.on{margin:0;padding:12px 14px;overflow-y:auto;overscroll-behavior:none}
+.embed.rv .review > *{flex:none}
+.embed.rv .review > .row:first-child{flex-wrap:nowrap}.embed.rv .review > .row > .hint{white-space:nowrap}
+.embed.rv .prog{height:8px;margin:8px 0 10px}
+.embed.rv .review > .flash{flex:1 1 150px;min-height:150px;height:auto;max-height:380px;position:relative;margin-bottom:10px}
+.embed.rv .flash .in{position:absolute;inset:0;height:auto}
+.embed.rv .flash ~ .hint{margin:8px 0 0;font-size:20px}
+.embed.rv .review > .quiz{flex:1 0 auto;display:flex;flex-direction:column}
+.embed.rv .quiz .qword{margin:0;line-height:1.25}.embed.rv .quiz .qsub{margin-bottom:8px;font-size:19px}
+.embed.rv .opts{flex:1 0 auto;max-height:340px;gap:8px}
+.embed.rv .opts button{min-height:46px;padding:4px 10px;font-size:21px;line-height:1.25}
+.embed.rv #after{margin-top:8px !important}.embed.rv #after .btn{padding:6px 16px}
 </style>
 <script>if (/[?&]embed=1/.test(location.search) && self !== top) document.documentElement.classList.add("embed");</script>
 </head>
@@ -387,6 +406,16 @@ select{border-radius:999px;border:0;padding:6px 12px}
 <script>
 (() => {
 "use strict";
+// 這一頁原本的內容；之後和網路上的比，不一樣就是有新版（不用另外記版本號）
+const pageSig = d => [d.querySelector("style"), ...d.querySelectorAll("body > *")].map(x => x ? x.outerHTML : "").join("");
+const BOOT_SIG = pageSig(document);
+let touched = 0; addEventListener("pointerdown", () => touched = Date.now(), true);
+async function isNew(){   // 直接問網路，不用存下來的那份
+  try {
+    const r = await fetch("./?fresh=1", { cache: "no-cache" }), h = await r.text();
+    return r.ok && h.includes("</html>") && pageSig(new DOMParser().parseFromString(h, "text/html")) !== BOOT_SIG;
+  } catch { return false; }
+}
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
@@ -934,6 +963,7 @@ function startReview(src, mode){
   document.querySelectorAll(`#p-${panel} .box:not(.review)`).forEach(b => b.style.display = "none");   // 複習時藏起清單和進度框（修正 2026-12-17）
   window.scrollTo(0, 0);
   $(`#rv-${src}`).classList.add("on");
+  document.documentElement.classList.add("rv");
   drawReview();
 }
 function stopReview(){
@@ -941,6 +971,7 @@ function stopReview(){
   const src = R.src, panel = R.panel; R = null;
   document.querySelectorAll(`#p-${panel} .box:not(.review)`).forEach(b => b.style.display = "");
   $(`#rv-${src}`).classList.remove("on");
+  document.documentElement.classList.remove("rv");
   render();
 }
 document.addEventListener("click", e => {
@@ -1176,6 +1207,19 @@ fetch("words.json?v=20261215").then(r => r.json()).then(async d => {
   push();
 }).catch(() => { $("#dailyHint").textContent = "內建單字表載入失敗，請重新整理頁面。"; });
 if (!EMBED) $("#q").focus();
+// 打開或切回來時看有沒有新版：還沒開始用就直接換，正在複習就等下次切回來再換
+let stale = false, newAt = 0;
+function swap(){
+  const k = "vocab.swap"; if (R || $("#q").value || Date.now() - (+sessionStorage.getItem(k) || 0) < 60000) return;
+  sessionStorage.setItem(k, Date.now()); location.reload();
+}
+async function renew(){
+  if (stale) return swap();
+  const t0 = Date.now(); if (t0 - newAt < 20000) return; newAt = t0;
+  if (await isNew()) { stale = true; if (touched < t0) swap(); }
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden) renew(); });
+setTimeout(renew, 1500);
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});   // 沒網路也能翻單字卡
 })();
 </script>
