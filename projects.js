@@ -117,6 +117,7 @@ window.PROJECTS = [
   // ---- 其他（要輸入密碼才看得到）----
   { cat: "misc", pic: "keydt", title: "數概第4-5-10章學習單（講解版）", sub: "數概", subFirst: 1, desc: "上課投影講解用：紅字答案先遮住，按一下打開、再按一下遮回去；也可以按空白鍵一個一個打開，或整個大題一起打開。", url: "https://iamfefe.kulimi.tw/review-key/dt.html", frame: false, date: "2026-12-31", tag: "講解" },
   { cat: "misc", pic: "keyda", title: "數應第8-9-10章總複習（講解版）", sub: "數應", subFirst: 1, desc: "上課投影講解用：學習單和 50 題模擬考卷，答案先遮住，按一下打開；選擇題按一下會同時出現答案和解析，也可以按空白鍵一個一個打開。", url: "https://iamfefe.kulimi.tw/review-key/da.html", frame: false, date: "2026-12-31", tag: "講解" },
+  { cat: "misc", pic: "importq", title: "題庫匯入（Excel）", sub: "數概＋數應", desc: "請 ChatGPT、Gemini 等 AI 照格式出題做成 Excel，上傳檢查後直接加進速記卡、數應花園、寶藏島和班級搶答；加錯了可以收回。", url: "https://iamfefe.kulimi.tw/import-admin/", date: "2027-01-02", tag: "出題" },
   { cat: "misc", pic: "seats", title: "各組座位表", sub: "班級經營", desc: "資一3、商一3、資二1、國二2 依段考成績分組的座位表：講桌在下方、組長在最後面、第 1 組靠右；可單班列印，或四班一起印（每班一張 A4）。", url: "https://iamfefe.kulimi.tw/learn-admin/seating", date: "2026-12-14", tag: "座位表" },
   { cat: "misc", pic: "site", icon: "pics/fisp.png", title: "旗立速登（老師版）", sub: "數概＋數應", subFirst: 2, desc: "旗立教學快易雲（QE）老師登入：帳號密碼自動代入，按登入就能進去管理線上考試、看學生成績、找教學資源。", url: "https://iamfefe.kulimi.tw/fisp-teacher/", frame: false, date: "2026-12-15", tag: "線上測驗" },
   { cat: "misc", pic: "buzzer", title: "班級搶答（老師大螢幕）", sub: "數概＋數應", desc: "像 Kahoot 的分組搶答：選班級、章節、題數開房間，學生在自己電腦作答，大螢幕只顯示各組作答進度，時間到一起揭曉；全組答對率換金幣、全對開寶箱、有道具商店，結束存進寶箱金庫並列出個人成績。", url: "https://iamfefe.kulimi.tw/learn-admin/live", frame: false, date: "2026-12-14", tag: "課堂遊戲" },

@@ -285,7 +285,14 @@ body.reduce *, body.reduce *::before, body.reduce *::after { animation: none !im
 
 <script src="chars.js?v=1"></script>
 <script>
-(function () {
+(function (start) {
+  // 老師用「題庫匯入」加的卡片（k-server /api/xb/cards）：最多等 2.5 秒，連不上就只用原本的卡片
+  var deck = (location.pathname.match(/(?:bcc|da)-ch\d+/) || [''])[0], done = false;
+  function go(x) { if (!done) { done = true; start(x); } }
+  setTimeout(function () { go([]); }, 2500);
+  fetch((location.hostname === 'localhost' ? window.XB_HOST || '' : 'https://iamfefe.kulimi.tw') + '/api/xb/cards?d=' + deck)
+    .then(function (r) { return r.json(); }).then(function (j) { go(j.cards || []); }).catch(function () { go([]); });
+})(function (EXTRA) {
   'use strict';
   var TOPICS = [
     { id: 'fl', name: '運作流程', c: 'var(--a1)' },
@@ -428,7 +435,11 @@ body.reduce *, body.reduce *::before, body.reduce *::after { animation: none !im
     { t: 'ab', g: ['tb', '111 統測'], q: 'SaaS', a: '<b>Software as a Service</b><br>軟體即服務' }
   ];
 
-  CARDS.forEach(function (c, i) { c.id = 'k' + (i + 1); c.n = i + 1; });
+  var xesc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>'); };
+  EXTRA.forEach(function (x) {
+    if (TOPICS.some(function (t) { return t.id === x.t; })) CARDS.push({ id: x.id, t: x.t, g: [xesc(x.src)], q: xesc(x.q), a: x.t === 'ab' ? '<span>' + xesc(x.a) + '</span>' : xesc(x.a) });
+  });
+  CARDS.forEach(function (c, i) { c.id = c.id || 'k' + (i + 1); c.n = i + 1; });
   var byId = {}; CARDS.forEach(function (c) { byId[c.id] = c; });
   var TOP = {}; TOPICS.forEach(function (t) { TOP[t.id] = t; });
   var $ = function (id) { return document.getElementById(id); };
@@ -499,9 +510,16 @@ body.reduce *, body.reduce *::before, body.reduce *::after { animation: none !im
     if (v === 'mistakes') return mistakes.slice();
     return CARDS.filter(function (c) { return v === 'all' || c.t === v; }).map(function (c) { return c.id; });
   }
+  // 卡片有增減時，原本練到哪裡照樣留著，新卡片排到最後面
+  function fit(s, ids) {
+    if (!s || $('topic').value === 'mistakes' || !Array.isArray(s.queue) || !Array.isArray(s.mastered) || !Array.isArray(s.wrong)) return s;
+    var has = function (x) { return ids.indexOf(x) >= 0; }, queue = s.queue.filter(has), mastered = s.mastered.filter(has);
+    ids.forEach(function (x) { if (queue.indexOf(x) < 0 && mastered.indexOf(x) < 0) queue.push(x); });
+    return { queue: queue, mastered: mastered, wrong: s.wrong.filter(function (x) { return queue.indexOf(x) >= 0; }), streak: s.streak, best: s.best, attempts: s.attempts };
+  }
   function load(reset) {
     if ($('topic').value === 'mistakes' && !mistakes.length) $('topic').value = 'all';
-    session = new Session(topicIds(), reset ? null : storage.get(key()));
+    session = new Session(topicIds(), reset ? null : fit(storage.get(key()), topicIds()));
     busy = false; settings(); save(); render();
     $('message').textContent = session.queue.length ? '先說出答案，再翻卡確認。' : '這個任務的卡片都掌握了，寶箱到手！';
   }
@@ -670,7 +688,7 @@ body.reduce *, body.reduce *::before, body.reduce *::after { animation: none !im
   var C = window.ISLAND_CHARS;
   if (C) { $('cap').innerHTML = C.CAPTAIN; $('fb-cap').innerHTML = C.CAPTAIN; $('f-chest').innerHTML = C.CHEST; $('d-chest').innerHTML = C.CHEST; }
   load();
-})();
+});
 </script>
 </body>
 </html>
