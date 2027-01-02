@@ -96,6 +96,7 @@ window.PROJECTS = [
 
   // ---- 打字 ----
   { cat: "type", pic: "keys", title: "打字練習 Fefe 版", desc: "中英文打字練習與教室考試，用學號登入（只開放上課的班級）；練完可以自己決定要不要把成績送給老師。", url: "https://iamfefe.kulimi.tw/typing/#practice", frame: false, date: "2026-11-27", tag: "線上練習" },
+  { cat: "type", pic: "fighter", title: "星際打字戰隊", desc: "邊打字邊開戰機的太空冒險：英文、中文詞語、成語，新手到高手三種難度。用學號登入（只開放上課的班級），金幣和戰機會保留，成績自動記錄給老師。", url: "https://iamfefe.kulimi.tw/typing/star/", frame: false, date: "2027-01-02", tag: "打字遊戲" },
 
   // ---- 升學 ----
   { cat: "path", pic: "talk", title: "115-1第二次課程諮詢", desc: "高一選課說明會簡報：12/14–12/16 線上選課、彈性學習 13 門課介紹、學習歷程上傳時間與設計群升學管道。", url: "site/115-1-course-consult-2.pdf", date: "2026-12-08", tag: "課程諮詢" },
