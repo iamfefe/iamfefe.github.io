@@ -249,6 +249,17 @@ select{border-radius:999px;border:0;padding:6px 12px}
   .box{padding:18px;border-radius:28px}
 }
 
+/* 手機上字小一點，少換行（使用者 2027-01-02）；翻卡和題目的大字另外由 fit() 縮到一行 */
+@media (max-width:520px){
+  .flash .big{font-size:42px}.quiz .qword{font-size:42px}
+  .flash{height:240px}.flash .f,.flash .b{padding:18px 16px}.flash .small{font-size:22px}
+  .list li{font-size:22px}.list .z{padding-left:54px}.list .tag{font-size:18px}
+  .opts button{font-size:23px;min-height:56px;padding:10px 12px}
+  .result .q{font-size:38px}.result .ans{font-size:32px}
+  .review .row > b.grow{font-size:20px;white-space:nowrap}.review .row > .hint{font-size:20px}.review .btn{padding:10px 16px;font-size:23px}.review .btn.sm{padding:6px 12px;font-size:20px}
+  .quiz .qsub{font-size:21px}.key{display:none}   /* 鍵盤提示手機用不到 */
+}
+
 /* 放在快記行事曆裡面（?embed=1）：不要自己的標題，分頁改到上面，左右滑交給外面換頁 */
 .embed *{touch-action:pan-y}
 .embed header,.embed .foot{display:none}
@@ -964,7 +975,24 @@ function mark(ok){
     R.wrongs.push(c); addWrong(c);
   }
 }
-function drawReview(){
+// 大字縮到一行放得下；英文可以縮到 20px（不會從單字中間斷開），中文縮到 28px 還太長才換行
+function fit(){
+  document.querySelectorAll(".flash .big,.quiz .qword").forEach(el => {
+    el.style.fontSize = ""; el.style.whiteSpace = "nowrap";
+    const p = getComputedStyle(el.parentElement), room = el.parentElement.clientWidth - parseFloat(p.paddingLeft) - parseFloat(p.paddingRight);
+    if (room <= 0) { el.style.whiteSpace = ""; return; }
+    const min = /[\u4e00-\u9fff]/.test(el.textContent) ? 28 : 20;
+    let s = parseFloat(getComputedStyle(el).fontSize);
+    while (el.scrollWidth > room && s > min) el.style.fontSize = (s -= 2) + "px";
+    el.style.whiteSpace = el.scrollWidth > room ? "" : "nowrap";
+    const card = el.closest(".f,.b");   // 中文解釋很長時，再縮到卡片裝得下
+    const full = () => [...card.children].reduce((h, x) => h + (x.matches(".tip") ? 0 : x.offsetHeight + 10), card.querySelector(".tip").offsetHeight ? 70 : 30) > card.clientHeight;
+    while (card && s > 20 && full()) el.style.fontSize = (s -= 2) + "px";
+  });
+}
+addEventListener("resize", () => R && fit());
+function drawReview(){ paintReview(); fit(); }
+function paintReview(){
   const box = $(`#rv-${R.src}`);
   const title = { cards: "我的單字卡", daily: "今日 10 字", wrong: "錯題" }[R.src] + (R.mode === "quiz" ? "・選擇題" : "・翻卡");
   if (R.i >= R.deck.length) {
@@ -979,8 +1007,8 @@ function drawReview(){
     const front = R.dir === "en" ? c.en : c.zh, back = R.dir === "en" ? c.zh : c.en;
     box.innerHTML = head + `
       <div class="flash" id="flash"><div class="in">
-        <div class="f"><div class="big">${esc(front)}</div>${R.dir === "en" ? `<button class="speak" style="margin-top:10px" data-say="${esc(c.en)}">🔊</button>` : ""}<div class="tip">點卡片翻面（空白鍵）</div></div>
-        <div class="b"><div class="big">${esc(back)}</div>${c.pos ? `<div class="small">${esc(c.pos)}</div>` : ""}<div class="small">${esc(front)}</div><div class="tip">記得按 →，不記得按 ←</div></div>
+        <div class="f"><div class="big">${esc(front)}</div>${R.dir === "en" ? `<button class="speak" style="margin-top:10px" data-say="${esc(c.en)}">🔊</button>` : ""}<div class="tip">點卡片翻面<span class="key">（空白鍵）</span></div></div>
+        <div class="b"><div class="big">${esc(back)}</div>${c.pos ? `<div class="small">${esc(c.pos)}</div>` : ""}<div class="small">${esc(front)}</div><div class="tip key">記得按 →，不記得按 ←</div></div>
       </div></div>
       <div class="row"><button class="btn bad grow" id="no" style="flex:1">✗ 不記得</button><button class="btn good" id="yes" style="flex:1">✓ 記得</button></div>
       <p class="hint" style="text-align:center"><a href="#" id="dirBtn">${R.dir === "en" ? "改成看中文想英文" : "改成看英文想中文"}</a></p>`;
@@ -995,7 +1023,7 @@ function drawReview(){
     if (!c._opts) c._opts = shuffle([ansTxt, ...(zq ? distractorsEn(c) : distractors(c))]);
     const opts = c._opts;
     box.innerHTML = head + `<div class="quiz"><div class="qword">${zq ? esc(c.zh) : `${esc(c.en)} <button class="speak" data-say="${esc(c.en)}">🔊</button>`}</div>
-      <div class="qsub">${c.pos ? esc(c.pos) + "・" : ""}${zq ? "選出正確的英文" : "選出正確的中文意思"}（可按 1～4）</div>
+      <div class="qsub">${c.pos ? esc(c.pos) + "・" : ""}${zq ? "選出正確的英文" : "選出正確的中文意思"}<span class="key">（可按 1～4）</span></div>
       <div class="opts">${opts.map((o, i) => `<button data-opt="${i}">${i + 1}. ${esc(o)}</button>`).join("")}</div>
       <div id="after" style="margin-top:12px;min-height:44px"></div></div>`;
     box.querySelectorAll("[data-opt]").forEach(b => b.onclick = () => {
