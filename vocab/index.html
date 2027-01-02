@@ -1129,6 +1129,7 @@ fetch("words.json?v=20261215").then(r => r.json()).then(async d => {
   push();
 }).catch(() => { $("#dailyHint").textContent = "內建單字表載入失敗，請重新整理頁面。"; });
 if (!EMBED) $("#q").focus();
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});   // 沒網路也能翻單字卡
 })();
 </script>
 </body>
