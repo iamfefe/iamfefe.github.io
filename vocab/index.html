@@ -250,7 +250,7 @@ select{border-radius:999px;border:0;padding:6px 12px}
 }
 
 /* 放在快記行事曆裡面（?embed=1）：不要自己的標題，分頁改到上面，左右滑交給外面換頁 */
-.embed *{touch-action:pan-y pinch-zoom}
+.embed *{touch-action:pan-y}
 .embed header,.embed .foot{display:none}
 .embed .wrap{padding-top:10px;padding-bottom:30px}
 .embed nav{position:sticky;top:8px;bottom:auto;left:auto;transform:none;width:100%;margin:0 0 14px;padding:6px;box-shadow:none}
@@ -261,6 +261,23 @@ select{border-radius:999px;border:0;padding:6px 12px}
 .embed #p-look > .box:first-child{background:none;padding:0 6px;margin:0}
 .embed #p-look .status{margin:0;min-height:0}
 .embed #p-look .status:not(:empty){margin-bottom:12px}
+/* 行事曆是深底（使用者 2027-01-02），單字本放在裡面時也用深底；單獨打開的單字本不變 */
+.embed{color-scheme:dark;--bg:#121216;--card:#1f1f26;--ink:#f4f4f6;--muted:#b4b4be;--line:#3a3a44;--blue:#f4f4f6;--blue2:#32323c;
+  --good:#7adbc6;--good2:#17382f;--bad:#ff97a2;--bad2:#43202a;--butter:#3a341f;--peach:#38291f;--pink:#3d2530;--lav:#2a2a44;--teal:#1d6a5d}
+.embed,.embed body{overscroll-behavior:none;background:var(--bg)}
+.embed a{color:#a9c1ff}.embed .pt a{color:inherit}
+.embed nav{background:#25252d}.embed nav button.on{background:var(--ink);color:#141414}.embed nav button.on .n{background:#141414}.embed nav button .n.r,.embed nav button.on .n.r{background:#b83246}
+.embed .btn{color:#141414}.embed .btn.ghost{background:#3a3a46;color:var(--ink)}.embed .btn.good{color:#fff}.embed .btn.bad{background:#b83246;color:#fff}
+.embed .tag{background:#3a3a46}.embed .tag.g{background:var(--good2)}.embed .tag.r{background:#b83246}
+.embed .result.box{background:var(--card);border:2px solid var(--line)}.embed .result .ans{color:var(--good)}
+.embed .speak,.embed .alt button,.embed select{background:#3a3a46;color:var(--ink)}
+.embed .list li{background:#2b2b35}.embed .list li.empty{background:rgba(255,255,255,.06)}.embed .list .z{color:#dcdce4}
+.embed .pt.root{background:#3a341f}.embed .pt.word{background:#2f2947}
+.embed .gram mark{background:#5a2630}.embed .gram .fixed{border-color:#6b4048}
+.embed .gbar i,.embed .dlog .db i{background:#ffd23f}
+.embed .opts button{color:var(--ink)}.embed .opts button.no{background:#b83246;border-color:#b83246;color:#fff}
+.embed .row h2{flex:1 0 auto;max-width:100%}
+.embed .cloud input{background:#25252d}.embed .toast{color:#141414}
 </style>
 <script>if (/[?&]embed=1/.test(location.search) && self !== top) document.documentElement.classList.add("embed");</script>
 </head>
