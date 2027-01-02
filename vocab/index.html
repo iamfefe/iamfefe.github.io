@@ -256,6 +256,11 @@ select{border-radius:999px;border:0;padding:6px 12px}
 .embed nav{position:sticky;top:8px;bottom:auto;left:auto;transform:none;width:100%;margin:0 0 14px;padding:6px;box-shadow:none}
 .embed nav button{padding:8px 4px}
 .embed .toast{bottom:20px}
+/* 輸入框在行事曆那一層（iPhone 才叫得出鍵盤），這裡只顯示狀態和結果 */
+.embed #p-look .search{display:none}
+.embed #p-look > .box:first-child{background:none;padding:0 6px;margin:0}
+.embed #p-look .status{margin:0;min-height:0}
+.embed #p-look .status:not(:empty){margin-bottom:12px}
 </style>
 <script>if (/[?&]embed=1/.test(location.search) && self !== top) document.documentElement.classList.add("embed");</script>
 </head>
@@ -586,6 +591,10 @@ const POSMAP = { noun: "n.", verb: "v.", adjective: "adj.", adverb: "adv.", pron
 const cleanZh = s => s.replace(/[。.]$/, "").trim();
 const cleanEn = s => { s = s.trim().replace(/[.。]$/, ""); return /^[A-Z][a-z]+$/.test(s) ? s.toLowerCase() : s; };
 
+// 放在快記行事曆裡：輸入框在外面那一層，這裡的不要搶游標
+const EMBED = document.documentElement.classList.contains("embed");
+if (EMBED) $("#q").focus = () => {};
+
 async function lookup(raw, commit){
   const q = raw.trim();
   if (!q) { $("#result").hidden = true; $("#status").textContent = ""; return; }
@@ -620,7 +629,7 @@ async function lookup(raw, commit){
     loadParts(res, zh ? one(c && c.en) || (b && b.en) : q);
   }
   // 按查詢存成單字卡後就清空輸入框
-  if (auto && $("#result")._card && $("#q").value.trim() === q) { $("#q").value = ""; $("#q").focus(); }
+  if (auto && $("#result")._card && $("#q").value.trim() === q) { $("#q").value = ""; $("#q").focus(); if (EMBED) parent.postMessage("vocab:saved", location.origin); }
 }
 
 function cardFromResult(res){
@@ -1119,7 +1128,7 @@ fetch("words.json?v=20261215").then(r => r.json()).then(async d => {
   render();
   push();
 }).catch(() => { $("#dailyHint").textContent = "內建單字表載入失敗，請重新整理頁面。"; });
-if (document.documentElement.classList.contains("embed")) $("#q").placeholder = "中文或英文"; else $("#q").focus();   // 放在行事曆裡時不要搶游標
+if (!EMBED) $("#q").focus();
 })();
 </script>
 </body>
