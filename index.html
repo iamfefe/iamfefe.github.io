@@ -353,8 +353,12 @@ body.viewing .logo:hover{opacity:.7}
 /* ---------- top bar: always one line ---------- */
 .top .wrap{flex-wrap:nowrap;gap:20px}
 .logo,.meta,.top nav,.top .pill,.crumb{white-space:nowrap}
-#logoutBtn{background:var(--ink);color:var(--paper)}
-#logoutBtn:hover{background:var(--yellow);color:var(--ink)}
+/* 登出鈕：沒登入時和旁邊的按鈕一樣；登入後變藍底白字並寫出身份（使用者 2027-01-02） */
+#logoutBtn.on{display:inline-flex;align-items:center;background:#1f5fd1;border-color:#1f5fd1;color:#fff}
+#logoutBtn.on:hover{background:#174ba8}
+#logoutBtn .who{max-width:8em;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:560px){#logoutBtn .who{max-width:5.5em}}
+#logoutBtn .who::after{content:"";display:inline-block;width:1px;height:.9em;margin:0 8px;background:currentColor;opacity:.6;vertical-align:-.1em}
 .out-msg{position:fixed;left:50%;top:80px;transform:translateX(-50%);z-index:101;background:var(--ink);color:var(--paper);font-weight:700;padding:10px 20px;border-radius:999px;max-width:calc(100% - 32px)}
 .logo,.top nav,.top .pill{flex:none}
 @media (max-width:1700px){.meta{display:none}}
@@ -754,7 +758,7 @@ body.dragging,body.dragging *{cursor:grabbing!important}
           npBox=lockEl.querySelector('.newpw'), np=form.elements.np, np2=form.elements.np2;
     lockEl.hidden=false; setTimeout(()=>(idEl||inp).focus(),0);
     return new Promise(resolve=>{
-      const done=ok=>{ lockEl.hidden=true; form.onsubmit=null; lockEl.onclick=null; document.removeEventListener('keydown',esc_); resolve(ok); };
+      const done=ok=>{ paintWho(); lockEl.hidden=true; form.onsubmit=null; lockEl.onclick=null; document.removeEventListener('keydown',esc_); resolve(ok); };
       const esc_=e=>{ if(e.key==='Escape') done(false); };
       document.addEventListener('keydown',esc_);
       lockEl.onclick=e=>{ if(e.target===lockEl||e.target.hasAttribute('data-x')) done(false); };
@@ -1397,6 +1401,21 @@ body.dragging,body.dragging *{cursor:grabbing!important}
   // 1. this browser's homepage logins  2. the same tokens on the server  3. /logout there clears its own cookies and comes back
   function forget(){ forumsOf={}; try{ Object.keys(sessionStorage).forEach(k=>{ if(k.startsWith(LOCK_KEY)||k===STU_KEY) sessionStorage.removeItem(k); }); }catch(_){} }
   function outMsg(t){ document.querySelectorAll('.out-msg').forEach(x=>x.remove()); const d=document.createElement('div'); d.className='out-msg'; d.setAttribute('role','status'); d.textContent=t; document.body.appendChild(d); setTimeout(()=>d.remove(),6000); }
+  // 登入後按鈕變色，寫出目前的身份：老師／學生姓名／已登入（只用密碼打開某一類、不知道是誰）
+  function whoNow(){
+    if(lockToken()) return '老師';
+    try{ if(stuToken()) return JSON.parse(sessionStorage.getItem(STU_KEY)).name||'學生';
+      return Object.keys(sessionStorage).some(k=>k.startsWith(LOCK_KEY+'-')&&(JSON.parse(sessionStorage.getItem(k))||{}).expires*1000>Date.now())?'已登入':'';
+    }catch(_){ return ''; }
+  }
+  function paintWho(){
+    const b=document.getElementById('logoutBtn'); if(b.disabled) return;   // 登出中…
+    const w=whoNow(); b.classList.toggle('on',!!w);
+    b.innerHTML=(w?'<span class="who">'+esc(w)+'</span>':'')+'登出';
+    b.title=(w?'目前身份：'+w+'。按一下':'')+'登出這台電腦上的教學網站（老師和學生的登入都會清掉）';
+  }
+  paintWho(); setInterval(paintWho,60000);   // 登入到期就變回來
+  addEventListener('pageshow',paintWho); document.addEventListener('visibilitychange',paintWho);
   document.getElementById('logoutBtn').addEventListener('click',async e=>{
     const b=e.currentTarget, body=JSON.stringify({token:lockToken(),stoken:stuToken()});
     b.disabled=true; b.textContent='登出中…';
@@ -1405,7 +1424,7 @@ body.dragging,body.dragging *{cursor:grabbing!important}
       const r=await fetch(STATS+'/api/logout',{method:'POST',headers:{'Content-Type':'text/plain'},body,signal:AbortSignal.timeout?AbortSignal.timeout(8000):undefined});
       if(!r.ok) throw 0;
       location.replace(STATS+'/logout');
-    }catch(_){ b.disabled=false; b.textContent='登出'; renderFeatured(); render(); outMsg('連不上伺服器，沒有完全登出，請再按一次'); }
+    }catch(_){ b.disabled=false; paintWho(); renderFeatured(); render(); outMsg('連不上伺服器，沒有完全登出，請再按一次'); }
   });
   addEventListener('storage',e=>{ if(e.key==='fefe-out'){ forget(); location.reload(); } });
   if(/[?&]out=1/.test(location.search)){ try{ history.replaceState(null,'',location.pathname); }catch(_){} outMsg('已登出'); }
