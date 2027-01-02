@@ -609,7 +609,7 @@ body.dragging,body.dragging *{cursor:grabbing!important}
     +`<div class="doodle" style="left:28%;top:14%">${sparkle}</div><div class="doodle" style="left:88%;top:16%">${heart}</div>`;
   // 今日風雲人物：當天花最多花幣／金幣打扮角色的三位學生（規則在 k-server avatar_app.py 的 pick_stars）
   let avLib=null;   // 畫角色的程式，風雲人物和右上角「我的角色」共用
-  const loadAvatar=()=>avLib||(avLib=new Promise((ok,no)=>{ const s=document.createElement('script'); s.src='https://iamfefe.kulimi.tw/avatar/avatar.js?v=20'; s.onload=ok; s.onerror=()=>{ avLib=null; no(); }; document.head.appendChild(s); }));
+  const loadAvatar=()=>avLib||(avLib=new Promise((ok,no)=>{ const s=document.createElement('script'); s.src='https://iamfefe.kulimi.tw/avatar/avatar.js?v=21'; s.onload=ok; s.onerror=()=>{ avLib=null; no(); }; document.head.appendChild(s); }));
   (function(){
     const box=document.getElementById('stars'), API='https://iamfefe.kulimi.tw'; let last='';
     const SRC={gd:['🌱 數應花園','gd'],is:['🏝️ 寶藏島','is']};
