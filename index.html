@@ -353,6 +353,17 @@ body.viewing .logo:hover{opacity:.7}
 /* ---------- top bar: always one line ---------- */
 .top .wrap{flex-wrap:nowrap;gap:20px}
 .logo,.meta,.top nav,.top .pill,.crumb{white-space:nowrap}
+/* 登入後在登出鈕左邊看到自己的角色，按了進換裝間（使用者 2027-01-02） */
+.top nav{align-items:center}
+.me-av{display:inline-flex;align-items:center;gap:7px;font-size:14px;color:inherit;text-decoration:none;white-space:nowrap}
+.me-av[hidden]{display:none}
+.me-av .face{display:block;flex:none;width:46px;height:46px;padding:2px;border-radius:50%;border:2px solid #1f5fd1;background:#fff;transition:transform .35s var(--spring)}
+.me-av .face svg{display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;background:#d9efc4}
+.me-av:hover .face{transform:scale(1.12) rotate(-5deg)}.me-av:hover b{text-decoration:underline}
+@media (max-width:1100px){.me-av b{display:none}}   /* 窄一點就只留頭像，不擠到畫記工具 */
+@media (max-width:560px){.me-av:not([hidden])~#logoutBtn .who{max-width:3.3em}}
+@media (max-width:430px){.top:has(.me-av:not([hidden])) #fa-dock{visibility:hidden}}   /* 只剩半枝畫筆的寬度，乾脆不顯示 */
+@media (max-width:360px){.me-av:not([hidden])~#logoutBtn .who{max-width:2em}}
 /* 登入／登出鈕：沒登入時寫「登入」，和旁邊的按鈕一樣；登入後變藍底白字並寫出身份（使用者 2027-01-02） */
 #logoutBtn.on{display:inline-flex;align-items:center;background:#1f5fd1;border-color:#1f5fd1;color:#fff}
 #logoutBtn.on:hover{background:#174ba8}
@@ -459,6 +470,7 @@ body.dragging,body.dragging *{cursor:grabbing!important}
       <a class="pill" href="#cats">分類</a>
       <a class="pill" href="#all">全部教材</a>
       <a class="pill" href="#about">關於</a>
+      <a class="me-av" id="meAv" href="https://iamfefe.kulimi.tw/avatar/?from=home" hidden><span class="face"></span><b>我的角色</b></a>
       <button type="button" class="pill" id="logoutBtn" title="用學號登入（老師學號留空）">登入</button>
     </nav>
     <nav class="nav-view">
@@ -596,16 +608,17 @@ body.dragging,body.dragging *{cursor:grabbing!important}
     +DOODLES.map(([k,l,t,s,r])=>`<div class="doodle" style="left:${l}%;top:${t}%;width:${s}px;--r:${r}deg">${ICONS[k].replace('<svg','<svg width="100%"')}</div>`).join('')
     +`<div class="doodle" style="left:28%;top:14%">${sparkle}</div><div class="doodle" style="left:88%;top:16%">${heart}</div>`;
   // 今日風雲人物：當天花最多花幣／金幣打扮角色的三位學生（規則在 k-server avatar_app.py 的 pick_stars）
+  let avLib=null;   // 畫角色的程式，風雲人物和右上角「我的角色」共用
+  const loadAvatar=()=>avLib||(avLib=new Promise((ok,no)=>{ const s=document.createElement('script'); s.src='https://iamfefe.kulimi.tw/avatar/avatar.js?v=20'; s.onload=ok; s.onerror=()=>{ avLib=null; no(); }; document.head.appendChild(s); }));
   (function(){
     const box=document.getElementById('stars'), API='https://iamfefe.kulimi.tw'; let last='';
     const SRC={gd:['🌱 數應花園','gd'],is:['🏝️ 寶藏島','is']};
-    const lib=()=>window.AVATAR?Promise.resolve():new Promise((ok,no)=>{ const s=document.createElement('script'); s.src=API+'/avatar/avatar.js?v=20'; s.onload=ok; s.onerror=no; document.head.appendChild(s); });
     async function load(){
       try{
         const r=await fetch(API+'/api/av/stars',{cache:'no-store'}); if(!r.ok) throw 0;
         const list=(await r.json()).stars||[], now=JSON.stringify(list);
         if(now===last) return;
-        if(list.length) await lib();
+        if(list.length) await loadAvatar();
         box.innerHTML=list.length?'<h2>✨ 今日風雲人物</h2><ul></ul>':''; box.hidden=!list.length;
         list.forEach(x=>{ const li=document.createElement('li'), s=SRC[x.src]||SRC.gd; li.className=s[1];
           li.innerHTML='<span class="face">'+AVATAR.draw(x.look,{head:true})+'</span><b></b><small></small>';
@@ -1418,10 +1431,27 @@ body.dragging,body.dragging *{cursor:grabbing!important}
     const b=document.getElementById('logoutBtn'); if(b.disabled) return;   // 登出中…
     const w=whoNow(); b.classList.toggle('on',!!w);
     b.innerHTML=(w?'<span class="who">'+esc(w)+'</span>':'')+(w?'登出':'登入');
+    paintMe(true);
     b.title=w?'目前身份：'+w+'。按一下登出這台電腦上的教學網站（老師和學生的登入都會清掉）':'用學號登入（老師學號留空）';
   }
+  // 登入後看得到自己的角色（學生或老師），按了進換裝間。still=true：同一個人就不重抓
+  const meEl=document.getElementById('meAv'); let meTok='';
+  async function paintMe(still){
+    const t=lockToken()||stuToken()||'';
+    if(still&&t===meTok) return;
+    if(t!==meTok) meEl.hidden=true;
+    meTok=t; if(!t) return;
+    try{
+      const r=await fetch(STATS+'/api/av/me',{headers:{Authorization:'Bearer '+t},cache:'no-store'}); if(!r.ok) throw 0;
+      const j=await r.json(); await loadAvatar();
+      if(t!==meTok) return;   // 等的時候換人或登出了
+      meEl.querySelector('.face').innerHTML=AVATAR.draw(j.look,{head:true});
+      const n=j.picked?'我的角色':'選角色'; meEl.querySelector('b').textContent=n; meEl.title=n+'：換造型、抽造型'; meEl.setAttribute('aria-label',n); meEl.hidden=false;
+    }catch(_){ if(t===meTok){ meEl.hidden=true; meTok=''; } }   // 連不上就先不顯示，下次再試
+  }
+  meEl.addEventListener('click',()=>{ const l=lockToken(), s=stuToken(), u=meEl.href.split('#')[0]; meEl.href=u+(l?'#t='+l:s?'#s='+s:''); setTimeout(()=>{ meEl.href=u; },0); });   // 按的時候才帶登入，進去不用再登入
   paintWho(); setInterval(paintWho,60000);   // 登入到期就變回來
-  addEventListener('pageshow',paintWho); document.addEventListener('visibilitychange',paintWho);
+  addEventListener('pageshow',e=>{ paintWho(); if(e.persisted) paintMe(); }); document.addEventListener('visibilitychange',()=>{ paintWho(); if(!document.hidden) paintMe(); });
   document.getElementById('logoutBtn').addEventListener('click',async e=>{
     if(!whoNow()){   // 沒登入：這顆是「登入」
       paintWho();
