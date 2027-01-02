@@ -248,7 +248,16 @@ select{border-radius:999px;border:0;padding:6px 12px}
   .gstat b{font-size:22px}
   .box{padding:18px;border-radius:28px}
 }
+
+/* 放在快記行事曆裡面（?embed=1）：不要自己的標題，分頁改到上面，左右滑交給外面換頁 */
+.embed *{touch-action:pan-y pinch-zoom}
+.embed header,.embed .foot{display:none}
+.embed .wrap{padding-top:10px;padding-bottom:30px}
+.embed nav{position:sticky;top:8px;bottom:auto;left:auto;transform:none;width:100%;margin:0 0 14px;padding:6px;box-shadow:none}
+.embed nav button{padding:8px 4px}
+.embed .toast{bottom:20px}
 </style>
+<script>if (/[?&]embed=1/.test(location.search) && self !== top) document.documentElement.classList.add("embed");</script>
 </head>
 <body>
 <div class="wrap">
@@ -1110,7 +1119,7 @@ fetch("words.json?v=20261215").then(r => r.json()).then(async d => {
   render();
   push();
 }).catch(() => { $("#dailyHint").textContent = "內建單字表載入失敗，請重新整理頁面。"; });
-$("#q").focus();
+if (document.documentElement.classList.contains("embed")) show("daily"); else $("#q").focus();
 })();
 </script>
 </body>
