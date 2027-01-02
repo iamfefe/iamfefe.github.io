@@ -353,7 +353,7 @@ body.viewing .logo:hover{opacity:.7}
 /* ---------- top bar: always one line ---------- */
 .top .wrap{flex-wrap:nowrap;gap:20px}
 .logo,.meta,.top nav,.top .pill,.crumb{white-space:nowrap}
-/* 登出鈕：沒登入時和旁邊的按鈕一樣；登入後變藍底白字並寫出身份（使用者 2027-01-02） */
+/* 登入／登出鈕：沒登入時寫「登入」，和旁邊的按鈕一樣；登入後變藍底白字並寫出身份（使用者 2027-01-02） */
 #logoutBtn.on{display:inline-flex;align-items:center;background:#1f5fd1;border-color:#1f5fd1;color:#fff}
 #logoutBtn.on:hover{background:#174ba8}
 #logoutBtn .who{max-width:8em;overflow:hidden;text-overflow:ellipsis}
@@ -459,7 +459,7 @@ body.dragging,body.dragging *{cursor:grabbing!important}
       <a class="pill" href="#cats">分類</a>
       <a class="pill" href="#all">全部教材</a>
       <a class="pill" href="#about">關於</a>
-      <button type="button" class="pill" id="logoutBtn" title="登出這台電腦上的教學網站（老師和學生的登入都會清掉）">登出</button>
+      <button type="button" class="pill" id="logoutBtn" title="用學號登入（老師學號留空）">登入</button>
     </nav>
     <nav class="nav-view">
       <a class="pill" id="openNew" href="#" target="_blank" rel="noopener" title="在新分頁開啟這份教材">新分頁 ↗</a>
@@ -743,17 +743,18 @@ body.dragging,body.dragging *{cursor:grabbing!important}
       lockEl.className='lock-bg'; lockEl.hidden=true;
       document.body.appendChild(lockEl);
     }
-    const stu=cat==='da'||cat==='mm'||cat==='proj'||cat.startsWith('b-');   // 專題：網頁組開整個專題、多一一只開 AI 生活解題設計師（使用者 2026-12-16）   // 數應: 資二一、國二二；多媒體: 只有資二一 — log in with 學號 (same accounts as the 闖關 pages)
-    const stuMsg=cat.startsWith('b-')?'登入後就可以回覆老師的留言。':cat==='mm'?'多媒體課程限資二一。':cat==='proj'?'專題限網頁組、多一一（網頁組和資二一用同一組帳密）。':'數應課程限資二一、國二二。';
+    const home=cat==='home', stu=home||cat==='da'||cat==='mm'||cat==='proj'||cat.startsWith('b-');   // 專題：網頁組開整個專題、多一一只開 AI 生活解題設計師（使用者 2026-12-16）   // 數應: 資二一、國二二；多媒體: 只有資二一 — log in with 學號 (same accounts as the 闖關 pages)
+    const stuMsg=home?'學生輸入學號；老師學號留空，輸入主密碼。':cat.startsWith('b-')?'登入後就可以回覆老師的留言。':cat==='mm'?'多媒體課程限資二一。':cat==='proj'?'專題限網頁組、多一一（網頁組和資二一用同一組帳密）。':'數應課程限資二一、國二二。';
     lockEl.innerHTML=`<form class="lock-box" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
-        <h3 id="lockTitle">🔒 ${stu?'學號登入':'需要密碼'}</h3><p>${stu?stuMsg+'沒有改過密碼的話，密碼就是學號。':'這個分類要輸入密碼才看得到。'}</p>
+        <h3 id="lockTitle">${home?'登入教學網站':stu?'🔒 學號登入':'🔒 需要密碼'}</h3><p>${stu?stuMsg+'沒有改過密碼的話，密碼就是學號。':'這個分類要輸入密碼才看得到。'}</p>
         ${stu?'<input name="id" inputmode="numeric" autocomplete="username" placeholder="學號（老師免填）" aria-label="學號" style="margin-bottom:8px">':''}
         <input name="pw" type="password" autocomplete="current-password" placeholder="密碼" aria-label="密碼" required>
         <div class="newpw" hidden><p style="margin:12px 0 6px;color:inherit;font-weight:700">第一次登入，請設定新密碼（至少 6 個字，不能和學號一樣）</p>
         <input name="np" type="password" autocomplete="new-password" placeholder="新密碼" aria-label="新密碼" style="margin-bottom:8px">
         <input name="np2" type="password" autocomplete="new-password" placeholder="再輸入一次新密碼" aria-label="再輸入一次新密碼"></div>
         <div class="err" aria-live="polite"></div>
-        <div class="row"><button type="button" data-x>取消</button><button type="submit">進入</button></div></form>`;
+        <div class="row"><button type="button" data-x>取消</button><button type="submit">${home?'登入':'進入'}</button></div>
+        ${home?'<p style="margin:14px 0 0;font-size:13px">共用電腦：<a href="'+STATS+'/logout" style="text-decoration:underline">清除前一個人在遊戲和教材頁的登入</a></p>':''}</form>`;
     const form=lockEl.querySelector('form'), inp=form.elements.pw, idEl=form.elements.id, err=lockEl.querySelector('.err'),
           npBox=lockEl.querySelector('.newpw'), np=form.elements.np, np2=form.elements.np2;
     lockEl.hidden=false; setTimeout(()=>(idEl||inp).focus(),0);
@@ -778,7 +779,11 @@ body.dragging,body.dragging *{cursor:grabbing!important}
           if(j.stoken){ try{ sessionStorage.setItem(STU_KEY,JSON.stringify({token:j.stoken,name:j.name||'',expires:j.expires})); }catch(_){} }
           if(j.pw_tip) await pwTip(form,j,body);   // 密碼還是學號：已經登入了，只是提醒換密碼（同 k-server 的 pwtip.js）
           if(j.go){ try{ sessionStorage.setItem(LOCK_KEY+'-go',JSON.stringify({url:j.go,expires:j.expires})); }catch(_){} done(j.go); return; }
-          try{ if(j.token) sessionStorage.setItem(LOCK_KEY,JSON.stringify({token:j.token,expires:j.expires})); else sessionStorage.setItem(LOCK_KEY+'-'+(j.cat||cat),JSON.stringify({expires:j.expires})); }catch(_){}
+          if(j.cats) try{   // 首頁的「登入」：這位學生能看的分類一起打開
+            j.cats.forEach(k=>sessionStorage.setItem(LOCK_KEY+'-'+k,JSON.stringify({expires:j.expires})));
+            if(j.go_url) sessionStorage.setItem(LOCK_KEY+'-go',JSON.stringify({url:j.go_url,expires:j.expires}));
+          }catch(_){}
+          else try{ if(j.token) sessionStorage.setItem(LOCK_KEY,JSON.stringify({token:j.token,expires:j.expires})); else sessionStorage.setItem(LOCK_KEY+'-'+(j.cat||cat),JSON.stringify({expires:j.expires})); }catch(_){}
           done(true);
         }catch(_){ err.textContent='連不上伺服器，請稍後再試'; }
       };
@@ -1116,6 +1121,7 @@ body.dragging,body.dragging *{cursor:grabbing!important}
   // choosing a locked category asks for the password first
   async function choose(cat){
     if(byId[cat]&&byId[cat].lock&&!unlocked(cat)){
+      if(cat==='proj'&&goOk('mdproject.html')){ location.hash='#view=mdproject.html'; return false; }   // 多一一：已經在首頁登入過
       const ok=await askPassword(cat);
       if(!ok) return false;
       if(typeof ok==='string'){ location.hash='#view='+encodeURIComponent(ok); return false; }
@@ -1411,20 +1417,26 @@ body.dragging,body.dragging *{cursor:grabbing!important}
   function paintWho(){
     const b=document.getElementById('logoutBtn'); if(b.disabled) return;   // 登出中…
     const w=whoNow(); b.classList.toggle('on',!!w);
-    b.innerHTML=(w?'<span class="who">'+esc(w)+'</span>':'')+'登出';
-    b.title=(w?'目前身份：'+w+'。按一下':'')+'登出這台電腦上的教學網站（老師和學生的登入都會清掉）';
+    b.innerHTML=(w?'<span class="who">'+esc(w)+'</span>':'')+(w?'登出':'登入');
+    b.title=w?'目前身份：'+w+'。按一下登出這台電腦上的教學網站（老師和學生的登入都會清掉）':'用學號登入（老師學號留空）';
   }
   paintWho(); setInterval(paintWho,60000);   // 登入到期就變回來
   addEventListener('pageshow',paintWho); document.addEventListener('visibilitychange',paintWho);
   document.getElementById('logoutBtn').addEventListener('click',async e=>{
-    const b=e.currentTarget, body=JSON.stringify({token:lockToken(),stoken:stuToken()});
+    if(!whoNow()){   // 沒登入：這顆是「登入」
+      paintWho();
+      if(!await askPassword('home')) return;
+      if(lockToken()) await Promise.race([Promise.all([loadSite(),loadOrder()]),new Promise(r=>setTimeout(r,2000))]);
+      renderFeatured(); render(); return;
+    }
+    const b=document.getElementById('logoutBtn'), body=JSON.stringify({token:lockToken(),stoken:stuToken()});
     b.disabled=true; b.textContent='登出中…';
     forget(); try{ localStorage.setItem('fefe-out',Date.now()); }catch(_){}   // other open homepage tabs log out too
     try{
       const r=await fetch(STATS+'/api/logout',{method:'POST',headers:{'Content-Type':'text/plain'},body,signal:AbortSignal.timeout?AbortSignal.timeout(8000):undefined});
       if(!r.ok) throw 0;
       location.replace(STATS+'/logout');
-    }catch(_){ b.disabled=false; paintWho(); renderFeatured(); render(); outMsg('連不上伺服器，沒有完全登出，請再按一次'); }
+    }catch(_){ b.disabled=false; paintWho(); renderFeatured(); render(); outMsg('首頁已登出，但連不上伺服器，遊戲和教材頁可能還沒登出'); }
   });
   addEventListener('storage',e=>{ if(e.key==='fefe-out'){ forget(); location.reload(); } });
   if(/[?&]out=1/.test(location.search)){ try{ history.replaceState(null,'',location.pathname); }catch(_){} outMsg('已登出'); }
